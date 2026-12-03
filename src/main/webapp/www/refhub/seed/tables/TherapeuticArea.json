@@ -1,0 +1,162 @@
+[
+ {
+  "content": {
+   "code": {
+    "content": "CV"
+   },
+   "name": {
+    "content": "Cardiovascular"
+   },
+   "description": {
+    "content": "Thrombosis, arrhythmia and lipid disorders"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "HEM"
+   },
+   "name": {
+    "content": "Hematology"
+   },
+   "description": {
+    "content": "Blood disorders"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "IMM"
+   },
+   "name": {
+    "content": "Immunology"
+   },
+   "description": {
+    "content": "Autoimmune and inflammatory diseases"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "NEU"
+   },
+   "name": {
+    "content": "Neuroscience"
+   },
+   "description": {
+    "content": "Psychiatry and neurology"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "ONC"
+   },
+   "name": {
+    "content": "Oncology"
+   },
+   "description": {
+    "content": "Solid tumours and haematological malignancies"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,310 @@
+[
+ {
+  "content": {
+   "code": {
+    "content": "EAN13"
+   },
+   "name": {
+    "content": "EAN-13"
+   },
+   "dimension": {
+    "content": "1D"
+   },
+   "carries": {
+    "content": "GTIN-13 (13 digits)"
+   },
+   "gs1AiSupport": {
+    "content": false
+   },
+   "typicalUse": {
+    "content": "Retail point of sale worldwide, consumer units"
+   },
+   "standard": {
+    "content": "ISO/IEC 15420"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "GS1 General Specifications (summary)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": "Sample: bwip-js EAN13 / 5901234123457"
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "GS1_128"
+   },
+   "name": {
+    "content": "GS1-128"
+   },
+   "dimension": {
+    "content": "1D"
+   },
+   "carries": {
+    "content": "GS1 Application Identifiers: GTIN, batch, expiry, SSCC, weights"
+   },
+   "gs1AiSupport": {
+    "content": true
+   },
+   "typicalUse": {
+    "content": "Logistics labels, pallets (SSCC), healthcare cases"
+   },
+   "standard": {
+    "content": "ISO/IEC 15417"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "GS1 General Specifications (summary)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": "Sample: bwip-js gs1-128 / (01)10012345678902(17)281231(10)LOT123"
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "GS1_DATABAR"
+   },
+   "name": {
+    "content": "GS1 DataBar"
+   },
+   "dimension": {
+    "content": "1D"
+   },
+   "carries": {
+    "content": "GTIN plus optional AIs (Expanded): weight, price, expiry"
+   },
+   "gs1AiSupport": {
+    "content": true
+   },
+   "typicalUse": {
+    "content": "Fresh food, coupons, small healthcare items"
+   },
+   "standard": {
+    "content": "ISO/IEC 24724"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "GS1 General Specifications (summary)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": "Sample: bwip-js databarexpanded / (01)90012345678908(3103)001750"
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "GS1_DATAMATRIX"
+   },
+   "name": {
+    "content": "GS1 DataMatrix"
+   },
+   "dimension": {
+    "content": "2D"
+   },
+   "carries": {
+    "content": "GS1 Application Identifiers in a compact square: GTIN, expiry, batch, serial"
+   },
+   "gs1AiSupport": {
+    "content": true
+   },
+   "typicalUse": {
+    "content": "Healthcare and pharma serialisation (DSCSA, EU FMD), surgical instruments, industrial parts"
+   },
+   "standard": {
+    "content": "ISO/IEC 16022"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "GS1 General Specifications (summary)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": "Sample: bwip-js gs1datamatrix / (01)00312345678906(17)281231(10)LOT123(21)SN0001"
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "GS1_QR"
+   },
+   "name": {
+    "content": "GS1 QR Code"
+   },
+   "dimension": {
+    "content": "2D"
+   },
+   "carries": {
+    "content": "GS1 Application Identifiers or a GS1 Digital Link URI"
+   },
+   "gs1AiSupport": {
+    "content": true
+   },
+   "typicalUse": {
+    "content": "Consumer engagement on pack, GS1 Digital Link (Sunrise 2027)"
+   },
+   "standard": {
+    "content": "ISO/IEC 18004"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "GS1 General Specifications (summary)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": "Sample: bwip-js gs1qrcode / (01)09506000134352(8200)https://example.com"
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "ITF14"
+   },
+   "name": {
+    "content": "ITF-14"
+   },
+   "dimension": {
+    "content": "1D"
+   },
+   "carries": {
+    "content": "GTIN-14 (14 digits)"
+   },
+   "gs1AiSupport": {
+    "content": false
+   },
+   "typicalUse": {
+    "content": "Cases and outer cartons in logistics, printed on corrugated board"
+   },
+   "standard": {
+    "content": "ISO/IEC 16390"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "GS1 General Specifications (summary)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": "Sample: bwip-js itf14 / 10012345678902"
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "UPCA"
+   },
+   "name": {
+    "content": "UPC-A"
+   },
+   "dimension": {
+    "content": "1D"
+   },
+   "carries": {
+    "content": "GTIN-12 (12 digits)"
+   },
+   "gs1AiSupport": {
+    "content": false
+   },
+   "typicalUse": {
+    "content": "Retail point of sale in North America; FDA drug packages (3 + NDC)"
+   },
+   "standard": {
+    "content": "ISO/IEC 15420"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "GS1 General Specifications (summary)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": "Sample: bwip-js upca / 036000291452"
+     }
+    }
+   }
+  }
+ }
+]

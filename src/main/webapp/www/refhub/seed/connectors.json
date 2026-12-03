@@ -1,0 +1,2169 @@
+{
+ "format": "ebx-connectors-config",
+ "version": 1,
+ "connectors": [
+  {
+   "id": "Countries",
+   "label": "Countries (GraphQL reference data)",
+   "type": "graphql",
+   "baseUrl": "https://countries.trevorblades.com/graphql",
+   "authType": "NONE",
+   "connectTimeoutMs": 10000,
+   "readTimeoutMs": 30000,
+   "active": true,
+   "trust": 50,
+   "pricing": "FREE",
+   "pricingNote": "Public demo endpoint (countries.trevorblades.com), no key.",
+   "logo": "ebx-connectors:ext-images:connect/logos/Countries.svg",
+   "description": "Free GraphQL API of countries (the generic graphql type): operation country (code ISO-2) returns name, capital, currency, languages, continent.",
+   "secrets": {
+    "apiKey": false,
+    "password": false
+   },
+   "properties": {
+    "op.continents.description": "All continents",
+    "op.continents.query": "{ continents { code name } }",
+    "op.continents.required": "-",
+    "op.continents.result": "continents",
+    "op.countries.description": "All countries with capital, calling code, currency, languages",
+    "op.countries.query": "{ countries { code name native phone capital currency emoji awsRegion continent { code name } languages { code } } }",
+    "op.countries.required": "-",
+    "op.countries.result": "countries",
+    "op.country.description": "Country by ISO-2 code",
+    "op.country.fields": "code=string;name=string;native=string;capital=string;currency=string;emoji=string;phone=string;continent.name=string;languages[0].name=string",
+    "op.country.query": "query($code: ID!) { country(code: $code) { code name native capital currency emoji phone continent { name } languages { name } } }",
+    "op.country.result": "country",
+    "op.languages.description": "All ISO 639-1 languages",
+    "op.languages.query": "{ languages { code name native rtl } }",
+    "op.languages.required": "-",
+    "op.languages.result": "languages"
+   }
+  },
+  {
+   "id": "ECBFrankfurter",
+   "label": "Frankfurter (ECB reference rates, ISO 4217)",
+   "type": "rest",
+   "baseUrl": "https://api.frankfurter.dev/v2",
+   "authType": "NONE",
+   "connectTimeoutMs": 10000,
+   "readTimeoutMs": 60000,
+   "active": true,
+   "trust": 80,
+   "pricing": "FREE",
+   "pricingNote": "Open source API over ECB and central-bank rates. No key.",
+   "description": "ISO 4217 currency list (with crypto-assets flagged by type) and the latest daily reference rates.",
+   "secrets": {
+    "apiKey": false,
+    "password": false
+   },
+   "properties": {
+    "op.currencies.description": "ISO 4217 currencies and quoted crypto-assets",
+    "op.currencies.method": "GET",
+    "op.currencies.path": "/currencies",
+    "op.currencies.required": "-",
+    "op.rates.description": "Latest reference rates against EUR",
+    "op.rates.method": "GET",
+    "op.rates.path": "/rates",
+    "op.rates.query": "base=EUR",
+    "op.rates.required": "-",
+    "op.ratesHistory.description": "One year of weekly ECB reference rates against EUR for the 30 ECB currencies (trend lines)",
+    "op.ratesHistory.method": "GET",
+    "op.ratesHistory.path": "/rates",
+    "op.ratesHistory.query": "base=EUR&group=week&from=2025-12-01&quotes=USD,GBP,JPY,CHF,CNY,INR,CAD,AUD,BRL,MXN,ZAR,SEK,NOK,DKK,PLN,CZK,HUF,TRY,KRW,SGD,HKD,NZD,THB,IDR,MYR,PHP,ILS,RON,ISK,BGN",
+    "op.ratesHistory.required": "-"
+   }
+  },
+  {
+   "id": "GLEIFReferenceData",
+   "label": "GLEIF reference data (ISO 3166, ISO 20275, RAL)",
+   "type": "rest",
+   "baseUrl": "https://api.gleif.org/api/v1",
+   "authType": "NONE",
+   "connectTimeoutMs": 10000,
+   "readTimeoutMs": 60000,
+   "active": true,
+   "trust": 90,
+   "pricing": "FREE",
+   "pricingNote": "Open data, CC0. No key.",
+   "logo": "ebx-connectors:ext-images:connect/logos/GLEIF.svg",
+   "description": "GLEIF public API as a configuration-only REST connector: ISO 3166-1 countries, ISO 3166-2 regions, ISO 20275 entity legal forms and the Registration Authorities List. Paginated (links.next), 200 items a page.",
+   "secrets": {
+    "apiKey": false,
+    "password": false
+   },
+   "properties": {
+    "op.countries.description": "ISO 3166-1 countries",
+    "op.countries.method": "GET",
+    "op.countries.pagination.maxPages": "40",
+    "op.countries.pagination.maxRecords": "300",
+    "op.countries.pagination.next": "links.next",
+    "op.countries.path": "/countries",
+    "op.countries.query": "page[size]=200",
+    "op.countries.required": "-",
+    "op.countries.responseRoot": "data",
+    "op.legalForms.description": "ISO 20275 entity legal forms",
+    "op.legalForms.method": "GET",
+    "op.legalForms.pagination.maxPages": "40",
+    "op.legalForms.pagination.maxRecords": "5000",
+    "op.legalForms.pagination.next": "links.next",
+    "op.legalForms.path": "/entity-legal-forms",
+    "op.legalForms.query": "page[size]=200",
+    "op.legalForms.required": "-",
+    "op.legalForms.responseRoot": "data",
+    "op.regions.description": "ISO 3166-2 subdivisions",
+    "op.regions.method": "GET",
+    "op.regions.pagination.maxPages": "40",
+    "op.regions.pagination.maxRecords": "6000",
+    "op.regions.pagination.next": "links.next",
+    "op.regions.path": "/regions",
+    "op.regions.query": "page[size]=200",
+    "op.regions.required": "-",
+    "op.regions.responseRoot": "data",
+    "op.registrationAuthorities.description": "GLEIF Registration Authorities List",
+    "op.registrationAuthorities.method": "GET",
+    "op.registrationAuthorities.pagination.maxPages": "40",
+    "op.registrationAuthorities.pagination.maxRecords": "2000",
+    "op.registrationAuthorities.pagination.next": "links.next",
+    "op.registrationAuthorities.path": "/registration-authorities",
+    "op.registrationAuthorities.query": "page[size]=200",
+    "op.registrationAuthorities.required": "-",
+    "op.registrationAuthorities.responseRoot": "data"
+   }
+  },
+  {
+   "id": "GS1Reference",
+   "label": "GS1 reference site (ref.gs1.org)",
+   "type": "rest",
+   "baseUrl": "https://ref.gs1.org",
+   "authType": "NONE",
+   "connectTimeoutMs": 10000,
+   "readTimeoutMs": 60000,
+   "active": true,
+   "trust": 95,
+   "pricing": "FREE",
+   "pricingNote": "Public GS1 reference data. No key.",
+   "description": "GS1 Global Office reference data: the official list of GS1 Application Identifiers with format, validation pattern and check-digit rules. Public, no key.",
+   "secrets": {
+    "apiKey": false,
+    "password": false
+   },
+   "properties": {
+    "op.applicationIdentifiers.description": "GS1 Application Identifiers (JSON-LD)",
+    "op.applicationIdentifiers.method": "GET",
+    "op.applicationIdentifiers.path": "/ai/GS1_Application_Identifiers.jsonld",
+    "op.applicationIdentifiers.required": "-",
+    "op.applicationIdentifiers.responseRoot": "applicationIdentifiers"
+   }
+  },
+  {
+   "id": "NLMClinicalTables",
+   "label": "NLM Clinical Tables (ICD-10-CM, UCUM)",
+   "type": "rest",
+   "baseUrl": "https://clinicaltables.nlm.nih.gov/api",
+   "authType": "NONE",
+   "connectTimeoutMs": 10000,
+   "readTimeoutMs": 60000,
+   "active": true,
+   "trust": 90,
+   "pricing": "FREE",
+   "pricingNote": "Public NLM service. No key. Pages of at most 500 rows; offset plus count up to 7,500 per search.",
+   "description": "US National Library of Medicine Clinical Table Search Service: ICD-10-CM diagnosis codes and UCUM units of measure. Public, no key.",
+   "secrets": {
+    "apiKey": false,
+    "password": false
+   },
+   "properties": {
+    "op.icd10cm.description": "ICD-10-CM billable diagnosis codes matching a code prefix (one page of up to 500)",
+    "op.icd10cm.method": "GET",
+    "op.icd10cm.path": "/icd10cm/v3/search",
+    "op.icd10cm.query": "terms={terms}&sf=code&df=code,name&count=500&offset={offset}",
+    "op.icd10cm.required": "terms",
+    "op.icd10cm.responseRoot": "/3",
+    "op.ucum.description": "UCUM units of measure matching a search term (one page of up to 500)",
+    "op.ucum.method": "GET",
+    "op.ucum.path": "/ucum/v3/search",
+    "op.ucum.query": "terms={terms}&df=cs_code,name,category,loinc_property,synonyms,guidance&count=500&offset={offset}",
+    "op.ucum.required": "terms",
+    "op.ucum.responseRoot": "/3"
+   }
+  },
+  {
+   "id": "OpenFDAReference",
+   "label": "openFDA NDC reference terms (REST)",
+   "type": "rest",
+   "baseUrl": "https://api.fda.gov",
+   "authType": "NONE",
+   "connectTimeoutMs": 10000,
+   "readTimeoutMs": 60000,
+   "active": true,
+   "trust": 90,
+   "pricing": "FREE",
+   "pricingNote": "Public API. 1,000 requests a day without a key.",
+   "description": "US Food and Drug Administration open API: dosage forms and routes of administration in use in the NDC directory, with listing counts. Public, no key for low volumes.",
+   "secrets": {
+    "apiKey": false,
+    "password": false
+   },
+   "properties": {
+    "op.dosageForms.description": "Dosage forms in the NDC directory, with the number of listings",
+    "op.dosageForms.method": "GET",
+    "op.dosageForms.path": "/drug/ndc.json",
+    "op.dosageForms.query": "count=dosage_form.exact&limit=1000",
+    "op.dosageForms.required": "-",
+    "op.dosageForms.responseRoot": "results",
+    "op.ndcProducts.description": "NDC directory products matching an openFDA search expression",
+    "op.ndcProducts.method": "GET",
+    "op.ndcProducts.path": "/drug/ndc.json",
+    "op.ndcProducts.query": "search={search}&limit={limit}",
+    "op.ndcProducts.required": "search",
+    "op.ndcProducts.responseRoot": "results",
+    "op.routes.description": "Routes of administration in the NDC directory, with the number of listings",
+    "op.routes.method": "GET",
+    "op.routes.path": "/drug/ndc.json",
+    "op.routes.query": "count=route.exact&limit=1000",
+    "op.routes.required": "-",
+    "op.routes.responseRoot": "results"
+   }
+  },
+  {
+   "id": "PubChemPUG",
+   "label": "PubChem PUG REST (NIH)",
+   "type": "rest",
+   "baseUrl": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+   "authType": "NONE",
+   "connectTimeoutMs": 10000,
+   "readTimeoutMs": 60000,
+   "active": true,
+   "trust": 85,
+   "pricing": "FREE",
+   "pricingNote": "Public NIH service. No key. Up to 5 requests a second.",
+   "description": "NIH PubChem: compound identity and chemistry (title, molecular formula, molecular weight, SMILES, InChIKey, IUPAC name) and 2D structure images. Public, no key.",
+   "secrets": {
+    "apiKey": false,
+    "password": false
+   },
+   "properties": {
+    "op.compoundByName.description": "Compound properties for one substance name",
+    "op.compoundByName.method": "GET",
+    "op.compoundByName.path": "/compound/name/{name}/property/Title,MolecularFormula,MolecularWeight,SMILES,IUPACName,InChIKey/JSON",
+    "op.compoundByName.required": "name",
+    "op.compoundByName.responseRoot": "PropertyTable.Properties"
+   }
+  },
+  {
+   "id": "WikidataSPARQL",
+   "label": "Wikidata Query Service (SPARQL)",
+   "type": "rest",
+   "baseUrl": "https://query.wikidata.org",
+   "authType": "NONE",
+   "connectTimeoutMs": 10000,
+   "readTimeoutMs": 60000,
+   "active": true,
+   "trust": 40,
+   "pricing": "FREE",
+   "pricingNote": "CC0; fair-use limits, User-Agent required.",
+   "logo": "ebx-connectors:ext-images:connect/logos/Wikidata.svg",
+   "description": "SPARQL endpoint of Wikidata. Used for the ISO 3166-1 alpha-3 and numeric codes of current countries.",
+   "secrets": {
+    "apiKey": false,
+    "password": false
+   },
+   "properties": {
+    "op.isoCountryCodes.description": "ISO 3166-1 alpha-2, alpha-3 and numeric codes of current countries",
+    "op.isoCountryCodes.header.Accept": "application/sparql-results+json",
+    "op.isoCountryCodes.header.User-Agent": "ON-EBX-ReferenceDataHub/1.0 (EBX connector accelerator)",
+    "op.isoCountryCodes.method": "GET",
+    "op.isoCountryCodes.path": "/sparql",
+    "op.isoCountryCodes.query": "format=json&query=SELECT ?a2 ?a3 ?num WHERE { ?c wdt:P297 ?a2 . OPTIONAL { ?c wdt:P298 ?a3 } OPTIONAL { ?c wdt:P299 ?num } FILTER NOT EXISTS { ?c wdt:P576 ?ended } }",
+    "op.isoCountryCodes.required": "-",
+    "op.isoCountryCodes.responseRoot": "results.bindings"
+   }
+  }
+ ],
+ "mappings": [
+  {
+   "id": "1293",
+   "connector": "Countries",
+   "operation": "continents",
+   "direction": "INBOUND",
+   "label": "RefHub: continents (Countries GraphQL)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Continent",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./code='${code}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": true,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "code",
+     "targetPath": "./code",
+     "transformation": "trim|upper",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "name",
+     "targetPath": "./name",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(Countries GraphQL)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1294",
+   "connector": "Countries",
+   "operation": "languages",
+   "direction": "INBOUND",
+   "label": "RefHub: languages ISO 639-1 (Countries GraphQL)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Language",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./code='${code}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": true,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "code",
+     "targetPath": "./code",
+     "transformation": "trim|lower",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "name",
+     "targetPath": "./name",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "native",
+     "targetPath": "./nativeName",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "rtl",
+     "targetPath": "./rightToLeft",
+     "transformation": "boolean",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(Countries GraphQL)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1295",
+   "connector": "ECBFrankfurter",
+   "operation": "currencies",
+   "direction": "INBOUND",
+   "label": "RefHub: currencies ISO 4217 (Frankfurter)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Currency",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./code='${iso_code}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": true,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "iso_code",
+     "targetPath": "./code",
+     "transformation": "trim|upper",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "iso_numeric",
+     "targetPath": "./numericCode",
+     "transformation": "trim|nullifempty",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "name",
+     "targetPath": "./name",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "symbol",
+     "targetPath": "./symbol",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "sourcePath": "type",
+     "targetPath": "./currencyType",
+     "transformation": "trim|lower",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "sourcePath": "start_date",
+     "targetPath": "./startDate",
+     "transformation": "isodate",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "sourcePath": "end_date",
+     "targetPath": "./endDate",
+     "transformation": "isodate",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(Frankfurter (ECB))",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 100,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1296",
+   "connector": "GLEIFReferenceData",
+   "operation": "countries",
+   "direction": "INBOUND",
+   "label": "RefHub: countries ISO 3166-1 (GLEIF)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Country",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./alpha2='${id}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": true,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "id",
+     "targetPath": "./alpha2",
+     "transformation": "trim|upper",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "attributes.name",
+     "targetPath": "./name",
+     "transformation": "trim",
+     "policy": "IF_EMPTY",
+     "active": true
+    },
+    {
+     "position": 30,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(GLEIF)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1297",
+   "connector": "Countries",
+   "operation": "countries",
+   "direction": "INBOUND",
+   "label": "RefHub: country profile (Countries GraphQL)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Country",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./alpha2='${code}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": true,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "code",
+     "targetPath": "./alpha2",
+     "transformation": "trim|upper",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "name",
+     "targetPath": "./name",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "native",
+     "targetPath": "./nativeName",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "capital",
+     "targetPath": "./capital",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "sourcePath": "phone",
+     "targetPath": "./phonePrefix",
+     "transformation": "regex('^(\\d+)',1)|prefix(+)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "sourcePath": "emoji",
+     "targetPath": "./flag",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "sourcePath": "currency",
+     "targetPath": "./currencyCodes",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "sourcePath": "currency",
+     "targetPath": "./primaryCurrency",
+     "transformation": "regex('^([A-Z]{3})',1)|fk(/root/Currency)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "sourcePath": "awsRegion",
+     "targetPath": "./cloudRegion",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 100,
+     "sourcePath": "continent.code",
+     "targetPath": "./continent",
+     "transformation": "fk(/root/Continent)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 110,
+     "sourcePath": "languages[*].code",
+     "targetPath": "./languageCodes",
+     "transformation": "join(',')",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 120,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 130,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1298",
+   "connector": "WikidataSPARQL",
+   "operation": "isoCountryCodes",
+   "direction": "INBOUND",
+   "label": "RefHub: ISO alpha-3 and numeric codes (Wikidata)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Country",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./alpha2='${a2.value}'",
+   "createIfMissing": false,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": true,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "a3.value",
+     "targetPath": "./alpha3",
+     "transformation": "trim|upper",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "num.value",
+     "targetPath": "./numericCode",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1299",
+   "connector": "GLEIFReferenceData",
+   "operation": "regions",
+   "direction": "INBOUND",
+   "label": "RefHub: subdivisions ISO 3166-2 (GLEIF)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Subdivision",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./code='${id}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "id",
+     "targetPath": "./code",
+     "transformation": "trim|upper",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "id",
+     "targetPath": "./country",
+     "transformation": "regex('^([A-Z]{2})-',1)|fk(/root/Country)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "attributes.names[0].name",
+     "targetPath": "./name",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "attributes.names[0].language",
+     "targetPath": "./nameLanguage",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(GLEIF)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1300",
+   "connector": "GLEIFReferenceData",
+   "operation": "legalForms",
+   "direction": "INBOUND",
+   "label": "RefHub: legal forms ISO 20275 (GLEIF)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/LegalForm",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./code='${id}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "id",
+     "targetPath": "./code",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "attributes.countryCode",
+     "targetPath": "./country",
+     "transformation": "fk(/root/Country)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "attributes.country",
+     "targetPath": "./countryName",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "attributes.jurisdiction",
+     "targetPath": "./jurisdiction",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "sourcePath": "attributes.subdivisionCode",
+     "targetPath": "./subdivision",
+     "transformation": "fk(/root/Subdivision)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "sourcePath": "attributes.names[0].localName",
+     "targetPath": "./localName",
+     "transformation": "trim|left(255)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "sourcePath": "attributes.names[0].transliteratedName",
+     "targetPath": "./transliteratedName",
+     "transformation": "trim|left(255)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "sourcePath": "attributes.names[0].languageCode",
+     "targetPath": "./language",
+     "transformation": "lower|fk(/root/Language)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "sourcePath": "attributes.dateCreated",
+     "targetPath": "./createdOn",
+     "transformation": "isodate",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 100,
+     "sourcePath": "attributes.status",
+     "targetPath": "./Stewardship/status",
+     "transformation": "map(ACTV=ACTIVE;INAC=INACTIVE;*=UNKNOWN)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 110,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(GLEIF)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 120,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 130,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1301",
+   "connector": "GLEIFReferenceData",
+   "operation": "registrationAuthorities",
+   "direction": "INBOUND",
+   "label": "RefHub: registration authorities (GLEIF)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/RegistrationAuthority",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./code='${id}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "id",
+     "targetPath": "./code",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "attributes.internationalName",
+     "targetPath": "./name",
+     "transformation": "trim|left(255)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "attributes.localName",
+     "targetPath": "./localName",
+     "transformation": "trim|left(255)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "attributes.internationalOrganizationName",
+     "targetPath": "./organization",
+     "transformation": "trim|left(255)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "sourcePath": "attributes.website",
+     "targetPath": "./website",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "sourcePath": "attributes.jurisdictions[0].countryCode",
+     "targetPath": "./country",
+     "transformation": "fk(/root/Country)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "sourcePath": "attributes.jurisdictions[0].jurisdiction",
+     "targetPath": "./jurisdiction",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(GLEIF)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 100,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 110,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1302",
+   "connector": "ECBFrankfurter",
+   "operation": "rates",
+   "direction": "INBOUND",
+   "label": "RefHub: daily FX rates vs EUR (Frankfurter)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/ExchangeRate",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./id='${base}|${quote}|${date}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "targetPath": "./id",
+     "transformation": "concat(base,quote,date)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "base",
+     "targetPath": "./base",
+     "transformation": "fk(/root/Currency)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "quote",
+     "targetPath": "./quote",
+     "transformation": "fk(/root/Currency)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "date",
+     "targetPath": "./rateDate",
+     "transformation": "isodate",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "sourcePath": "rate",
+     "targetPath": "./rate",
+     "transformation": "number",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(Frankfurter (ECB))",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1303",
+   "connector": "ECBFrankfurter",
+   "operation": "ratesHistory",
+   "direction": "INBOUND",
+   "label": "RefHub: weekly FX history, 1 year (Frankfurter)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/ExchangeRate",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./id='${base}|${quote}|${date}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "targetPath": "./id",
+     "transformation": "concat(base,quote,date)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "base",
+     "targetPath": "./base",
+     "transformation": "fk(/root/Currency)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "quote",
+     "targetPath": "./quote",
+     "transformation": "fk(/root/Currency)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "date",
+     "targetPath": "./rateDate",
+     "transformation": "isodate",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "sourcePath": "rate",
+     "targetPath": "./rate",
+     "transformation": "number",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(Frankfurter (ECB))",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1304",
+   "connector": "NLMClinicalTables",
+   "operation": "icd10cm",
+   "direction": "INBOUND",
+   "label": "RefHub: ICD-10-CM codes (NLM), one code prefix and page per run",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Icd10Cm",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./code='${[0]}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {
+    "offset": "${param.offset|default(0)}",
+    "terms": "${param.terms}"
+   },
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "[0]",
+     "targetPath": "./code",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "[1]",
+     "targetPath": "./name",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "targetPath": "./level",
+     "transformation": "constant(Code)",
+     "policy": "IF_EMPTY",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "[0]",
+     "targetPath": "./parent",
+     "transformation": "regex('^([A-Z][0-9][0-9A-Z])[.]',1)|fk(/root/Icd10Cm)",
+     "policy": "IF_EMPTY",
+     "active": true
+    },
+    {
+     "position": 50,
+     "targetPath": "./billable",
+     "transformation": "constant(true)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(NLM Clinical Tables (ICD-10-CM))",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1305",
+   "connector": "NLMClinicalTables",
+   "operation": "ucum",
+   "direction": "INBOUND",
+   "label": "RefHub: UCUM units of measure (NLM)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/UcumUnit",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./code='${[0]}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {
+    "offset": "${param.offset|default(0)}",
+    "terms": "${param.terms}"
+   },
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "[0]",
+     "targetPath": "./code",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "[1]",
+     "targetPath": "./name",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "[2]",
+     "targetPath": "./category",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "[3]",
+     "targetPath": "./property",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "sourcePath": "[4]",
+     "targetPath": "./synonyms",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "sourcePath": "[5]",
+     "targetPath": "./guidance",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(NLM Clinical Tables (UCUM))",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 100,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1306",
+   "connector": "OpenFDAReference",
+   "operation": "dosageForms",
+   "direction": "INBOUND",
+   "label": "RefHub: FDA dosage forms (openFDA NDC)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/DosageForm",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./name='${term}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "term",
+     "targetPath": "./name",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "count",
+     "targetPath": "./ndcListings",
+     "transformation": "number",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(openFDA NDC directory)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1307",
+   "connector": "OpenFDAReference",
+   "operation": "routes",
+   "direction": "INBOUND",
+   "label": "RefHub: FDA routes of administration (openFDA NDC)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/AdministrationRoute",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./name='${term}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "term",
+     "targetPath": "./name",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "count",
+     "targetPath": "./ndcListings",
+     "transformation": "number",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(openFDA NDC directory)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1308",
+   "connector": "OpenFDAReference",
+   "operation": "ndcProducts",
+   "direction": "INBOUND",
+   "label": "RefHub: FDA NDC products (openFDA search)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Product",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./productNdc='${product_ndc}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {
+    "limit": "${param.limit|default(5)}",
+    "search": "${param.search}"
+   },
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "product_ndc",
+     "targetPath": "./productNdc",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "brand_name",
+     "targetPath": "./brandName",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "generic_name",
+     "targetPath": "./genericName",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "product_type",
+     "targetPath": "./productType",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "sourcePath": "dosage_form",
+     "targetPath": "./dosageForm",
+     "transformation": "trim|fk(/root/DosageForm)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "sourcePath": "route[0]",
+     "targetPath": "./route",
+     "transformation": "trim|fk(/root/AdministrationRoute)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "sourcePath": "marketing_category",
+     "targetPath": "./marketingCategory",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "sourcePath": "application_number",
+     "targetPath": "./applicationNumber",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "sourcePath": "labeler_name",
+     "targetPath": "./labeler",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 100,
+     "sourcePath": "marketing_start_date",
+     "targetPath": "./marketingStart",
+     "transformation": "date(yyyyMMdd)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 110,
+     "sourcePath": "dea_schedule",
+     "targetPath": "./deaSchedule",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 120,
+     "sourcePath": "spl_id",
+     "targetPath": "./splId",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 130,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(openFDA NDC directory)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 140,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 150,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 160,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": [
+    {
+     "id": "1310",
+     "connector": "OpenFDAReference",
+     "operation": "ndcProducts",
+     "direction": "INBOUND",
+     "label": "RefHub: FDA NDC products / active ingredients",
+     "dataspace": "ReferenceData",
+     "dataset": "ReferenceDataHub",
+     "tablePath": "/root/ProductIngredient",
+     "active": true,
+     "collectionPath": "active_ingredients",
+     "parentLinkField": "./product",
+     "childKeyFields": "./name",
+     "deleteMissing": false,
+     "createIfMissing": true,
+     "loadMode": "FULL",
+     "maxAttempts": 5,
+     "retryDelayMinutes": 30,
+     "provenance": false,
+     "batchSize": 500,
+     "logEveryRecord": false,
+     "inputs": {},
+     "rules": [
+      {
+       "position": 10,
+       "sourcePath": "name",
+       "targetPath": "./name",
+       "transformation": "trim",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 20,
+       "sourcePath": "strength",
+       "targetPath": "./strength",
+       "transformation": "trim",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 30,
+       "sourcePath": "name",
+       "targetPath": "./substance",
+       "transformation": "trim|upper|fk(/root/Substance)",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 40,
+       "targetPath": "./Stewardship/source",
+       "transformation": "constant(openFDA NDC directory)",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 50,
+       "targetPath": "./Stewardship/refreshedAt",
+       "transformation": "now",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 60,
+       "targetPath": "./Stewardship/runId",
+       "transformation": "runid",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 70,
+       "targetPath": "./Stewardship/status",
+       "transformation": "constant(ACTIVE)",
+       "policy": "ALWAYS",
+       "active": true
+      }
+     ],
+     "children": []
+    },
+    {
+     "id": "1311",
+     "connector": "OpenFDAReference",
+     "operation": "ndcProducts",
+     "direction": "INBOUND",
+     "label": "RefHub: FDA NDC products / packages",
+     "dataspace": "ReferenceData",
+     "dataset": "ReferenceDataHub",
+     "tablePath": "/root/ProductPackage",
+     "active": true,
+     "collectionPath": "packaging",
+     "parentLinkField": "./product",
+     "childKeyFields": "./packageNdc",
+     "deleteMissing": false,
+     "createIfMissing": true,
+     "loadMode": "FULL",
+     "maxAttempts": 5,
+     "retryDelayMinutes": 30,
+     "provenance": false,
+     "batchSize": 500,
+     "logEveryRecord": false,
+     "inputs": {},
+     "rules": [
+      {
+       "position": 10,
+       "sourcePath": "package_ndc",
+       "targetPath": "./packageNdc",
+       "transformation": "trim",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 20,
+       "sourcePath": "description",
+       "targetPath": "./description",
+       "transformation": "trim",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 30,
+       "sourcePath": "marketing_start_date",
+       "targetPath": "./marketingStart",
+       "transformation": "date(yyyyMMdd)",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 40,
+       "targetPath": "./Stewardship/source",
+       "transformation": "constant(openFDA NDC directory)",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 50,
+       "targetPath": "./Stewardship/refreshedAt",
+       "transformation": "now",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 60,
+       "targetPath": "./Stewardship/runId",
+       "transformation": "runid",
+       "policy": "ALWAYS",
+       "active": true
+      },
+      {
+       "position": 70,
+       "targetPath": "./Stewardship/status",
+       "transformation": "constant(ACTIVE)",
+       "policy": "ALWAYS",
+       "active": true
+      }
+     ],
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "1309",
+   "connector": "PubChemPUG",
+   "operation": "compoundByName",
+   "direction": "INBOUND",
+   "label": "RefHub: substances (PubChem, one name per run)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Substance",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./pubchemCid='${CID}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {
+    "name": "${param.name}"
+   },
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "Title",
+     "targetPath": "./name",
+     "transformation": "trim|upper",
+     "policy": "IF_EMPTY",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "Title",
+     "targetPath": "./title",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "CID",
+     "targetPath": "./pubchemCid",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "MolecularFormula",
+     "targetPath": "./molecularFormula",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "sourcePath": "MolecularWeight",
+     "targetPath": "./molecularWeight",
+     "transformation": "number",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "sourcePath": "IUPACName",
+     "targetPath": "./iupacName",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "sourcePath": "SMILES",
+     "targetPath": "./smiles",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "sourcePath": "InChIKey",
+     "targetPath": "./inchiKey",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "sourcePath": "CID",
+     "targetPath": "./structureImageUrl",
+     "transformation": "prefix(https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/)|suffix(/PNG)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 100,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(PubChem (NIH))",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 110,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 120,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 130,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "1312",
+   "connector": "GS1Reference",
+   "operation": "applicationIdentifiers",
+   "direction": "INBOUND",
+   "label": "RefHub: GS1 Application Identifiers (ref.gs1.org)",
+   "dataspace": "ReferenceData",
+   "dataset": "ReferenceDataHub",
+   "tablePath": "/root/Gs1ApplicationIdentifier",
+   "active": true,
+   "deleteMissing": false,
+   "keyPredicate": "./ai='${applicationIdentifier}'",
+   "createIfMissing": true,
+   "loadMode": "FULL",
+   "maxAttempts": 5,
+   "retryDelayMinutes": 30,
+   "provenance": false,
+   "batchSize": 500,
+   "logEveryRecord": false,
+   "inputs": {},
+   "rules": [
+    {
+     "position": 10,
+     "sourcePath": "applicationIdentifier",
+     "targetPath": "./ai",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 20,
+     "sourcePath": "title",
+     "targetPath": "./title",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 30,
+     "sourcePath": "description",
+     "targetPath": "./description",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 40,
+     "sourcePath": "formatString",
+     "targetPath": "./formatString",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 50,
+     "sourcePath": "regex",
+     "targetPath": "./regex",
+     "transformation": "trim",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 60,
+     "sourcePath": "components[0].fixedLength",
+     "targetPath": "./fixedLength",
+     "transformation": "boolean",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 70,
+     "sourcePath": "components[0].checkDigit",
+     "targetPath": "./checkDigit",
+     "transformation": "boolean",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 80,
+     "sourcePath": "separatorRequired",
+     "targetPath": "./separatorRequired",
+     "transformation": "boolean",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 90,
+     "sourcePath": "gs1DigitalLinkPrimaryKey",
+     "targetPath": "./digitalLinkKey",
+     "transformation": "boolean",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 100,
+     "sourcePath": "note",
+     "targetPath": "./note",
+     "transformation": "nullifempty",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 110,
+     "targetPath": "./Stewardship/source",
+     "transformation": "constant(GS1 reference site)",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 120,
+     "targetPath": "./Stewardship/refreshedAt",
+     "transformation": "now",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 130,
+     "targetPath": "./Stewardship/runId",
+     "transformation": "runid",
+     "policy": "ALWAYS",
+     "active": true
+    },
+    {
+     "position": 140,
+     "targetPath": "./Stewardship/status",
+     "transformation": "constant(ACTIVE)",
+     "policy": "ALWAYS",
+     "active": true
+    }
+   ],
+   "children": []
+  }
+ ]
+}

@@ -1,0 +1,398 @@
+[
+ {
+  "content": {
+   "code": {
+    "content": "AVEL"
+   },
+   "name": {
+    "content": "Aveluma"
+   },
+   "genericName": {
+    "content": "tozirumab"
+   },
+   "therapeuticArea": {
+    "content": "IMM"
+   },
+   "dosageForm": {
+    "content": "INJECTION, SOLUTION"
+   },
+   "route": {
+    "content": "SUBCUTANEOUS"
+   },
+   "lifecycle": {
+    "content": "Marketed"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "CORV"
+   },
+   "name": {
+    "content": "Corvanta"
+   },
+   "genericName": {
+    "content": "velnatinib"
+   },
+   "therapeuticArea": {
+    "content": "ONC"
+   },
+   "dosageForm": {
+    "content": "TABLET, FILM COATED"
+   },
+   "route": {
+    "content": "ORAL"
+   },
+   "lifecycle": {
+    "content": "Marketed"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "DERM"
+   },
+   "name": {
+    "content": "Dermiva"
+   },
+   "genericName": {
+    "content": "crisalone"
+   },
+   "therapeuticArea": {
+    "content": "IMM"
+   },
+   "dosageForm": {
+    "content": "CREAM"
+   },
+   "route": {
+    "content": "TOPICAL"
+   },
+   "lifecycle": {
+    "content": "Marketed"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "HEMA"
+   },
+   "name": {
+    "content": "Hemaval"
+   },
+   "genericName": {
+    "content": "pomalivir"
+   },
+   "therapeuticArea": {
+    "content": "HEM"
+   },
+   "dosageForm": {
+    "content": "CAPSULE"
+   },
+   "route": {
+    "content": "ORAL"
+   },
+   "lifecycle": {
+    "content": "Marketed"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "LIPO"
+   },
+   "name": {
+    "content": "Lipocor"
+   },
+   "genericName": {
+    "content": "rosuvenib"
+   },
+   "therapeuticArea": {
+    "content": "CV"
+   },
+   "dosageForm": {
+    "content": "TABLET"
+   },
+   "route": {
+    "content": "ORAL"
+   },
+   "lifecycle": {
+    "content": "Late phase"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "MIGR"
+   },
+   "name": {
+    "content": "Migrenex"
+   },
+   "genericName": {
+    "content": "galcanumab"
+   },
+   "therapeuticArea": {
+    "content": "NEU"
+   },
+   "dosageForm": {
+    "content": "INJECTION, SOLUTION"
+   },
+   "route": {
+    "content": "SUBCUTANEOUS"
+   },
+   "lifecycle": {
+    "content": "Marketed"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "SOMN"
+   },
+   "name": {
+    "content": "Somnara"
+   },
+   "genericName": {
+    "content": "duloxantine"
+   },
+   "therapeuticArea": {
+    "content": "NEU"
+   },
+   "dosageForm": {
+    "content": "CAPSULE"
+   },
+   "route": {
+    "content": "ORAL"
+   },
+   "lifecycle": {
+    "content": "Marketed"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "TREM"
+   },
+   "name": {
+    "content": "Tremolix"
+   },
+   "genericName": {
+    "content": "sorelimab"
+   },
+   "therapeuticArea": {
+    "content": "ONC"
+   },
+   "dosageForm": {
+    "content": "INJECTION, SOLUTION"
+   },
+   "route": {
+    "content": "INTRAVENOUS"
+   },
+   "lifecycle": {
+    "content": "Marketed"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "code": {
+    "content": "VENT"
+   },
+   "name": {
+    "content": "Ventrel"
+   },
+   "genericName": {
+    "content": "apixolan"
+   },
+   "therapeuticArea": {
+    "content": "CV"
+   },
+   "dosageForm": {
+    "content": "TABLET, FILM COATED"
+   },
+   "route": {
+    "content": "ORAL"
+   },
+   "lifecycle": {
+    "content": "Marketed"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ }
+]

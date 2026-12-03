@@ -1,0 +1,518 @@
+{
+  "key": "ReferenceDataHub",
+  "labelEn": "Reference Data Hub",
+  "labelFr": "Référentiel de données",
+  "activated": true,
+  "items": [
+    {
+      "type": "section",
+      "labelEn": "Hub",
+      "labelFr": "Hub",
+      "children": [
+        {
+          "type": "action",
+          "labelEn": "Hub home",
+          "labelFr": "Accueil",
+          "iconCss": "fa-th-large",
+          "serviceKey": "ebx-reference-data@Hub",
+          "parameters": [
+            {
+              "name": "branch",
+              "value": "ReferenceData"
+            },
+            {
+              "name": "instance",
+              "value": "ReferenceDataHub"
+            }
+          ],
+          "default": true
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-plug",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/ReferenceSource",
+          "labelEn": "Sources & freshness",
+          "labelFr": "Sources et fraîcheur"
+        },
+        {
+          "type": "action",
+          "labelEn": "Refresh all sources",
+          "labelFr": "Rafraîchir toutes les sources",
+          "iconCss": "fa-refresh",
+          "serviceKey": "ebx-root-1.0@workflow",
+          "parameters": [
+            {
+              "name": "service",
+              "value": "@workflow"
+            },
+            {
+              "name": "workflowView",
+              "value": "launcher"
+            },
+            {
+              "name": "xpath",
+              "value": "[starts-with(./name,'RefDataHubRefresh')]"
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-history",
+          "dataspace": "Connectors",
+          "dataset": "Connectors",
+          "xpath": "/root/SyncLog[./dataspace='ReferenceData']",
+          "labelEn": "Refresh log",
+          "labelFr": "Journal des rafraîchissements"
+        },
+        {
+          "type": "action",
+          "labelEn": "Refreshes in progress",
+          "labelFr": "Rafraîchissements en cours",
+          "iconCss": "fa-spinner",
+          "serviceKey": "ebx-root-1.0@workflow",
+          "parameters": [
+            {
+              "name": "service",
+              "value": "@workflow"
+            },
+            {
+              "name": "workflowView",
+              "value": "monitoringWorkflows"
+            },
+            {
+              "name": "xpath",
+              "value": "[osd:contains-case-insensitive(./publication,'|RefDataHubRefresh')]"
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "labelEn": "Completed refreshes",
+          "labelFr": "Rafraîchissements terminés",
+          "iconCss": "fa-check-circle-o",
+          "serviceKey": "ebx-root-1.0@workflow",
+          "parameters": [
+            {
+              "name": "service",
+              "value": "@workflow"
+            },
+            {
+              "name": "workflowView",
+              "value": "completedWorkflows"
+            },
+            {
+              "name": "xpath",
+              "value": "[osd:contains-case-insensitive(./publication,'|RefDataHubRefresh')]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "labelEn": "Geography",
+      "labelFr": "Géographie",
+      "hasTopSeparator": true,
+      "children": [
+        {
+          "type": "action",
+          "labelEn": "World map",
+          "labelFr": "Carte du monde",
+          "iconCss": "fa-map",
+          "serviceKey": "ebx-reference-data@HubMap",
+          "parameters": [
+            {
+              "name": "branch",
+              "value": "ReferenceData"
+            },
+            {
+              "name": "instance",
+              "value": "ReferenceDataHub"
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-globe",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Continent"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-flag",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Country"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-map-marker",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Subdivision"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "labelEn": "Currencies & FX",
+      "labelFr": "Devises et change",
+      "children": [
+        {
+          "type": "action",
+          "labelEn": "Currency map",
+          "labelFr": "Carte des devises",
+          "iconCss": "fa-globe",
+          "serviceKey": "ebx-reference-data@HubCurrencies",
+          "parameters": [
+            {
+              "name": "branch",
+              "value": "ReferenceData"
+            },
+            {
+              "name": "instance",
+              "value": "ReferenceDataHub"
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "labelEn": "Exchange rate board",
+          "labelFr": "Tableau des taux de change",
+          "iconCss": "fa-line-chart",
+          "serviceKey": "ebx-reference-data@HubRates",
+          "parameters": [
+            {
+              "name": "branch",
+              "value": "ReferenceData"
+            },
+            {
+              "name": "instance",
+              "value": "ReferenceDataHub"
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-money",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Currency"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-line-chart",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/ExchangeRate"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "labelEn": "Languages",
+      "labelFr": "Langues",
+      "children": [
+        {
+          "type": "action",
+          "labelEn": "Language map",
+          "labelFr": "Carte des langues",
+          "iconCss": "fa-language",
+          "serviceKey": "ebx-reference-data@HubLanguages",
+          "parameters": [
+            {
+              "name": "branch",
+              "value": "ReferenceData"
+            },
+            {
+              "name": "instance",
+              "value": "ReferenceDataHub"
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-language",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Language"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "labelEn": "Legal entities",
+      "labelFr": "Entités juridiques",
+      "children": [
+        {
+          "type": "action",
+          "iconCss": "fa-balance-scale",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/LegalForm"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-university",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/RegistrationAuthority"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "labelEn": "Industry classifications",
+      "labelFr": "Classifications sectorielles",
+      "children": [
+        {
+          "type": "action",
+          "labelEn": "Classification explorer",
+          "labelFr": "Explorateur des classifications",
+          "iconCss": "fa-pie-chart",
+          "serviceKey": "ebx-reference-data@HubClassifications",
+          "parameters": [
+            {
+              "name": "branch",
+              "value": "ReferenceData"
+            },
+            {
+              "name": "instance",
+              "value": "ReferenceDataHub"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "labelEn": "Life sciences",
+      "labelFr": "Sciences de la vie",
+      "children": [
+        {
+          "type": "action",
+          "iconCss": "fa-stethoscope",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Icd10Cm"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-balance-scale",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/UcumUnit"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-medkit",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/DosageForm"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-random",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/AdministrationRoute"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-sitemap",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/TherapeuticArea"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-tag",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Brand"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-list-ul",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Indication"
+        },
+        {
+          "type": "action",
+          "labelEn": "Substances & products explorer",
+          "labelFr": "Explorateur substances et produits",
+          "iconCss": "fa-flask",
+          "serviceKey": "ebx-reference-data@HubSubstances",
+          "parameters": [
+            {
+              "name": "branch",
+              "value": "ReferenceData"
+            },
+            {
+              "name": "instance",
+              "value": "ReferenceDataHub"
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-flask",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Substance"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-medkit",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Product"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-eyedropper",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/ProductIngredient"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-archive",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/ProductPackage"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "labelEn": "Barcodes (GS1)",
+      "labelFr": "Codes-barres (GS1)",
+      "children": [
+        {
+          "type": "action",
+          "iconCss": "fa-barcode",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Gs1ApplicationIdentifier"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-qrcode",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/BarcodeSymbology"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-hashtag",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Gs1Prefix"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "labelEn": "Stewardship",
+      "labelFr": "Gouvernance",
+      "hasTopSeparator": true,
+      "children": [
+        {
+          "type": "action",
+          "iconCss": "fa-exclamation-triangle",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/Country[osd:is-null(./alpha3) or osd:is-null(./primaryCurrency) or osd:is-null(./continent)]",
+          "labelEn": "Countries with gaps",
+          "labelFr": "Pays incomplets"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-ban",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/LegalForm[./Stewardship/status='INACTIVE']",
+          "labelEn": "Retired legal forms",
+          "labelFr": "Formes juridiques retirées"
+        },
+        {
+          "type": "action",
+          "labelEn": "Refresh issues to review",
+          "labelFr": "Anomalies de rafraîchissement",
+          "iconCss": "fa-envelope-o",
+          "serviceKey": "ebx-root-1.0@workflow",
+          "parameters": [
+            {
+              "name": "service",
+              "value": "@workflow"
+            },
+            {
+              "name": "workflowView",
+              "value": "inbox"
+            },
+            {
+              "name": "xpath",
+              "value": "[osd:contains-case-insensitive(./publication,'|RefDataHubRefresh')]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "labelEn": "Setup",
+      "labelFr": "Installation",
+      "children": [
+        {
+          "type": "action",
+          "labelEn": "Seed reference data",
+          "labelFr": "Charger les données de référence",
+          "iconCss": "fa-download",
+          "serviceKey": "ebx-reference-data@Seed",
+          "parameters": [
+            {
+              "name": "branch",
+              "value": "ReferenceData"
+            },
+            {
+              "name": "instance",
+              "value": "ReferenceDataHub"
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-plug",
+          "dataspace": "Connectors",
+          "dataset": "Connectors",
+          "xpath": "/root/Connector[./id='GLEIFReferenceData' or ./id='ECBFrankfurter' or ./id='WikidataSPARQL' or ./id='Countries' or ./id='NLMClinicalTables' or ./id='OpenFDAReference' or ./id='PubChemPUG' or ./id='GS1Reference']",
+          "labelEn": "Open-data connectors",
+          "labelFr": "Connecteurs open data"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-random",
+          "dataspace": "Connectors",
+          "dataset": "Connectors",
+          "xpath": "/root/Mapping[starts-with(./label,'RefHub')]",
+          "labelEn": "Feeds (mappings)",
+          "labelFr": "Flux (mappings)"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-tasks",
+          "dataspace": "Connectors",
+          "dataset": "Connectors",
+          "xpath": "/root/ExecutionRun",
+          "labelEn": "Execution runs",
+          "labelFr": "Exécutions"
+        }
+      ]
+    }
+  ]
+}

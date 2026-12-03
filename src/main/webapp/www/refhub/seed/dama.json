@@ -1,0 +1,1818 @@
+{
+ "drives": [
+  {
+   "content": {
+    "uuid": {
+     "content": "7A1C2E10-5B3D-4F6A-9C11-0D2E3F4A5B01"
+    },
+    "name": {
+     "content": {
+      "localizedDocumentations": {
+       "content": [
+        {
+         "content": {
+          "locale": {
+           "content": "en-US"
+          },
+          "label": {
+           "content": "Substance structures"
+          },
+          "description": {
+           "content": null
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "physicalRootPath": {
+     "content": "../ebx-ps-fasttrack-data/assets/SubstanceStructures"
+    },
+    "userPermission": {
+     "content": [
+      {
+       "content": {
+        "userProfile": {
+         "content": "Badministrator"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "Rsteward"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      }
+     ]
+    },
+    "rejectDuplicates": {
+     "content": false
+    },
+    "FKImageConfiguration": {
+     "content": "[ON] Default image configuration"
+    },
+    "FKDriveType": {
+     "content": "[ON] File system"
+    },
+    "folderByMineType": {
+     "content": null
+    },
+    "encryption": {
+     "content": false
+    },
+    "externalManagementClass": {
+     "content": "undefined"
+    },
+    "FKPattern": {
+     "content": null
+    },
+    "restrictFileUpload": {
+     "content": true
+    },
+    "blackListExtensions": {
+     "content": null
+    },
+    "builtIn": {
+     "content": false
+    },
+    "bucket": {
+     "content": null
+    },
+    "folder": {
+     "content": null
+    },
+    "folderGoogle": {
+     "content": null
+    },
+    "componentJavaClass": {
+     "content": "undefined"
+    },
+    "region": {
+     "content": null
+    },
+    "storageAccountName": {
+     "content": null
+    },
+    "container": {
+     "content": null
+    },
+    "siteId": {
+     "content": null
+    },
+    "sitePath": {
+     "content": null
+    },
+    "sharepointDriveId": {
+     "content": null
+    },
+    "sharePointFolderName": {
+     "content": null
+    },
+    "autoSynchronize": {
+     "content": true
+    },
+    "FKCredential": {
+     "content": null
+    },
+    "useDefaultCredentialsProviderS3": {
+     "content": false
+    }
+   }
+  },
+  {
+   "content": {
+    "uuid": {
+     "content": "7A1C2E10-5B3D-4F6A-9C11-0D2E3F4A5B02"
+    },
+    "name": {
+     "content": {
+      "localizedDocumentations": {
+       "content": [
+        {
+         "content": {
+          "locale": {
+           "content": "en-US"
+          },
+          "label": {
+           "content": "Product labels and photos"
+          },
+          "description": {
+           "content": null
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "physicalRootPath": {
+     "content": "../ebx-ps-fasttrack-data/assets/ProductLabels"
+    },
+    "userPermission": {
+     "content": [
+      {
+       "content": {
+        "userProfile": {
+         "content": "Badministrator"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "Rsteward"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      }
+     ]
+    },
+    "rejectDuplicates": {
+     "content": false
+    },
+    "FKImageConfiguration": {
+     "content": "[ON] Default image configuration"
+    },
+    "FKDriveType": {
+     "content": "[ON] File system"
+    },
+    "folderByMineType": {
+     "content": null
+    },
+    "encryption": {
+     "content": false
+    },
+    "externalManagementClass": {
+     "content": "undefined"
+    },
+    "FKPattern": {
+     "content": null
+    },
+    "restrictFileUpload": {
+     "content": true
+    },
+    "blackListExtensions": {
+     "content": null
+    },
+    "builtIn": {
+     "content": false
+    },
+    "bucket": {
+     "content": null
+    },
+    "folder": {
+     "content": null
+    },
+    "folderGoogle": {
+     "content": null
+    },
+    "componentJavaClass": {
+     "content": "undefined"
+    },
+    "region": {
+     "content": null
+    },
+    "storageAccountName": {
+     "content": null
+    },
+    "container": {
+     "content": null
+    },
+    "siteId": {
+     "content": null
+    },
+    "sitePath": {
+     "content": null
+    },
+    "sharepointDriveId": {
+     "content": null
+    },
+    "sharePointFolderName": {
+     "content": null
+    },
+    "autoSynchronize": {
+     "content": true
+    },
+    "FKCredential": {
+     "content": null
+    },
+    "useDefaultCredentialsProviderS3": {
+     "content": false
+    }
+   }
+  },
+  {
+   "content": {
+    "uuid": {
+     "content": "7A1C2E10-5B3D-4F6A-9C11-0D2E3F4A5B03"
+    },
+    "name": {
+     "content": {
+      "localizedDocumentations": {
+       "content": [
+        {
+         "content": {
+          "locale": {
+           "content": "en-US"
+          },
+          "label": {
+           "content": "Barcodes (GS1)"
+          },
+          "description": {
+           "content": null
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "physicalRootPath": {
+     "content": "../ebx-ps-fasttrack-data/assets/Barcodes"
+    },
+    "userPermission": {
+     "content": [
+      {
+       "content": {
+        "userProfile": {
+         "content": "Badministrator"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "Rsteward"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      }
+     ]
+    },
+    "rejectDuplicates": {
+     "content": false
+    },
+    "FKImageConfiguration": {
+     "content": "[ON] Default image configuration"
+    },
+    "FKDriveType": {
+     "content": "[ON] File system"
+    },
+    "folderByMineType": {
+     "content": null
+    },
+    "encryption": {
+     "content": false
+    },
+    "externalManagementClass": {
+     "content": "undefined"
+    },
+    "FKPattern": {
+     "content": null
+    },
+    "restrictFileUpload": {
+     "content": true
+    },
+    "blackListExtensions": {
+     "content": null
+    },
+    "builtIn": {
+     "content": false
+    },
+    "bucket": {
+     "content": null
+    },
+    "folder": {
+     "content": null
+    },
+    "folderGoogle": {
+     "content": null
+    },
+    "componentJavaClass": {
+     "content": "undefined"
+    },
+    "region": {
+     "content": null
+    },
+    "storageAccountName": {
+     "content": null
+    },
+    "container": {
+     "content": null
+    },
+    "siteId": {
+     "content": null
+    },
+    "sitePath": {
+     "content": null
+    },
+    "sharepointDriveId": {
+     "content": null
+    },
+    "sharePointFolderName": {
+     "content": null
+    },
+    "autoSynchronize": {
+     "content": true
+    },
+    "FKCredential": {
+     "content": null
+    },
+    "useDefaultCredentialsProviderS3": {
+     "content": false
+    }
+   }
+  }
+ ],
+ "components": [
+  {
+   "content": {
+    "code": {
+     "content": "RefHubPackageDataMatrix"
+    },
+    "name": {
+     "content": {
+      "localizedDocumentations": {
+       "content": [
+        {
+         "content": {
+          "locale": {
+           "content": "en-US"
+          },
+          "label": {
+           "content": "Package GS1 DataMatrix"
+          },
+          "description": {
+           "content": null
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "FKDrive": {
+     "content": "7A1C2E10-5B3D-4F6A-9C11-0D2E3F4A5B03"
+    },
+    "assetModification": {
+     "content": false
+    },
+    "userPermission": {
+     "content": [
+      {
+       "content": {
+        "userProfile": {
+         "content": "Badministrator"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "RSteward"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "RUser"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 52
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      }
+     ]
+    },
+    "FKImageConfiguration": {
+     "content": "[ON] Default image configuration"
+    },
+    "dataModel": {
+     "content": "urn:ebx:publication:ReferenceDataHub"
+    },
+    "fieldPath": {
+     "content": "/root/ProductPackage/barcodeDataMatrix"
+    },
+    "FKPattern": {
+     "content": null
+    },
+    "mimeTypes": {
+     "content": [
+      {
+       "content": "png"
+      },
+      {
+       "content": "svg"
+      },
+      {
+       "content": "jpg"
+      }
+     ]
+    },
+    "FKCarouselConfiguration": {
+     "content": "35C2E95E-61C8-4E48-9AAC-646C0A61D35C"
+    },
+    "tableViewConfiguration": {
+     "content": null
+    },
+    "editorConfiguration": {
+     "content": "35C2E95E-61C8-4E48-9AAC-646C0A61D35C"
+    },
+    "numberOfTagPerPage": {
+     "content": 20
+    },
+    "tablePath": {
+     "content": "/root/ProductPackage"
+    },
+    "restrictFileUpload": {
+     "content": true
+    },
+    "blackListExtensions": {
+     "content": null
+    },
+    "javaClass": {
+     "content": null
+    },
+    "displayUploadButtonTabularView": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "code": {
+     "content": "RefHubPackageUpc"
+    },
+    "name": {
+     "content": {
+      "localizedDocumentations": {
+       "content": [
+        {
+         "content": {
+          "locale": {
+           "content": "en-US"
+          },
+          "label": {
+           "content": "Package UPC-A barcode"
+          },
+          "description": {
+           "content": null
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "FKDrive": {
+     "content": "7A1C2E10-5B3D-4F6A-9C11-0D2E3F4A5B03"
+    },
+    "assetModification": {
+     "content": false
+    },
+    "userPermission": {
+     "content": [
+      {
+       "content": {
+        "userProfile": {
+         "content": "Badministrator"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "RSteward"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "RUser"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 52
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      }
+     ]
+    },
+    "FKImageConfiguration": {
+     "content": "[ON] Default image configuration"
+    },
+    "dataModel": {
+     "content": "urn:ebx:publication:ReferenceDataHub"
+    },
+    "fieldPath": {
+     "content": "/root/ProductPackage/barcodeUpc"
+    },
+    "FKPattern": {
+     "content": null
+    },
+    "mimeTypes": {
+     "content": [
+      {
+       "content": "png"
+      },
+      {
+       "content": "svg"
+      },
+      {
+       "content": "jpg"
+      }
+     ]
+    },
+    "FKCarouselConfiguration": {
+     "content": "35C2E95E-61C8-4E48-9AAC-646C0A61D35C"
+    },
+    "tableViewConfiguration": {
+     "content": null
+    },
+    "editorConfiguration": {
+     "content": "35C2E95E-61C8-4E48-9AAC-646C0A61D35C"
+    },
+    "numberOfTagPerPage": {
+     "content": 20
+    },
+    "tablePath": {
+     "content": "/root/ProductPackage"
+    },
+    "restrictFileUpload": {
+     "content": true
+    },
+    "blackListExtensions": {
+     "content": null
+    },
+    "javaClass": {
+     "content": null
+    },
+    "displayUploadButtonTabularView": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "code": {
+     "content": "RefHubProductAttachments"
+    },
+    "name": {
+     "content": {
+      "localizedDocumentations": {
+       "content": [
+        {
+         "content": {
+          "locale": {
+           "content": "en-US"
+          },
+          "label": {
+           "content": "Product labels and photos"
+          },
+          "description": {
+           "content": null
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "FKDrive": {
+     "content": "7A1C2E10-5B3D-4F6A-9C11-0D2E3F4A5B02"
+    },
+    "assetModification": {
+     "content": false
+    },
+    "userPermission": {
+     "content": [
+      {
+       "content": {
+        "userProfile": {
+         "content": "Badministrator"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "RSteward"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "RUser"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 52
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      }
+     ]
+    },
+    "FKImageConfiguration": {
+     "content": "[ON] Default image configuration"
+    },
+    "dataModel": {
+     "content": "urn:ebx:publication:ReferenceDataHub"
+    },
+    "fieldPath": {
+     "content": "/root/Product/attachments"
+    },
+    "FKPattern": {
+     "content": null
+    },
+    "mimeTypes": {
+     "content": [
+      {
+       "content": "png"
+      },
+      {
+       "content": "jpg"
+      },
+      {
+       "content": "jpeg"
+      },
+      {
+       "content": "gif"
+      },
+      {
+       "content": "pdf"
+      }
+     ]
+    },
+    "FKCarouselConfiguration": {
+     "content": "35C2E95E-61C8-4E48-9AAC-646C0A61D35C"
+    },
+    "tableViewConfiguration": {
+     "content": null
+    },
+    "editorConfiguration": {
+     "content": "35C2E95E-61C8-4E48-9AAC-646C0A61D35C"
+    },
+    "numberOfTagPerPage": {
+     "content": 20
+    },
+    "tablePath": {
+     "content": "/root/Product"
+    },
+    "restrictFileUpload": {
+     "content": true
+    },
+    "blackListExtensions": {
+     "content": null
+    },
+    "javaClass": {
+     "content": null
+    },
+    "displayUploadButtonTabularView": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "code": {
+     "content": "RefHubSubstanceStructure"
+    },
+    "name": {
+     "content": {
+      "localizedDocumentations": {
+       "content": [
+        {
+         "content": {
+          "locale": {
+           "content": "en-US"
+          },
+          "label": {
+           "content": "Substance structure image"
+          },
+          "description": {
+           "content": null
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "FKDrive": {
+     "content": "7A1C2E10-5B3D-4F6A-9C11-0D2E3F4A5B01"
+    },
+    "assetModification": {
+     "content": false
+    },
+    "userPermission": {
+     "content": [
+      {
+       "content": {
+        "userProfile": {
+         "content": "Badministrator"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "RSteward"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "RUser"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 52
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      }
+     ]
+    },
+    "FKImageConfiguration": {
+     "content": "[ON] Default image configuration"
+    },
+    "dataModel": {
+     "content": "urn:ebx:publication:ReferenceDataHub"
+    },
+    "fieldPath": {
+     "content": "/root/Substance/structure"
+    },
+    "FKPattern": {
+     "content": null
+    },
+    "mimeTypes": {
+     "content": [
+      {
+       "content": "png"
+      },
+      {
+       "content": "jpg"
+      },
+      {
+       "content": "jpeg"
+      },
+      {
+       "content": "gif"
+      },
+      {
+       "content": "svg"
+      }
+     ]
+    },
+    "FKCarouselConfiguration": {
+     "content": "35C2E95E-61C8-4E48-9AAC-646C0A61D35C"
+    },
+    "tableViewConfiguration": {
+     "content": null
+    },
+    "editorConfiguration": {
+     "content": "35C2E95E-61C8-4E48-9AAC-646C0A61D35C"
+    },
+    "numberOfTagPerPage": {
+     "content": 20
+    },
+    "tablePath": {
+     "content": "/root/Substance"
+    },
+    "restrictFileUpload": {
+     "content": true
+    },
+    "blackListExtensions": {
+     "content": null
+    },
+    "javaClass": {
+     "content": null
+    },
+    "displayUploadButtonTabularView": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "code": {
+     "content": "RefHubSymbologySample"
+    },
+    "name": {
+     "content": {
+      "localizedDocumentations": {
+       "content": [
+        {
+         "content": {
+          "locale": {
+           "content": "en-US"
+          },
+          "label": {
+           "content": "Symbology sample"
+          },
+          "description": {
+           "content": null
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "FKDrive": {
+     "content": "7A1C2E10-5B3D-4F6A-9C11-0D2E3F4A5B03"
+    },
+    "assetModification": {
+     "content": false
+    },
+    "userPermission": {
+     "content": [
+      {
+       "content": {
+        "userProfile": {
+         "content": "Badministrator"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "RSteward"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 10
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      },
+      {
+       "content": {
+        "userProfile": {
+         "content": "RUser"
+        },
+        "isRestrictionPolicy": {
+         "content": false
+        },
+        "allowToUpload": {
+         "content": true
+        },
+        "allowToUploadNewVersion": {
+         "content": true
+        },
+        "allowToChangeCurrentVersion": {
+         "content": true
+        },
+        "allowToEdit": {
+         "content": true
+        },
+        "allowToDownload": {
+         "content": true
+        },
+        "allowToDelete": {
+         "content": true
+        },
+        "allowToDetach": {
+         "content": true
+        },
+        "allowToViewDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToEditDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToDeleteDigitalAssetOfOtherUser": {
+         "content": true
+        },
+        "allowToQuickUploadAndAttach": {
+         "content": false
+        },
+        "maxSizePerUpload": {
+         "content": 52
+        },
+        "minSizePerUpload": {
+         "content": 0
+        }
+       }
+      }
+     ]
+    },
+    "FKImageConfiguration": {
+     "content": "[ON] Default image configuration"
+    },
+    "dataModel": {
+     "content": "urn:ebx:publication:ReferenceDataHub"
+    },
+    "fieldPath": {
+     "content": "/root/BarcodeSymbology/sample"
+    },
+    "FKPattern": {
+     "content": null
+    },
+    "mimeTypes": {
+     "content": [
+      {
+       "content": "png"
+      },
+      {
+       "content": "svg"
+      },
+      {
+       "content": "jpg"
+      }
+     ]
+    },
+    "FKCarouselConfiguration": {
+     "content": "35C2E95E-61C8-4E48-9AAC-646C0A61D35C"
+    },
+    "tableViewConfiguration": {
+     "content": null
+    },
+    "editorConfiguration": {
+     "content": "35C2E95E-61C8-4E48-9AAC-646C0A61D35C"
+    },
+    "numberOfTagPerPage": {
+     "content": 20
+    },
+    "tablePath": {
+     "content": "/root/BarcodeSymbology"
+    },
+    "restrictFileUpload": {
+     "content": true
+    },
+    "blackListExtensions": {
+     "content": null
+    },
+    "javaClass": {
+     "content": null
+    },
+    "displayUploadButtonTabularView": {
+     "content": true
+    }
+   }
+  }
+ ]
+}

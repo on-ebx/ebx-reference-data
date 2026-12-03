@@ -1,0 +1,27 @@
+{
+ "exportedAt": "2026-12-03T22:59:00Z",
+ "from": "http://localhost:8100",
+ "dataspace": "ReferenceData",
+ "dataset": "ReferenceDataHub",
+ "files": {
+  "connectors.json": {
+   "connectors": 8,
+   "mappings": 18
+  },
+  "sources.json": 17,
+  "tables/Icd10Cm.json": 1941,
+  "tables/TherapeuticArea.json": 5,
+  "tables/Brand.json": 9,
+  "tables/Indication.json": 16,
+  "tables/Gs1Prefix.json": 140,
+  "tables/BarcodeSymbology.json": 7,
+  "keys": {
+   "substances": 22,
+   "products": 30
+  },
+  "dama.json": {
+   "drives": 3,
+   "components": 5
+  }
+ }
+}

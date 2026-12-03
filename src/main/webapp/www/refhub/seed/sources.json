@@ -1,0 +1,886 @@
+[
+ {
+  "content": {
+   "id": {
+    "content": "CONTINENTS"
+   },
+   "label": {
+    "content": "Continents"
+   },
+   "publisher": {
+    "content": "Countries GraphQL (trevorblades, open source)"
+   },
+   "standard": {
+    "content": "—"
+   },
+   "targetTable": {
+    "content": "/root/Continent"
+   },
+   "connector": {
+    "content": "Countries"
+   },
+   "operation": {
+    "content": "continents"
+   },
+   "refreshOrder": {
+    "content": 10
+   },
+   "cadence": {
+    "content": "QUARTERLY"
+   },
+   "license": {
+    "content": "MIT"
+   },
+   "homepage": {
+    "content": "https://github.com/trevorblades/countries"
+   },
+   "apiEndpoint": {
+    "content": "https://countries.trevorblades.com/graphql"
+   },
+   "expectedRecords": {
+    "content": 7
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "The seven continents, used to group countries."
+   },
+   "mappingLabel": {
+    "content": "RefHub: continents (Countries GraphQL)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "COUNTRIES"
+   },
+   "label": {
+    "content": "Countries (ISO 3166-1)"
+   },
+   "publisher": {
+    "content": "GLEIF"
+   },
+   "standard": {
+    "content": "ISO 3166-1"
+   },
+   "targetTable": {
+    "content": "/root/Country"
+   },
+   "connector": {
+    "content": "GLEIFReferenceData"
+   },
+   "operation": {
+    "content": "countries"
+   },
+   "refreshOrder": {
+    "content": 40
+   },
+   "cadence": {
+    "content": "MONTHLY"
+   },
+   "license": {
+    "content": "CC0"
+   },
+   "homepage": {
+    "content": "https://www.gleif.org/en/lei-data/gleif-api"
+   },
+   "apiEndpoint": {
+    "content": "https://api.gleif.org/api/v1/countries"
+   },
+   "expectedRecords": {
+    "content": 250
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "The 250 ISO 3166-1 alpha-2 codes and English short names published by GLEIF (trust 90): the backbone of the country list."
+   },
+   "mappingLabel": {
+    "content": "RefHub: countries ISO 3166-1 (GLEIF)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "COUNTRY_PROFILE"
+   },
+   "label": {
+    "content": "Country profile (capital, calling code, currency, languages)"
+   },
+   "publisher": {
+    "content": "Countries GraphQL (trevorblades, open source)"
+   },
+   "standard": {
+    "content": "—"
+   },
+   "targetTable": {
+    "content": "/root/Country"
+   },
+   "connector": {
+    "content": "Countries"
+   },
+   "operation": {
+    "content": "countries"
+   },
+   "refreshOrder": {
+    "content": 50
+   },
+   "cadence": {
+    "content": "MONTHLY"
+   },
+   "license": {
+    "content": "MIT"
+   },
+   "homepage": {
+    "content": "https://github.com/trevorblades/countries"
+   },
+   "apiEndpoint": {
+    "content": "https://countries.trevorblades.com/graphql"
+   },
+   "expectedRecords": {
+    "content": 250
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Enriches each country with native name, capital, international calling code, flag, currencies, languages and continent."
+   },
+   "mappingLabel": {
+    "content": "RefHub: country profile (Countries GraphQL)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "CURRENCIES"
+   },
+   "label": {
+    "content": "Currencies (ISO 4217)"
+   },
+   "publisher": {
+    "content": "Frankfurter (ECB and central banks)"
+   },
+   "standard": {
+    "content": "ISO 4217"
+   },
+   "targetTable": {
+    "content": "/root/Currency"
+   },
+   "connector": {
+    "content": "ECBFrankfurter"
+   },
+   "operation": {
+    "content": "currencies"
+   },
+   "refreshOrder": {
+    "content": 30
+   },
+   "cadence": {
+    "content": "WEEKLY"
+   },
+   "license": {
+    "content": "MIT (API) · ECB data free reuse"
+   },
+   "homepage": {
+    "content": "https://frankfurter.dev"
+   },
+   "apiEndpoint": {
+    "content": "https://api.frankfurter.dev/v2/currencies"
+   },
+   "expectedRecords": {
+    "content": 200
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "ISO 4217 codes, numeric codes and symbols; crypto-assets quoted by the source are kept and typed as crypto."
+   },
+   "mappingLabel": {
+    "content": "RefHub: currencies ISO 4217 (Frankfurter)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "DOSAGE_FORMS"
+   },
+   "label": {
+    "content": "Dosage forms (FDA)"
+   },
+   "publisher": {
+    "content": "US FDA (openFDA)"
+   },
+   "standard": {
+    "content": "FDA SPL dosage forms"
+   },
+   "targetTable": {
+    "content": "/root/DosageForm"
+   },
+   "connector": {
+    "content": "OpenFDAReference"
+   },
+   "operation": {
+    "content": "dosageForms"
+   },
+   "refreshOrder": {
+    "content": 220
+   },
+   "cadence": {
+    "content": "MONTHLY"
+   },
+   "license": {
+    "content": "Public domain (US government)"
+   },
+   "homepage": {
+    "content": "https://open.fda.gov/apis/drug/ndc/"
+   },
+   "apiEndpoint": {
+    "content": "https://api.fda.gov/drug/ndc.json"
+   },
+   "expectedRecords": {
+    "content": 142
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Every dosage form in use in the NDC directory, with the number of product listings that use it."
+   },
+   "mappingLabel": {
+    "content": "RefHub: FDA dosage forms (openFDA NDC)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "FX_RATES"
+   },
+   "label": {
+    "content": "Daily FX reference rates (vs EUR)"
+   },
+   "publisher": {
+    "content": "Frankfurter (ECB and central banks)"
+   },
+   "standard": {
+    "content": "ECB euro reference rates"
+   },
+   "targetTable": {
+    "content": "/root/ExchangeRate"
+   },
+   "connector": {
+    "content": "ECBFrankfurter"
+   },
+   "operation": {
+    "content": "rates"
+   },
+   "refreshOrder": {
+    "content": 100
+   },
+   "cadence": {
+    "content": "DAILY"
+   },
+   "license": {
+    "content": "ECB data free reuse"
+   },
+   "homepage": {
+    "content": "https://frankfurter.dev"
+   },
+   "apiEndpoint": {
+    "content": "https://api.frankfurter.dev/v2/rates?base=EUR"
+   },
+   "expectedRecords": {
+    "content": 200
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Latest published reference rates against the euro; each refresh adds the new business day, building a rate history."
+   },
+   "mappingLabel": {
+    "content": "RefHub: daily FX rates vs EUR (Frankfurter)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "GS1_AI"
+   },
+   "label": {
+    "content": "GS1 Application Identifiers"
+   },
+   "publisher": {
+    "content": "GS1"
+   },
+   "standard": {
+    "content": "GS1 General Specifications"
+   },
+   "targetTable": {
+    "content": "/root/Gs1ApplicationIdentifier"
+   },
+   "connector": {
+    "content": "GS1Reference"
+   },
+   "operation": {
+    "content": "applicationIdentifiers"
+   },
+   "refreshOrder": {
+    "content": 300
+   },
+   "cadence": {
+    "content": "QUARTERLY"
+   },
+   "license": {
+    "content": "GS1 terms of use"
+   },
+   "homepage": {
+    "content": "https://ref.gs1.org/ai/"
+   },
+   "apiEndpoint": {
+    "content": "https://ref.gs1.org/ai/GS1_Application_Identifiers.jsonld"
+   },
+   "expectedRecords": {
+    "content": null
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Every GS1 Application Identifier (GTIN, expiry, lot, serial and more) with its format and regular expression, used to build and check barcode element strings."
+   },
+   "mappingLabel": {
+    "content": "RefHub: GS1 Application Identifiers (ref.gs1.org)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "ICD10CM"
+   },
+   "label": {
+    "content": "ICD-10-CM diagnoses"
+   },
+   "publisher": {
+    "content": "US National Library of Medicine (Clinical Tables)"
+   },
+   "standard": {
+    "content": "ICD-10-CM (CMS/NCHS)"
+   },
+   "targetTable": {
+    "content": "/root/Icd10Cm"
+   },
+   "connector": {
+    "content": "NLMClinicalTables"
+   },
+   "operation": {
+    "content": "icd10cm"
+   },
+   "refreshOrder": {
+    "content": 200
+   },
+   "cadence": {
+    "content": "QUARTERLY"
+   },
+   "license": {
+    "content": "Public domain (US government)"
+   },
+   "homepage": {
+    "content": "https://clinicaltables.nlm.nih.gov/apidoc/icd10cm/v3/doc.html"
+   },
+   "apiEndpoint": {
+    "content": "https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search"
+   },
+   "expectedRecords": {
+    "content": 76600
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Every billable ICD-10-CM diagnosis code, read page by page by code prefix (the API returns 500 rows a call), under its chapter and category."
+   },
+   "mappingLabel": {
+    "content": "RefHub: ICD-10-CM codes (NLM), one code prefix and page per run"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "ISO_CODES"
+   },
+   "label": {
+    "content": "ISO 3166-1 alpha-3 and numeric codes"
+   },
+   "publisher": {
+    "content": "Wikidata"
+   },
+   "standard": {
+    "content": "ISO 3166-1"
+   },
+   "targetTable": {
+    "content": "/root/Country"
+   },
+   "connector": {
+    "content": "WikidataSPARQL"
+   },
+   "operation": {
+    "content": "isoCountryCodes"
+   },
+   "refreshOrder": {
+    "content": 60
+   },
+   "cadence": {
+    "content": "MONTHLY"
+   },
+   "license": {
+    "content": "CC0"
+   },
+   "homepage": {
+    "content": "https://www.wikidata.org/wiki/Property:P298"
+   },
+   "apiEndpoint": {
+    "content": "https://query.wikidata.org/sparql"
+   },
+   "expectedRecords": {
+    "content": 250
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Fills the ISO alpha-3 and numeric codes from Wikidata; never creates a country."
+   },
+   "mappingLabel": {
+    "content": "RefHub: ISO alpha-3 and numeric codes (Wikidata)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "LANGUAGES"
+   },
+   "label": {
+    "content": "Languages (ISO 639-1)"
+   },
+   "publisher": {
+    "content": "Countries GraphQL (trevorblades, open source)"
+   },
+   "standard": {
+    "content": "ISO 639-1"
+   },
+   "targetTable": {
+    "content": "/root/Language"
+   },
+   "connector": {
+    "content": "Countries"
+   },
+   "operation": {
+    "content": "languages"
+   },
+   "refreshOrder": {
+    "content": 20
+   },
+   "cadence": {
+    "content": "QUARTERLY"
+   },
+   "license": {
+    "content": "MIT"
+   },
+   "homepage": {
+    "content": "https://github.com/trevorblades/countries"
+   },
+   "apiEndpoint": {
+    "content": "https://countries.trevorblades.com/graphql"
+   },
+   "expectedRecords": {
+    "content": 114
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "ISO 639-1 two-letter language codes with native names and script direction."
+   },
+   "mappingLabel": {
+    "content": "RefHub: languages ISO 639-1 (Countries GraphQL)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "LEGAL_FORMS"
+   },
+   "label": {
+    "content": "Entity legal forms (ISO 20275 ELF)"
+   },
+   "publisher": {
+    "content": "GLEIF"
+   },
+   "standard": {
+    "content": "ISO 20275"
+   },
+   "targetTable": {
+    "content": "/root/LegalForm"
+   },
+   "connector": {
+    "content": "GLEIFReferenceData"
+   },
+   "operation": {
+    "content": "legalForms"
+   },
+   "refreshOrder": {
+    "content": 80
+   },
+   "cadence": {
+    "content": "MONTHLY"
+   },
+   "license": {
+    "content": "CC0"
+   },
+   "homepage": {
+    "content": "https://www.gleif.org/en/about-lei/code-lists/iso-20275-entity-legal-forms-code-list"
+   },
+   "apiEndpoint": {
+    "content": "https://api.gleif.org/api/v1/entity-legal-forms"
+   },
+   "expectedRecords": {
+    "content": 3599
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "ISO 20275 Entity Legal Form codes by jurisdiction, with local and transliterated names and status."
+   },
+   "mappingLabel": {
+    "content": "RefHub: legal forms ISO 20275 (GLEIF)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "NDC_PRODUCTS"
+   },
+   "label": {
+    "content": "Drug products (FDA NDC)"
+   },
+   "publisher": {
+    "content": "US FDA (openFDA)"
+   },
+   "standard": {
+    "content": "FDA NDC"
+   },
+   "targetTable": {
+    "content": "/root/Product"
+   },
+   "connector": {
+    "content": "OpenFDAReference"
+   },
+   "operation": {
+    "content": "ndcProducts"
+   },
+   "refreshOrder": {
+    "content": 240
+   },
+   "cadence": {
+    "content": "MONTHLY"
+   },
+   "license": {
+    "content": "Public domain (US government)"
+   },
+   "homepage": {
+    "content": "https://open.fda.gov/apis/drug/ndc/"
+   },
+   "apiEndpoint": {
+    "content": "https://api.fda.gov/drug/ndc.json"
+   },
+   "expectedRecords": {
+    "content": null
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Marketed drug products with their active ingredients and packages. Each package gets its GTIN-14, UPC-A, GS1 element string and barcode images."
+   },
+   "mappingLabel": {
+    "content": "RefHub: FDA NDC products (openFDA search)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "REGISTRATION_AUTHORITIES"
+   },
+   "label": {
+    "content": "Registration authorities (RAL)"
+   },
+   "publisher": {
+    "content": "GLEIF"
+   },
+   "standard": {
+    "content": "GLEIF RAL"
+   },
+   "targetTable": {
+    "content": "/root/RegistrationAuthority"
+   },
+   "connector": {
+    "content": "GLEIFReferenceData"
+   },
+   "operation": {
+    "content": "registrationAuthorities"
+   },
+   "refreshOrder": {
+    "content": 90
+   },
+   "cadence": {
+    "content": "MONTHLY"
+   },
+   "license": {
+    "content": "CC0"
+   },
+   "homepage": {
+    "content": "https://www.gleif.org/en/about-lei/code-lists/gleif-registration-authorities-list"
+   },
+   "apiEndpoint": {
+    "content": "https://api.gleif.org/api/v1/registration-authorities"
+   },
+   "expectedRecords": {
+    "content": 1138
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Business registers recognised by GLEIF (RA codes), with jurisdiction and website."
+   },
+   "mappingLabel": {
+    "content": "RefHub: registration authorities (GLEIF)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "ROUTES"
+   },
+   "label": {
+    "content": "Routes of administration (FDA)"
+   },
+   "publisher": {
+    "content": "US FDA (openFDA)"
+   },
+   "standard": {
+    "content": "FDA SPL routes of administration"
+   },
+   "targetTable": {
+    "content": "/root/AdministrationRoute"
+   },
+   "connector": {
+    "content": "OpenFDAReference"
+   },
+   "operation": {
+    "content": "routes"
+   },
+   "refreshOrder": {
+    "content": 230
+   },
+   "cadence": {
+    "content": "MONTHLY"
+   },
+   "license": {
+    "content": "Public domain (US government)"
+   },
+   "homepage": {
+    "content": "https://open.fda.gov/apis/drug/ndc/"
+   },
+   "apiEndpoint": {
+    "content": "https://api.fda.gov/drug/ndc.json"
+   },
+   "expectedRecords": {
+    "content": 72
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Every route of administration in use in the NDC directory, with the number of product listings that use it."
+   },
+   "mappingLabel": {
+    "content": "RefHub: FDA routes of administration (openFDA NDC)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "SUBDIVISIONS"
+   },
+   "label": {
+    "content": "Subdivisions (ISO 3166-2)"
+   },
+   "publisher": {
+    "content": "GLEIF"
+   },
+   "standard": {
+    "content": "ISO 3166-2"
+   },
+   "targetTable": {
+    "content": "/root/Subdivision"
+   },
+   "connector": {
+    "content": "GLEIFReferenceData"
+   },
+   "operation": {
+    "content": "regions"
+   },
+   "refreshOrder": {
+    "content": 70
+   },
+   "cadence": {
+    "content": "MONTHLY"
+   },
+   "license": {
+    "content": "CC0"
+   },
+   "homepage": {
+    "content": "https://www.gleif.org/en/lei-data/gleif-api"
+   },
+   "apiEndpoint": {
+    "content": "https://api.gleif.org/api/v1/regions"
+   },
+   "expectedRecords": {
+    "content": 5046
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "5,000+ ISO 3166-2 region codes with their local names; country derived from the code prefix."
+   },
+   "mappingLabel": {
+    "content": "RefHub: subdivisions ISO 3166-2 (GLEIF)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "SUBSTANCES"
+   },
+   "label": {
+    "content": "Substances (PubChem)"
+   },
+   "publisher": {
+    "content": "PubChem (NIH)"
+   },
+   "standard": {
+    "content": "PubChem CID"
+   },
+   "targetTable": {
+    "content": "/root/Substance"
+   },
+   "connector": {
+    "content": "PubChemPUG"
+   },
+   "operation": {
+    "content": "compoundByName"
+   },
+   "refreshOrder": {
+    "content": 235
+   },
+   "cadence": {
+    "content": "QUARTERLY"
+   },
+   "license": {
+    "content": "Public domain (US government)"
+   },
+   "homepage": {
+    "content": "https://pubchem.ncbi.nlm.nih.gov/"
+   },
+   "apiEndpoint": {
+    "content": "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
+   },
+   "expectedRecords": {
+    "content": null
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Active ingredients matched to PubChem: formula, molecular weight, IUPAC name, SMILES and InChIKey, with the structure image stored in the digital asset manager."
+   },
+   "mappingLabel": {
+    "content": "RefHub: substances (PubChem, one name per run)"
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "UCUM"
+   },
+   "label": {
+    "content": "Units of measure (UCUM)"
+   },
+   "publisher": {
+    "content": "US National Library of Medicine (Clinical Tables)"
+   },
+   "standard": {
+    "content": "UCUM"
+   },
+   "targetTable": {
+    "content": "/root/UcumUnit"
+   },
+   "connector": {
+    "content": "NLMClinicalTables"
+   },
+   "operation": {
+    "content": "ucum"
+   },
+   "refreshOrder": {
+    "content": 210
+   },
+   "cadence": {
+    "content": "QUARTERLY"
+   },
+   "license": {
+    "content": "UCUM terms of use (free)"
+   },
+   "homepage": {
+    "content": "https://clinicaltables.nlm.nih.gov/apidoc/ucum/v3/doc.html"
+   },
+   "apiEndpoint": {
+    "content": "https://clinicaltables.nlm.nih.gov/api/ucum/v3/search"
+   },
+   "expectedRecords": {
+    "content": 759
+   },
+   "active": {
+    "content": true
+   },
+   "description": {
+    "content": "Clinical units of measure (mL, uL, mg, mmol/L and so on) with their names, LOINC property and synonyms."
+   },
+   "mappingLabel": {
+    "content": "RefHub: UCUM units of measure (NLM)"
+   }
+  }
+ }
+]

@@ -1,0 +1,5322 @@
+[
+ {
+  "content": {
+   "rangeStart": {
+    "content": "001"
+   },
+   "rangeEnd": {
+    "content": "019"
+   },
+   "assignedTo": {
+    "content": "GS1 US"
+   },
+   "country": {
+    "content": "US"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "020"
+   },
+   "rangeEnd": {
+    "content": "029"
+   },
+   "assignedTo": {
+    "content": "Restricted circulation within a geographic region (MO defined)"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Restricted circulation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "030"
+   },
+   "rangeEnd": {
+    "content": "039"
+   },
+   "assignedTo": {
+    "content": "GS1 US"
+   },
+   "country": {
+    "content": "US"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "040"
+   },
+   "rangeEnd": {
+    "content": "049"
+   },
+   "assignedTo": {
+    "content": "Restricted circulation within a company"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Restricted circulation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "050"
+   },
+   "rangeEnd": {
+    "content": "059"
+   },
+   "assignedTo": {
+    "content": "GS1 US (reserved for future use)"
+   },
+   "country": {
+    "content": "US"
+   },
+   "usage": {
+    "content": "Reserved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "060"
+   },
+   "rangeEnd": {
+    "content": "139"
+   },
+   "assignedTo": {
+    "content": "GS1 US"
+   },
+   "country": {
+    "content": "US"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "200"
+   },
+   "rangeEnd": {
+    "content": "299"
+   },
+   "assignedTo": {
+    "content": "Restricted circulation within a geographic region (MO defined)"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Restricted circulation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "300"
+   },
+   "rangeEnd": {
+    "content": "379"
+   },
+   "assignedTo": {
+    "content": "GS1 France"
+   },
+   "country": {
+    "content": "FR"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "380"
+   },
+   "rangeEnd": {
+    "content": "380"
+   },
+   "assignedTo": {
+    "content": "GS1 Bulgaria"
+   },
+   "country": {
+    "content": "BG"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "383"
+   },
+   "rangeEnd": {
+    "content": "383"
+   },
+   "assignedTo": {
+    "content": "GS1 Slovenija"
+   },
+   "country": {
+    "content": "SI"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "385"
+   },
+   "rangeEnd": {
+    "content": "385"
+   },
+   "assignedTo": {
+    "content": "GS1 Croatia"
+   },
+   "country": {
+    "content": "HR"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "387"
+   },
+   "rangeEnd": {
+    "content": "387"
+   },
+   "assignedTo": {
+    "content": "GS1 BIH (Bosnia-Herzegovina)"
+   },
+   "country": {
+    "content": "BA"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "389"
+   },
+   "rangeEnd": {
+    "content": "389"
+   },
+   "assignedTo": {
+    "content": "GS1 Montenegro"
+   },
+   "country": {
+    "content": "ME"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "400"
+   },
+   "rangeEnd": {
+    "content": "440"
+   },
+   "assignedTo": {
+    "content": "GS1 Germany"
+   },
+   "country": {
+    "content": "DE"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "450"
+   },
+   "rangeEnd": {
+    "content": "459"
+   },
+   "assignedTo": {
+    "content": "GS1 Japan"
+   },
+   "country": {
+    "content": "JP"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "460"
+   },
+   "rangeEnd": {
+    "content": "469"
+   },
+   "assignedTo": {
+    "content": "GS1 Russia"
+   },
+   "country": {
+    "content": "RU"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "470"
+   },
+   "rangeEnd": {
+    "content": "470"
+   },
+   "assignedTo": {
+    "content": "GS1 Kyrgyzstan"
+   },
+   "country": {
+    "content": "KG"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "471"
+   },
+   "rangeEnd": {
+    "content": "471"
+   },
+   "assignedTo": {
+    "content": "GS1 Chinese Taipei"
+   },
+   "country": {
+    "content": "TW"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "474"
+   },
+   "rangeEnd": {
+    "content": "474"
+   },
+   "assignedTo": {
+    "content": "GS1 Estonia"
+   },
+   "country": {
+    "content": "EE"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "475"
+   },
+   "rangeEnd": {
+    "content": "475"
+   },
+   "assignedTo": {
+    "content": "GS1 Latvia"
+   },
+   "country": {
+    "content": "LV"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "476"
+   },
+   "rangeEnd": {
+    "content": "476"
+   },
+   "assignedTo": {
+    "content": "GS1 Azerbaijan"
+   },
+   "country": {
+    "content": "AZ"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "477"
+   },
+   "rangeEnd": {
+    "content": "477"
+   },
+   "assignedTo": {
+    "content": "GS1 Lithuania"
+   },
+   "country": {
+    "content": "LT"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "478"
+   },
+   "rangeEnd": {
+    "content": "478"
+   },
+   "assignedTo": {
+    "content": "GS1 Uzbekistan"
+   },
+   "country": {
+    "content": "UZ"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "479"
+   },
+   "rangeEnd": {
+    "content": "479"
+   },
+   "assignedTo": {
+    "content": "GS1 Sri Lanka"
+   },
+   "country": {
+    "content": "LK"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "480"
+   },
+   "rangeEnd": {
+    "content": "480"
+   },
+   "assignedTo": {
+    "content": "GS1 Philippines"
+   },
+   "country": {
+    "content": "PH"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "481"
+   },
+   "rangeEnd": {
+    "content": "481"
+   },
+   "assignedTo": {
+    "content": "GS1 Belarus"
+   },
+   "country": {
+    "content": "BY"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "482"
+   },
+   "rangeEnd": {
+    "content": "482"
+   },
+   "assignedTo": {
+    "content": "GS1 Ukraine"
+   },
+   "country": {
+    "content": "UA"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "483"
+   },
+   "rangeEnd": {
+    "content": "483"
+   },
+   "assignedTo": {
+    "content": "GS1 Turkmenistan"
+   },
+   "country": {
+    "content": "TM"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "484"
+   },
+   "rangeEnd": {
+    "content": "484"
+   },
+   "assignedTo": {
+    "content": "GS1 Moldova"
+   },
+   "country": {
+    "content": "MD"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "485"
+   },
+   "rangeEnd": {
+    "content": "485"
+   },
+   "assignedTo": {
+    "content": "GS1 Armenia"
+   },
+   "country": {
+    "content": "AM"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "486"
+   },
+   "rangeEnd": {
+    "content": "486"
+   },
+   "assignedTo": {
+    "content": "GS1 Georgia"
+   },
+   "country": {
+    "content": "GE"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "487"
+   },
+   "rangeEnd": {
+    "content": "487"
+   },
+   "assignedTo": {
+    "content": "GS1 Kazakstan"
+   },
+   "country": {
+    "content": "KZ"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "488"
+   },
+   "rangeEnd": {
+    "content": "488"
+   },
+   "assignedTo": {
+    "content": "GS1 Tajikistan"
+   },
+   "country": {
+    "content": "TJ"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "489"
+   },
+   "rangeEnd": {
+    "content": "489"
+   },
+   "assignedTo": {
+    "content": "GS1 Hong Kong, China"
+   },
+   "country": {
+    "content": "HK"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "490"
+   },
+   "rangeEnd": {
+    "content": "499"
+   },
+   "assignedTo": {
+    "content": "GS1 Japan"
+   },
+   "country": {
+    "content": "JP"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "500"
+   },
+   "rangeEnd": {
+    "content": "509"
+   },
+   "assignedTo": {
+    "content": "GS1 UK"
+   },
+   "country": {
+    "content": "GB"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "520"
+   },
+   "rangeEnd": {
+    "content": "521"
+   },
+   "assignedTo": {
+    "content": "GS1 Association Greece"
+   },
+   "country": {
+    "content": "GR"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "528"
+   },
+   "rangeEnd": {
+    "content": "528"
+   },
+   "assignedTo": {
+    "content": "GS1 Lebanon"
+   },
+   "country": {
+    "content": "LB"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "529"
+   },
+   "rangeEnd": {
+    "content": "529"
+   },
+   "assignedTo": {
+    "content": "GS1 Cyprus"
+   },
+   "country": {
+    "content": "CY"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "530"
+   },
+   "rangeEnd": {
+    "content": "530"
+   },
+   "assignedTo": {
+    "content": "GS1 Albania"
+   },
+   "country": {
+    "content": "AL"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "531"
+   },
+   "rangeEnd": {
+    "content": "531"
+   },
+   "assignedTo": {
+    "content": "GS1 Macedonia"
+   },
+   "country": {
+    "content": "MK"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "535"
+   },
+   "rangeEnd": {
+    "content": "535"
+   },
+   "assignedTo": {
+    "content": "GS1 Malta"
+   },
+   "country": {
+    "content": "MT"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "539"
+   },
+   "rangeEnd": {
+    "content": "539"
+   },
+   "assignedTo": {
+    "content": "GS1 Ireland"
+   },
+   "country": {
+    "content": "IE"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "540"
+   },
+   "rangeEnd": {
+    "content": "549"
+   },
+   "assignedTo": {
+    "content": "GS1 Belgium & Luxembourg"
+   },
+   "country": {
+    "content": "BE"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "560"
+   },
+   "rangeEnd": {
+    "content": "560"
+   },
+   "assignedTo": {
+    "content": "GS1 Portugal"
+   },
+   "country": {
+    "content": "PT"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "569"
+   },
+   "rangeEnd": {
+    "content": "569"
+   },
+   "assignedTo": {
+    "content": "GS1 Iceland"
+   },
+   "country": {
+    "content": "IS"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "570"
+   },
+   "rangeEnd": {
+    "content": "579"
+   },
+   "assignedTo": {
+    "content": "GS1 Denmark"
+   },
+   "country": {
+    "content": "DK"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "590"
+   },
+   "rangeEnd": {
+    "content": "590"
+   },
+   "assignedTo": {
+    "content": "GS1 Poland"
+   },
+   "country": {
+    "content": "PL"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "594"
+   },
+   "rangeEnd": {
+    "content": "594"
+   },
+   "assignedTo": {
+    "content": "GS1 Romania"
+   },
+   "country": {
+    "content": "RO"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "599"
+   },
+   "rangeEnd": {
+    "content": "599"
+   },
+   "assignedTo": {
+    "content": "GS1 Hungary"
+   },
+   "country": {
+    "content": "HU"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "600"
+   },
+   "rangeEnd": {
+    "content": "601"
+   },
+   "assignedTo": {
+    "content": "GS1 South Africa"
+   },
+   "country": {
+    "content": "ZA"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "603"
+   },
+   "rangeEnd": {
+    "content": "603"
+   },
+   "assignedTo": {
+    "content": "GS1 Ghana"
+   },
+   "country": {
+    "content": "GH"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "604"
+   },
+   "rangeEnd": {
+    "content": "604"
+   },
+   "assignedTo": {
+    "content": "GS1 Senegal"
+   },
+   "country": {
+    "content": "SN"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "605"
+   },
+   "rangeEnd": {
+    "content": "605"
+   },
+   "assignedTo": {
+    "content": "Managed by GS1 Global Office for future MO"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Reserved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "606"
+   },
+   "rangeEnd": {
+    "content": "606"
+   },
+   "assignedTo": {
+    "content": "Managed by GS1 Global Office for future MO"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Reserved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "607"
+   },
+   "rangeEnd": {
+    "content": "607"
+   },
+   "assignedTo": {
+    "content": "GS1 Oman"
+   },
+   "country": {
+    "content": "OM"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "608"
+   },
+   "rangeEnd": {
+    "content": "608"
+   },
+   "assignedTo": {
+    "content": "GS1 Bahrain"
+   },
+   "country": {
+    "content": "BH"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "609"
+   },
+   "rangeEnd": {
+    "content": "609"
+   },
+   "assignedTo": {
+    "content": "GS1 Mauritius"
+   },
+   "country": {
+    "content": "MU"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "610"
+   },
+   "rangeEnd": {
+    "content": "610"
+   },
+   "assignedTo": {
+    "content": "Managed by GS1 Global Office for future MO"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Reserved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "611"
+   },
+   "rangeEnd": {
+    "content": "611"
+   },
+   "assignedTo": {
+    "content": "GS1 Morocco"
+   },
+   "country": {
+    "content": "MA"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "613"
+   },
+   "rangeEnd": {
+    "content": "613"
+   },
+   "assignedTo": {
+    "content": "GS1 Algeria"
+   },
+   "country": {
+    "content": "DZ"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "614"
+   },
+   "rangeEnd": {
+    "content": "614"
+   },
+   "assignedTo": {
+    "content": "Managed by GS1 Global Office for future MO"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Reserved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "615"
+   },
+   "rangeEnd": {
+    "content": "615"
+   },
+   "assignedTo": {
+    "content": "GS1 Nigeria"
+   },
+   "country": {
+    "content": "NG"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "616"
+   },
+   "rangeEnd": {
+    "content": "616"
+   },
+   "assignedTo": {
+    "content": "GS1 Kenya"
+   },
+   "country": {
+    "content": "KE"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "617"
+   },
+   "rangeEnd": {
+    "content": "617"
+   },
+   "assignedTo": {
+    "content": "GS1 Cameroon"
+   },
+   "country": {
+    "content": "CM"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "618"
+   },
+   "rangeEnd": {
+    "content": "618"
+   },
+   "assignedTo": {
+    "content": "GS1 Côte d'Ivoire"
+   },
+   "country": {
+    "content": "CI"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "619"
+   },
+   "rangeEnd": {
+    "content": "619"
+   },
+   "assignedTo": {
+    "content": "GS1 Tunisia"
+   },
+   "country": {
+    "content": "TN"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "620"
+   },
+   "rangeEnd": {
+    "content": "620"
+   },
+   "assignedTo": {
+    "content": "GS1 Tanzania"
+   },
+   "country": {
+    "content": "TZ"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "621"
+   },
+   "rangeEnd": {
+    "content": "621"
+   },
+   "assignedTo": {
+    "content": "GS1 Syria"
+   },
+   "country": {
+    "content": "SY"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "622"
+   },
+   "rangeEnd": {
+    "content": "622"
+   },
+   "assignedTo": {
+    "content": "GS1 Egypt"
+   },
+   "country": {
+    "content": "EG"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "623"
+   },
+   "rangeEnd": {
+    "content": "623"
+   },
+   "assignedTo": {
+    "content": "Managed by GS1 Global Office for future MO"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Reserved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "624"
+   },
+   "rangeEnd": {
+    "content": "624"
+   },
+   "assignedTo": {
+    "content": "GS1 Libya"
+   },
+   "country": {
+    "content": "LY"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "625"
+   },
+   "rangeEnd": {
+    "content": "625"
+   },
+   "assignedTo": {
+    "content": "GS1 Jordan"
+   },
+   "country": {
+    "content": "JO"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "626"
+   },
+   "rangeEnd": {
+    "content": "626"
+   },
+   "assignedTo": {
+    "content": "GS1 Iran"
+   },
+   "country": {
+    "content": "IR"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "627"
+   },
+   "rangeEnd": {
+    "content": "627"
+   },
+   "assignedTo": {
+    "content": "GS1 Kuwait"
+   },
+   "country": {
+    "content": "KW"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "628"
+   },
+   "rangeEnd": {
+    "content": "628"
+   },
+   "assignedTo": {
+    "content": "GS1 Saudi Arabia"
+   },
+   "country": {
+    "content": "SA"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "629"
+   },
+   "rangeEnd": {
+    "content": "629"
+   },
+   "assignedTo": {
+    "content": "GS1 Emirates"
+   },
+   "country": {
+    "content": "AE"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "630"
+   },
+   "rangeEnd": {
+    "content": "630"
+   },
+   "assignedTo": {
+    "content": "GS1 Qatar"
+   },
+   "country": {
+    "content": "QA"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "631"
+   },
+   "rangeEnd": {
+    "content": "631"
+   },
+   "assignedTo": {
+    "content": "GS1 Namibia"
+   },
+   "country": {
+    "content": "NA"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "640"
+   },
+   "rangeEnd": {
+    "content": "649"
+   },
+   "assignedTo": {
+    "content": "GS1 Finland"
+   },
+   "country": {
+    "content": "FI"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "680"
+   },
+   "rangeEnd": {
+    "content": "681"
+   },
+   "assignedTo": {
+    "content": "GS1 China"
+   },
+   "country": {
+    "content": "CN"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "690"
+   },
+   "rangeEnd": {
+    "content": "699"
+   },
+   "assignedTo": {
+    "content": "GS1 China"
+   },
+   "country": {
+    "content": "CN"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "700"
+   },
+   "rangeEnd": {
+    "content": "709"
+   },
+   "assignedTo": {
+    "content": "GS1 Norway"
+   },
+   "country": {
+    "content": "NO"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "729"
+   },
+   "rangeEnd": {
+    "content": "729"
+   },
+   "assignedTo": {
+    "content": "GS1 Israel"
+   },
+   "country": {
+    "content": "IL"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "730"
+   },
+   "rangeEnd": {
+    "content": "739"
+   },
+   "assignedTo": {
+    "content": "GS1 Sweden"
+   },
+   "country": {
+    "content": "SE"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "740"
+   },
+   "rangeEnd": {
+    "content": "740"
+   },
+   "assignedTo": {
+    "content": "GS1 Guatemala"
+   },
+   "country": {
+    "content": "GT"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "741"
+   },
+   "rangeEnd": {
+    "content": "741"
+   },
+   "assignedTo": {
+    "content": "GS1 El Salvador"
+   },
+   "country": {
+    "content": "SV"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "742"
+   },
+   "rangeEnd": {
+    "content": "742"
+   },
+   "assignedTo": {
+    "content": "GS1 Honduras"
+   },
+   "country": {
+    "content": "HN"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "743"
+   },
+   "rangeEnd": {
+    "content": "743"
+   },
+   "assignedTo": {
+    "content": "GS1 Nicaragua"
+   },
+   "country": {
+    "content": "NI"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "744"
+   },
+   "rangeEnd": {
+    "content": "744"
+   },
+   "assignedTo": {
+    "content": "GS1 Costa Rica"
+   },
+   "country": {
+    "content": "CR"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "745"
+   },
+   "rangeEnd": {
+    "content": "745"
+   },
+   "assignedTo": {
+    "content": "GS1 Panama"
+   },
+   "country": {
+    "content": "PA"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "746"
+   },
+   "rangeEnd": {
+    "content": "746"
+   },
+   "assignedTo": {
+    "content": "GS1 Republica Dominicana"
+   },
+   "country": {
+    "content": "DO"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "750"
+   },
+   "rangeEnd": {
+    "content": "750"
+   },
+   "assignedTo": {
+    "content": "GS1 Mexico"
+   },
+   "country": {
+    "content": "MX"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "754"
+   },
+   "rangeEnd": {
+    "content": "755"
+   },
+   "assignedTo": {
+    "content": "GS1 Canada"
+   },
+   "country": {
+    "content": "CA"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "758"
+   },
+   "rangeEnd": {
+    "content": "758"
+   },
+   "assignedTo": {
+    "content": "Managed by GS1 Global Office for future MO"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Reserved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "759"
+   },
+   "rangeEnd": {
+    "content": "759"
+   },
+   "assignedTo": {
+    "content": "GS1 Venezuela"
+   },
+   "country": {
+    "content": "VE"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "760"
+   },
+   "rangeEnd": {
+    "content": "769"
+   },
+   "assignedTo": {
+    "content": "GS1 Switzerland"
+   },
+   "country": {
+    "content": "CH"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "770"
+   },
+   "rangeEnd": {
+    "content": "771"
+   },
+   "assignedTo": {
+    "content": "GS1 Colombia"
+   },
+   "country": {
+    "content": "CO"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "773"
+   },
+   "rangeEnd": {
+    "content": "773"
+   },
+   "assignedTo": {
+    "content": "GS1 Uruguay"
+   },
+   "country": {
+    "content": "UY"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "775"
+   },
+   "rangeEnd": {
+    "content": "775"
+   },
+   "assignedTo": {
+    "content": "GS1 Peru"
+   },
+   "country": {
+    "content": "PE"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "777"
+   },
+   "rangeEnd": {
+    "content": "777"
+   },
+   "assignedTo": {
+    "content": "GS1 Bolivia"
+   },
+   "country": {
+    "content": "BO"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "778"
+   },
+   "rangeEnd": {
+    "content": "779"
+   },
+   "assignedTo": {
+    "content": "GS1 Argentina"
+   },
+   "country": {
+    "content": "AR"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "780"
+   },
+   "rangeEnd": {
+    "content": "780"
+   },
+   "assignedTo": {
+    "content": "GS1 Chile"
+   },
+   "country": {
+    "content": "CL"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "784"
+   },
+   "rangeEnd": {
+    "content": "784"
+   },
+   "assignedTo": {
+    "content": "GS1 Paraguay"
+   },
+   "country": {
+    "content": "PY"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "786"
+   },
+   "rangeEnd": {
+    "content": "786"
+   },
+   "assignedTo": {
+    "content": "GS1 Ecuador"
+   },
+   "country": {
+    "content": "EC"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "789"
+   },
+   "rangeEnd": {
+    "content": "790"
+   },
+   "assignedTo": {
+    "content": "GS1 Brasil"
+   },
+   "country": {
+    "content": "BR"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "800"
+   },
+   "rangeEnd": {
+    "content": "839"
+   },
+   "assignedTo": {
+    "content": "GS1 Italy"
+   },
+   "country": {
+    "content": "IT"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "840"
+   },
+   "rangeEnd": {
+    "content": "849"
+   },
+   "assignedTo": {
+    "content": "GS1 Spain"
+   },
+   "country": {
+    "content": "ES"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "850"
+   },
+   "rangeEnd": {
+    "content": "850"
+   },
+   "assignedTo": {
+    "content": "GS1 Cuba"
+   },
+   "country": {
+    "content": "CU"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "858"
+   },
+   "rangeEnd": {
+    "content": "858"
+   },
+   "assignedTo": {
+    "content": "GS1 Slovakia"
+   },
+   "country": {
+    "content": "SK"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "859"
+   },
+   "rangeEnd": {
+    "content": "859"
+   },
+   "assignedTo": {
+    "content": "GS1 Czech"
+   },
+   "country": {
+    "content": "CZ"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "860"
+   },
+   "rangeEnd": {
+    "content": "860"
+   },
+   "assignedTo": {
+    "content": "GS1 Serbia"
+   },
+   "country": {
+    "content": "RS"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "865"
+   },
+   "rangeEnd": {
+    "content": "865"
+   },
+   "assignedTo": {
+    "content": "GS1 Mongolia"
+   },
+   "country": {
+    "content": "MN"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "867"
+   },
+   "rangeEnd": {
+    "content": "867"
+   },
+   "assignedTo": {
+    "content": "GS1 North Korea"
+   },
+   "country": {
+    "content": "KP"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "868"
+   },
+   "rangeEnd": {
+    "content": "869"
+   },
+   "assignedTo": {
+    "content": "GS1 Türkiye"
+   },
+   "country": {
+    "content": "TR"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "870"
+   },
+   "rangeEnd": {
+    "content": "879"
+   },
+   "assignedTo": {
+    "content": "GS1 Netherlands"
+   },
+   "country": {
+    "content": "NL"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "880"
+   },
+   "rangeEnd": {
+    "content": "881"
+   },
+   "assignedTo": {
+    "content": "GS1 South Korea"
+   },
+   "country": {
+    "content": "KR"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "883"
+   },
+   "rangeEnd": {
+    "content": "883"
+   },
+   "assignedTo": {
+    "content": "GS1 Myanmar"
+   },
+   "country": {
+    "content": "MM"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "884"
+   },
+   "rangeEnd": {
+    "content": "884"
+   },
+   "assignedTo": {
+    "content": "GS1 Cambodia"
+   },
+   "country": {
+    "content": "KH"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "885"
+   },
+   "rangeEnd": {
+    "content": "885"
+   },
+   "assignedTo": {
+    "content": "GS1 Thailand"
+   },
+   "country": {
+    "content": "TH"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "888"
+   },
+   "rangeEnd": {
+    "content": "888"
+   },
+   "assignedTo": {
+    "content": "GS1 Singapore"
+   },
+   "country": {
+    "content": "SG"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "890"
+   },
+   "rangeEnd": {
+    "content": "890"
+   },
+   "assignedTo": {
+    "content": "GS1 India"
+   },
+   "country": {
+    "content": "IN"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "893"
+   },
+   "rangeEnd": {
+    "content": "893"
+   },
+   "assignedTo": {
+    "content": "GS1 Vietnam"
+   },
+   "country": {
+    "content": "VN"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "894"
+   },
+   "rangeEnd": {
+    "content": "894"
+   },
+   "assignedTo": {
+    "content": "Managed by GS1 Global Office for future MO"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Reserved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "896"
+   },
+   "rangeEnd": {
+    "content": "896"
+   },
+   "assignedTo": {
+    "content": "GS1 Pakistan"
+   },
+   "country": {
+    "content": "PK"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "899"
+   },
+   "rangeEnd": {
+    "content": "899"
+   },
+   "assignedTo": {
+    "content": "GS1 Indonesia"
+   },
+   "country": {
+    "content": "ID"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "900"
+   },
+   "rangeEnd": {
+    "content": "919"
+   },
+   "assignedTo": {
+    "content": "GS1 Austria"
+   },
+   "country": {
+    "content": "AT"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "930"
+   },
+   "rangeEnd": {
+    "content": "939"
+   },
+   "assignedTo": {
+    "content": "GS1 Australia"
+   },
+   "country": {
+    "content": "AU"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "940"
+   },
+   "rangeEnd": {
+    "content": "949"
+   },
+   "assignedTo": {
+    "content": "GS1 New Zealand"
+   },
+   "country": {
+    "content": "NZ"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "950"
+   },
+   "rangeEnd": {
+    "content": "950"
+   },
+   "assignedTo": {
+    "content": "GS1 Global Office"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Global Office"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "951"
+   },
+   "rangeEnd": {
+    "content": "951"
+   },
+   "assignedTo": {
+    "content": "Global Office - General Manager Number"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Global Office"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "952"
+   },
+   "rangeEnd": {
+    "content": "952"
+   },
+   "assignedTo": {
+    "content": "Demonstrations and examples of the GS1 system"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Demonstration"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "955"
+   },
+   "rangeEnd": {
+    "content": "955"
+   },
+   "assignedTo": {
+    "content": "GS1 Malaysia"
+   },
+   "country": {
+    "content": "MY"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "958"
+   },
+   "rangeEnd": {
+    "content": "958"
+   },
+   "assignedTo": {
+    "content": "GS1 Macau, China"
+   },
+   "country": {
+    "content": "MO"
+   },
+   "usage": {
+    "content": "GTIN allocation"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "960"
+   },
+   "rangeEnd": {
+    "content": "969"
+   },
+   "assignedTo": {
+    "content": "Global Office - GTIN-8"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "GTIN-8"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "977"
+   },
+   "rangeEnd": {
+    "content": "977"
+   },
+   "assignedTo": {
+    "content": "Serial publications (ISSN)"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Publications"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "978"
+   },
+   "rangeEnd": {
+    "content": "979"
+   },
+   "assignedTo": {
+    "content": "Bookland (ISBN)"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Publications"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "980"
+   },
+   "rangeEnd": {
+    "content": "980"
+   },
+   "assignedTo": {
+    "content": "Refund receipts"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Refund receipts"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "981"
+   },
+   "rangeEnd": {
+    "content": "983"
+   },
+   "assignedTo": {
+    "content": "GS1 coupon identification for common currency areas"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Coupons"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "rangeStart": {
+    "content": "990"
+   },
+   "rangeEnd": {
+    "content": "999"
+   },
+   "assignedTo": {
+    "content": "GS1 coupon identification"
+   },
+   "country": {
+    "content": null
+   },
+   "usage": {
+    "content": "Coupons"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "gs1.org (GS1 Company Prefix list)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T01:02:03.000"
+     },
+     "runId": {
+      "content": "SEED-GS1-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,722 @@
+{
+ "dataContext": {
+  "variables": [
+   {
+    "name": "dataspace",
+    "defaultValue": "ReferenceData",
+    "direction": "in"
+   },
+   {
+    "name": "dataset",
+    "defaultValue": "ReferenceDataHub",
+    "direction": "in"
+   },
+   {
+    "name": "dryRun",
+    "defaultValue": "false",
+    "direction": "in"
+   },
+   {
+    "name": "maxRecords",
+    "defaultValue": "10000",
+    "direction": "in"
+   },
+   {
+    "name": "err1",
+    "direction": "out"
+   },
+   {
+    "name": "chg1",
+    "direction": "out"
+   },
+   {
+    "name": "st1",
+    "direction": "out"
+   },
+   {
+    "name": "err2",
+    "direction": "out"
+   },
+   {
+    "name": "chg2",
+    "direction": "out"
+   },
+   {
+    "name": "st2",
+    "direction": "out"
+   },
+   {
+    "name": "err3",
+    "direction": "out"
+   },
+   {
+    "name": "chg3",
+    "direction": "out"
+   },
+   {
+    "name": "st3",
+    "direction": "out"
+   },
+   {
+    "name": "err4",
+    "direction": "out"
+   },
+   {
+    "name": "chg4",
+    "direction": "out"
+   },
+   {
+    "name": "st4",
+    "direction": "out"
+   },
+   {
+    "name": "err5",
+    "direction": "out"
+   },
+   {
+    "name": "chg5",
+    "direction": "out"
+   },
+   {
+    "name": "st5",
+    "direction": "out"
+   },
+   {
+    "name": "err6",
+    "direction": "out"
+   },
+   {
+    "name": "chg6",
+    "direction": "out"
+   },
+   {
+    "name": "st6",
+    "direction": "out"
+   },
+   {
+    "name": "err7",
+    "direction": "out"
+   },
+   {
+    "name": "chg7",
+    "direction": "out"
+   },
+   {
+    "name": "st7",
+    "direction": "out"
+   },
+   {
+    "name": "err8",
+    "direction": "out"
+   },
+   {
+    "name": "chg8",
+    "direction": "out"
+   },
+   {
+    "name": "st8",
+    "direction": "out"
+   }
+  ]
+ },
+ "model": {
+  "name": "RefDataHubRefresh",
+  "label": {
+   "en_US": "[Reference Data Hub] Refresh from open sources",
+   "fr_FR": "[Référentiel] Rafraîchir depuis les sources ouvertes",
+   "it_IT": "[Reference Data Hub] Refresh from open sources"
+  },
+  "description": {
+   "en_US": "Pulls the latest ISO and open reference data (GLEIF, ECB/Frankfurter, Wikidata, Countries GraphQL) into the Reference Data Hub through the connector accelerator, one table at a time in dependency order. Launch with dryRun=true to simulate. A steward reviews the run when a feed reports errors.",
+   "fr_FR": "Pulls the latest ISO and open reference data (GLEIF, ECB/Frankfurter, Wikidata, Countries GraphQL) into the Reference Data Hub through the connector accelerator, one table at a time in dependency order. Launch with dryRun=true to simulate. A steward reviews the run when a feed reports errors.",
+   "it_IT": "Pulls the latest ISO and open reference data (GLEIF, ECB/Frankfurter, Wikidata, Countries GraphQL) into the Reference Data Hub through the connector accelerator, one table at a time in dependency order. Launch with dryRun=true to simulate. A steward reviews the run when a feed reports errors."
+  },
+  "owner": "Badministrator",
+  "launching": {
+   "quick": true,
+   "synchronous": false
+  },
+  "moduleName": "ebx-connectors",
+  "permissionsOnInstances": {
+   "administrate": "Badministrator",
+   "view": "Badministrator",
+   "agentAccessForAdmin": "Badministrator",
+   "agentAccessForInbox": "Badministrator",
+   "creatorIsViewer": true
+  },
+  "modelOrientation": 0,
+  "startNodeId": 1
+ },
+ "nodes": [
+  {
+   "nodeId": 1,
+   "kind": "scriptTask",
+   "label": "1. Continents",
+   "description": "Feeds 1293 into /root/Continent.",
+   "firstInProcess": true,
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-connectors@com.on.ebx.connect.ebx.workflow.ConnectorScriptTaskBean",
+   "beanParams": [
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "tablePath",
+     "value": "/root/Continent"
+    },
+    {
+     "name": "mappings",
+     "value": "RefHub: continents (Countries GraphQL)"
+    },
+    {
+     "name": "dryRun",
+     "value": "${dryRun}"
+    },
+    {
+     "name": "maxRecords",
+     "value": "${maxRecords}"
+    },
+    {
+     "name": "failOnError",
+     "value": "false"
+    }
+   ],
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "outputMappingParams": [
+    {
+     "name": "errorCount",
+     "value": "err1"
+    },
+    {
+     "name": "changedCount",
+     "value": "chg1"
+    },
+    {
+     "name": "status",
+     "value": "st1"
+    }
+   ]
+  },
+  {
+   "nodeId": 2,
+   "kind": "scriptTask",
+   "label": "2. Languages (ISO 639-1)",
+   "description": "Feeds 1294 into /root/Language.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-connectors@com.on.ebx.connect.ebx.workflow.ConnectorScriptTaskBean",
+   "beanParams": [
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "tablePath",
+     "value": "/root/Language"
+    },
+    {
+     "name": "mappings",
+     "value": "RefHub: languages ISO 639-1 (Countries GraphQL)"
+    },
+    {
+     "name": "dryRun",
+     "value": "${dryRun}"
+    },
+    {
+     "name": "maxRecords",
+     "value": "${maxRecords}"
+    },
+    {
+     "name": "failOnError",
+     "value": "false"
+    }
+   ],
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "outputMappingParams": [
+    {
+     "name": "errorCount",
+     "value": "err2"
+    },
+    {
+     "name": "changedCount",
+     "value": "chg2"
+    },
+    {
+     "name": "status",
+     "value": "st2"
+    }
+   ]
+  },
+  {
+   "nodeId": 3,
+   "kind": "scriptTask",
+   "label": "3. Currencies (ISO 4217)",
+   "description": "Feeds 1295 into /root/Currency.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-connectors@com.on.ebx.connect.ebx.workflow.ConnectorScriptTaskBean",
+   "beanParams": [
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "tablePath",
+     "value": "/root/Currency"
+    },
+    {
+     "name": "mappings",
+     "value": "RefHub: currencies ISO 4217 (Frankfurter)"
+    },
+    {
+     "name": "dryRun",
+     "value": "${dryRun}"
+    },
+    {
+     "name": "maxRecords",
+     "value": "${maxRecords}"
+    },
+    {
+     "name": "failOnError",
+     "value": "false"
+    }
+   ],
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "outputMappingParams": [
+    {
+     "name": "errorCount",
+     "value": "err3"
+    },
+    {
+     "name": "changedCount",
+     "value": "chg3"
+    },
+    {
+     "name": "status",
+     "value": "st3"
+    }
+   ]
+  },
+  {
+   "nodeId": 4,
+   "kind": "scriptTask",
+   "label": "4. Countries: GLEIF list, profile, ISO codes",
+   "description": "Feeds 1296,1297,1298 into /root/Country.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-connectors@com.on.ebx.connect.ebx.workflow.ConnectorScriptTaskBean",
+   "beanParams": [
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "tablePath",
+     "value": "/root/Country"
+    },
+    {
+     "name": "mappings",
+     "value": "RefHub: countries ISO 3166-1 (GLEIF),RefHub: country profile (Countries GraphQL),RefHub: ISO alpha-3 and numeric codes (Wikidata)"
+    },
+    {
+     "name": "dryRun",
+     "value": "${dryRun}"
+    },
+    {
+     "name": "maxRecords",
+     "value": "${maxRecords}"
+    },
+    {
+     "name": "failOnError",
+     "value": "false"
+    }
+   ],
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "outputMappingParams": [
+    {
+     "name": "errorCount",
+     "value": "err4"
+    },
+    {
+     "name": "changedCount",
+     "value": "chg4"
+    },
+    {
+     "name": "status",
+     "value": "st4"
+    }
+   ]
+  },
+  {
+   "nodeId": 5,
+   "kind": "scriptTask",
+   "label": "5. Subdivisions (ISO 3166-2)",
+   "description": "Feeds 1299 into /root/Subdivision.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-connectors@com.on.ebx.connect.ebx.workflow.ConnectorScriptTaskBean",
+   "beanParams": [
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "tablePath",
+     "value": "/root/Subdivision"
+    },
+    {
+     "name": "mappings",
+     "value": "RefHub: subdivisions ISO 3166-2 (GLEIF)"
+    },
+    {
+     "name": "dryRun",
+     "value": "${dryRun}"
+    },
+    {
+     "name": "maxRecords",
+     "value": "${maxRecords}"
+    },
+    {
+     "name": "failOnError",
+     "value": "false"
+    }
+   ],
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "outputMappingParams": [
+    {
+     "name": "errorCount",
+     "value": "err5"
+    },
+    {
+     "name": "changedCount",
+     "value": "chg5"
+    },
+    {
+     "name": "status",
+     "value": "st5"
+    }
+   ]
+  },
+  {
+   "nodeId": 6,
+   "kind": "scriptTask",
+   "label": "6. Legal forms (ISO 20275)",
+   "description": "Feeds 1300 into /root/LegalForm.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-connectors@com.on.ebx.connect.ebx.workflow.ConnectorScriptTaskBean",
+   "beanParams": [
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "tablePath",
+     "value": "/root/LegalForm"
+    },
+    {
+     "name": "mappings",
+     "value": "RefHub: legal forms ISO 20275 (GLEIF)"
+    },
+    {
+     "name": "dryRun",
+     "value": "${dryRun}"
+    },
+    {
+     "name": "maxRecords",
+     "value": "${maxRecords}"
+    },
+    {
+     "name": "failOnError",
+     "value": "false"
+    }
+   ],
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "outputMappingParams": [
+    {
+     "name": "errorCount",
+     "value": "err6"
+    },
+    {
+     "name": "changedCount",
+     "value": "chg6"
+    },
+    {
+     "name": "status",
+     "value": "st6"
+    }
+   ]
+  },
+  {
+   "nodeId": 7,
+   "kind": "scriptTask",
+   "label": "7. Registration authorities",
+   "description": "Feeds 1301 into /root/RegistrationAuthority.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-connectors@com.on.ebx.connect.ebx.workflow.ConnectorScriptTaskBean",
+   "beanParams": [
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "tablePath",
+     "value": "/root/RegistrationAuthority"
+    },
+    {
+     "name": "mappings",
+     "value": "RefHub: registration authorities (GLEIF)"
+    },
+    {
+     "name": "dryRun",
+     "value": "${dryRun}"
+    },
+    {
+     "name": "maxRecords",
+     "value": "${maxRecords}"
+    },
+    {
+     "name": "failOnError",
+     "value": "false"
+    }
+   ],
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "outputMappingParams": [
+    {
+     "name": "errorCount",
+     "value": "err7"
+    },
+    {
+     "name": "changedCount",
+     "value": "chg7"
+    },
+    {
+     "name": "status",
+     "value": "st7"
+    }
+   ]
+  },
+  {
+   "nodeId": 8,
+   "kind": "scriptTask",
+   "label": "8. FX reference rates",
+   "description": "Feeds 1302 into /root/ExchangeRate.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-connectors@com.on.ebx.connect.ebx.workflow.ConnectorScriptTaskBean",
+   "beanParams": [
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "tablePath",
+     "value": "/root/ExchangeRate"
+    },
+    {
+     "name": "mappings",
+     "value": "RefHub: daily FX rates vs EUR (Frankfurter)"
+    },
+    {
+     "name": "dryRun",
+     "value": "${dryRun}"
+    },
+    {
+     "name": "maxRecords",
+     "value": "${maxRecords}"
+    },
+    {
+     "name": "failOnError",
+     "value": "false"
+    }
+   ],
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "outputMappingParams": [
+    {
+     "name": "errorCount",
+     "value": "err8"
+    },
+    {
+     "name": "changedCount",
+     "value": "chg8"
+    },
+    {
+     "name": "status",
+     "value": "st8"
+    }
+   ]
+  },
+  {
+   "nodeId": 20,
+   "kind": "condition",
+   "label": "No errors?",
+   "description": "True when no feed reported an error (rows a source has that the hub does not hold, such as Wikidata codes of non-ISO territories, are expected and are not errors).",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsValueEqualsTo",
+   "beanParams": [
+    {
+     "name": "value1",
+     "value": "${err1}|${err2}|${err3}|${err4}|${err5}|${err6}|${err7}|${err8}"
+    },
+    {
+     "name": "value2",
+     "value": "0|0|0|0|0|0|0|0"
+    }
+   ],
+   "conditionLibrary": true
+  },
+  {
+   "nodeId": 21,
+   "kind": "scriptTask",
+   "label": "Record the outcome",
+   "description": "Names the process after its result.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ScriptTaskUpdateWorkflowLabel",
+   "beanParams": [
+    {
+     "name": "label",
+     "value": "Reference data refreshed · changes ${chg1}+${chg2}+${chg3}+${chg4}+${chg5}+${chg6}+${chg7}+${chg8} · ${st1} ${st2} ${st3} ${st4} ${st5} ${st6} ${st7} ${st8}"
+    },
+    {
+     "name": "locale",
+     "value": "en_US"
+    }
+   ],
+   "scriptMode": "library",
+   "scriptLibrary": true
+  },
+  {
+   "nodeId": 22,
+   "kind": "userTask",
+   "label": "Review the refresh issues",
+   "description": "Some feeds reported errors (${err1}|${err2}|${err3}|${err4}|${err5}|${err6}|${err7}|${err8}). Review the synchronisation log of the Reference Data Hub, fix the source or the mapping, then relaunch.",
+   "hiddenInGraphicalView": false,
+   "userTaskVersion": 2,
+   "agentAccess": "allowed",
+   "agentGuidance": "askHuman",
+   "agentInstruction": "Read the SyncLog rows of dataspace ReferenceData whose status is ERROR; summarise the cause per connector; propose a fix but do not change mappings without a human.",
+   "serviceDeclarationKey": "ebx-root-1.0@default",
+   "profiles": [
+    "Badministrator"
+   ],
+   "offeredToProfiles": [
+    "Badministrator"
+   ],
+   "input": {
+    "parameters": [
+     {
+      "name": "branch",
+      "value": "Connectors"
+     },
+     {
+      "name": "instance",
+      "value": "Connectors"
+     },
+     {
+      "name": "xpath",
+      "value": "/root/SyncLog[./dataspace='ReferenceData' and ./status='ERROR']"
+     },
+     {
+      "name": "firstCallDisplay",
+      "value": "view"
+     }
+    ]
+   },
+   "enableReject": false,
+   "enableConfirmationRequest": false,
+   "enableComment": true,
+   "customizedAcceptLabel": "Reviewed",
+   "termination": {
+    "completionStrategy": "allWorkItemsCompleted",
+    "rejectionThreshold": 0
+   }
+  }
+ ],
+ "links": [
+  {
+   "fromNodeId": 1,
+   "toNodeId": 2,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 2,
+   "toNodeId": 3,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 3,
+   "toNodeId": 4,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 4,
+   "toNodeId": 5,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 5,
+   "toNodeId": 6,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 6,
+   "toNodeId": 7,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 7,
+   "toNodeId": 8,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 8,
+   "toNodeId": 20,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 20,
+   "toNodeId": 21,
+   "role": "ifTrue"
+  },
+  {
+   "fromNodeId": 20,
+   "toNodeId": 22,
+   "role": "ifFalse"
+  }
+ ]
+}

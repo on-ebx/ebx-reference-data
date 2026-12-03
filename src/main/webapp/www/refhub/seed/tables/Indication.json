@@ -1,0 +1,610 @@
+[
+ {
+  "content": {
+   "id": {
+    "content": "AVEL-05"
+   },
+   "brand": {
+    "content": "AVEL"
+   },
+   "name": {
+    "content": "Rheumatoid arthritis"
+   },
+   "icd10": {
+    "content": "M06.9"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "AVEL-06"
+   },
+   "brand": {
+    "content": "AVEL"
+   },
+   "name": {
+    "content": "Psoriatic arthritis"
+   },
+   "icd10": {
+    "content": "L40.50"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "AVEL-07"
+   },
+   "brand": {
+    "content": "AVEL"
+   },
+   "name": {
+    "content": "Plaque psoriasis"
+   },
+   "icd10": {
+    "content": "L40.0"
+   },
+   "status": {
+    "content": "Investigational"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "CORV-01"
+   },
+   "brand": {
+    "content": "CORV"
+   },
+   "name": {
+    "content": "Non-small cell lung cancer"
+   },
+   "icd10": {
+    "content": "C34.90"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "CORV-02"
+   },
+   "brand": {
+    "content": "CORV"
+   },
+   "name": {
+    "content": "Breast cancer, HER2-negative"
+   },
+   "icd10": {
+    "content": "C50.919"
+   },
+   "status": {
+    "content": "Investigational"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "DERM-08"
+   },
+   "brand": {
+    "content": "DERM"
+   },
+   "name": {
+    "content": "Atopic dermatitis"
+   },
+   "icd10": {
+    "content": "L20.9"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "HEMA-15"
+   },
+   "brand": {
+    "content": "HEMA"
+   },
+   "name": {
+    "content": "Multiple myeloma"
+   },
+   "icd10": {
+    "content": "C90.00"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "HEMA-16"
+   },
+   "brand": {
+    "content": "HEMA"
+   },
+   "name": {
+    "content": "Sickle-cell disease"
+   },
+   "icd10": {
+    "content": "D57.1"
+   },
+   "status": {
+    "content": "Investigational"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "LIPO-11"
+   },
+   "brand": {
+    "content": "LIPO"
+   },
+   "name": {
+    "content": "Hyperlipidaemia"
+   },
+   "icd10": {
+    "content": "E78.5"
+   },
+   "status": {
+    "content": "Investigational"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "MIGR-14"
+   },
+   "brand": {
+    "content": "MIGR"
+   },
+   "name": {
+    "content": "Migraine prevention"
+   },
+   "icd10": {
+    "content": "G43.909"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "SOMN-12"
+   },
+   "brand": {
+    "content": "SOMN"
+   },
+   "name": {
+    "content": "Major depressive disorder"
+   },
+   "icd10": {
+    "content": "F32.9"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "SOMN-13"
+   },
+   "brand": {
+    "content": "SOMN"
+   },
+   "name": {
+    "content": "Generalized anxiety disorder"
+   },
+   "icd10": {
+    "content": "F41.1"
+   },
+   "status": {
+    "content": "Investigational"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "TREM-03"
+   },
+   "brand": {
+    "content": "TREM"
+   },
+   "name": {
+    "content": "Advanced melanoma"
+   },
+   "icd10": {
+    "content": "C43.9"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "TREM-04"
+   },
+   "brand": {
+    "content": "TREM"
+   },
+   "name": {
+    "content": "Renal cell carcinoma"
+   },
+   "icd10": {
+    "content": "C64.9"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "VENT-09"
+   },
+   "brand": {
+    "content": "VENT"
+   },
+   "name": {
+    "content": "Atrial fibrillation, stroke prevention"
+   },
+   "icd10": {
+    "content": "I48.91"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ },
+ {
+  "content": {
+   "id": {
+    "content": "VENT-10"
+   },
+   "brand": {
+    "content": "VENT"
+   },
+   "name": {
+    "content": "Deep vein thrombosis"
+   },
+   "icd10": {
+    "content": "I82.409"
+   },
+   "status": {
+    "content": "Approved"
+   },
+   "Stewardship": {
+    "content": {
+     "source": {
+      "content": "Internal: Medical Affairs (demo data)"
+     },
+     "refreshedAt": {
+      "content": "2026-12-03T00:20:03.000"
+     },
+     "runId": {
+      "content": "INTERNAL-2026-12-03"
+     },
+     "status": {
+      "content": "ACTIVE"
+     },
+     "stewardNote": {
+      "content": null
+     }
+    }
+   }
+  }
+ }
+]
