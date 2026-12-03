@@ -1,0 +1,6 @@
+EBX Reference Data Hub
+Copyright 2026 ON EBX
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The JavaScript libraries and map data shipped with the hub page keep their own licences; see THIRD-PARTY-NOTICES.md.
+The reference data loaded by the module comes from public sources under their own terms; see README.md, "Licences of the data".

@@ -4,12 +4,11 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.onwbp.adaptation.Adaptation;
 import com.onwbp.adaptation.AdaptationHome;
 import com.onwbp.adaptation.AdaptationName;
@@ -80,7 +79,7 @@ public final class PerspectiveInstaller
 			pLog.info("[refdata] perspective installation disabled (ebx.refdata.perspective=false)");
 			return;
 		}
-		final JsonNode definition;
+		final Map<String, Object> definition;
 		try
 		{
 			definition = PerspectiveInstaller.definition();
@@ -118,7 +117,7 @@ public final class PerspectiveInstaller
 		}, PerspectiveInstaller.RETRY_SECONDS, TimeUnit.SECONDS);
 	}
 
-	static JsonNode definition() throws java.io.IOException
+	static Map<String, Object> definition() throws java.io.IOException
 	{
 		try (InputStream input = PerspectiveInstaller.class.getResourceAsStream(PerspectiveInstaller.RESOURCE))
 		{
@@ -126,15 +125,21 @@ public final class PerspectiveInstaller
 			{
 				throw new java.io.FileNotFoundException(PerspectiveInstaller.RESOURCE);
 			}
-			return new ObjectMapper().readTree(input);
+			final java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+			final byte[] buffer = new byte[8192];
+			for (int n = input.read(buffer); n > 0; n = input.read(buffer))
+			{
+				bytes.write(buffer, 0, n);
+			}
+			return MiniJson.object(MiniJson.parse(new String(bytes.toByteArray(), "UTF-8")));
 		}
 	}
 
 	/** @return true when nothing is left to do (installed, already present, or failed for good). */
-	private static boolean attempt(final Repository pRepository, final Session pSession, final LoggingCategory pLog, final JsonNode pDefinition,
+	private static boolean attempt(final Repository pRepository, final Session pSession, final LoggingCategory pLog, final Map<String, Object> pDefinition,
 		final boolean pLastAttempt)
 	{
-		final String key = pDefinition.path("key").asText();
+		final String key = MiniJson.text(pDefinition, "key");
 		try
 		{
 			final AdaptationHome home = pRepository.lookupHome(PerspectiveInstaller.EBX_MANAGER_HOME);
@@ -162,11 +167,11 @@ public final class PerspectiveInstaller
 					pContext.setAllPrivileges(true);
 					final Adaptation child = pContext.doCreateChild(parent.getAdaptationName(), AdaptationReference.forPersistentName(key),
 						Profile.ADMINISTRATOR);
-					pContext.setInstanceLabel(child, UserMessage.createInfo(pDefinition.path("labelEn").asText(key)));
+					pContext.setInstanceLabel(child, UserMessage.createInfo(MiniJson.text(pDefinition, "labelEn") != null ? MiniJson.text(pDefinition, "labelEn") : key));
 					final AdaptationTable menuItems = child.getTable(PerspectiveInstaller.MENU_ITEM_TABLE);
-					count[0] = PerspectiveInstaller.createNodes(pContext, menuItems, pDefinition.path("items"), null, defaultId);
+					count[0] = PerspectiveInstaller.createNodes(pContext, menuItems, MiniJson.array(pDefinition.get("items")), null, defaultId);
 					final ValueContextForUpdate properties = pContext.getContext(child.getAdaptationName());
-					properties.setValue(Boolean.valueOf(pDefinition.path("activated").asBoolean(true)), PerspectiveInstaller.PROPERTIES_ACTIVATED);
+					properties.setValue(Boolean.valueOf(MiniJson.bool(pDefinition, "activated", true)), PerspectiveInstaller.PROPERTIES_ACTIVATED);
 					if (defaultId[0] != null)
 					{
 						properties.setValue(defaultId[0], PerspectiveInstaller.PROPERTIES_DEFAULT_SELECTION);
@@ -192,28 +197,29 @@ public final class PerspectiveInstaller
 		}
 	}
 
-	private static int createNodes(final ProcedureContext pContext, final AdaptationTable pMenuItems, final JsonNode pNodes, final String pParentId,
+	private static int createNodes(final ProcedureContext pContext, final AdaptationTable pMenuItems, final List<Object> pNodes, final String pParentId,
 		final String[] pDefaultId) throws Exception
 	{
 		int count = 0;
 		int order = 1000;
-		for (final JsonNode node : pNodes)
+		for (final Object item : pNodes)
 		{
+			final Map<String, Object> node = MiniJson.object(item);
 			final int id = PerspectiveInstaller.createNode(pContext, pMenuItems, node, pParentId, order);
-			if (node.path("default").asBoolean(false))
+			if (MiniJson.bool(node, "default", false))
 			{
 				pDefaultId[0] = String.valueOf(id);
 			}
-			count += 1 + PerspectiveInstaller.createNodes(pContext, pMenuItems, node.path("children"), String.valueOf(id), pDefaultId);
+			count += 1 + PerspectiveInstaller.createNodes(pContext, pMenuItems, MiniJson.array(node.get("children")), String.valueOf(id), pDefaultId);
 			order += 1000;
 		}
 		return count;
 	}
 
-	private static int createNode(final ProcedureContext pContext, final AdaptationTable pMenuItems, final JsonNode pNode, final String pParentId,
+	private static int createNode(final ProcedureContext pContext, final AdaptationTable pMenuItems, final Map<String, Object> pNode, final String pParentId,
 		final int pOrder) throws Exception
 	{
-		final String type = pNode.path("type").asText();
+		final String type = MiniJson.text(pNode, "type");
 		final ValueContextForUpdate row = pContext.getContextForNewOccurrence(pMenuItems);
 		row.setValue(type, PerspectiveInstaller.MI_TYPE);
 		if (pParentId != null)
@@ -221,7 +227,7 @@ public final class PerspectiveInstaller
 			row.setValue(pParentId, PerspectiveInstaller.MI_PARENT);
 		}
 		row.setValue(Integer.valueOf(pOrder), PerspectiveInstaller.MI_ORDER);
-		row.setValue(Boolean.valueOf(pNode.path("hasTopSeparator").asBoolean(false)), PerspectiveInstaller.MI_HAS_TOP_SEPARATOR);
+		row.setValue(Boolean.valueOf(MiniJson.bool(pNode, "hasTopSeparator", false)), PerspectiveInstaller.MI_HAS_TOP_SEPARATOR);
 
 		final String iconCss = PerspectiveInstaller.text(pNode, "iconCss");
 		final String iconUrl = PerspectiveInstaller.text(pNode, "iconUrl");
@@ -254,10 +260,11 @@ public final class PerspectiveInstaller
 			if (serviceKey != null)
 			{
 				row.setValue(serviceKey, PerspectiveInstaller.MI_ACTION_SERVICE_KEY);
-				for (final JsonNode param : pNode.path("parameters"))
+				for (final Object item : MiniJson.array(pNode.get("parameters")))
 				{
-					params.add(PerspectiveInstaller.occurrence(paramsNode, nameNode, param.path("name").asText(), valueNode,
-						PerspectiveInstaller.text(param, "value")));
+					final Map<String, Object> param = MiniJson.object(item);
+					params.add(PerspectiveInstaller.occurrence(paramsNode, nameNode, MiniJson.text(param, "name"), valueNode,
+						MiniJson.text(param, "value")));
 				}
 			}
 			else
@@ -287,9 +294,8 @@ public final class PerspectiveInstaller
 		return occurrence;
 	}
 
-	private static String text(final JsonNode pNode, final String pField)
+	private static String text(final Map<String, Object> pNode, final String pField)
 	{
-		final JsonNode value = pNode.get(pField);
-		return value == null || value.isNull() || value.asText().trim().isEmpty() ? null : value.asText();
+		return MiniJson.text(pNode, pField);
 	}
 }

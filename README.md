@@ -18,7 +18,7 @@ explorer, substances & products explorer) opens inside EBX as dataset services a
 
 ## Requirements
 
-- EBX 6.3 (built against 6.3; `--release 8` bytecode).
+- EBX 6.3 (built against 6.3; `--release 8` bytecode). No extra Java library: the war runs on a standard ON EBX `lib/`.
 - **ebx-connectors** (connector accelerator) 1.1 or later: it runs every feed. Required.
 - **ebx-addon-dama** (digital asset manager): optional, for structure and barcode images stored as assets.
 - **ebx-assistant** with its MCP endpoints: optional, lets Setup import and publish the refresh workflow.
@@ -99,6 +99,10 @@ Feeds are referenced by **label** everywhere in `seed/` (mapping ids differ betw
 - ICD-10-CM and UCUM are paged by the hub page (the NLM API pages by offset); the scheduled workflow covers the
   ISO, GLEIF and ECB feeds. An offset pagination strategy in the connector accelerator would let one scheduled
   run cover them too.
+
+## Licence
+
+Apache License 2.0, see [LICENSE](LICENSE). Bundled JavaScript libraries and map data: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Licences of the data
 

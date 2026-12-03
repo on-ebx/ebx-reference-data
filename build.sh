@@ -11,8 +11,9 @@ server_lib="${EBX_LIB_DIR:-$module_dir/../ebx-ps-fasttrack-server/lib}"
 out="${1:-$module_dir/target/classes}"
 version="$(cat "$module_dir/VERSION" 2>/dev/null || echo dev)"
 
-if [[ ! -f "$server_lib/ebx-lib.jar" ]]; then
-	printf 'REFDATA-BUILD-1: missing EBX runtime libraries under %s (set EBX_LIB_DIR)\n' "$server_lib" >&2
+# ebx-lib.jar is FastTrack's name for the EBX jar, ebx.jar the standard distribution's (same jar)
+if [[ ! -f "$server_lib/ebx-lib.jar" && ! -f "$server_lib/ebx.jar" ]]; then
+	printf 'REFDATA-BUILD-1: no ebx-lib.jar or ebx.jar under %s (set EBX_LIB_DIR to the server lib/ folder)\n' "$server_lib" >&2
 	exit 2
 fi
 case "$out" in
