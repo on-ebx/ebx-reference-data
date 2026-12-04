@@ -30,7 +30,32 @@ governed like any other EBX data, with a REST API and an MCP server so applicati
 - Outbound HTTPS from the server to the publishers: GLEIF, frankfurter.app, query.wikidata.org, countries.trevorblades.com,
   clinicaltables.nlm.nih.gov, api.fda.gov, pubchem.ncbi.nlm.nih.gov, ref.gs1.org.
 
-## Install
+## Quick start from source
+
+You need: an EBX 6.3 server with the connector accelerator, a JDK (8 or later), git, bash, python3, zip.
+
+```
+git clone https://github.com/on-ebx/ebx-reference-data.git && cd ebx-reference-data
+export EBX_LIB_DIR=/path/to/ebx/server/lib          # the folder holding ebx.jar (or ebx-lib.jar)
+bash tools/test_local.sh                           # optional: the offline gate (117 tests)
+bash tools/package.sh                              # dist/ebx-reference-data-<version>.war and .zip
+bash tools/install.sh war /path/to/tomcat/webapps  # or copy the war beside ebx.war
+EBX_AUTH=user:password bash tools/smoke.sh https://<your-ebx>
+```
+
+FastTrack workspace instead of a server: `EBX_WORKSPACE=/path/to/ebx-ps-fasttrack bash tools/install.sh workspace`
+(Tomcat stopped), then start Tomcat.
+
+Then load the data, in EBX: **Reference Data Hub** perspective › **Setup**:
+1. **Install configuration** (connectors, feeds, sources, refresh workflow). Re-running it is safe.
+2. **Load static data** (ICD-10-CM chapters and categories, GS1 prefixes and symbologies).
+3. Tick the domains you want, **Simulate selected**, then **Seed selected** (loads from the publishers; the full ICD-10-CM
+   takes a few minutes, the rest seconds).
+4. Optional: **Derive GS1 identifiers** for the packages.
+
+The Hub home then shows every source with its record count and freshness.
+
+## Install (release zip)
 
 1. Download `ebx-reference-data-<version>.zip` from the GitHub release; check it with
    `shasum -a 256 -c ebx-reference-data-<version>.zip.sha256`; unzip.
