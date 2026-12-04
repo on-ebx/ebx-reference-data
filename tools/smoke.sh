@@ -18,12 +18,14 @@ case "$base" in http://*|https://*) ;; *) echo "the base URL must start with htt
 command -v curl >/dev/null && command -v python3 >/dev/null || { echo "smoke.sh needs curl and python3" >&2; exit 2; }
 
 umask 077
-tmp=()
-trap 'rm -f "${tmp[@]}"' EXIT
-body="$(mktemp)"; tmp+=("$body")
+# one private folder for the body and the credential files, removed as a whole at exit (rc_for runs in a subshell,
+# so a list of files kept in a variable there would never reach the trap)
+private="$(mktemp -d "${TMPDIR:-/tmp}/refdata-smoke.XXXXXX")"
+trap 'rm -rf "$private"' EXIT
+body="$private/body"
 rc_for() {
 	local f escaped
-	f="$(mktemp)"; tmp+=("$f")
+	f="$(mktemp "$private/rc.XXXXXX")"
 	escaped="${1//\\/\\\\}"; escaped="${escaped//\"/\\\"}"
 	printf 'user = "%s"\n' "$escaped" > "$f"
 	printf '%s' "$f"

@@ -32,7 +32,8 @@ war)
 	fi
 	[[ -n "$war" && -f "$war" ]] || { echo "REFDATA-INSTALL-2: no war found: build one with tools/package.sh or give its path." >&2; exit 2; }
 	unzip -tq "$war" >/dev/null 2>&1 || { echo "REFDATA-INSTALL-3: $war is not a valid war." >&2; exit 2; }
-	unzip -l "$war" | grep -q 'WEB-INF/classes/com/on/ebx/refdata/RefDataModuleRegistration.class' || { echo "REFDATA-INSTALL-3: $war is not the Reference Data Hub module." >&2; exit 2; }
+	listing="$(unzip -l "$war")"   # captured first: under pipefail, grep -q closing the pipe early would fail the test
+	[[ "$listing" == *"WEB-INF/classes/com/on/ebx/refdata/RefDataModuleRegistration.class"* ]] || { echo "REFDATA-INSTALL-3: $war is not the Reference Data Hub module." >&2; exit 2; }
 	target="$webapps/ebx-reference-data.war"
 	if [[ -f "$target" ]]; then
 		cp "$target" "$target.bak-$(date +%Y%m%d-%H%M%S)"
@@ -49,7 +50,8 @@ workspace)
 	ws="${EBX_WORKSPACE%/}"
 	[[ -d "$ws/ebx-ps-fasttrack-server/lib" ]] || { echo "REFDATA-INSTALL-5: '$ws' is not an ebx-ps-fasttrack workspace (no ebx-ps-fasttrack-server/lib)." >&2; exit 3; }
 	for pid in $(pgrep -f "org.apache.catalina.startup.Bootstrap" 2>/dev/null || true); do
-		if ps -o command= -p "$pid" 2>/dev/null | grep -qF -- "-Dcatalina.base=$ws/"; then
+		cmd="$(ps -o command= -p "$pid" 2>/dev/null || true)"
+		if [[ "$cmd" == *"-Dcatalina.base=$ws/"* ]]; then
 			echo "REFDATA-INSTALL-6: the Tomcat of $ws is running (pid $pid): stop it first." >&2; exit 1
 		fi
 	done
@@ -77,7 +79,7 @@ workspace)
 	echo "installed in $dst ($(sed -n 's/^version=//p' "$work/classes/com/on/ebx/refdata/version.properties")); start Tomcat, then run tools/smoke.sh <base-url>."
 	;;
 *)
-	sed -n 2,17p "$0"
+	sed -n 2,16p "$0"
 	exit 2
 	;;
 esac
