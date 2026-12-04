@@ -1,0 +1,5 @@
+<Context path="/ebx-reference-data" docBase="${catalina.base}/../ebx-reference-data/ebx-reference-data/src/main/webapp" reloadable="false">
+    <Resources>
+        <PostResources className="org.apache.catalina.webresources.DirResourceSet" webAppMount="/WEB-INF/classes" base="${catalina.base}/../ebx-reference-data/ebx-reference-data/target/classes"/>
+    </Resources>
+</Context>

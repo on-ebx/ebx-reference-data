@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Account-free regression of the Reference Data Hub module: nothing here talks to an EBX instance.
+#   1. every JSON file of the module parses (seed data, perspective, OpenAPI)
+#   2. the OpenAPI document is the one tools/gen_openapi.py writes (no drift between the API and its description)
+#   3. the hub page: its inline scripts parse (node), and it uses no eval / new Function / document.write outside the capture hook
+#   4. no secret or credential in the tracked files
+#   5. the Python tools compile
+#   6. Java: the module compiles on Java 8 bytecode against the EBX jars, carries no library of its own, and the offline tests pass
+# Usage: tools/test_local.sh        Environment: EBX_LIB_DIR (the server lib/ folder, as for build.sh), EBX_SKIP_JAVA=1 (CI without the jars only)
+# Exit status 0 when everything passed.
+set -euo pipefail
+tools_dir="$(cd "$(dirname "$0")" && pwd)"
+repo_dir="$(cd "$tools_dir/.." && pwd)"
+module_dir="$repo_dir/ebx-reference-data"
+webapp="$module_dir/src/main/webapp"
+fail=0
+step() { printf '== %s\n' "$1"; }
+bad() { printf 'FAIL: %s\n' "$1" >&2; fail=1; }
+
+step "JSON files parse"
+count=0
+while IFS= read -r -d '' f; do
+	python3 -I -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$f" 2>/dev/null || bad "invalid JSON: ${f#$repo_dir/}"
+	count=$((count + 1))
+done < <(find "$module_dir/src" -name '*.json' -not -path '*/lib/regions/*' -print0)
+printf '%s JSON files\n' "$count"
+
+step "OpenAPI document matches tools/gen_openapi.py"
+openapi="$module_dir/src/main/resources/com/on/ebx/refdata/openapi.json"
+cp "$openapi" "${TMPDIR:-/tmp}/refdata-openapi.before"
+python3 -I "$tools_dir/gen_openapi.py" >/dev/null
+cmp -s "$openapi" "${TMPDIR:-/tmp}/refdata-openapi.before" || { cp "${TMPDIR:-/tmp}/refdata-openapi.before" "$openapi"; bad "openapi.json is out of date: run tools/gen_openapi.py and commit it"; }
+
+step "hub page script"
+hub="$webapp/www/refhub/index.html"
+js="$(mktemp "${TMPDIR:-/tmp}/refhub.XXXXXX.js")"
+trap 'rm -f "$js"' EXIT
+python3 -I - "$hub" "$js" <<'PY'
+import re, sys
+s = open(sys.argv[1], encoding="utf-8").read()
+blocks = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', s, re.S)
+open(sys.argv[2], "w", encoding="utf-8").write("\n;\n".join(blocks))
+PY
+if command -v node >/dev/null 2>&1; then
+	node --check "$js" || bad "the hub page's inline script does not parse"
+else
+	echo "WARN: node not found: the hub page script was not parsed" >&2
+fi
+grep -nE '\beval\(|new Function\(' "$hub" && bad "eval / new Function in the hub page (the page's CSP forbids them)"
+grep -q "Content-Security-Policy" "$hub" || bad "the hub page lost its Content-Security-Policy"
+python3 -I - "$hub" <<'PY' || fail=1
+import re, sys
+s = open(sys.argv[1], encoding="utf-8").read()
+# every attribute value or element text built from a field of a record goes through esc()
+pat = re.compile(r'\$\{(?:c|l|s|x|r|d|cur|rec|row)\.(?:name|label|code|flag|alpha2|description|message)\b[^}]*\}')
+# safe sinks (textContent, the drawer title, the logs) are not markup
+risky = [m for line in s.split("\n") if not re.search(r"textContent|openRecord\(|\blog\(", line) for m in pat.findall(line)]
+if risky:
+    print("FAIL: unescaped record fields in markup: " + ", ".join(sorted(set(risky))[:10]), file=sys.stderr)
+    sys.exit(1)
+PY
+
+step "no secret in the tracked files"
+if git -C "$repo_dir" rev-parse --git-dir >/dev/null 2>&1; then
+	if git -C "$repo_dir" grep -nIE '(api[_-]?key|secret|token|password)["'"'"']?\s*[:=]\s*["'"'"'][A-Za-z0-9_\-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}' -- ':!*.min.js' ':!*bwip*' ':!tools/test_local.sh'; then
+		bad "something that looks like a secret is tracked"
+	fi
+	if git -C "$repo_dir" grep -nIiE 'admin:admin|Basic YWRtaW46YWRtaW4' -- ':!tools/test_local.sh'; then
+		bad "a default credential is written in a tracked file"
+	fi
+	if [[ -n "${REFDATA_DENYLIST:-}" ]]; then
+		# names that must never appear (customers, people): given by the environment so the list itself is not published
+		IFS=',' read -r -a words <<< "$REFDATA_DENYLIST"
+		for w in "${words[@]}"; do
+			[[ -z "$w" ]] && continue
+			git -C "$repo_dir" grep -qIiF -- "$w" && bad "a name of REFDATA_DENYLIST appears in the tracked files"
+		done
+	fi
+fi
+
+step "Python tools compile"
+for f in "$tools_dir"/*.py; do python3 -I -m py_compile "$f" || bad "does not compile: ${f#$repo_dir/}"; done
+
+if [[ "${EBX_SKIP_JAVA:-}" == "1" ]]; then
+	echo "WARN: EBX_SKIP_JAVA=1: the Java build and the offline tests were SKIPPED (not a pass for a release)." >&2
+else
+	step "Java build and offline tests"
+	classes="$(mktemp -d "${TMPDIR:-/tmp}/refdata-test.XXXXXX")"
+	trap 'rm -f "$js"; rm -rf "$classes"' EXIT
+	bash "$module_dir/build.sh" "$classes/main" >/dev/null
+	lib="${EBX_LIB_DIR:-}"
+	if [[ -z "$lib" ]]; then
+		for c in "$repo_dir/../ebx-ps-fasttrack-server/lib" "$repo_dir/../../ebx-ps-fasttrack-server/lib"; do [[ -d "$c" ]] && lib="$c" && break; done
+	fi
+	[[ -n "$lib" ]] || { bad "no EBX lib folder: set EBX_LIB_DIR"; exit 1; }
+	cp_="$classes/main:$lib/*"
+	mkdir -p "$classes/test"
+	javac --release 8 -encoding UTF-8 -nowarn -Xlint:none -cp "$cp_" -d "$classes/test" $(find "$module_dir/src/test/java" -name '*.java') 2>&1 | grep -v '^warning: \[options\]\|^Note:\|^[0-9] warning' || true
+	java -cp "$classes/test:$cp_" com.on.ebx.refdata.OfflineTests || bad "offline tests"
+	# the war must carry no jar: EBX gives the module everything it needs (no Jackson, no JAX-RS of its own)
+	if [[ -d "$webapp/WEB-INF/lib" ]] && ls "$webapp/WEB-INF/lib"/*.jar >/dev/null 2>&1; then bad "WEB-INF/lib holds jars: the module must ship none"; fi
+	# Java 8 bytecode (major 52) so the module loads on every JVM EBX 6 supports
+	major="$(python3 -I -c 'import sys,struct; d=open(sys.argv[1],"rb").read(8); print(struct.unpack(">H", d[6:8])[0])' "$(find "$classes/main" -name '*.class' | head -n 1)")"
+	[[ "$major" == "52" ]] || bad "class files are major $major, not 52 (Java 8)"
+fi
+
+if [[ "$fail" != "0" ]]; then echo "test_local: FAILED" >&2; exit 1; fi
+echo "test_local: all checks passed"

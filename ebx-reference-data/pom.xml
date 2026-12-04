@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Maven build of ebx-reference-data, equivalent to ./package.sh. The EBX jars are not on Maven Central: install
+	them in your repository first (mvn install:install-file -Dfile=ebx-lib.jar -DgroupId=com.tibco.ebx -DartifactId=ebx-lib
+	-Dversion=6.3.0 -Dpackaging=jar), or build with ./build.sh / ../tools/package.sh, which read the EBX server lib/ folder (EBX_LIB_DIR).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.on.ebx</groupId>
+	<artifactId>ebx-reference-data</artifactId>
+	<version>1.1.0</version>
+	<packaging>war</packaging>
+	<name>EBX Reference Data Hub</name>
+	<description>ISO, financial, industry, life-sciences and GS1 reference data for EBX, loaded from the official sources through the connector accelerator.</description>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<maven.compiler.release>8</maven.compiler.release>
+		<ebx.version>6.3.0</ebx.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.tibco.ebx</groupId>
+			<artifactId>ebx-lib</artifactId>
+			<version>${ebx.version}</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
+			<version>5.0.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>2.15.2</version>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<finalName>ebx-reference-data</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-war-plugin</artifactId>
+				<version>3.4.0</version>
+				<configuration>
+					<failOnMissingWebXml>false</failOnMissingWebXml>
+					<packagingExcludes>www/refhub/lib/capture.js,www/refhub/lib/capdrive.js,www/refhub/lib/html-to-image.js</packagingExcludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

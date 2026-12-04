@@ -1,0 +1,432 @@
+package com.on.ebx.refdata.rest;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.HeaderParam;
+import jakarta.ws.rs.OPTIONS;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
+import com.on.ebx.refdata.RefDataPaths;
+import com.on.ebx.refdata.RefDataVersion;
+import com.on.ebx.refdata.core.HubData;
+import com.on.ebx.refdata.core.JsonOut;
+import com.on.ebx.refdata.core.MiniJson;
+import com.on.ebx.refdata.core.RefDataService;
+import com.orchestranetworks.rest.inject.SessionContext;
+import com.orchestranetworks.service.LoggingCategory;
+import com.orchestranetworks.service.Session;
+
+/**
+ * MCP server of the Reference Data Hub, {@code POST /ebx-reference-data/rest/mcp}: MCP over streamable HTTP (JSON-RPC
+ * 2.0, one JSON answer per request, no server-sent events), authenticated like any EBX REST call. A custom module cannot
+ * register a native EBX MCP server (only core and add-on modules may), hence this endpoint, built like the other ON EBX
+ * accelerators' ones. The tools are those of the REST API, with the caller's permissions; a refresh is a dry run unless
+ * the call says {@code dryRun: false} and {@code confirm: true}. Disabled with {@code -Debx.refdata.mcp=false}.
+ */
+@Path("/mcp")
+@Produces(MediaType.APPLICATION_JSON)
+public final class RefDataMcpEndpoint
+{
+	public static final String PROTOCOL_VERSION = "2025-06-18";
+	static final int MAX_BODY = 256 * 1024;
+	static final int MAX_BATCH = 20;
+	/** The EBX kernel log, looked up on first use (keeps the class loadable without a running EBX, for the offline tests). */
+	static LoggingCategory log()
+	{
+		return LoggingCategory.getKernel();
+	}
+
+	/** A tool: name, description, parameters (name, type, description, required). */
+	static final class Tool
+	{
+		final String name;
+		final String description;
+		final String[][] params;
+		final boolean readOnly;
+
+		Tool(final String pName, final boolean pReadOnly, final String pDescription, final String[]... pParams)
+		{
+			this.name = pName;
+			this.readOnly = pReadOnly;
+			this.description = pDescription;
+			this.params = pParams;
+		}
+	}
+
+	static final List<Tool> TOOLS = Arrays.asList(
+		new Tool("refdata_status", true, "Version of the Reference Data Hub module, whether it is installed, and the lookup types it knows."),
+		new Tool("refdata_list_sources", true,
+			"The data sources of the hub (ISO 3166/4217/639, GLEIF legal forms, ECB rates, ICD-10-CM, UCUM, FDA, PubChem, GS1…) with their publisher, licence, cadence, record count, last refresh and how they refresh."),
+		new Tool("refdata_get_source", true, "One data source by id (e.g. ICD10CM, CURRENCIES).", new String[] { "id", "string", "Source id", "true" }),
+		new Tool("refdata_refresh_source", false,
+			"Refreshes one source from its publisher through the connector accelerator, as a background job. Dry run by default (reads the source, writes nothing). A real refresh needs dryRun=false AND confirm=true. Returns a job; follow it with refdata_get_job.",
+			new String[] { "id", "string", "Source id", "true" }, new String[] { "dryRun", "boolean", "Simulate only (default true)", "false" },
+			new String[] { "confirm", "boolean", "Must be true for a real refresh", "false" }),
+		new Tool("refdata_get_job", true, "Progress and result of a refresh job.", new String[] { "jobId", "string", "Job id", "true" }),
+		new Tool("refdata_list_tables", true, "The tables of the hub with their primary keys."),
+		new Tool("refdata_search", true,
+			"Searches a table by key or name (case-insensitive, contains). Returns a page of records and a 'next' cursor.",
+			new String[] { "table", "string", "Table name, e.g. Country, Currency, Icd10Cm, UcumUnit, Substance, Product", "true" },
+			new String[] { "query", "string", "Text to find (1-100 characters)", "false" }, new String[] { "after", "string", "The 'next' cursor of the previous page", "false" },
+			new String[] { "limit", "integer", "Records per page, 1-200 (default 50)", "false" }),
+		new Tool("refdata_get_record", true, "One record by primary key, with the labels of the records it references.",
+			new String[] { "table", "string", "Table name", "true" }, new String[] { "key", "string", "Primary key", "true" }),
+		new Tool("refdata_lookup", true,
+			"Resolves a code: a country by alpha-2, alpha-3 or numeric code, a currency, a language, an ICD-10-CM code, a UCUM unit, a substance by name, CID or InChIKey, a package by NDC, GTIN or UPC, a GS1 AI…",
+			new String[] { "type", "string", "country, subdivision, continent, currency, language, legalform, registrationauthority, icd10, ucum, dosageform, route, substance, product, package, gtin, gs1ai", "true" },
+			new String[] { "code", "string", "The code", "true" }),
+		new Tool("refdata_validate", true,
+			"Checks a value: its format (GTIN and LEI check digits, ISO code shapes, NDC forms) and, where the hub has the list, that it exists.",
+			new String[] { "type", "string", "country, subdivision, currency, language, icd10, ucum, gtin, lei, ndc, legalform", "true" },
+			new String[] { "value", "string", "The value", "true" }),
+		new Tool("refdata_hierarchy", true, "Ancestors and children of a code in a hierarchy (ICD-10-CM chapter > category > code).",
+			new String[] { "key", "string", "Code, e.g. E11.9", "true" }, new String[] { "table", "string", "Table (default Icd10Cm)", "false" },
+			new String[] { "children", "integer", "Children to list, 1-200 (default 100)", "false" }),
+		new Tool("refdata_fx_convert", true, "Converts an amount with the ECB reference rates of the hub (latest rate on or before the date).",
+			new String[] { "from", "string", "ISO 4217 code", "true" }, new String[] { "to", "string", "ISO 4217 code", "true" },
+			new String[] { "amount", "string", "Decimal amount (default 1)", "false" }, new String[] { "date", "string", "yyyy-MM-dd (default: latest)", "false" }),
+		new Tool("refdata_gs1_parse", true,
+			"Parses a GS1 element string, (01)…(17)…(10)… or raw with GS separators, checks each value against its Application Identifier and the GTIN check digit, and finds the package.",
+			new String[] { "data", "string", "The element string or barcode content", "true" }));
+
+	private final SessionContext sessionContext;
+	private final HttpServletRequest request;
+	private final ServletContext servletContext;
+
+	public RefDataMcpEndpoint(@Context final SessionContext pSessionContext, @Context final HttpServletRequest pRequest,
+		@Context final ServletContext pServletContext)
+	{
+		this.sessionContext = pSessionContext;
+		this.request = pRequest;
+		this.servletContext = pServletContext;
+	}
+
+	static boolean enabled()
+	{
+		return !"false".equalsIgnoreCase(System.getProperty("ebx.refdata.mcp", "true").trim());
+	}
+
+	/** Streamable HTTP without server-sent events: GET and DELETE answer 405 so clients fall back to plain POST. */
+	@GET
+	@Produces(MediaType.WILDCARD)
+	public Response get()
+	{
+		return RefDataMcpEndpoint.enabled() ? Response.status(405).header("Allow", "POST,OPTIONS").build() : Response.status(404).build();
+	}
+
+	@DELETE
+	@Produces(MediaType.WILDCARD)
+	public Response delete()
+	{
+		return this.get();
+	}
+
+	@OPTIONS
+	@Produces(MediaType.WILDCARD)
+	public Response options()
+	{
+		return Response.ok().header("Allow", "POST,OPTIONS").build();
+	}
+
+	@POST
+	@Consumes({ MediaType.APPLICATION_JSON, MediaType.WILDCARD })
+	public Response handle(@HeaderParam("Content-Length") final String pContentLength, final InputStream pBody)
+	{
+		if (!RefDataMcpEndpoint.enabled())
+		{
+			return Response.status(404).build();
+		}
+		final Session session = this.sessionContext.getSessionOrNull();
+		if (session == null)
+		{
+			return RefDataResource.error(401, "Authentication required");
+		}
+		final Object message;
+		try
+		{
+			if (pContentLength != null && pContentLength.matches("\\d{1,12}") && Long.parseLong(pContentLength) > RefDataMcpEndpoint.MAX_BODY)
+			{
+				return RefDataResource.error(413, "Request larger than " + RefDataMcpEndpoint.MAX_BODY + " bytes");
+			}
+			final byte[] bytes = RefDataMcpEndpoint.readBounded(pBody, RefDataMcpEndpoint.MAX_BODY);
+			if (bytes == null)
+			{
+				return RefDataResource.error(413, "Request larger than " + RefDataMcpEndpoint.MAX_BODY + " bytes");
+			}
+			message = MiniJson.parse(new String(bytes, "UTF-8"));
+		}
+		catch (final IOException | IllegalArgumentException ex)
+		{
+			return Response.ok(JsonOut.write(RefDataMcpEndpoint.rpcError(null, -32700, "Parse error"))).build();
+		}
+		final RefDataService service = new RefDataService(this.sessionContext.getRepository(), session, this.sessionContext.getLocale(), null, null);
+		if (message instanceof List)
+		{
+			final List<Object> batch = MiniJson.array(message);
+			if (batch.size() > RefDataMcpEndpoint.MAX_BATCH)
+			{
+				return Response.ok(JsonOut.write(RefDataMcpEndpoint.rpcError(null, -32600, "Batch larger than " + RefDataMcpEndpoint.MAX_BATCH))).build();
+			}
+			final List<Object> answers = new ArrayList<Object>();
+			for (final Object one : batch)
+			{
+				final Object answer = this.dispatch(MiniJson.object(one), service);
+				if (answer != null)
+				{
+					answers.add(answer);
+				}
+			}
+			return answers.isEmpty() ? Response.status(202).build() : Response.ok(JsonOut.write(answers)).build();
+		}
+		final Object answer = this.dispatch(MiniJson.object(message), service);
+		return answer == null ? Response.status(202).build() : Response.ok(JsonOut.write(answer)).build();
+	}
+
+	Object dispatch(final Map<String, Object> pMessage, final RefDataService pService)
+	{
+		final Object id = pMessage.get("id");
+		final String method = MiniJson.text(pMessage, "method");
+		if (method == null || !"2.0".equals(pMessage.get("jsonrpc")))
+		{
+			return RefDataMcpEndpoint.rpcError(id, -32600, "Invalid request");
+		}
+		if (!pMessage.containsKey("id"))
+		{
+			return null; // a notification (notifications/initialized…) gets no answer
+		}
+		switch (method)
+		{
+		case "initialize":
+		{
+			final Map<String, Object> result = new LinkedHashMap<String, Object>();
+			result.put("protocolVersion", RefDataMcpEndpoint.PROTOCOL_VERSION);
+			final Map<String, Object> capabilities = new LinkedHashMap<String, Object>();
+			capabilities.put("tools", new LinkedHashMap<String, Object>());
+			result.put("capabilities", capabilities);
+			final Map<String, Object> info = new LinkedHashMap<String, Object>();
+			info.put("name", RefDataPaths.MODULE);
+			info.put("version", RefDataVersion.VERSION);
+			result.put("serverInfo", info);
+			result.put("instructions",
+				"Reference data governed in EBX: ISO countries, currencies and languages, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA dosage forms and products, PubChem substances, GS1. Start with refdata_list_sources or refdata_lookup. Refreshes are dry runs unless confirmed.");
+			return RefDataMcpEndpoint.rpcResult(id, result);
+		}
+		case "ping":
+			return RefDataMcpEndpoint.rpcResult(id, new LinkedHashMap<String, Object>());
+		case "tools/list":
+		{
+			final List<Object> tools = new ArrayList<Object>();
+			for (final Tool tool : RefDataMcpEndpoint.TOOLS)
+			{
+				tools.add(RefDataMcpEndpoint.toolJson(tool));
+			}
+			final Map<String, Object> result = new LinkedHashMap<String, Object>();
+			result.put("tools", tools);
+			return RefDataMcpEndpoint.rpcResult(id, result);
+		}
+		case "tools/call":
+		{
+			final Map<String, Object> params = MiniJson.object(pMessage.get("params"));
+			final String name = MiniJson.text(params, "name");
+			final Map<String, Object> args = MiniJson.object(params.get("arguments"));
+			Tool tool = null;
+			for (final Tool t : RefDataMcpEndpoint.TOOLS)
+			{
+				if (t.name.equals(name))
+				{
+					tool = t;
+				}
+			}
+			if (tool == null)
+			{
+				return RefDataMcpEndpoint.rpcError(id, -32602, "Unknown tool");
+			}
+			for (final String[] param : tool.params)
+			{
+				if ("true".equals(param[3]) && MiniJson.text(args, param[0]) == null)
+				{
+					return RefDataMcpEndpoint.rpcResult(id, RefDataMcpEndpoint.toolResult("Missing argument: " + param[0], true));
+				}
+			}
+			try
+			{
+				return RefDataMcpEndpoint.rpcResult(id, RefDataMcpEndpoint.toolResult(JsonOut.write(this.call(tool.name, args, pService)), false));
+			}
+			catch (final HubData.Refused ex)
+			{
+				return RefDataMcpEndpoint.rpcResult(id, RefDataMcpEndpoint.toolResult(ex.getMessage() + " (" + ex.status + ")", true));
+			}
+			catch (final jakarta.ws.rs.NotAuthorizedException ex)
+			{
+				return RefDataMcpEndpoint.rpcResult(id, RefDataMcpEndpoint.toolResult("Authentication required", true));
+			}
+			catch (final RuntimeException ex)
+			{
+				RefDataMcpEndpoint.log().error("[refdata] MCP tool " + tool.name + " failed", ex);
+				return RefDataMcpEndpoint.rpcResult(id, RefDataMcpEndpoint.toolResult("Internal error; see the EBX log", true));
+			}
+		}
+		default:
+			return RefDataMcpEndpoint.rpcError(id, -32601, "Method not found");
+		}
+	}
+
+	private Object call(final String pTool, final Map<String, Object> pArgs, final RefDataService pService)
+	{
+		final String a = MiniJson.text(pArgs, "id");
+		switch (pTool)
+		{
+		case "refdata_status":
+			return pService.status();
+		case "refdata_list_sources":
+			return pService.sources();
+		case "refdata_get_source":
+			return pService.source(a);
+		case "refdata_refresh_source":
+		{
+			final boolean dryRun = !Boolean.FALSE.equals(pArgs.get("dryRun"));
+			if (!dryRun && !Boolean.TRUE.equals(pArgs.get("confirm")))
+			{
+				throw new HubData.Refused(400, "A real refresh changes reference data: call again with dryRun=false and confirm=true");
+			}
+			final RefDataResource resource = new RefDataResource(this.sessionContext, this.request, this.servletContext);
+			return pService.refresh(a, dryRun, resource.credentials(), resource.localBase(), resource.seedKeys(a));
+		}
+		case "refdata_get_job":
+			return pService.job(MiniJson.text(pArgs, "jobId"));
+		case "refdata_list_tables":
+			return pService.tables();
+		case "refdata_search":
+			return pService.records(MiniJson.text(pArgs, "table"), MiniJson.text(pArgs, "query"), MiniJson.text(pArgs, "after"),
+				RefDataMcpEndpoint.integer(pArgs.get("limit")));
+		case "refdata_get_record":
+			return pService.record(MiniJson.text(pArgs, "table"), MiniJson.text(pArgs, "key"));
+		case "refdata_lookup":
+			return pService.lookup(MiniJson.text(pArgs, "type"), MiniJson.text(pArgs, "code"));
+		case "refdata_validate":
+			return pService.validate(MiniJson.text(pArgs, "type"), MiniJson.text(pArgs, "value"));
+		case "refdata_hierarchy":
+			return pService.hierarchy(MiniJson.text(pArgs, "table"), MiniJson.text(pArgs, "key"), RefDataMcpEndpoint.integer(pArgs.get("children")));
+		case "refdata_fx_convert":
+			return pService.convert(MiniJson.text(pArgs, "from"), MiniJson.text(pArgs, "to"), MiniJson.text(pArgs, "amount"), MiniJson.text(pArgs, "date"));
+		case "refdata_gs1_parse":
+			return pService.gs1(MiniJson.text(pArgs, "data"));
+		default:
+			throw new HubData.Refused(400, "Unknown tool");
+		}
+	}
+
+	static Integer integer(final Object pValue)
+	{
+		if (pValue instanceof Number)
+		{
+			return Integer.valueOf(((Number) pValue).intValue());
+		}
+		if (pValue instanceof String && ((String) pValue).matches("\\d{1,6}"))
+		{
+			return Integer.valueOf((String) pValue);
+		}
+		return null;
+	}
+
+	static Map<String, Object> toolJson(final Tool pTool)
+	{
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		out.put("name", pTool.name);
+		out.put("description", pTool.description);
+		final Map<String, Object> schema = new LinkedHashMap<String, Object>();
+		schema.put("type", "object");
+		final Map<String, Object> properties = new LinkedHashMap<String, Object>();
+		final List<Object> required = new ArrayList<Object>();
+		for (final String[] param : pTool.params)
+		{
+			final Map<String, Object> p = new LinkedHashMap<String, Object>();
+			p.put("type", param[1]);
+			p.put("description", param[2]);
+			properties.put(param[0], p);
+			if ("true".equals(param[3]))
+			{
+				required.add(param[0]);
+			}
+		}
+		schema.put("properties", properties);
+		schema.put("required", required);
+		out.put("inputSchema", schema);
+		final Map<String, Object> annotations = new LinkedHashMap<String, Object>();
+		annotations.put("readOnlyHint", Boolean.valueOf(pTool.readOnly));
+		annotations.put("destructiveHint", Boolean.FALSE);
+		annotations.put("openWorldHint", Boolean.valueOf(!pTool.readOnly));
+		out.put("annotations", annotations);
+		return out;
+	}
+
+	static Map<String, Object> toolResult(final String pText, final boolean pError)
+	{
+		final Map<String, Object> content = new LinkedHashMap<String, Object>();
+		content.put("type", "text");
+		content.put("text", pText);
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		out.put("content", Arrays.asList((Object) content));
+		out.put("isError", Boolean.valueOf(pError));
+		return out;
+	}
+
+	static Map<String, Object> rpcResult(final Object pId, final Object pResult)
+	{
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		out.put("jsonrpc", "2.0");
+		out.put("id", pId);
+		out.put("result", pResult);
+		return out;
+	}
+
+	static Map<String, Object> rpcError(final Object pId, final int pCode, final String pMessage)
+	{
+		final Map<String, Object> error = new LinkedHashMap<String, Object>();
+		error.put("code", Integer.valueOf(pCode));
+		error.put("message", pMessage);
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		out.put("jsonrpc", "2.0");
+		out.put("id", pId);
+		out.put("error", error);
+		return out;
+	}
+
+	/** Reads at most {@code pMax} bytes; null when the body is larger. */
+	static byte[] readBounded(final InputStream pInput, final int pMax) throws IOException
+	{
+		if (pInput == null)
+		{
+			return new byte[0];
+		}
+		final java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+		final byte[] buffer = new byte[8192];
+		int total = 0;
+		for (int n = pInput.read(buffer); n > 0; n = pInput.read(buffer))
+		{
+			total += n;
+			if (total > pMax)
+			{
+				return null;
+			}
+			out.write(buffer, 0, n);
+		}
+		return out.toByteArray();
+	}
+}

@@ -1,0 +1,53 @@
+# The account-free gate (tools/test_local.sh) on every push and pull request.
+#
+# The Java part compiles against the EBX jars, which cannot live in this repository. Provide them as the repository SECRET
+# EBX_LIB_URL: a URL serving a .zip of an EBX server lib/ folder (or the ebx.jar / ebx-lib.jar alone), reachable from GitHub
+# runners (a signed object-storage URL, for example). Without it the job runs the JSON, OpenAPI, hub-page and secret checks
+# and says clearly that the Java build and tests were skipped. Fork pull requests never see the secret.
+name: offline-tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    env:
+      EBX_LIB_URL: ${{ secrets.EBX_LIB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        if: ${{ env.EBX_LIB_URL != '' }}
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch the EBX jars
+        if: ${{ env.EBX_LIB_URL != '' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ebx-lib"
+          curl --fail --silent --show-error --location "$EBX_LIB_URL" --output "$RUNNER_TEMP/ebx-lib.download"
+          if unzip -l "$RUNNER_TEMP/ebx-lib.download" | grep -q 'com/orchestranetworks/'; then
+            mv "$RUNNER_TEMP/ebx-lib.download" "$RUNNER_TEMP/ebx-lib/ebx.jar"
+          else
+            unzip -q "$RUNNER_TEMP/ebx-lib.download" -d "$RUNNER_TEMP/ebx-lib"
+          fi
+          jar_path="$(find "$RUNNER_TEMP/ebx-lib" \( -name ebx-lib.jar -o -name ebx.jar \) | head -n 1)"
+          test -n "$jar_path" || { echo "EBX_LIB_URL gave neither ebx-lib.jar nor ebx.jar" >&2; exit 1; }
+          echo "EBX_LIB_DIR=$(dirname "$jar_path")" >> "$GITHUB_ENV"
+      - name: Without the jars, run the non-Java checks only
+        if: ${{ env.EBX_LIB_URL == '' }}
+        run: |
+          echo "::warning::EBX_LIB_URL is not set: the Java build and the Java tests are SKIPPED."
+          EBX_SKIP_JAVA=1 bash tools/test_local.sh
+      - name: Run tools/test_local.sh
+        if: ${{ env.EBX_LIB_URL != '' }}
+        run: bash tools/test_local.sh

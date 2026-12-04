@@ -1,0 +1,884 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "EBX Reference Data Hub API",
+  "version": "1.1.0",
+  "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1. Every call runs with the caller's EBX permissions.",
+  "license": {
+   "name": "Apache-2.0",
+   "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  }
+ },
+ "servers": [
+  {
+   "url": "/ebx-reference-data/rest"
+  }
+ ],
+ "security": [
+  {
+   "basic": []
+  },
+  {
+   "bearer": []
+  },
+  {
+   "ebxSession": []
+  }
+ ],
+ "paths": {
+  "/v1/status": {
+   "get": {
+    "summary": "Module version, build and installation state",
+    "tags": [
+     "Module"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/sources": {
+   "get": {
+    "summary": "Data sources with publisher, licence, cadence, record count and last refresh",
+    "tags": [
+     "Sources"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/sources/{id}": {
+   "get": {
+    "summary": "One data source",
+    "tags": [
+     "Sources"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Source id, e.g. ICD10CM",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/sources/{id}/refresh": {
+   "post": {
+    "summary": "Refresh a source from its publisher (background job)",
+    "tags": [
+     "Sources"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Source id",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "dryRun",
+      "in": "query",
+      "required": false,
+      "description": "true: read the source, write nothing",
+      "schema": {
+       "type": "boolean",
+       "default": false
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     },
+     "202": {
+      "description": "Job accepted",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Job"
+        }
+       }
+      }
+     },
+     "409": {
+      "$ref": "#/components/responses/Error"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error"
+     }
+    },
+    "description": "Runs through the EBX connector accelerator with the caller's credentials. Needs write permission on the target table. State-changing: send an X-Requested-With header from a browser, or an Authorization header from a program."
+   }
+  },
+  "/v1/jobs": {
+   "get": {
+    "summary": "Refresh jobs of the caller (all jobs for an administrator)",
+    "tags": [
+     "Sources"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/jobs/{jobId}": {
+   "get": {
+    "summary": "One refresh job",
+    "tags": [
+     "Sources"
+    ],
+    "parameters": [
+     {
+      "name": "jobId",
+      "in": "path",
+      "required": true,
+      "description": "Job id",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/tables": {
+   "get": {
+    "summary": "Tables of the hub with their primary keys",
+    "tags": [
+     "Data"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/tables/{table}/records": {
+   "get": {
+    "summary": "Search or page through a table",
+    "tags": [
+     "Data"
+    ],
+    "parameters": [
+     {
+      "name": "table",
+      "in": "path",
+      "required": true,
+      "description": "Table name",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "description": "Text contained in the key or the label fields (1-100 chars)",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "required": false,
+      "description": "The 'next' cursor of the previous page",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "1-200",
+      "schema": {
+       "type": "integer",
+       "default": 50,
+       "minimum": 1,
+       "maximum": 200
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/tables/{table}/records/{key}": {
+   "get": {
+    "summary": "One record, with labels of the records it references",
+    "tags": [
+     "Data"
+    ],
+    "parameters": [
+     {
+      "name": "table",
+      "in": "path",
+      "required": true,
+      "description": "Table name",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "description": "Primary key, formatted as EBX formats it (a|b for composite keys)",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/lookup/{type}/{code}": {
+   "get": {
+    "summary": "Resolve a code to its record",
+    "tags": [
+     "Lookups"
+    ],
+    "parameters": [
+     {
+      "name": "type",
+      "in": "path",
+      "required": true,
+      "description": "Lookup type",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "country",
+        "subdivision",
+        "continent",
+        "currency",
+        "language",
+        "legalform",
+        "registrationauthority",
+        "icd10",
+        "ucum",
+        "dosageform",
+        "route",
+        "substance",
+        "product",
+        "package",
+        "gtin",
+        "gs1ai"
+       ]
+      }
+     },
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "description": "The code",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/validate/{type}": {
+   "get": {
+    "summary": "Check a value's format and, where the hub holds the list, its existence",
+    "tags": [
+     "Lookups"
+    ],
+    "parameters": [
+     {
+      "name": "type",
+      "in": "path",
+      "required": true,
+      "description": "Value type",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "country",
+        "subdivision",
+        "currency",
+        "language",
+        "icd10",
+        "ucum",
+        "gtin",
+        "lei",
+        "ndc",
+        "legalform"
+       ]
+      }
+     },
+     {
+      "name": "value",
+      "in": "query",
+      "required": true,
+      "description": "The value",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/hierarchy/{table}/{key}": {
+   "get": {
+    "summary": "Ancestors and children of a code",
+    "tags": [
+     "Lookups"
+    ],
+    "parameters": [
+     {
+      "name": "table",
+      "in": "path",
+      "required": true,
+      "description": "Table with a 'parent' field, e.g. Icd10Cm",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "description": "Code",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "children",
+      "in": "query",
+      "required": false,
+      "description": "Children to list (1-200)",
+      "schema": {
+       "type": "integer",
+       "default": 100
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/fx/convert": {
+   "get": {
+    "summary": "Convert an amount with ECB reference rates",
+    "tags": [
+     "Lookups"
+    ],
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": true,
+      "description": "ISO 4217",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "description": "ISO 4217",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "amount",
+      "in": "query",
+      "required": false,
+      "description": "Decimal, default 1",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "date",
+      "in": "query",
+      "required": false,
+      "description": "yyyy-MM-dd; latest rate on or before it",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/gs1/parse": {
+   "get": {
+    "summary": "Parse and check a GS1 element string; find the package",
+    "tags": [
+     "Lookups"
+    ],
+    "parameters": [
+     {
+      "name": "data",
+      "in": "query",
+      "required": true,
+      "description": "(01)…(17)…(10)… or raw with GS separators",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/openapi.json": {
+   "get": {
+    "summary": "This document",
+    "tags": [
+     "Module"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/mcp": {
+   "post": {
+    "summary": "MCP server (JSON-RPC 2.0 over streamable HTTP, protocol 2025-06-18)",
+    "tags": [
+     "MCP"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "JSON-RPC answer"
+     },
+     "202": {
+      "description": "Notification accepted"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "basic": {
+    "type": "http",
+    "scheme": "basic"
+   },
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer"
+   },
+   "ebxSession": {
+    "type": "apiKey",
+    "in": "cookie",
+    "name": "JSESSIONID"
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "string"
+     },
+     "status": {
+      "type": "integer"
+     }
+    }
+   },
+   "Job": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "QUEUED",
+       "RUNNING",
+       "OK",
+       "PARTIAL",
+       "FAILED"
+      ]
+     },
+     "dryRun": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "responses": {
+   "Error": {
+    "description": "Error",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   }
+  }
+ }
+}

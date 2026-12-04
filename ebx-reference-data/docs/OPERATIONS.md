@@ -1,0 +1,79 @@
+# Operations
+
+## Install
+
+| Server | Command |
+|---|---|
+| Standard EBX (Tomcat) | `tools/install.sh war <tomcat>/webapps` from the release zip: copies `ebx-reference-data.war` atomically, keeps the previous one as `.bak-<date>` |
+| FastTrack workspace | `EBX_WORKSPACE=<…/ebx-ps-fasttrack> tools/install.sh workspace` from a checkout, Tomcat stopped |
+| Other application servers | deploy `ebx-reference-data.war` beside `ebx.war` as any EBX module |
+
+Then check it: `EBX_AUTH=user:password tools/smoke.sh https://ebx.example.com` (read-only, plus a refresh dry run;
+`SMOKE_REFRESH=0` skips that one). Set `EXPECT_VERSION=1.1.0` to make sure the right build answers.
+
+At startup the module creates, when absent, the `ReferenceData` dataspace, the `ReferenceDataHub` dataset and the
+Reference Data Hub perspective. It never changes them once they exist.
+
+## Requirements
+
+- EBX 6.3, Java 8 or later (the classes are Java 8 bytecode). No Java library is added: the war carries none.
+- The connector accelerator (`ebx-connectors`) 1.1 or later, in the same Tomcat: it runs every feed. API refreshes
+  use its in-JVM bridge (MBean `com.on.ebx.connectors:type=InJvmMcp`), present since its MCP release.
+- Outbound HTTPS from the server to the publishers you refresh from (see README).
+
+## Configuration (JVM system properties)
+
+| Property | Default | Effect |
+|---|---|---|
+| `ebx.refdata.install` | `true` | `false`: never create the dataspace and dataset |
+| `ebx.refdata.perspective` | `true` | `false`: never create the perspective |
+| `ebx.refdata.mcp` | `true` | `false`: the MCP endpoint answers 404 |
+| `ebx.refdata.allowedOrigins` | (empty) | extra `scheme://host:port` origins accepted by the CSRF guard (public URL behind a proxy) |
+| `ebx.refdata.jobs.threads` | `2` | refresh jobs running at once |
+| `ebx.refdata.bridgeTimeoutSeconds` | `600` | longest connector call of a refresh job |
+| `ebx.refdata.connectorsBaseUrl` | the server itself | HTTP fallback when the connector accelerator runs elsewhere |
+| `ebx.refdata.nlmBaseUrl` | `https://clinicaltables.nlm.nih.gov/api` | paging plan of ICD-10-CM and UCUM |
+
+## Monitoring
+
+- `GET /ebx-reference-data/rest/v1/status`: version, commit, build time, installation state (any signed-in user).
+- `GET /ebx-reference-data/rest/v1/sources`: per source, record count, last refresh, cadence; a source whose last refresh is
+  older than its cadence is what to alert on.
+- `GET /ebx-reference-data/rest/v1/jobs`: refresh jobs of the last 24 hours (the caller's; all of them for an administrator).
+- Log lines start with `[refdata]` in the EBX kernel log and in `ebx-reference-data.log`. An error answer of the API never
+  carries a stack trace; the log has it.
+
+## Scheduling refreshes
+
+Either the workflow *[Reference Data Hub] Refresh from open sources* (installed by Setup) on an EBX schedule, or an external
+scheduler calling the API with a service account that may write `ReferenceData`:
+
+```
+curl -fsS -u "$EBX_SERVICE" -X POST https://ebx.example.com/ebx-reference-data/rest/v1/sources/CURRENCIES/refresh
+curl -fsS -u "$EBX_SERVICE" https://ebx.example.com/ebx-reference-data/rest/v1/jobs/<jobId>
+```
+
+A job ends `OK`, `PARTIAL` (some keys or pages failed: the job lists up to 20 errors) or `FAILED`. Only one job per source
+runs at a time (409 otherwise); when the queue is full the API answers 503.
+
+## Backup and restore
+
+The reference data is EBX data in the `ReferenceData` dataspace: it is in your EBX backups. Before a big refresh, create a
+snapshot of the dataspace (or refresh into a child dataspace and merge after review).
+
+## Uninstall
+
+Remove `ebx-reference-data.war` and restart. The dataspace, dataset and perspective stay (they are your data); delete them in
+EBX if you want them gone.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| 403 "Cross-site request refused" from a browser page behind a proxy | the proxy rewrites `Host`: forward `X-Forwarded-Host`, or set `ebx.refdata.allowedOrigins` |
+| refresh job `FAILED` "connector bridge…" | the connector accelerator is not started or older than its MCP release: update it |
+| refresh job `FAILED` "No mapping" | run Setup step 1 (configuration) on this server: the feed is not installed |
+| 404 "No table …" | the hub's data model is older than the module: see UPGRADE.md |
+| 400 "Cursor no longer valid" | the record that ended the previous page was deleted: restart from the first page |
+| hub page shows "Are you signed in to EBX?" | the EBX session expired: sign in again (navigating away from the EBX interface ends the session) |
+| structure and barcode fields offer no upload | the digital-asset components installed by Setup are bound to the data model they were exported from: in *Administration › Digital Asset Management › Digital asset components*, set the data model of the `RefHub*` components to this module's model. The hub page does not need them (it draws structures from PubChem and barcodes from the GS1 identifiers). |

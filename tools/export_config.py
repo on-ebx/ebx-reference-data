@@ -37,7 +37,8 @@ DATASPACE = os.environ.get("REFDATA_DATASPACE", "ReferenceData")
 DATASET = os.environ.get("REFDATA_DATASET", "ReferenceDataHub")
 MODEL = os.environ.get("REFDATA_MODEL", "ReferenceDataHub")
 
-MODULE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# the module folder of the repository (tools/ sits next to it)
+MODULE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ebx-reference-data")
 SEED = os.path.join(MODULE, "src", "main", "webapp", "www", "refhub", "seed")
 SCHEMAS = os.path.join(MODULE, "src", "main", "webapp", "WEB-INF", "ebx", "schemas")
 
