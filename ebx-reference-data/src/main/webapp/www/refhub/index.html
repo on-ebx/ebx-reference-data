@@ -346,7 +346,7 @@
   <section id="setupsec" class="hidden">
     <div class="setup">
       <div class="scard"><h3>1 · Install the configuration</h3>
-        <p class="mut">Connectors and feeds of the connector accelerator, the data sources of this hub, the digital-asset drives and the refresh workflow. Existing items are matched by name and updated; secrets are never touched. Safe to run again.</p>
+        <p class="mut">Connectors and feeds of the connector accelerator, the data sources of this hub, the digital-asset drives, the refresh workflow, and governance: the reference data steward role and the change request workflow (new records, changes, retirements and deletions approved by a steward). Existing items are matched by name and updated; secrets are never touched. Safe to run again.</p>
         <div class="checks" id="prereq"></div>
         <div class="tb"><button class="btn violet" id="installCfg">Install configuration</button><button class="btn line" id="installDry">Check only</button></div>
         <pre class="log" id="cfglog"></pre></div>
@@ -1462,6 +1462,18 @@ async function installConfig(dry) {
         .catch(() => mcpCall('workflow-modeling', 'workflow_publication_publish', { modelName: 'RefDataHubRefresh', publicationName: 'RefDataHubRefresh', publicationMode: 'UPDATE' }));
       log('Refresh workflow imported and published' + (pubs && pubs.success === false ? ' (with warnings)' : ''));
     } catch (e) { log('  workflow not imported (' + e.message + '): import seed/workflow-RefDataHubRefresh.json with the workflow modeling tools'); }
+    // governance: the steward role (approvers), then the change request workflow (it offers its approval to that role)
+    try {
+      const g = await fetch('/ebx-reference-data/rest/v1/governance/setup', { method: 'POST', credentials: 'include', headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } });
+      const gj = await g.json().catch(() => ({}));
+      if (!g.ok) throw new Error(gj.error || ('HTTP ' + g.status));
+      log('Governance: steward role ' + gj.roles.steward.name + (gj['roles.installed'] && gj['roles.installed'][gj.roles.steward.name] === 'created' ? ' created' : ' present') + ' · master lock ' + gj.mode + ' on ' + gj.masterDataspaces.join(', '));
+      const cr = await seedJson('workflow-RefDataChangeRequest.json');
+      await mcpCall('workflow-modeling', 'workflow_model_import', { modelName: 'RefDataChangeRequest', modelMap: cr });
+      const pub = await mcpCall('workflow-modeling', 'workflow_publication_publish', { modelName: 'RefDataChangeRequest', publicationName: 'RefDataChangeRequest', publicationMode: 'NEW' })
+        .catch(() => mcpCall('workflow-modeling', 'workflow_publication_publish', { modelName: 'RefDataChangeRequest', publicationName: 'RefDataChangeRequest', publicationMode: 'UPDATE' }));
+      log('Change request workflow imported and published' + (pub && pub.success === false ? ' (with warnings)' : '') + ': add the approvers to the role ' + gj.roles.steward.name);
+    } catch (e) { log('  governance not installed (' + e.message + '): run POST /ebx-reference-data/rest/v1/governance/setup as an administrator, then import seed/workflow-RefDataChangeRequest.json'); }
     await reloadSources(); renderSeedList(); log('Done.'); toast('Configuration installed');
   } catch (e) { log('Failed: ' + e.message); }
   finally { b.disabled = false; }

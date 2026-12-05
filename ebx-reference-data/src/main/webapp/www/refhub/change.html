@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="same-origin">
+<title>Reference data change request</title>
+<style>
+:root{--navy:#0b0b45;--violet:#6d28d9;--mint:#10b981;--coral:#e11d48;--ink:#1f2340;--mut:#6b7090;--line:#e3e1f2;--bg:#f6f5fb}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#0b0b45,#2a1680);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:19px;font-weight:700}header p{margin:4px 0 0;color:#cfc9ef;font-size:13px}
+main{padding:20px 24px;max-width:1100px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 18px}
+.kv span{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}.kv b{font-weight:600;word-break:break-word}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.ok{background:#dcfce7;color:#065f46}.warn{background:#fef3c7;color:#92400e}.bad{background:#ffe4e6;color:#9f1239}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.recs{color:var(--mut);font-size:12px}
+a{color:var(--violet)}
+.blocked{border-color:#fecdd3;background:#fff5f7}.blocked h2{color:var(--coral)}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.primary{background:var(--violet);color:#fff}.primary:disabled{opacity:.5;cursor:default}.ghost{background:#efeaff;color:var(--violet)}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.msg{margin-top:10px}.err{color:var(--coral)}.mut{color:var(--mut)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0;padding:0;list-style:none}.steps li{background:#f1efff;border-radius:8px;padding:6px 10px;font-size:12px}
+</style>
+</head>
+<body>
+<header><h1 id="title">Change request</h1><p id="sub">Reference Data Hub · governed change</p></header>
+<main>
+  <div id="governance"></div>
+  <div class="card" id="recordCard" hidden><h2 id="recordTitle">Record</h2><div class="grid" id="recordGrid"></div></div>
+  <div class="card" id="usedCard" hidden><h2 id="usedTitle">Where used</h2><div id="usedBody"></div></div>
+  <div class="card" id="formCard" hidden>
+    <h2 id="formTitle">Your request</h2>
+    <p class="mut" id="formHelp"></p>
+    <ol class="steps"><li>1 · You make the change in a separate dataspace</li><li>2 · EBX checks the data is valid</li><li>3 · A reference data steward compares and approves</li><li>4 · The change is published to everybody</li></ol>
+    <p style="margin:14px 0 6px"><label for="reason"><b>Reason</b> <span class="mut">(required: it goes to the approver and stays in the history)</span></label></p>
+    <textarea id="reason" maxlength="2000" placeholder="Why is this change needed? Source, ticket, regulation…"></textarea>
+    <div class="row"><button class="primary" id="submit" disabled>Start the change request</button><span class="mut" id="count"></span></div>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+</main>
+<script>
+'use strict';
+const P = new URLSearchParams(location.search);
+const SAFE_ID = v => /^[A-Za-z0-9_.\-]{1,64}$/.test(v || '') ? v : null;
+const DS = SAFE_ID(P.get('ds')) || 'ReferenceData', D = SAFE_ID(P.get('dataset')) || 'ReferenceDataHub';
+const TABLE = SAFE_ID(P.get('table'));
+const KEY = P.get('key') && P.get('key').length <= 200 ? P.get('key') : null;
+let ACTION = ['create', 'edit', 'retire', 'delete', 'whereused'].includes(P.get('action')) ? P.get('action') : 'whereused';
+const API = '/ebx-reference-data/rest/v1';
+const esc = s => String(s ?? '').replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
+const $ = id => document.getElementById(id);
+const q = obj => '?' + Object.entries(obj).filter(([, v]) => v != null).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+async function get(path) {
+  const r = await fetch(API + path + q({ ds: DS, dataset: D }), { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status + (r.status === 401 ? ': are you signed in to EBX?' : '')));
+  return j;
+}
+// literal for an EBX XPath predicate: the quote the value does not contain
+const lit = v => !String(v).includes("'") ? "'" + v + "'" : (!String(v).includes('"') ? '"' + v + '"' : null);
+function openInEbx(dataspace, dataset, xpath) {
+  const url = '/ebx/' + q({ branch: dataspace, instance: dataset, xpath });
+  try { window.top.location.href = url; } catch (e) { window.open(url, '_blank', 'noopener'); }
+}
+const VERB = { create: 'Request a new record', edit: 'Request a change', retire: 'Request retirement', delete: 'Request deletion', whereused: 'Where used' };
+const HELP = {
+  create: 'You will enter the new record in a work item; it is published once a steward approves it.',
+  edit: 'You will make the change in a work item; nothing changes for other users until a steward approves it. The records below use this one and will see the change.',
+  retire: 'The record will be marked Retired, valid to today. It stays for the records that already use it; you can name the record that replaces it.',
+  delete: 'The record will be deleted once a steward approves it.'
+};
+
+async function main() {
+  $('title').textContent = VERB[ACTION] + (TABLE ? ' · ' + TABLE : '');
+  if (!TABLE) { $('governance').innerHTML = '<div class="card blocked"><h2>No table</h2><p>Open this page from a table or a record of the hub.</p></div>'; return; }
+  let gov = null;
+  try { gov = await get('/governance'); } catch (e) { /* shown below if it matters */ }
+  if (gov && ACTION !== 'whereused' && !gov.workflowPublished) {
+    $('governance').innerHTML = '<div class="card blocked"><h2>Change requests are not set up on this server</h2><p>An administrator installs them in the hub: <b>Setup › Governance</b> (roles and the change request workflow).</p></div>';
+  }
+  let record = null, used = null;
+  if (KEY) {
+    try {
+      [record, used] = await Promise.all([get('/tables/' + encodeURIComponent(TABLE) + '/records/' + encodeURIComponent(KEY)),
+        get('/whereused/' + encodeURIComponent(TABLE) + '/' + encodeURIComponent(KEY))]);
+    } catch (e) { $('governance').innerHTML += '<div class="card blocked"><h2>Cannot read the record</h2><p>' + esc(e.message) + '</p></div>'; return; }
+    showRecord(record);
+    showUsage(used);
+  }
+  if (ACTION === 'whereused') return;
+  if (ACTION === 'delete' && used && used.count > 0) { showBlocked(used); return; }
+  if (gov && !gov.workflowPublished) return;
+  showForm(record);
+}
+
+function showRecord(r) {
+  $('recordCard').hidden = false;
+  $('recordTitle').textContent = r._label || r._key;
+  const life = r.lifecycle || {};
+  const status = life.status || 'Active';
+  const cells = [['Key', r._key], ['Status', null]];
+  Object.entries(r).filter(([k, v]) => !k.startsWith('_') && k !== 'lifecycle' && !k.endsWith('_label') && v != null && typeof v !== 'object').slice(0, 11)
+    .forEach(([k, v]) => cells.push([k, r[k + '_label'] || v]));
+  $('recordGrid').innerHTML = cells.map(([k, v]) => '<div class="kv"><span>' + esc(k) + '</span>' + (k === 'Status'
+    ? '<span class="pill ' + (status === 'Retired' ? 'warn' : 'ok') + '">' + esc(status) + '</span>' + (life.validTo ? ' <span class="mut">until ' + esc(String(life.validTo).slice(0, 10)) + '</span>' : '')
+    : '<b>' + esc(v) + '</b>') + '</div>').join('');
+}
+
+function showUsage(u) {
+  $('usedCard').hidden = false;
+  $('usedTitle').innerHTML = 'Where used <span class="pill ' + (u.count ? 'warn' : 'ok') + '">' + (u.count ? esc(u.count.toLocaleString('en-US')) + ' record' + (u.count === 1 ? '' : 's') : 'not used') + '</span>';
+  if (!u.count) { $('usedBody').innerHTML = '<p class="mut">No record of the hub or of another data model uses this one.</p>'; return; }
+  const rows = u.usages.map((x, i) => {
+    const l = lit(KEY);
+    const link = l ? '<a href="#" data-i="' + i + '">Open</a>' : '';
+    const sample = x.records.slice(0, 6).map(r => esc(r._label || r._key)).join(' · ') + (x.visible > 6 ? ' …' : '');
+    return '<tr><td><b>' + esc(x.tableLabel) + '</b><div class="recs">' + esc(x.dataset) + ' · ' + esc(x.dataspace) + ((x.dataspaces || []).length > 1 ? ' and ' + esc(x.dataspaces.length - 1) + ' other dataspace' + (x.dataspaces.length > 2 ? 's' : '') : '') + '</div></td><td>' + esc(x.fieldLabel || x.field)
+      + '</td><td>' + esc(x.count.toLocaleString('en-US')) + (x.visible < x.count ? ' <span class="mut">(' + esc(x.count - x.visible) + ' you cannot see)</span>' : '')
+      + '</td><td class="recs">' + sample + '</td><td>' + link + '</td></tr>';
+  }).join('');
+  $('usedBody').innerHTML = '<table><thead><tr><th>Used in</th><th>Field</th><th>Records</th><th>Examples</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>'
+    + (u.hidden ? '<p class="mut">' + esc(u.hidden) + ' of these records are outside what you may see; they still count.</p>' : '');
+  $('usedBody').querySelectorAll('a[data-i]').forEach(a => a.addEventListener('click', ev => {
+    ev.preventDefault();
+    const x = u.usages[+a.dataset.i];
+    openInEbx(x.dataspace, x.dataset, x.tablePath + '[./' + x.field + '=' + lit(KEY) + ']');
+  }));
+}
+
+function showBlocked(u) {
+  const card = document.createElement('div');
+  card.className = 'card blocked';
+  card.innerHTML = '<h2>This record cannot be deleted</h2><p>It is used by <b>' + esc(u.count.toLocaleString('en-US')) + '</b> record' + (u.count === 1 ? '' : 's')
+    + ' (above). Change or remove those references first, then request the deletion again. If the code is simply no longer valid, retire it: it stays for the records that use it and is marked Retired.</p>'
+    + '<div class="row"><button class="primary" id="toRetire">Request retirement instead</button></div>';
+  $('governance').appendChild(card);
+  $('toRetire').addEventListener('click', () => { ACTION = 'retire'; card.remove(); $('title').textContent = VERB.retire + ' · ' + TABLE; showForm(null); });
+}
+
+function showForm() {
+  $('formCard').hidden = false;
+  $('formTitle').textContent = VERB[ACTION];
+  $('formHelp').textContent = HELP[ACTION];
+  const reason = $('reason'), submit = $('submit');
+  const sync = () => { submit.disabled = reason.value.trim().length < 5; $('count').textContent = reason.value.length + ' / 2000'; };
+  reason.addEventListener('input', sync); sync();
+  submit.onclick = async () => {
+    submit.disabled = true;
+    $('msg').innerHTML = '<span class="mut">Starting the change request…</span>';
+    try {
+      const r = await fetch(API + '/changes' + q({ ds: DS, dataset: D }), {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        body: JSON.stringify({ action: ACTION, table: TABLE, key: KEY, reason: reason.value.trim() })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      $('msg').innerHTML = '<span class="pill ok">Started</span> ' + esc(j.title) + (j.url ? ' · opening your work item…' : ' · find it in your inbox (Workflow › Inbox).');
+      if (j.url) setTimeout(() => { try { window.top.location.href = j.url; } catch (e) { location.href = j.url; } }, 600);
+    } catch (e) {
+      $('msg').innerHTML = '<span class="err">' + esc(e.message) + '</span>';
+      submit.disabled = false;
+    }
+  };
+}
+main().catch(e => { $('governance').innerHTML = '<div class="card blocked"><h2>Error</h2><p>' + esc(e.message) + '</p></div>'; });
+</script>
+</body>
+</html>

@@ -79,6 +79,8 @@ public final class RefDataService
 		install.put("dataset", Boolean.valueOf(dataset != null));
 		install.put("perspective", Boolean.valueOf(manager != null && manager.findAdaptationOrNull(AdaptationName.forName("ReferenceDataHub")) != null));
 		out.put("installation", install);
+		// the data model the dataset runs on: the module's own (module:ebx-reference-data:...) or a DMA publication
+		out.put("dataModel", dataset == null ? null : String.valueOf(dataset.getSchemaLocation()));
 		out.put("dataspace", this.dataspace);
 		out.put("dataset", this.datasetName);
 		out.put("user", this.session.getUserReference().getUserId());
@@ -252,5 +254,31 @@ public final class RefDataService
 	public Map<String, Object> gs1(final String pData)
 	{
 		return Gs1.parse(this.hub(), pData);
+	}
+
+	// ---------------------------------------------------------------- governance
+
+	/** Every record that uses this one (in the hub and in other data models), as the caller may see them. */
+	public Map<String, Object> whereUsed(final String pTable, final String pKey)
+	{
+		final HubData hub = this.hub();
+		return com.on.ebx.refdata.governance.WhereUsed.of(hub.record(hub.table(pTable), pKey), this.session, this.locale, 25);
+	}
+
+	/** Starts a change request (create, edit, retire, delete) and gives its first work item to the caller. */
+	public Map<String, Object> requestChange(final String pAction, final String pTable, final String pKey, final String pReason, final String pUiBase)
+	{
+		return com.on.ebx.refdata.governance.ChangeRequests.launch(this.session, this.repository, this.locale, this.hub(), pAction, pTable, pKey, pReason,
+			pUiBase);
+	}
+
+	public Map<String, Object> governance()
+	{
+		return com.on.ebx.refdata.governance.GovernanceSetup.status(this.repository, this.session);
+	}
+
+	public Map<String, Object> governanceInstall()
+	{
+		return com.on.ebx.refdata.governance.GovernanceSetup.install(this.repository, this.session);
 	}
 }

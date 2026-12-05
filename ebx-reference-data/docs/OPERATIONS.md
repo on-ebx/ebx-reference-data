@@ -33,6 +33,10 @@ Reference Data Hub perspective. It never changes them once they exist.
 | `ebx.refdata.bridgeTimeoutSeconds` | `600` | longest connector call of a refresh job |
 | `ebx.refdata.connectorsBaseUrl` | the server itself | HTTP fallback when the connector accelerator runs elsewhere |
 | `ebx.refdata.nlmBaseUrl` | `https://clinicaltables.nlm.nih.gov/api` | paging plan of ICD-10-CM and UCUM |
+| `ebx.refdata.governance` | `enforced` | `open`: anybody with write access edits the master directly (see GOVERNANCE.md) |
+| `ebx.refdata.governance.masterDataspaces` | `ReferenceData` | dataspaces changed only through approved change requests |
+| `ebx.refdata.stewardRole` | `ReferenceDataSteward` | role that approves change requests |
+| `ebx.refdata.deleteGuard` | `true` | `false`: a delete no longer checks the records that refer to it (bulk clean-ups) |
 
 ## Monitoring
 

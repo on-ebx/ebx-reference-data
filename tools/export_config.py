@@ -156,6 +156,10 @@ def main():
     with open(os.path.join(SCHEMAS, "ReferenceDataHub.xsd"), "wb") as out:
         out.write(archive.read(xsd[0]))
     print("  wrote %s" % os.path.relpath(os.path.join(SCHEMAS, "ReferenceDataHub.xsd"), MODULE))
+    # the governance layer (lifecycle, triggers, toolbars, master lock) is re-applied on every export: a model edited in the
+    # Data Model Assistant keeps it, whether or not the DMA copy carried it
+    import subprocess
+    subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "governance_xsd.py")], check=True)
 
     # 2. connectors and mappings (connector accelerator transfer format; secrets are never exported)
     print("Connectors and feeds")

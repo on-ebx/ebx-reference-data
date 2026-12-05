@@ -51,6 +51,17 @@ paths = {
        p("date", "query", "yyyy-MM-dd; latest rate on or before it", schema={"type": "string", "format": "date"})], tag="Lookups")},
   "/v1/gs1/parse": {"get": op("Parse and check a GS1 element string; find the package",
       [p("data", "query", "(01)…(17)…(10)… or raw with GS separators", True)], tag="Lookups")},
+  "/v1/whereused/{table}/{key}": {"get": op("Every record that uses this one, in the hub and in other data models",
+      [p("table", "path", "Table name"), p("key", "path", "Primary key")], tag="Governance")},
+  "/v1/changes": {"post": {"summary": "Start a change request (create, edit, retire, delete), approved by a steward", "tags": ["Governance"],
+      "requestBody": {"required": True, "content": {"application/json": {"schema": {"type": "object", "required": ["action", "table", "reason"],
+          "properties": {"action": {"type": "string", "enum": ["create", "edit", "retire", "delete"]}, "table": {"type": "string"},
+                         "key": {"type": "string"}, "reason": {"type": "string", "maxLength": 2000}}}}}},
+      "responses": {"201": {"description": "Started: processInstance, workItem, url of the work item"},
+                    "400": {"$ref": "#/components/responses/Error"}, "404": {"$ref": "#/components/responses/Error"},
+                    "409": {"$ref": "#/components/responses/Error"}, "503": {"$ref": "#/components/responses/Error"}}}},
+  "/v1/governance": {"get": op("Governance mode, steward role, change workflow publication, the caller's rights", tag="Governance")},
+  "/v1/governance/setup": {"post": op("Create the steward role (administrators)", tag="Governance")},
   "/v1/openapi.json": {"get": op("This document", tag="Module")},
   "/mcp": {"post": {"summary": "MCP server (JSON-RPC 2.0 over streamable HTTP, protocol 2025-06-18)", "tags": ["MCP"],
       "requestBody": {"required": True, "content": {"application/json": {"schema": {"type": "object"}}}},
@@ -59,7 +70,7 @@ paths = {
 }
 doc = {
   "openapi": "3.0.3",
-  "info": {"title": "EBX Reference Data Hub API", "version": "1.1.0",
+  "info": {"title": "EBX Reference Data Hub API", "version": "1.2.0",
            "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1. "
                           "Every call runs with the caller's EBX permissions.",
            "license": {"name": "Apache-2.0", "url": "https://www.apache.org/licenses/LICENSE-2.0"}},

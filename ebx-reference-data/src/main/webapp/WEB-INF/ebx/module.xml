@@ -5,4 +5,37 @@
 	<publicPath>ebx-reference-data</publicPath>
 	<services>
 	</services>
+	<beans>
+		<bean className="com.on.ebx.refdata.governance.ChangeRequestPrepareBean">
+			<documentation xml:lang="en-US">
+				<label>Reference data: prepare a change request</label>
+				<description>Creates the change request's child dataspace (owned by the requester); for a retirement marks the record Retired, for a deletion deletes it there unless it is still used. Outputs childDataspace, isCreate, isDelete, blocked, outcome.</description>
+			</documentation>
+			<properties>
+				<property name="action" input="true"><documentation xml:lang="en-US"><label>Action: create, edit, retire or delete</label></documentation></property>
+				<property name="dataspace" input="true"><documentation xml:lang="en-US"><label>Master dataspace</label></documentation></property>
+				<property name="dataset" input="true"><documentation xml:lang="en-US"><label>Dataset</label></documentation></property>
+				<property name="table" input="true"><documentation xml:lang="en-US"><label>Table path (/root/Country)</label></documentation></property>
+				<property name="recordXpath" input="true"><documentation xml:lang="en-US"><label>Record (XPath expression), not for create</label></documentation></property>
+				<property name="recordLabel" input="true"><documentation xml:lang="en-US"><label>Record label</label></documentation></property>
+				<property name="requester" input="true"><documentation xml:lang="en-US"><label>Requester (user id)</label></documentation></property>
+				<property name="childDataspace" output="true"><documentation xml:lang="en-US"><label>Child dataspace</label></documentation></property>
+				<property name="isCreate" output="true"><documentation xml:lang="en-US"><label>true for a new record</label></documentation></property>
+				<property name="isDelete" output="true"><documentation xml:lang="en-US"><label>true for a deletion</label></documentation></property>
+				<property name="blocked" output="true"><documentation xml:lang="en-US"><label>true when the change cannot be made</label></documentation></property>
+				<property name="outcome" output="true"><documentation xml:lang="en-US"><label>Why it is blocked</label></documentation></property>
+			</properties>
+		</bean>
+		<bean className="com.on.ebx.refdata.governance.ChangeRequestFinishBean">
+			<documentation xml:lang="en-US">
+				<label>Reference data: finish a change request</label>
+				<description>mode=merge merges the change request's dataspace into the master; mode=close closes it unchanged. Output outcome.</description>
+			</documentation>
+			<properties>
+				<property name="mode" input="true"><documentation xml:lang="en-US"><label>merge or close</label></documentation></property>
+				<property name="childDataspace" input="true"><documentation xml:lang="en-US"><label>Child dataspace</label></documentation></property>
+				<property name="outcome" output="true"><documentation xml:lang="en-US"><label>merged or closed</label></documentation></property>
+			</properties>
+		</bean>
+	</beans>
 </module>

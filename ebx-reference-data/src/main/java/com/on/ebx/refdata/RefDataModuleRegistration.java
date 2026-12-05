@@ -51,6 +51,11 @@ public final class RefDataModuleRegistration extends ModuleRegistrationListener
 		{
 			pContext.registerUserService(declaration);
 		}
+		// governance: request a new record, a change, a retirement, a deletion; where used
+		for (final com.orchestranetworks.userservice.declaration.UserServiceDeclaration<?, ?> declaration : com.on.ebx.refdata.governance.GovernanceServices.all())
+		{
+			pContext.registerUserService(declaration);
+		}
 	}
 
 	@Override

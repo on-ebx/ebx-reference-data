@@ -2,7 +2,7 @@
  "openapi": "3.0.3",
  "info": {
   "title": "EBX Reference Data Hub API",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1. Every call runs with the caller's EBX permissions.",
   "license": {
    "name": "Apache-2.0",
@@ -723,6 +723,185 @@
       }
      }
     ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/whereused/{table}/{key}": {
+   "get": {
+    "summary": "Every record that uses this one, in the hub and in other data models",
+    "tags": [
+     "Governance"
+    ],
+    "parameters": [
+     {
+      "name": "table",
+      "in": "path",
+      "required": true,
+      "description": "Table name",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "description": "Primary key",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/changes": {
+   "post": {
+    "summary": "Start a change request (create, edit, retire, delete), approved by a steward",
+    "tags": [
+     "Governance"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "action",
+         "table",
+         "reason"
+        ],
+        "properties": {
+         "action": {
+          "type": "string",
+          "enum": [
+           "create",
+           "edit",
+           "retire",
+           "delete"
+          ]
+         },
+         "table": {
+          "type": "string"
+         },
+         "key": {
+          "type": "string"
+         },
+         "reason": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Started: processInstance, workItem, url of the work item"
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/governance": {
+   "get": {
+    "summary": "Governance mode, steward role, change workflow publication, the caller's rights",
+    "tags": [
+     "Governance"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/governance/setup": {
+   "post": {
+    "summary": "Create the steward role (administrators)",
+    "tags": [
+     "Governance"
+    ],
+    "parameters": [],
     "responses": {
      "200": {
       "description": "OK",

@@ -31,6 +31,15 @@ conversions, GS1 parsing, MCP tool calls):
 **Bulk read**: the whole ICD-10-CM table (76,587 records) read through the API in pages of 200: **2.6 s**
 (383 pages). Keyset paging keeps the cost of a page flat: a page at the end of the table answers in 2.1 ms (p50).
 
+## Governance (1.2.0)
+
+- Where used of a widely referred record (France: 409 referring records across the hub and two other datasets, 7
+  dataspaces): **135 ms**. It runs only on the change request page and before a delete, never on reads.
+- The delete guard costs one where-used count per deleted record; creates and changes only check the session (cached).
+- Mixed load after governance, same workstation: 1,232 req/s at concurrency 6, p95 10.6 ms (1.1.0: 1,501 req/s). Reads
+  do not touch the governance code; `/status` went from 1.0 to 1.8 ms in the same run, so most of the gap is other load on
+  the shared Tomcat at the time. Re-run `tools/bench.py` on an idle server before quoting it.
+
 ## Tuning done for 1.1.0
 
 | Change | Before | After |

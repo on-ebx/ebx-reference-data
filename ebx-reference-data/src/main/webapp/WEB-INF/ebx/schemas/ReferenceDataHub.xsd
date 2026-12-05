@@ -6,6 +6,7 @@
     <xs:annotation>
         <xs:appinfo>
             <osd:validation/>
+            <osd:extensions class="com.on.ebx.refdata.governance.Governance"/>
         </xs:appinfo>
     </xs:annotation>
     <xs:element name="root" osd:access="--">
@@ -21,7 +22,17 @@
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
                                 <defaultLabel>${./name}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -100,6 +111,71 @@
                                     </xs:appinfo>
                                 </xs:annotation>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Continent</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -113,7 +189,17 @@
                             <osd:table>
                                 <primaryKeys>/alpha2 </primaryKeys>
                                 <defaultLabel>${./flag} ${./name} (${./alpha2})</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -311,6 +397,71 @@
                                     </xs:appinfo>
                                 </xs:annotation>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Country</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -324,7 +475,17 @@
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
                                 <defaultLabel>${./code} ${./name}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -410,6 +571,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Subdivision</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -423,7 +649,17 @@
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
                                 <defaultLabel>${./code} - ${./name}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -551,6 +787,71 @@
                                     </xs:appinfo>
                                 </xs:annotation>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Currency</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -564,7 +865,17 @@
                             <osd:table>
                                 <primaryKeys>/id </primaryKeys>
                                 <defaultLabel>${./base}/${./quote} ${./rateDate}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -664,6 +975,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/ExchangeRate</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -677,7 +1053,17 @@
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
                                 <defaultLabel>${./name} (${./code})</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -756,6 +1142,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Language</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -769,7 +1220,17 @@
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
                                 <defaultLabel>${./code} ${./transliteratedName} (${./country})</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -904,6 +1365,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/LegalForm</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -917,7 +1443,17 @@
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
                                 <defaultLabel>${./code} ${./name}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -1021,6 +1557,71 @@
                                                 </xs:documentation>
                                             </xs:annotation>
                                         </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/RegistrationAuthority</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
@@ -1166,7 +1767,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -1309,6 +1920,71 @@
                                     </xs:appinfo>
                                 </xs:annotation>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Icd10Cm</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -1321,7 +1997,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/name </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -1386,6 +2072,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/DosageForm</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -1398,7 +2149,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/name </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -1463,6 +2224,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/AdministrationRoute</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -1475,7 +2301,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -1568,6 +2404,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/UcumUnit</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -1580,7 +2481,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -1666,6 +2577,71 @@
                                     </xs:appinfo>
                                 </xs:annotation>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/TherapeuticArea</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -1678,7 +2654,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -1825,7 +2811,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/id </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -1925,6 +2921,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Indication</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -1937,7 +2998,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/name </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -2072,6 +3143,71 @@
                                     </xs:appinfo>
                                 </xs:annotation>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Substance</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -2084,7 +3220,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/productNdc </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -2268,6 +3414,71 @@
                                     </xs:appinfo>
                                 </xs:annotation>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Product</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -2280,7 +3491,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/id </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -2383,6 +3604,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/ProductIngredient</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -2395,7 +3681,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/packageNdc </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -2530,6 +3826,71 @@
                                     </xs:appinfo>
                                 </xs:annotation>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/ProductPackage</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -2542,7 +3903,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/ai </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -2663,6 +4034,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Gs1ApplicationIdentifier</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -2675,7 +4111,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/code </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -2782,6 +4228,71 @@
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/BarcodeSymbology</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -2794,7 +4305,17 @@
                         <xs:appinfo>
                             <osd:table>
                                 <primaryKeys>/rangeStart </primaryKeys>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
                             </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
@@ -2884,6 +4405,71 @@
                                                 </xs:documentation>
                                             </xs:annotation>
                                         </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/Gs1Prefix</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>

@@ -18,8 +18,10 @@ governed like any other EBX data, with a REST API and an MCP server so applicati
   industry classification explorers, substances and products with their barcodes, guided Setup.
 - **REST API** (`/ebx-reference-data/rest/v1`, OpenAPI 3): lookups by any code form, validation with check digits,
   search and keyset paging, hierarchies, currency conversion, GS1 parsing, refresh jobs.
-- **MCP server** (`/ebx-reference-data/rest/mcp`, 13 tools) for AI agents; refreshes are dry runs unless confirmed.
-- **Governed**: every read and refresh runs with the caller's EBX permissions; history, workflow and snapshots are EBX's.
+- **MCP server** (`/ebx-reference-data/rest/mcp`, 16 tools) for AI agents; refreshes are dry runs unless confirmed.
+- **Governed**: every change to the master goes through a change request approved by a steward, with the records it
+  impacts shown first; a record still in use cannot be deleted, only retired. Every read runs with the caller's EBX
+  permissions; history and snapshots are EBX's. See [GOVERNANCE.md](ebx-reference-data/docs/GOVERNANCE.md).
 
 ## Requirements
 

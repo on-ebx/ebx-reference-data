@@ -21,6 +21,17 @@ within five working days.
   browser calls go to the EBX server, to `clinicaltables.nlm.nih.gov` (paging plan of ICD-10-CM and UCUM, public data)
   and loads structure images from `pubchem.ncbi.nlm.nih.gov`; its Content-Security-Policy allows nothing else.
 
+## Governance controls (1.2.0)
+
+- Master lock: with `ebx.refdata.governance=enforced`, a table trigger refuses creates, changes and deletes in the
+  master dataspaces unless the session is a steward or administrator, a refresh job, or the merge of an approved request.
+  It runs below every channel (UI, Data Services, imports, scripts).
+- Delete guard: a delete of a record that other records refer to is refused, whatever the channel and the user.
+- Change requests run with the requester's permissions in a child dataspace that copies the master's permissions;
+  approval is restricted to the steward role and administrators; the governance buttons are disabled inside a change
+  request dataspace. `POST /v1/changes` has the CSRF guard of every state-changing call and a 16 KB body limit.
+- Not yet tested with a second, non-steward account on the reference server: test the lock with a plain user after setup.
+
 ## What 1.1.0 was tested against
 
 Review of the code and a penetration test on EBX 6.3 (December 2026). Results:

@@ -16,10 +16,20 @@ Open the **Reference Data Hub** perspective (or the dataset's Actions menu in `R
 
 Every record opens in EBX (the drawer on the right), where the usual governance applies: history, permissions, workflow.
 
+### Changing reference data (change requests)
+
+Every reference table has **Request a new record** at the top of the table, and every record has **Request a change**,
+**Retire**, **Request deletion** and **Where used** at the top of its form (pencil and link icons on each row too).
+Each opens a page with the record and every record that refers to it, anywhere in EBX. Give a reason and send:
+EBX opens the change in your own draft dataspace, checks it, and a reference data steward approves it before it reaches
+the master. A record that is still used cannot be deleted: retire it instead (it stays valid for the data that uses
+it, and you can name its replacement). Details: [GOVERNANCE.md](GOVERNANCE.md).
+
 ### First installation (Setup)
 
 1. **Install configuration**: connectors and feeds of the connector accelerator (matched by label; their secrets are never
-   read or written), the data sources, the asset drives, the refresh workflow.
+   read or written), the data sources, the asset drives, the refresh workflow, the steward role and the change request
+   workflow. Then add the approvers to the role `ReferenceDataSteward`.
 2. **Load the static reference data**: ICD-10-CM chapters and categories, GS1 prefixes and symbologies.
 3. **Choose the reference data to seed**: tick the domains, **Simulate selected** (nothing is written), then **Seed selected**.
 4. Optional: **Derive GS1 identifiers** for the packages.

@@ -1,5 +1,20 @@
 # Upgrade
 
+## From 1.1.x to 1.2.0
+
+1. Back up, or snapshot the `ReferenceData` dataspace.
+2. Replace the war (`tools/install.sh war <tomcat>/webapps`) and run `tools/smoke.sh`.
+3. Open the hub › Setup › **Install configuration** as an administrator: it creates the role `ReferenceDataSteward` and
+   publishes the workflow `RefDataChangeRequest`. Add the approvers to the role.
+4. If your dataset uses a data model published from the Data Model Assistant (`GET /rest/v1/status` → `dataModel`
+   starts with `urn:ebx:publication:`), re-import the model from the module and publish it, so it gets the lifecycle
+   group, toolbars and triggers: with the data model MCP tools, `import_data_model_from_module` then `publish_data_model`.
+   A dataset bound to the module's schema (`module:ebx-reference-data:…`) has them already.
+
+Existing records have no lifecycle status: they count as Active. Behaviour changes: users who are neither stewards
+nor administrators can no longer edit `ReferenceData` directly (set `ebx.refdata.governance=open` to keep the 1.1
+behaviour), and a delete of a record still referred to is refused.
+
 ## From 1.0.x to 1.1.0
 
 1. Back up, or snapshot the `ReferenceData` dataspace.

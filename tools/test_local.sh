@@ -31,21 +31,41 @@ cp "$openapi" "${TMPDIR:-/tmp}/refdata-openapi.before"
 python3 -I "$tools_dir/gen_openapi.py" >/dev/null
 cmp -s "$openapi" "${TMPDIR:-/tmp}/refdata-openapi.before" || { cp "${TMPDIR:-/tmp}/refdata-openapi.before" "$openapi"; bad "openapi.json is out of date: run tools/gen_openapi.py and commit it"; }
 
+step "data model governed (lifecycle, triggers, toolbars, master lock)"
+python3 -I "$tools_dir/governance_xsd.py" --check || bad "the data model lacks its governance layer: run python3 tools/governance_xsd.py"
+
+step "change request workflow: every \${variable} it uses is declared"
+python3 -I - "$webapp/www/refhub/seed/workflow-RefDataChangeRequest.json" <<'PY' || fail=1
+import json, re, sys
+m = json.load(open(sys.argv[1], encoding="utf-8"))
+declared = {v["name"] for v in m["dataContext"]["variables"]}
+used = set(re.findall(r"\$\{(\w+)\}", json.dumps(m)))
+missing = sorted(used - declared)
+if missing:
+    print("FAIL: undeclared workflow variables: " + ", ".join(missing), file=sys.stderr); sys.exit(1)
+sev = [b["value"] for n in m["nodes"] for b in n.get("beanParams", []) if b["name"] == "severity"]
+if any(v not in ("E", "W", "I", "F") for v in sev):
+    print("FAIL: ConditionIsBranchValid takes a severity flag (E, W, I, F), not " + ", ".join(sev), file=sys.stderr); sys.exit(1)
+PY
+
 step "hub page script"
 hub="$webapp/www/refhub/index.html"
 js="$(mktemp "${TMPDIR:-/tmp}/refhub.XXXXXX.js")"
 trap 'rm -f "$js"' EXIT
-python3 -I - "$hub" "$js" <<'PY'
+for page in "$hub" "$webapp/www/refhub/change.html"; do
+	python3 -I - "$page" "$js" <<'PY'
 import re, sys
 s = open(sys.argv[1], encoding="utf-8").read()
 blocks = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', s, re.S)
 open(sys.argv[2], "w", encoding="utf-8").write("\n;\n".join(blocks))
 PY
-if command -v node >/dev/null 2>&1; then
-	node --check "$js" || bad "the hub page's inline script does not parse"
-else
-	echo "WARN: node not found: the hub page script was not parsed" >&2
-fi
+	if command -v node >/dev/null 2>&1; then
+		node --check "$js" || bad "the inline script of ${page##*/} does not parse"
+	else
+		echo "WARN: node not found: ${page##*/} was not parsed" >&2
+	fi
+	grep -q "Content-Security-Policy" "$page" || bad "${page##*/} lost its Content-Security-Policy"
+done
 grep -nE '\beval\(|new Function\(' "$hub" && bad "eval / new Function in the hub page (the page's CSP forbids them)"
 grep -q "Content-Security-Policy" "$hub" || bad "the hub page lost its Content-Security-Policy"
 python3 -I - "$hub" <<'PY' || fail=1

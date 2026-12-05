@@ -1,0 +1,824 @@
+{
+  "model": {
+    "name": "RefDataChangeRequest",
+    "startNodeId": 1,
+    "label": {
+      "en_US": "[Reference Data Hub] Change request",
+      "fr_FR": "[Référentiel] Demande de modification"
+    },
+    "description": {
+      "en_US": "Governed change to a reference record (new, change, retirement, deletion): made in a separate dataspace by the requester, checked for validity, compared and approved by a reference data steward, then merged into the master. Started from the record and table toolbars of the Reference Data Hub, its REST API (POST /rest/v1/changes) or its MCP tool refdata_request_change."
+    },
+    "owner": "Badministrator",
+    "moduleName": "ebx-reference-data",
+    "launching": {
+      "quick": false,
+      "synchronous": true
+    },
+    "modelOrientation": 0,
+    "permissionsOnInstances": {
+      "create": "Beveryone",
+      "administrate": "Badministrator",
+      "view": "RReferenceDataSteward",
+      "agentAccessForAdmin": "Badministrator",
+      "agentAccessForInbox": "Badministrator",
+      "creatorIsViewer": true
+    },
+    "viewsCustomization": {
+      "workItems": {
+        "slot01": "${recordLabel}",
+        "slot02": "${action}",
+        "slot03": "${requester}"
+      }
+    }
+  },
+  "dataContext": {
+    "variables": [
+      {
+        "name": "action",
+        "direction": "in"
+      },
+      {
+        "name": "dataspace",
+        "direction": "in"
+      },
+      {
+        "name": "dataset",
+        "direction": "in"
+      },
+      {
+        "name": "table",
+        "direction": "in"
+      },
+      {
+        "name": "recordXpath",
+        "direction": "in"
+      },
+      {
+        "name": "recordLabel",
+        "direction": "in"
+      },
+      {
+        "name": "reason",
+        "direction": "in"
+      },
+      {
+        "name": "requester",
+        "direction": "in"
+      },
+      {
+        "name": "impact",
+        "direction": "in"
+      },
+      {
+        "name": "childDataspace",
+        "direction": "out"
+      },
+      {
+        "name": "isCreate",
+        "direction": "out"
+      },
+      {
+        "name": "isDelete",
+        "direction": "out"
+      },
+      {
+        "name": "blocked",
+        "direction": "out"
+      },
+      {
+        "name": "outcome",
+        "direction": "out"
+      },
+      {
+        "name": "created",
+        "direction": "out"
+      },
+      {
+        "name": "finishOutcome",
+        "direction": "out"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "nodeId": 1,
+      "kind": "scriptTask",
+      "label": "Prepare the change",
+      "description": "Creates the change request's dataspace; marks a retirement or applies a deletion there.",
+      "firstInProcess": true,
+      "scriptClass": "ebx-reference-data@com.on.ebx.refdata.governance.ChangeRequestPrepareBean",
+      "scriptMode": "specific",
+      "executionModeOfNextStep": "synchronous",
+      "beanParams": [
+        {
+          "name": "action",
+          "value": "${action}"
+        },
+        {
+          "name": "dataspace",
+          "value": "${dataspace}"
+        },
+        {
+          "name": "dataset",
+          "value": "${dataset}"
+        },
+        {
+          "name": "table",
+          "value": "${table}"
+        },
+        {
+          "name": "recordXpath",
+          "value": "${recordXpath}"
+        },
+        {
+          "name": "recordLabel",
+          "value": "${recordLabel}"
+        },
+        {
+          "name": "requester",
+          "value": "${requester}"
+        }
+      ],
+      "outputMappingParams": [
+        {
+          "name": "childDataspace",
+          "value": "childDataspace"
+        },
+        {
+          "name": "isCreate",
+          "value": "isCreate"
+        },
+        {
+          "name": "isDelete",
+          "value": "isDelete"
+        },
+        {
+          "name": "blocked",
+          "value": "blocked"
+        },
+        {
+          "name": "outcome",
+          "value": "outcome"
+        }
+      ]
+    },
+    {
+      "nodeId": 2,
+      "kind": "condition",
+      "label": "Blocked?",
+      "description": "",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsValueEqualsTo",
+      "beanParams": [
+        {
+          "name": "value1",
+          "value": "${blocked}"
+        },
+        {
+          "name": "value2",
+          "value": "true"
+        }
+      ],
+      "conditionLibrary": true,
+      "executionModeOfNextStep": "synchronous"
+    },
+    {
+      "nodeId": 3,
+      "kind": "condition",
+      "label": "New record?",
+      "description": "",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsValueEqualsTo",
+      "beanParams": [
+        {
+          "name": "value1",
+          "value": "${isCreate}"
+        },
+        {
+          "name": "value2",
+          "value": "true"
+        }
+      ],
+      "conditionLibrary": true,
+      "executionModeOfNextStep": "synchronous"
+    },
+    {
+      "nodeId": 5,
+      "kind": "condition",
+      "label": "Deletion?",
+      "description": "",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsValueEqualsTo",
+      "beanParams": [
+        {
+          "name": "value1",
+          "value": "${isDelete}"
+        },
+        {
+          "name": "value2",
+          "value": "true"
+        }
+      ],
+      "conditionLibrary": true,
+      "executionModeOfNextStep": "synchronous"
+    },
+    {
+      "nodeId": 4,
+      "kind": "userTask",
+      "label": "Enter the new record",
+      "description": "New ${recordLabel} requested by ${requester}: ${reason}. Enter it; it is published once a steward approves it.",
+      "userTaskVersion": 2,
+      "serviceDeclarationKey": "ebx-root-1.0@creation",
+      "offeredToProfiles": [
+        "Beveryone"
+      ],
+      "profiles": [
+        "Beveryone"
+      ],
+      "input": {
+        "parameters": [
+          {
+            "name": "branch",
+            "value": "${childDataspace}"
+          },
+          {
+            "name": "instance",
+            "value": "${dataset}"
+          },
+          {
+            "name": "xpath",
+            "value": "${table}"
+          }
+        ]
+      },
+      "enableReject": true,
+      "enableComment": true,
+      "commentStrategyCode": "optional",
+      "customizedAcceptLabel": {
+        "en_US": "Submit for approval"
+      },
+      "termination": {
+        "completionStrategy": "allWorkItemsAcceptedOrAnyRejected",
+        "rejectionThreshold": 0
+      },
+      "agentAccess": "allowed",
+      "agentGuidance": "askHuman",
+      "customizedRejectLabel": {
+        "en_US": "Cancel the request"
+      },
+      "output": {
+        "parameters": [
+          {
+            "name": "created",
+            "value": "created"
+          }
+        ]
+      },
+      "agentInstruction": "Fill the new record from the reason given by the requester; leave anything uncertain empty and say so in the comment."
+    },
+    {
+      "nodeId": 6,
+      "kind": "userTask",
+      "label": "Make the change",
+      "description": "${recordLabel}: ${reason}. Impact: ${impact}. Change the record (for a retirement it is already marked Retired: name what replaces it and add a change note), then submit it for approval.",
+      "userTaskVersion": 2,
+      "serviceDeclarationKey": "ebx-root-1.0@default",
+      "offeredToProfiles": [
+        "Beveryone"
+      ],
+      "profiles": [
+        "Beveryone"
+      ],
+      "input": {
+        "parameters": [
+          {
+            "name": "branch",
+            "value": "${childDataspace}"
+          },
+          {
+            "name": "instance",
+            "value": "${dataset}"
+          },
+          {
+            "name": "xpath",
+            "value": "${recordXpath}"
+          },
+          {
+            "name": "firstCallDisplay",
+            "value": "record"
+          }
+        ]
+      },
+      "enableReject": true,
+      "enableComment": true,
+      "commentStrategyCode": "optional",
+      "customizedAcceptLabel": {
+        "en_US": "Submit for approval"
+      },
+      "termination": {
+        "completionStrategy": "allWorkItemsAcceptedOrAnyRejected",
+        "rejectionThreshold": 0
+      },
+      "agentAccess": "allowed",
+      "agentGuidance": "askHuman",
+      "customizedRejectLabel": {
+        "en_US": "Cancel the request"
+      }
+    },
+    {
+      "nodeId": 7,
+      "kind": "condition",
+      "label": "Submitted?",
+      "description": "",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsLastUserTaskAccepted",
+      "conditionLibrary": true,
+      "executionModeOfNextStep": "synchronous"
+    },
+    {
+      "nodeId": 8,
+      "kind": "condition",
+      "label": "Submitted?",
+      "description": "",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsLastUserTaskAccepted",
+      "conditionLibrary": true,
+      "executionModeOfNextStep": "synchronous"
+    },
+    {
+      "nodeId": 9,
+      "kind": "condition",
+      "label": "Valid?",
+      "description": "No validation error in the change request's dataspace.",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsBranchValid",
+      "beanParams": [
+        {
+          "name": "branchName",
+          "value": "${childDataspace}"
+        },
+        {
+          "name": "adaptationName",
+          "value": "${dataset}"
+        },
+        {
+          "name": "severity",
+          "value": "E"
+        }
+      ],
+      "conditionLibrary": true,
+      "executionModeOfNextStep": "synchronous"
+    },
+    {
+      "nodeId": 10,
+      "kind": "condition",
+      "label": "Valid?",
+      "description": "No validation error in the change request's dataspace.",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsBranchValid",
+      "beanParams": [
+        {
+          "name": "branchName",
+          "value": "${childDataspace}"
+        },
+        {
+          "name": "adaptationName",
+          "value": "${dataset}"
+        },
+        {
+          "name": "severity",
+          "value": "E"
+        }
+      ],
+      "conditionLibrary": true,
+      "executionModeOfNextStep": "synchronous"
+    },
+    {
+      "nodeId": 14,
+      "kind": "userTask",
+      "label": "Correct the errors",
+      "description": "The data of ${recordLabel} has validation errors: open the table, fix them, then submit again.",
+      "userTaskVersion": 2,
+      "serviceDeclarationKey": "ebx-root-1.0@default",
+      "offeredToProfiles": [
+        "Beveryone"
+      ],
+      "profiles": [
+        "Beveryone"
+      ],
+      "input": {
+        "parameters": [
+          {
+            "name": "branch",
+            "value": "${childDataspace}"
+          },
+          {
+            "name": "instance",
+            "value": "${dataset}"
+          },
+          {
+            "name": "xpath",
+            "value": "${table}"
+          }
+        ]
+      },
+      "enableReject": false,
+      "enableComment": true,
+      "commentStrategyCode": "optional",
+      "customizedAcceptLabel": {
+        "en_US": "Submit again"
+      },
+      "termination": {
+        "completionStrategy": "allWorkItemsAccepted",
+        "rejectionThreshold": 0
+      },
+      "agentAccess": "allowed",
+      "agentGuidance": "askHuman",
+      "previousUserTaskIdReferenceForAllocation": "4"
+    },
+    {
+      "nodeId": 15,
+      "kind": "userTask",
+      "label": "Correct the errors",
+      "description": "The data of ${recordLabel} has validation errors: fix them, then submit again.",
+      "userTaskVersion": 2,
+      "serviceDeclarationKey": "ebx-root-1.0@default",
+      "offeredToProfiles": [
+        "Beveryone"
+      ],
+      "profiles": [
+        "Beveryone"
+      ],
+      "input": {
+        "parameters": [
+          {
+            "name": "branch",
+            "value": "${childDataspace}"
+          },
+          {
+            "name": "instance",
+            "value": "${dataset}"
+          },
+          {
+            "name": "xpath",
+            "value": "${recordXpath}"
+          },
+          {
+            "name": "firstCallDisplay",
+            "value": "record"
+          }
+        ]
+      },
+      "enableReject": false,
+      "enableComment": true,
+      "commentStrategyCode": "optional",
+      "customizedAcceptLabel": {
+        "en_US": "Submit again"
+      },
+      "termination": {
+        "completionStrategy": "allWorkItemsAccepted",
+        "rejectionThreshold": 0
+      },
+      "agentAccess": "allowed",
+      "agentGuidance": "askHuman",
+      "previousUserTaskIdReferenceForAllocation": "6"
+    },
+    {
+      "nodeId": 11,
+      "kind": "condition",
+      "label": "Anything changed?",
+      "description": "",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsBranchModified",
+      "beanParams": [
+        {
+          "name": "branchName",
+          "value": "${childDataspace}"
+        }
+      ],
+      "conditionLibrary": true,
+      "executionModeOfNextStep": "synchronous"
+    },
+    {
+      "nodeId": 12,
+      "kind": "userTask",
+      "label": "Approve the change",
+      "description": "${requester} asks: ${action} ${recordLabel}. Reason: ${reason}. Impact: ${impact}. Compare the change with the master below; approve to publish it to everybody, or reject it with a comment.",
+      "userTaskVersion": 2,
+      "serviceDeclarationKey": "ebx-root-1.0@compare",
+      "offeredToProfiles": [
+        "RReferenceDataSteward",
+        "Badministrator"
+      ],
+      "profiles": [
+        "RReferenceDataSteward",
+        "Badministrator"
+      ],
+      "input": {
+        "parameters": [
+          {
+            "name": "branch",
+            "value": "${childDataspace}"
+          },
+          {
+            "name": "instance",
+            "value": "${dataset}"
+          },
+          {
+            "name": "compare.branch",
+            "value": "${dataspace}"
+          },
+          {
+            "name": "compare.instance",
+            "value": "${dataset}"
+          },
+          {
+            "name": "xpath",
+            "value": "${table}"
+          },
+          {
+            "name": "compare.xpath",
+            "value": "${table}"
+          }
+        ]
+      },
+      "enableReject": true,
+      "enableComment": true,
+      "commentStrategyCode": "requiredIfRejected",
+      "customizedAcceptLabel": {
+        "en_US": "Approve and publish"
+      },
+      "termination": {
+        "completionStrategy": "allWorkItemsAcceptedOrAnyRejected",
+        "rejectionThreshold": 0
+      },
+      "agentAccess": "blocked",
+      "agentGuidance": "askHuman",
+      "customizedRejectLabel": {
+        "en_US": "Reject"
+      }
+    },
+    {
+      "nodeId": 13,
+      "kind": "condition",
+      "label": "Approved?",
+      "description": "",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsLastUserTaskAccepted",
+      "conditionLibrary": true,
+      "executionModeOfNextStep": "synchronous"
+    },
+    {
+      "nodeId": 16,
+      "kind": "scriptTask",
+      "label": "Publish (merge)",
+      "scriptClass": "ebx-reference-data@com.on.ebx.refdata.governance.ChangeRequestFinishBean",
+      "scriptMode": "specific",
+      "beanParams": [
+        {
+          "name": "mode",
+          "value": "merge"
+        },
+        {
+          "name": "childDataspace",
+          "value": "${childDataspace}"
+        }
+      ],
+      "outputMappingParams": [
+        {
+          "name": "outcome",
+          "value": "finishOutcome"
+        }
+      ]
+    },
+    {
+      "nodeId": 17,
+      "kind": "scriptTask",
+      "label": "Record: published",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ScriptTaskUpdateWorkflowLabel",
+      "scriptMode": "library",
+      "scriptLibrary": true,
+      "beanParams": [
+        {
+          "name": "label",
+          "value": "Published: ${action} ${recordLabel} (requested by ${requester})"
+        },
+        {
+          "name": "locale",
+          "value": "en_US"
+        }
+      ]
+    },
+    {
+      "nodeId": 20,
+      "kind": "scriptTask",
+      "label": "Close without change",
+      "scriptClass": "ebx-reference-data@com.on.ebx.refdata.governance.ChangeRequestFinishBean",
+      "scriptMode": "specific",
+      "beanParams": [
+        {
+          "name": "mode",
+          "value": "close"
+        },
+        {
+          "name": "childDataspace",
+          "value": "${childDataspace}"
+        }
+      ],
+      "outputMappingParams": [
+        {
+          "name": "outcome",
+          "value": "finishOutcome"
+        }
+      ]
+    },
+    {
+      "nodeId": 22,
+      "kind": "scriptTask",
+      "label": "Record: closed",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ScriptTaskUpdateWorkflowLabel",
+      "scriptMode": "library",
+      "scriptLibrary": true,
+      "beanParams": [
+        {
+          "name": "label",
+          "value": "Closed without change: ${action} ${recordLabel}"
+        },
+        {
+          "name": "locale",
+          "value": "en_US"
+        }
+      ]
+    },
+    {
+      "nodeId": 21,
+      "kind": "scriptTask",
+      "label": "Close (blocked)",
+      "scriptClass": "ebx-reference-data@com.on.ebx.refdata.governance.ChangeRequestFinishBean",
+      "scriptMode": "specific",
+      "beanParams": [
+        {
+          "name": "mode",
+          "value": "close"
+        },
+        {
+          "name": "childDataspace",
+          "value": "${childDataspace}"
+        }
+      ],
+      "outputMappingParams": [
+        {
+          "name": "outcome",
+          "value": "finishOutcome"
+        }
+      ]
+    },
+    {
+      "nodeId": 23,
+      "kind": "scriptTask",
+      "label": "Record: blocked",
+      "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ScriptTaskUpdateWorkflowLabel",
+      "scriptMode": "library",
+      "scriptLibrary": true,
+      "beanParams": [
+        {
+          "name": "label",
+          "value": "Blocked: ${action} ${recordLabel}: ${outcome}"
+        },
+        {
+          "name": "locale",
+          "value": "en_US"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "fromNodeId": 1,
+      "toNodeId": 2,
+      "role": "default"
+    },
+    {
+      "fromNodeId": 2,
+      "toNodeId": 21,
+      "role": "ifTrue"
+    },
+    {
+      "fromNodeId": 2,
+      "toNodeId": 3,
+      "role": "ifFalse"
+    },
+    {
+      "fromNodeId": 3,
+      "toNodeId": 4,
+      "role": "ifTrue"
+    },
+    {
+      "fromNodeId": 3,
+      "toNodeId": 5,
+      "role": "ifFalse"
+    },
+    {
+      "fromNodeId": 5,
+      "toNodeId": 12,
+      "role": "ifTrue"
+    },
+    {
+      "fromNodeId": 5,
+      "toNodeId": 6,
+      "role": "ifFalse"
+    },
+    {
+      "fromNodeId": 4,
+      "toNodeId": 7,
+      "role": "default"
+    },
+    {
+      "fromNodeId": 6,
+      "toNodeId": 8,
+      "role": "default"
+    },
+    {
+      "fromNodeId": 7,
+      "toNodeId": 9,
+      "role": "ifTrue"
+    },
+    {
+      "fromNodeId": 7,
+      "toNodeId": 20,
+      "role": "ifFalse"
+    },
+    {
+      "fromNodeId": 8,
+      "toNodeId": 10,
+      "role": "ifTrue"
+    },
+    {
+      "fromNodeId": 8,
+      "toNodeId": 20,
+      "role": "ifFalse"
+    },
+    {
+      "fromNodeId": 9,
+      "toNodeId": 11,
+      "role": "ifTrue"
+    },
+    {
+      "fromNodeId": 9,
+      "toNodeId": 14,
+      "role": "ifFalse"
+    },
+    {
+      "fromNodeId": 10,
+      "toNodeId": 11,
+      "role": "ifTrue"
+    },
+    {
+      "fromNodeId": 10,
+      "toNodeId": 15,
+      "role": "ifFalse"
+    },
+    {
+      "fromNodeId": 14,
+      "toNodeId": 9,
+      "role": "default"
+    },
+    {
+      "fromNodeId": 15,
+      "toNodeId": 10,
+      "role": "default"
+    },
+    {
+      "fromNodeId": 11,
+      "toNodeId": 12,
+      "role": "ifTrue"
+    },
+    {
+      "fromNodeId": 11,
+      "toNodeId": 20,
+      "role": "ifFalse"
+    },
+    {
+      "fromNodeId": 12,
+      "toNodeId": 13,
+      "role": "default"
+    },
+    {
+      "fromNodeId": 13,
+      "toNodeId": 16,
+      "role": "ifTrue"
+    },
+    {
+      "fromNodeId": 13,
+      "toNodeId": 20,
+      "role": "ifFalse"
+    },
+    {
+      "fromNodeId": 16,
+      "toNodeId": 17,
+      "role": "default"
+    },
+    {
+      "fromNodeId": 20,
+      "toNodeId": 22,
+      "role": "default"
+    },
+    {
+      "fromNodeId": 21,
+      "toNodeId": 23,
+      "role": "default"
+    }
+  ]
+}

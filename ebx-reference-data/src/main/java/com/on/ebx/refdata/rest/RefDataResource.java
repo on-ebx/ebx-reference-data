@@ -131,6 +131,59 @@ public final class RefDataResource
 		return response.getStatus() == 200 ? Response.status(202).entity(response.getEntity()).build() : response;
 	}
 
+	// ---------------------------------------------------------------- governance
+
+	@GET
+	@Path("/whereused/{table}/{key}")
+	public Response whereUsed(@PathParam("table") final String pTable, @PathParam("key") final String pKey, @QueryParam("ds") final String pDs,
+		@QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> this.service(pDs, pDataset).whereUsed(pTable, pKey));
+	}
+
+	/**
+	 * Starts a change request. Body: {"action": "create|edit|retire|delete", "table": "Country", "key": "FR", "reason": "..."}.
+	 * 201 with {processInstance, workItem, url}: the url opens the first work item (already allocated to the caller).
+	 */
+	@POST
+	@Path("/changes")
+	@jakarta.ws.rs.Consumes({ MediaType.APPLICATION_JSON, MediaType.WILDCARD })
+	public Response requestChange(final java.io.InputStream pBody, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		final Map<String, Object> body;
+		try
+		{
+			final byte[] bytes = RefDataMcpEndpoint.readBounded(pBody, 16 * 1024);
+			if (bytes == null)
+			{
+				return RefDataResource.error(413, "Request larger than 16 KB");
+			}
+			body = MiniJson.object(MiniJson.parse(new String(bytes, "UTF-8")));
+		}
+		catch (final java.io.IOException | IllegalArgumentException ex)
+		{
+			return RefDataResource.error(400, "The body must be a JSON object");
+		}
+		final Response response = RefDataResource.answer(() -> this.service(pDs, pDataset).requestChange(MiniJson.text(body, "action"),
+			MiniJson.text(body, "table"), MiniJson.text(body, "key"), MiniJson.text(body, "reason"), "/ebx/"));
+		return response.getStatus() == 200 ? Response.status(201).entity(response.getEntity()).build() : response;
+	}
+
+	@GET
+	@Path("/governance")
+	public Response governance()
+	{
+		return RefDataResource.answer(() -> this.service(null, null).governance());
+	}
+
+	/** Creates the steward and requester roles (administrators only). */
+	@POST
+	@Path("/governance/setup")
+	public Response governanceInstall()
+	{
+		return RefDataResource.answer(() -> this.service(null, null).governanceInstall());
+	}
+
 	@GET
 	@Path("/jobs")
 	public Response jobs()

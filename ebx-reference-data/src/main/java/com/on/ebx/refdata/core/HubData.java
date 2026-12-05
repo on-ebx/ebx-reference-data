@@ -474,6 +474,7 @@ public final class HubData
 					out.put("type", type);
 					out.put("table", route[0]);
 					out.put("matchedField", route[i]);
+					HubData.lifecycle(found, out);
 					out.put("record", this.record(found, true));
 					return out;
 				}
@@ -557,6 +558,29 @@ public final class HubData
 	// ---------------------------------------------------------------- validation
 
 	/** Format check, then existence in the hub when the type has a table. */
+	static final Path LIFECYCLE_STATUS = Path.parse("./lifecycle/status");
+	static final Path LIFECYCLE_REPLACED_BY = Path.parse("./lifecycle/replacedBy");
+	static final Path LIFECYCLE_VALID_TO = Path.parse("./lifecycle/validTo");
+
+	/** status (Active unless the record says Retired), active, and for a retired code its successor and end date. */
+	static void lifecycle(final Adaptation pRecord, final Map<String, Object> pOut)
+	{
+		final SchemaNode root = pRecord.getContainerTable().getTableOccurrenceRootNode();
+		if (root.getNode(HubData.LIFECYCLE_STATUS) == null)
+		{
+			return;
+		}
+		final Object status = pRecord.get(HubData.LIFECYCLE_STATUS);
+		final boolean retired = "Retired".equals(status);
+		pOut.put("status", retired ? "Retired" : "Active");
+		pOut.put("active", Boolean.valueOf(!retired));
+		if (retired)
+		{
+			pOut.put("replacedBy", pRecord.get(HubData.LIFECYCLE_REPLACED_BY));
+			pOut.put("validTo", HubData.plain(pRecord.get(HubData.LIFECYCLE_VALID_TO)));
+		}
+	}
+
 	public Map<String, Object> validate(final String pType, final String pValue)
 	{
 		if (!Checks.matches(Checks.CODE, pValue))
@@ -579,9 +603,17 @@ public final class HubData
 			out.put("known", found.get("found"));
 			if (Boolean.TRUE.equals(found.get("found")))
 			{
+				for (final String k : new String[] { "status", "active", "replacedBy", "validTo" })
+				{
+					if (found.containsKey(k))
+					{
+						out.put(k, found.get(k));
+					}
+				}
 				out.put("record", found.get("record"));
 			}
-			out.put("valid", found.get("found"));
+			// a retired code is known but no longer valid for new data: the answer says what replaces it
+			out.put("valid", Boolean.valueOf(Boolean.TRUE.equals(found.get("found")) && !Boolean.FALSE.equals(found.get("active"))));
 		}
 		else
 		{

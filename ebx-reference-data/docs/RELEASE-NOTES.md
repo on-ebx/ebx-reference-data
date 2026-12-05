@@ -1,5 +1,30 @@
 # Release notes
 
+## 1.2.0 — 2026-12-04
+
+### New: governance
+- **Change requests on every reference table**: *Request a new record* on the table toolbar; *Request a change*,
+  *Retire*, *Request deletion* and *Where used* on the record form (row icons too). Each change runs in a private child
+  dataspace, is validated, and is approved by the `ReferenceDataSteward` role in EBX's compare view before it is merged
+  into the master (workflow `RefDataChangeRequest`). See docs/GOVERNANCE.md.
+- **Impact before any change**: the change request page lists every record that refers to the one being changed, in
+  every dataset and dataspace, with a link to each referring table.
+- **No delete of a record still in use**: refused on the page, by the workflow, and by a table trigger, so the Data
+  Services API, imports and scripts obey it too. Retirement is offered instead.
+- **Lifecycle on every record** (`lifecycle`: status Active/Retired, validFrom, validTo, replacedBy, changeNote).
+  `lookup` and `validate` answer `status`, `active` and, for a retired code, `replacedBy` and `validTo`; `validate`
+  answers `valid:false` for a retired code.
+- **Master lock** (`ebx.refdata.governance=enforced`, default): only stewards, administrators, refresh jobs and approved
+  merges write to `ReferenceData`.
+- API: `GET /v1/whereused/{table}/{key}`, `POST /v1/changes`, `GET /v1/governance`, `POST /v1/governance/setup`.
+  MCP: `refdata_where_used`, `refdata_request_change`, `refdata_governance` (16 tools).
+- Setup › Install configuration creates the steward role and publishes the change request workflow.
+
+### Changed
+- `tools/export_config.py` re-applies the governance layer (`tools/governance_xsd.py`) after a Data Model Assistant
+  export; `tools/test_local.sh` fails when the model lost it, checks the change page and the workflow's variables.
+- `GET /v1/status` reports the data model the dataset uses.
+
 ## 1.1.0 — 2026-12-04
 
 ### New

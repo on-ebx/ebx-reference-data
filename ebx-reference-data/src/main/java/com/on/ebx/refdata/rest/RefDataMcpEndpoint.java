@@ -103,7 +103,16 @@ public final class RefDataMcpEndpoint
 			new String[] { "amount", "string", "Decimal amount (default 1)", "false" }, new String[] { "date", "string", "yyyy-MM-dd (default: latest)", "false" }),
 		new Tool("refdata_gs1_parse", true,
 			"Parses a GS1 element string, (01)…(17)…(10)… or raw with GS separators, checks each value against its Application Identifier and the GTIN check digit, and finds the package.",
-			new String[] { "data", "string", "The element string or barcode content", "true" }));
+			new String[] { "data", "string", "The element string or barcode content", "true" }),
+		new Tool("refdata_where_used", true,
+			"Every record that uses a reference record through a foreign key, in the hub and in the other data models (customers' countries, products' units…), grouped by table and field. A record still used cannot be deleted.",
+			new String[] { "table", "string", "Table name, e.g. Country", "true" }, new String[] { "key", "string", "Primary key, e.g. FR", "true" }),
+		new Tool("refdata_request_change", false,
+			"Starts a governed change request on a reference record: create, edit, retire or delete. Nothing changes until a reference data steward approves it; the requester then makes the change in the work item it receives. A deletion of a record still used is refused.",
+			new String[] { "action", "string", "create, edit, retire or delete", "true" }, new String[] { "table", "string", "Table name", "true" },
+			new String[] { "key", "string", "Primary key (not for create)", "false" }, new String[] { "reason", "string", "Why the change is needed", "true" }),
+		new Tool("refdata_governance", true,
+			"How the hub is governed here: whether the master dataspace is locked to stewards, the steward and requester roles, whether the change request workflow is published, and the caller's own rights."));
 
 	private final SessionContext sessionContext;
 	private final HttpServletRequest request;
@@ -224,7 +233,7 @@ public final class RefDataMcpEndpoint
 			info.put("version", RefDataVersion.VERSION);
 			result.put("serverInfo", info);
 			result.put("instructions",
-				"Reference data governed in EBX: ISO countries, currencies and languages, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA dosage forms and products, PubChem substances, GS1. Start with refdata_list_sources or refdata_lookup. Refreshes are dry runs unless confirmed.");
+				"Reference data governed in EBX: ISO countries, currencies and languages, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA dosage forms and products, PubChem substances, GS1. Start with refdata_list_sources or refdata_lookup. Refreshes are dry runs unless confirmed. Changes to reference records go through refdata_request_change (approved by a steward); check refdata_where_used before proposing a deletion.");
 			return RefDataMcpEndpoint.rpcResult(id, result);
 		}
 		case "ping":
@@ -327,6 +336,13 @@ public final class RefDataMcpEndpoint
 			return pService.convert(MiniJson.text(pArgs, "from"), MiniJson.text(pArgs, "to"), MiniJson.text(pArgs, "amount"), MiniJson.text(pArgs, "date"));
 		case "refdata_gs1_parse":
 			return pService.gs1(MiniJson.text(pArgs, "data"));
+		case "refdata_where_used":
+			return pService.whereUsed(MiniJson.text(pArgs, "table"), MiniJson.text(pArgs, "key"));
+		case "refdata_request_change":
+			return pService.requestChange(MiniJson.text(pArgs, "action"), MiniJson.text(pArgs, "table"), MiniJson.text(pArgs, "key"),
+				MiniJson.text(pArgs, "reason"), null);
+		case "refdata_governance":
+			return pService.governance();
 		default:
 			throw new HubData.Refused(400, "Unknown tool");
 		}
