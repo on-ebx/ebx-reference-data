@@ -44,10 +44,9 @@ start, and `replacedBy` names another record of the same table that is not itsel
 
 ## Expiry
 
-The EBX scheduler task *Reference data: retire expired records* (`ExpiryScheduledTask`, parameters dataspace, dataset,
-dryRun) marks Retired every Active record whose `validTo` has passed, with a change note. Declare it in Administration ›
-Scheduler with a daily cron and a steward as its user. On demand: `POST /v1/governance/expire?dryRun=false` (stewards;
-a dry run by default lists what would be retired).
+`POST /v1/governance/expire?dryRun=false` (stewards) marks Retired every Active record whose `validTo` has passed,
+with a change note; without `dryRun=false` it only lists them. Run it daily from your scheduler (cron, the EBX Data
+connector, a CI job) with a steward's account. `?ds=` targets another dataspace, such as a change request's draft.
 
 ## The master lock
 

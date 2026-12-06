@@ -88,7 +88,7 @@ public final class HubData
 	public static HubData open(final Repository pRepository, final Session pSession, final String pDataspace, final String pDataset,
 		final Locale pLocale)
 	{
-		if (!Checks.matches(Checks.TABLE, pDataspace) || !Checks.matches(Checks.TABLE, pDataset))
+		if (!Checks.matches(Checks.DATASPACE, pDataspace) || !Checks.matches(Checks.TABLE, pDataset))
 		{
 			throw new Refused(400, "Invalid dataspace or dataset name");
 		}

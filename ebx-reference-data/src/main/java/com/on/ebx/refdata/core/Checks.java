@@ -15,6 +15,8 @@ public final class Checks
 {
 	/** Table names: those of the data model only (also checked against the model by the caller). */
 	public static final Pattern TABLE = Pattern.compile("[A-Za-z][A-Za-z0-9_]{0,63}");
+	/** Dataspace names: EBX allows digits, dots and hyphens too (a change request works in RefDataCR-894). */
+	public static final Pattern DATASPACE = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_.-]{0,127}");
 	/** Source ids of ReferenceSource. */
 	public static final Pattern SOURCE_ID = Pattern.compile("[A-Za-z0-9_\\-]{1,64}");
 	/** Job ids issued by the module. */

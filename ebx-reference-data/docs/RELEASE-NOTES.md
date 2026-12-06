@@ -1,11 +1,13 @@
 # Release notes
 
-## 1.2.1 — unreleased
+## 1.2.1 — 2026-12-06
 
 - Four eyes: the requester of a change cannot approve it (`ebx.refdata.fourEyes`).
 - Lifecycle checks on every channel: end of validity after its start; a successor that exists and is not retired.
-- Expiry: the scheduler task *Reference data: retire expired records* and `POST /v1/governance/expire` (dry run by
-  default) retire the records whose end of validity has passed.
+- Expiry: `POST /v1/governance/expire` (stewards, dry run by default) retires the records whose end of validity has
+  passed; call it daily from a scheduler.
+- The `ds` parameter accepts any dataspace name EBX allows (hyphens and dots, as in a change request's draft).
+- Fix: `module.xml` declares only workflow script beans; EBX refuses to start a module that declares other beans.
 
 ## 1.2.0 — 2026-12-04
 
