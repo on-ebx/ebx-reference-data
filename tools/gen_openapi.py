@@ -62,6 +62,8 @@ paths = {
                     "409": {"$ref": "#/components/responses/Error"}, "503": {"$ref": "#/components/responses/Error"}}}},
   "/v1/governance": {"get": op("Governance mode, steward role, change workflow publication, the caller's rights", tag="Governance")},
   "/v1/governance/setup": {"post": op("Create the steward role (administrators)", tag="Governance")},
+  "/v1/governance/expire": {"post": op("Retire the records whose end of validity has passed (stewards)",
+      [p("dryRun", "query", "true: only list them", schema={"type": "boolean", "default": True})], tag="Governance")},
   "/v1/openapi.json": {"get": op("This document", tag="Module")},
   "/mcp": {"post": {"summary": "MCP server (JSON-RPC 2.0 over streamable HTTP, protocol 2025-06-18)", "tags": ["MCP"],
       "requestBody": {"required": True, "content": {"application/json": {"schema": {"type": "object"}}}},

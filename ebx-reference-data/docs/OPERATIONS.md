@@ -37,6 +37,7 @@ Reference Data Hub perspective. It never changes them once they exist.
 | `ebx.refdata.governance.masterDataspaces` | `ReferenceData` | dataspaces changed only through approved change requests |
 | `ebx.refdata.stewardRole` | `ReferenceDataSteward` | role that approves change requests |
 | `ebx.refdata.deleteGuard` | `true` | `false`: a delete no longer checks the records that refer to it (bulk clean-ups) |
+| `ebx.refdata.fourEyes` | `true` | `false`: a requester may approve their own change request |
 
 ## Monitoring
 

@@ -81,8 +81,8 @@ claude mcp add --transport http ebx-refdata https://ebx.example.com/ebx-referenc
   --header "Authorization: Bearer <token>"
 ```
 
-Tools: `refdata_status`, `refdata_list_sources`, `refdata_get_source`, `refdata_refresh_source`, `refdata_get_job`,
+Tools (16): `refdata_status`, `refdata_list_sources`, `refdata_get_source`, `refdata_refresh_source`, `refdata_get_job`,
 `refdata_list_tables`, `refdata_search`, `refdata_get_record`, `refdata_lookup`, `refdata_validate`, `refdata_hierarchy`,
-`refdata_fx_convert`, `refdata_gs1_parse`. Every tool runs with the account's EBX permissions. `refdata_refresh_source`
+`refdata_fx_convert`, `refdata_gs1_parse`, `refdata_where_used`, `refdata_request_change`, `refdata_governance`. Every tool runs with the account's EBX permissions. `refdata_refresh_source`
 is a dry run unless called with `dryRun: false` **and** `confirm: true`; give agents an account without write access to
 `ReferenceData` if they should never refresh.

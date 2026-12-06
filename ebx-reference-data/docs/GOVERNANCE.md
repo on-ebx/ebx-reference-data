@@ -29,12 +29,25 @@ characters) and sends the request.
 2. *Enter / make the change* (requester): EBX's own form, in the child dataspace.
 3. *Validity check*: errors send the requester back to correct them; an untouched request ends without approval.
 4. *Approve the change* (role `ReferenceDataSteward` or an administrator): EBX's compare view of the child against
-   the master, filtered to the table. Reject needs a comment and returns the request.
+   the master, filtered to the table. Reject needs a comment and returns the request. Four eyes: the requester cannot
+   approve their own request, administrators included (`ebx.refdata.fourEyes=false` allows it on a one-person server).
 5. *Publish*: merges the child into the master and closes it. A rejected or cancelled request closes the child; the
    master is untouched.
 
 Every record gets a `lifecycle` group (status, validFrom, validTo, replacedBy, changeNote): the change note of the
 merged request explains the change in the record's history.
+
+## Lifecycle checks
+
+A table trigger keeps every record's lifecycle consistent, on every channel: the end of validity is not before its
+start, and `replacedBy` names another record of the same table that is not itself retired.
+
+## Expiry
+
+The EBX scheduler task *Reference data: retire expired records* (`ExpiryScheduledTask`, parameters dataspace, dataset,
+dryRun) marks Retired every Active record whose `validTo` has passed, with a change note. Declare it in Administration ›
+Scheduler with a daily cron and a steward as its user. On demand: `POST /v1/governance/expire?dryRun=false` (stewards;
+a dry run by default lists what would be retired).
 
 ## The master lock
 
@@ -48,6 +61,7 @@ requests. `open` turns the lock off (the delete guard and the buttons stay).
 | `ebx.refdata.governance.masterDataspaces` | `ReferenceData` | comma-separated dataspaces under the lock |
 | `ebx.refdata.stewardRole` | `ReferenceDataSteward` | role that approves and may edit the master directly |
 | `ebx.refdata.deleteGuard` | `true` | `false` lets an administrator run a bulk clean-up without the where-used check |
+| `ebx.refdata.fourEyes` | `true` | `false` lets a requester approve their own change request |
 
 ## Setting it up
 

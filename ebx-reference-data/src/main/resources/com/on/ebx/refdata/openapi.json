@@ -928,6 +928,50 @@
     }
    }
   },
+  "/v1/governance/expire": {
+   "post": {
+    "summary": "Retire the records whose end of validity has passed (stewards)",
+    "tags": [
+     "Governance"
+    ],
+    "parameters": [
+     {
+      "name": "dryRun",
+      "in": "query",
+      "required": false,
+      "description": "true: only list them",
+      "schema": {
+       "type": "boolean",
+       "default": true
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/v1/openapi.json": {
    "get": {
     "summary": "This document",

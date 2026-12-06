@@ -277,6 +277,18 @@ public final class RefDataService
 		return com.on.ebx.refdata.governance.GovernanceSetup.status(this.repository, this.session);
 	}
 
+	public Map<String, Object> governanceExpire(final boolean pDryRun)
+	{
+		try
+		{
+			return com.on.ebx.refdata.governance.Expiry.run(this.hub().dataset(), this.session, pDryRun);
+		}
+		catch (final com.orchestranetworks.service.OperationException e)
+		{
+			throw new HubData.Refused(e.getMessage().startsWith("Only") ? 403 : 500, e.getMessage());
+		}
+	}
+
 	public Map<String, Object> governanceInstall()
 	{
 		return com.on.ebx.refdata.governance.GovernanceSetup.install(this.repository, this.session);

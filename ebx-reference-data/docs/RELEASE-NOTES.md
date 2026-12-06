@@ -1,5 +1,12 @@
 # Release notes
 
+## 1.2.1 — unreleased
+
+- Four eyes: the requester of a change cannot approve it (`ebx.refdata.fourEyes`).
+- Lifecycle checks on every channel: end of validity after its start; a successor that exists and is not retired.
+- Expiry: the scheduler task *Reference data: retire expired records* and `POST /v1/governance/expire` (dry run by
+  default) retire the records whose end of validity has passed.
+
 ## 1.2.0 — 2026-12-04
 
 ### New: governance

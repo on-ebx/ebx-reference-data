@@ -26,5 +26,12 @@ public final class GovernanceTestAccess
 		trigger.setEnabled(false);
 		OfflineTests.ok("trigger can be disabled per table", !trigger.isEnabled());
 		OfflineTests.ok("delete guard on by default", ReferenceGuardTrigger.enabled());
+		OfflineTests.ok("four eyes: requester cannot approve", FourEyesUserTask.selfApproval("admin", "admin"));
+		OfflineTests.ok("four eyes: another user can", !FourEyesUserTask.selfApproval("kmiller", "admin"));
+		OfflineTests.ok("four eyes: unknown requester does not block", !FourEyesUserTask.selfApproval(null, "admin"));
+		OfflineTests.eq("expiry predicate", "date-less-than(./lifecycle/validTo, '2026-12-04') and (osd:is-null(./lifecycle/status) or ./lifecycle/status != 'Retired')",
+			Expiry.predicate("2026-12-04"));
+		OfflineTests.ok("expiry day format", Expiry.today().matches("\\d{4}-\\d{2}-\\d{2}"));
+		OfflineTests.eq("plain date", "2026-01-31", Expiry.plain(new java.util.GregorianCalendar(2026, 0, 31).getTime()));
 	}
 }

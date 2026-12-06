@@ -496,7 +496,7 @@
       "nodeId": 12,
       "kind": "userTask",
       "label": "Approve the change",
-      "description": "${requester} asks: ${action} ${recordLabel}. Reason: ${reason}. Impact: ${impact}. Compare the change with the master below; approve to publish it to everybody, or reject it with a comment.",
+      "description": "${requester} asks: ${action} ${recordLabel}. Reason: ${reason}. Impact: ${impact}. Compare the change with the master below; approve to publish it to everybody, or reject it with a comment. You cannot approve a change you asked for yourself.",
       "userTaskVersion": 2,
       "serviceDeclarationKey": "ebx-root-1.0@compare",
       "offeredToProfiles": [
@@ -549,6 +549,10 @@
       "agentGuidance": "askHuman",
       "customizedRejectLabel": {
         "en_US": "Reject"
+      },
+      "userTaskBean": {
+        "osdClass": "com.on.ebx.refdata.governance.FourEyesUserTask",
+        "params": []
       }
     },
     {

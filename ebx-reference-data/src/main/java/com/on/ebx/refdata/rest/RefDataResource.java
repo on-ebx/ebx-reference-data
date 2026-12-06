@@ -184,6 +184,15 @@ public final class RefDataResource
 		return RefDataResource.answer(() -> this.service(null, null).governanceInstall());
 	}
 
+	/** Retires the records whose end of validity has passed (stewards); dryRun=true (default) only lists them. */
+	@POST
+	@Path("/governance/expire")
+	public Response governanceExpire(@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset,
+		@QueryParam("dryRun") @DefaultValue("true") final boolean pDryRun)
+	{
+		return RefDataResource.answer(() -> this.service(pDs, pDataset).governanceExpire(pDryRun));
+	}
+
 	@GET
 	@Path("/jobs")
 	public Response jobs()

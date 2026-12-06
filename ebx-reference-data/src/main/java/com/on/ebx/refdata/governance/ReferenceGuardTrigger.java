@@ -63,6 +63,45 @@ public final class ReferenceGuardTrigger extends TableTrigger
 			return;
 		}
 		ReferenceGuardTrigger.lock(pContext.getAdaptationHome(), pContext.getSession());
+		ReferenceGuardTrigger.lifecycle(pContext.getTable(), null, pContext.getOccurrenceContextForUpdate());
+	}
+
+	static final com.orchestranetworks.schema.Path REPLACED_BY = com.orchestranetworks.schema.Path.parse("./lifecycle/replacedBy");
+	static final com.orchestranetworks.schema.Path VALID_FROM = com.orchestranetworks.schema.Path.parse("./lifecycle/validFrom");
+
+	/** The lifecycle must make sense: an end after the start, a successor that is another record and is not itself retired. */
+	static void lifecycle(final com.onwbp.adaptation.AdaptationTable pTable, final Adaptation pRecord, final com.orchestranetworks.instance.ValueContext pValues)
+		throws OperationException
+	{
+		if (pTable.getTableOccurrenceRootNode().getNode(ChangeRequestPrepareBean.LIFECYCLE_STATUS) == null)
+		{
+			return;
+		}
+		final Object from = pValues.getValue(ReferenceGuardTrigger.VALID_FROM);
+		final Object to = pValues.getValue(Expiry.VALID_TO);
+		if (from instanceof java.util.Date && to instanceof java.util.Date && ((java.util.Date) to).before((java.util.Date) from))
+		{
+			throw OperationException.createError(UserMessage.createError("The end of validity (" + Expiry.plain(to) + ") is before its start (" + Expiry.plain(from) + ")."));
+		}
+		final Object successor = pValues.getValue(ReferenceGuardTrigger.REPLACED_BY);
+		if (successor == null || String.valueOf(successor).isEmpty())
+		{
+			return;
+		}
+		if (pRecord != null && String.valueOf(successor).equals(pRecord.getOccurrencePrimaryKey().format()))
+		{
+			throw OperationException.createError(UserMessage.createError("A record cannot be replaced by itself."));
+		}
+		final Adaptation next = pTable.lookupAdaptationByPrimaryKey(com.onwbp.adaptation.PrimaryKey.parseString(String.valueOf(successor)));
+		if (next == null)
+		{
+			throw OperationException.createError(UserMessage.createError("Replaced by " + successor + ": no such record."));
+		}
+		if ("Retired".equals(next.get(ChangeRequestPrepareBean.LIFECYCLE_STATUS)))
+		{
+			throw OperationException.createError(UserMessage.createError("Replaced by " + successor + ": that record is retired too; name its own replacement"
+				+ (next.get(ReferenceGuardTrigger.REPLACED_BY) == null ? "" : " (" + next.get(ReferenceGuardTrigger.REPLACED_BY) + ")") + "."));
+		}
 	}
 
 	@Override
@@ -73,6 +112,7 @@ public final class ReferenceGuardTrigger extends TableTrigger
 			return;
 		}
 		ReferenceGuardTrigger.lock(pContext.getAdaptationHome(), pContext.getSession());
+		ReferenceGuardTrigger.lifecycle(pContext.getTable(), pContext.getAdaptationOccurrence(), pContext.getOccurrenceContextForUpdate());
 	}
 
 	@Override
