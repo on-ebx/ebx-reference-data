@@ -37,16 +37,5 @@
 				<property name="outcome" output="true"><documentation xml:lang="en-US"><label>merged or closed</label></documentation></property>
 			</properties>
 		</bean>
-		<bean className="com.on.ebx.refdata.governance.ExpiryScheduledTask">
-			<documentation xml:lang="en-US">
-				<label>Reference data: retire expired records</label>
-				<description>Marks Retired the records of the hub whose end of validity has passed. Run daily, as a reference data steward.</description>
-			</documentation>
-			<properties>
-				<property name="dataspace" input="true"><documentation xml:lang="en-US"><label>Dataspace (default ReferenceData)</label></documentation></property>
-				<property name="dataset" input="true"><documentation xml:lang="en-US"><label>Dataset (default ReferenceDataHub)</label></documentation></property>
-				<property name="dryRun" input="true"><documentation xml:lang="en-US"><label>Only count (true or false)</label></documentation></property>
-			</properties>
-		</bean>
 	</beans>
 </module>
