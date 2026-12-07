@@ -200,6 +200,9 @@ def main():
     # a drive is recognised by its folder (its name is a localized label), a component by its code
     drives = [{"content": strip_fields(clean(r)["content"], ["physicalUsedSpace", "physicalFreeSpace", "maxUsableSpace"])}
               for r in rows(dama_root + "driveGroup/drive") if value(r, "physicalRootPath").rstrip("/").split("/")[-1] in DAMA_DRIVES]
+    # the seed carries a neutral folder (refhub-assets/<drive>), not the exporting server's own layout
+    for d in drives:
+        d["content"]["physicalRootPath"]["content"] = "refhub-assets/" + d["content"]["physicalRootPath"]["content"].rstrip("/").split("/")[-1]
     components = [clean(r) for r in rows(dama_root + "digitalAssetComponentGroup/digitalAssetComponent") if value(r, "code").startswith("RefHub")]
     write(os.path.join(SEED, "dama.json"), {"drives": drives, "components": components})
     manifest["files"]["dama.json"] = {"drives": len(drives), "components": len(components)}

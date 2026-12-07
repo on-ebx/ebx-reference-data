@@ -28,7 +28,7 @@ Behaviour changes:
 - The hub page accepts only EBX identifiers in its `ds` and `dataset` URL parameters (letters, digits, `_ . -`). A link with
   another value opens the default `ReferenceData` / `ReferenceDataHub`.
 
-FastTrack workspaces: the module moved one folder down (`ebx-reference-data/ebx-reference-data/`). Run
+Development workspaces: the module moved one folder down (`ebx-reference-data/ebx-reference-data/`). Run
 `tools/install.sh workspace` once: it updates the Tomcat context file (keeping the old one as `.bak`).
 
 ## General rules

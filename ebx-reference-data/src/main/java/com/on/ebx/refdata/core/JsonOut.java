@@ -6,7 +6,7 @@ import java.util.Date;
 import java.util.Map;
 
 /**
- * A minimal JSON writer (the module carries no JSON library; a standard ON EBX lib/ has none). Values are
+ * A minimal JSON writer (the module carries no JSON library; a standard EBX lib/ has none). Values are
  * {@link Map}, {@link Collection}, {@link String}, {@link Number}, {@link Boolean}, {@link Date} (ISO-8601) and null.
  * Strings are escaped for JSON and for safe embedding in HTML ({@code <}, {@code >}, {@code &} as unicode escapes).
  */

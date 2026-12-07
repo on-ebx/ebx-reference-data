@@ -110,7 +110,7 @@ else
 	bash "$module_dir/build.sh" "$classes/main" >/dev/null
 	lib="${EBX_LIB_DIR:-}"
 	if [[ -z "$lib" ]]; then
-		for c in "$repo_dir/../ebx-ps-fasttrack-server/lib" "$repo_dir/../../ebx-ps-fasttrack-server/lib"; do [[ -d "$c" ]] && lib="$c" && break; done
+		for c in "$repo_dir"/../*-server/lib "$repo_dir"/../../*-server/lib; do [[ -f "$c/ebx.jar" || -f "$c/ebx-lib.jar" ]] && lib="$c" && break; done
 	fi
 	[[ -n "$lib" ]] || { bad "no EBX lib folder: set EBX_LIB_DIR"; exit 1; }
 	cp_="$classes/main:$lib/*"

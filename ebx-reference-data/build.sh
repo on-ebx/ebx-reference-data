@@ -3,20 +3,21 @@
 # pom.xml gives the same classes with `mvn package` when the EBX jars are in your Maven repository).
 # Usage: ./build.sh            -> compiles into target/classes (the folder Tomcat serves in development)
 #        ./build.sh /tmp/out   -> compiles elsewhere (safe while Tomcat runs)
-# EBX_LIB_DIR: the server lib/ folder (default: the FastTrack workspace one, ../../ebx-ps-fasttrack-server/lib, then ../ebx-ps-fasttrack-server/lib).
-# It must hold ebx-lib.jar (FastTrack's name) or ebx.jar (the standard distribution's; same jar). The module needs no other library.
+# EBX_LIB_DIR: the server lib/ folder. Default: in a development workspace, the lib/ of the first sibling *-server folder
+# (looked for next to the repository, then next to this module). It must hold ebx.jar (the standard distribution's name)
+# or ebx-lib.jar (the same jar under another name). The module needs no other library.
 # Writes com/on/ebx/refdata/version.properties: version, commit and build time from ../tools/version.sh (git),
 # or REFDATA_VERSION / "unknown" when the module was copied without its repository.
 set -euo pipefail
 
 module_dir="$(cd "$(dirname "$0")" && pwd)"
-if [[ -n "${EBX_LIB_DIR:-}" ]]; then
-	server_lib="$EBX_LIB_DIR"
-elif [[ -d "$module_dir/../../ebx-ps-fasttrack-server/lib" ]]; then
-	server_lib="$module_dir/../../ebx-ps-fasttrack-server/lib"
-else
-	server_lib="$module_dir/../ebx-ps-fasttrack-server/lib"
+server_lib="${EBX_LIB_DIR:-}"
+if [[ -z "$server_lib" ]]; then
+	for c in "$module_dir"/../../*-server/lib "$module_dir"/../*-server/lib; do
+		if [[ -f "$c/ebx.jar" || -f "$c/ebx-lib.jar" ]]; then server_lib="$c"; break; fi
+	done
 fi
+server_lib="${server_lib:-<unset>}"
 out="${1:-$module_dir/target/classes}"
 
 if [[ ! -f "$server_lib/ebx-lib.jar" && ! -f "$server_lib/ebx.jar" ]]; then

@@ -5,7 +5,7 @@
 | Server | Command |
 |---|---|
 | Standard EBX (Tomcat) | `tools/install.sh war <tomcat>/webapps` from the release zip: copies `ebx-reference-data.war` atomically, keeps the previous one as `.bak-<date>` |
-| FastTrack workspace | `EBX_WORKSPACE=<…/ebx-ps-fasttrack> tools/install.sh workspace` from a checkout, Tomcat stopped |
+| Development workspace | `EBX_WORKSPACE=<workspace> tools/install.sh workspace` from a checkout, Tomcat stopped (`EBX_SERVER_DIR=<Tomcat base>` when the server folder is not in the workspace) |
 | Other application servers | deploy `ebx-reference-data.war` beside `ebx.war` as any EBX module |
 
 Then check it: `EBX_AUTH=user:password tools/smoke.sh https://ebx.example.com` (read-only, plus a refresh dry run;

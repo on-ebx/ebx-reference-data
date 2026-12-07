@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A small JSON reader for the module's own packaged files (the perspective definition). A standard ON EBX
- * {@code lib/} has no Jackson (only the FastTrack workspace does), so the module carries no JSON library and
+ * A small JSON reader for the module's own packaged files (the perspective definition). A standard EBX
+ * {@code lib/} has no Jackson (only some development workspaces add it), so the module carries no JSON library and
  * reads its resources with this. Objects map to {@link LinkedHashMap}, arrays to {@link ArrayList}, numbers to
  * {@link Double} or {@link Long}, plus {@link String}, {@link Boolean} and {@code null}.
  */

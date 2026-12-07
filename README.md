@@ -45,8 +45,9 @@ bash tools/install.sh war /path/to/tomcat/webapps  # or copy the war beside ebx.
 EBX_AUTH=user:password bash tools/smoke.sh https://<your-ebx>
 ```
 
-FastTrack workspace instead of a server: `EBX_WORKSPACE=/path/to/ebx-ps-fasttrack bash tools/install.sh workspace`
-(Tomcat stopped), then start Tomcat.
+Development workspace instead of a server (EBX modules served from their folders by a local Tomcat):
+`EBX_WORKSPACE=/path/to/workspace bash tools/install.sh workspace` with Tomcat stopped, then start Tomcat. The server folder
+(the one with `lib/` and `conf/`) is found in the workspace; set `EBX_SERVER_DIR` if it lives elsewhere.
 
 Then load the data, in EBX: **Reference Data Hub** perspective › **Setup**:
 1. **Install configuration** (connectors, feeds, sources, refresh workflow). Re-running it is safe.

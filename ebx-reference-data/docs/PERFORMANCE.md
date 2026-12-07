@@ -2,7 +2,7 @@
 
 ## Results (1.1.0)
 
-Measured on 4 December 2026 on a developer workstation (macOS, EBX 6.3 FastTrack, one Tomcat, the full hub loaded:
+Measured on 4 December 2026 on a developer workstation (macOS, EBX 6.3 development workspace, one Tomcat, the full hub loaded:
 76,587 ICD-10-CM codes, 5,046 subdivisions, 2,125 exchange rates, 759 UCUM units…). Every request authenticated with
 Basic credentials, as an integration would; latencies are measured by the client, server and network included.
 

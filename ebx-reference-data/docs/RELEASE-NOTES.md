@@ -1,5 +1,16 @@
 # Release notes
 
+## 1.2.2 — 2026-12-07
+
+- Install in a development workspace without a fixed folder layout: `tools/install.sh workspace` finds the server folder
+  (the one with `lib/` and `conf/`) in `EBX_WORKSPACE`, or takes it from `EBX_SERVER_DIR`; a server kept outside the
+  workspace gets a Tomcat context with the module's absolute path. `build.sh` and `tools/test_local.sh` find the server
+  `lib/` the same way (or take `EBX_LIB_DIR`).
+- Setup: the digital-asset drives point at `refhub-assets/<drive>` under the server working folder, and Setup no longer
+  changes a drive that already exists (its stored images stay where they are).
+- Change request page: the table's label as the title, readable field names and dates, and no Java object text.
+- Documentation: install instructions for a standard EBX server and for a development workspace.
+
 ## 1.2.1 — 2026-12-06
 
 - Four eyes: the requester of a change cannot approve it (`ebx.refdata.fourEyes`).
@@ -46,7 +57,7 @@
   search and convert, and refresh a source. A refresh is a dry run unless the call says `dryRun:false` and `confirm:true`.
 - **Background refresh jobs**: `POST /v1/sources/{id}/refresh` runs a source's feed (single call, NLM paged, one call per key)
   through the connector accelerator's in-JVM bridge with the caller's own session (no password, works under SSO).
-- `tools/install.sh` (war into a standard EBX, or a FastTrack workspace), `tools/smoke.sh` (post-install check),
+- `tools/install.sh` (war into a standard EBX, or a development workspace), `tools/smoke.sh` (post-install check),
   `tools/bench.py` (load benchmark), `tools/test_local.sh` (offline gate, also run by CI on every push).
 
 ### Changed
@@ -69,15 +80,15 @@
 
 ## 1.0.1 — 2026-12-03 (tagged, not released: included in 1.1.0)
 
-- Fix: the module no longer needs Jackson. 1.0.0 read its perspective definition with Jackson, which a standard ON EBX
-  `lib/` does not have (only the FastTrack workspace does): on such a server the module failed at startup. The file is
+- Fix: the module no longer needs Jackson. 1.0.0 read its perspective definition with Jackson, which a standard EBX
+  `lib/` does not have (only some development workspaces add it): on such a server the module failed at startup. The file is
   now read by a small built-in reader (`MiniJson`), and the war carries no Java library.
 - Licence: Apache License 2.0 (`LICENSE`, `NOTICE`), and `THIRD-PARTY-NOTICES.md` for the JavaScript libraries and map data
   of the hub page.
 
 ## 1.0.0 — 2026-12-03
 
-First packaged release of the Reference Data Hub, until now built by hand on the FT 6.3 GP workspace.
+First packaged release of the Reference Data Hub, until now built by hand on a development workspace.
 
 - Module `ebx-reference-data` with its own data model, dataset services for every hub view and a Seed service.
 - Startup installers: ReferenceData dataspace, ReferenceDataHub dataset and the Reference Data Hub perspective,

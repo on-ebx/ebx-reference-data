@@ -1451,8 +1451,15 @@ async function installConfig(dry) {
     if (missing.length) log('  ⚠ feeds not found after import: ' + missing.join(' · '));
     try {
       const dama = await seedJson('dama.json'); const base = DSR('ebx-addon-dama', 'ebx-addon-dama', '');
-      if (dama.drives.length) { await upsert(base + 'driveGroup/drive', dama.drives, log, 'Asset drives');
-        log('  drive folders: ' + dama.drives.map(d => (d.content.physicalRootPath || {}).content).join(' · ') + ' (relative to the server working folder: adjust in the DAMA configuration if needed)'); }
+      if (dama.drives.length) {
+        // drives that already exist are left alone: changing their folder would hide the assets already stored in them
+        let have = new Set();
+        try { const r = await fetch(base + 'driveGroup/drive?pageSize=200', { headers: JH, credentials: 'include' });
+          if (r.ok) have = new Set(((await r.json()).rows || []).map(x => ((x.content || {}).uuid || {}).content)); } catch (e) { /* none yet */ }
+        const fresh = dama.drives.filter(d => !have.has(d.content.uuid.content));
+        if (fresh.length) { await upsert(base + 'driveGroup/drive', fresh, log, 'Asset drives');
+          log('  drive folders: ' + fresh.map(d => (d.content.physicalRootPath || {}).content).join(' · ') + ' (relative to the server working folder: adjust in the DAMA configuration if needed)'); }
+        if (fresh.length < dama.drives.length) log('  ' + (dama.drives.length - fresh.length) + ' asset drive(s) already configured: kept as they are'); }
       if (dama.components.length) await upsert(base + 'digitalAssetComponentGroup/digitalAssetComponent', dama.components, log, 'Asset components');
     } catch (e) { log('  digital assets skipped: ' + e.message); }
     try {

@@ -27,7 +27,7 @@
      }
     },
     "physicalRootPath": {
-     "content": "../ebx-ps-fasttrack-data/assets/SubstanceStructures"
+     "content": "refhub-assets/SubstanceStructures"
     },
     "userPermission": {
      "content": [
@@ -232,7 +232,7 @@
      }
     },
     "physicalRootPath": {
-     "content": "../ebx-ps-fasttrack-data/assets/ProductLabels"
+     "content": "refhub-assets/ProductLabels"
     },
     "userPermission": {
      "content": [
@@ -437,7 +437,7 @@
      }
     },
     "physicalRootPath": {
-     "content": "../ebx-ps-fasttrack-data/assets/Barcodes"
+     "content": "refhub-assets/Barcodes"
     },
     "userPermission": {
      "content": [

@@ -49,7 +49,7 @@ ebx-reference-data/                     the EBX module (this folder)
 ```
 cd ebx-reference-data && ./build.sh                 # target/classes (EBX_LIB_DIR=<server lib/> when not in a workspace)
 bash tools/test_local.sh                            # offline gate: JSON, OpenAPI drift, hub page lint, secrets, Java tests
-EBX_WORKSPACE=… bash tools/install.sh workspace     # into a FastTrack workspace (Tomcat stopped)
+EBX_WORKSPACE=… bash tools/install.sh workspace     # into a development workspace (Tomcat stopped)
 EBX_AUTH=user:password bash tools/smoke.sh http://localhost:8100
 EBX_AUTH=user:password python3 tools/bench.py http://localhost:8100
 ```

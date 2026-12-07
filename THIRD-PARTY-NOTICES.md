@@ -1,6 +1,6 @@
 # Third-party software and data shipped with ebx-reference-data
 
-The war carries no Java library besides its own classes (it runs on a standard ON EBX `lib/`). The hub page
+The war carries no Java library besides its own classes (it runs on a standard EBX `lib/`). The hub page
 (`src/main/webapp/www/refhub/lib/`) ships these files, each under its own licence:
 
 | File | Version | Project | Licence |
