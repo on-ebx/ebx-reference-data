@@ -70,6 +70,7 @@ function openInEbx(dataspace, dataset, xpath) {
   const url = '/ebx/' + q({ branch: dataspace, instance: dataset, xpath });
   try { window.top.location.href = url; } catch (e) { window.open(url, '_blank', 'noopener'); }
 }
+let TABLE_LABEL = TABLE;
 const VERB = { create: 'Request a new record', edit: 'Request a change', retire: 'Request retirement', delete: 'Request deletion', whereused: 'Where used' };
 const HELP = {
   create: 'You will enter the new record in a work item; it is published once a steward approves it.',
@@ -80,6 +81,9 @@ const HELP = {
 
 async function main() {
   $('title').textContent = VERB[ACTION] + (TABLE ? ' · ' + TABLE : '');
+  // the table's label, not its name, once the hub answers
+  get('/tables').then(t => { const l = (t.tables || t || []).find(x => x && (x.name === TABLE || x.table === TABLE));
+    if (l && l.label) { TABLE_LABEL = l.label; $('title').textContent = VERB[ACTION] + ' · ' + l.label; } }).catch(() => {});
   if (!TABLE) { $('governance').innerHTML = '<div class="card blocked"><h2>No table</h2><p>Open this page from a table or a record of the hub.</p></div>'; return; }
   let gov = null;
   try { gov = await get('/governance'); } catch (e) { /* shown below if it matters */ }
@@ -101,14 +105,27 @@ async function main() {
   showForm(record);
 }
 
+// numericCode -> Numeric code; gs1ElementString -> GS1 element string
+function human(k) {
+  const w = String(k).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').toLowerCase();
+  const x = w.replace(/\bgs1\b/g, 'GS1').replace(/\bndc\b/g, 'NDC').replace(/\bupca?\b/g, m => m === 'upca' ? 'UPC-A' : 'UPC').replace(/\bgtin14\b/g, 'GTIN-14').replace(/\biso\b/g, 'ISO').replace(/\binchi ?key\b/g, 'InChIKey');
+  return x.charAt(0).toUpperCase() + x.slice(1);
+}
+// 2015-06-09T00:00:00.000 -> 2015-06-09; 2026-12-01T10:32:47.000 -> 2026-12-01 10:32
+function plain(v) {
+  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})(:\d{2}(\.\d+)?)?$/.exec(String(v));
+  return m ? (m[2] === '00:00' ? m[1] : m[1] + ' ' + m[2]) : v;
+}
+
 function showRecord(r) {
   $('recordCard').hidden = false;
   $('recordTitle').textContent = r._label || r._key;
   const life = r.lifecycle || {};
   const status = life.status || 'Active';
   const cells = [['Key', r._key], ['Status', null]];
-  Object.entries(r).filter(([k, v]) => !k.startsWith('_') && k !== 'lifecycle' && !k.endsWith('_label') && v != null && typeof v !== 'object').slice(0, 11)
-    .forEach(([k, v]) => cells.push([k, r[k + '_label'] || v]));
+  Object.entries(r).filter(([k, v]) => !k.startsWith('_') && k !== 'lifecycle' && !k.endsWith('_label') && v != null && typeof v !== 'object'
+      && !/^(com|org|java)\.[\w.$]+@[0-9a-f]+$/.test(String(v))).slice(0, 11)
+    .forEach(([k, v]) => cells.push([human(k), plain(r[k + '_label'] || v)]));
   $('recordGrid').innerHTML = cells.map(([k, v]) => '<div class="kv"><span>' + esc(k) + '</span>' + (k === 'Status'
     ? '<span class="pill ' + (status === 'Retired' ? 'warn' : 'ok') + '">' + esc(status) + '</span>' + (life.validTo ? ' <span class="mut">until ' + esc(String(life.validTo).slice(0, 10)) + '</span>' : '')
     : '<b>' + esc(v) + '</b>') + '</div>').join('');
@@ -139,10 +156,10 @@ function showBlocked(u) {
   const card = document.createElement('div');
   card.className = 'card blocked';
   card.innerHTML = '<h2>This record cannot be deleted</h2><p>It is used by <b>' + esc(u.count.toLocaleString('en-US')) + '</b> record' + (u.count === 1 ? '' : 's')
-    + ' (above). Change or remove those references first, then request the deletion again. If the code is simply no longer valid, retire it: it stays for the records that use it and is marked Retired.</p>'
+    + ' (listed below). Change or remove those references first, then request the deletion again. If the code is simply no longer valid, retire it: it stays for the records that use it and is marked Retired.</p>'
     + '<div class="row"><button class="primary" id="toRetire">Request retirement instead</button></div>';
   $('governance').appendChild(card);
-  $('toRetire').addEventListener('click', () => { ACTION = 'retire'; card.remove(); $('title').textContent = VERB.retire + ' · ' + TABLE; showForm(null); });
+  $('toRetire').addEventListener('click', () => { ACTION = 'retire'; card.remove(); $('title').textContent = VERB.retire + ' · ' + TABLE_LABEL; showForm(null); });
 }
 
 function showForm() {
