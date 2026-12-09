@@ -1,5 +1,19 @@
 # Upgrade
 
+## From 1.2.x to 1.3.0
+
+1. Back up, or snapshot the `ReferenceData` dataspace.
+2. Replace the war (`tools/install.sh war <tomcat>/webapps`) and run `tools/smoke.sh`.
+3. If your dataset uses a data model published from the Data Model Assistant (`GET /rest/v1/status` → `dataModel`
+   starts with `urn:ebx:publication:`), re-import the model from the module and publish it, so it gets the five hub
+   configuration tables and the sources' Domain field: with the data model MCP tools, `import_data_model_from_module`
+   then `publish_data_model`. A dataset bound to the module's schema has them already.
+4. Open the hub › Setup › Hub configuration › **Add missing defaults** (or run Install configuration): it writes the
+   default configuration and fills in the domain of every source, and changes nothing you edited.
+
+Until step 4 the page runs on the packaged defaults and looks as in 1.2. Behaviour change: Install configuration no
+longer resets an existing source; it only refreshes its feed id. See CONFIGURATION.md.
+
 ## From 1.1.x to 1.2.0
 
 1. Back up, or snapshot the `ReferenceData` dataspace.

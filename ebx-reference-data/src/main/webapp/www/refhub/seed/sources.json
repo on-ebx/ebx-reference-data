@@ -13,6 +13,9 @@
    "standard": {
     "content": "—"
    },
+   "domain": {
+    "content": "GEOGRAPHY"
+   },
    "targetTable": {
     "content": "/root/Continent"
    },
@@ -64,6 +67,9 @@
    },
    "standard": {
     "content": "ISO 3166-1"
+   },
+   "domain": {
+    "content": "GEOGRAPHY"
    },
    "targetTable": {
     "content": "/root/Country"
@@ -117,6 +123,9 @@
    "standard": {
     "content": "—"
    },
+   "domain": {
+    "content": "GEOGRAPHY"
+   },
    "targetTable": {
     "content": "/root/Country"
    },
@@ -168,6 +177,9 @@
    },
    "standard": {
     "content": "ISO 4217"
+   },
+   "domain": {
+    "content": "CURRENCIES"
    },
    "targetTable": {
     "content": "/root/Currency"
@@ -221,6 +233,9 @@
    "standard": {
     "content": "FDA SPL dosage forms"
    },
+   "domain": {
+    "content": "LIFESCI"
+   },
    "targetTable": {
     "content": "/root/DosageForm"
    },
@@ -272,6 +287,9 @@
    },
    "standard": {
     "content": "ECB euro reference rates"
+   },
+   "domain": {
+    "content": "CURRENCIES"
    },
    "targetTable": {
     "content": "/root/ExchangeRate"
@@ -325,6 +343,9 @@
    "standard": {
     "content": "GS1 General Specifications"
    },
+   "domain": {
+    "content": "GS1"
+   },
    "targetTable": {
     "content": "/root/Gs1ApplicationIdentifier"
    },
@@ -376,6 +397,9 @@
    },
    "standard": {
     "content": "ICD-10-CM (CMS/NCHS)"
+   },
+   "domain": {
+    "content": "LIFESCI"
    },
    "targetTable": {
     "content": "/root/Icd10Cm"
@@ -429,6 +453,9 @@
    "standard": {
     "content": "ISO 3166-1"
    },
+   "domain": {
+    "content": "GEOGRAPHY"
+   },
    "targetTable": {
     "content": "/root/Country"
    },
@@ -480,6 +507,9 @@
    },
    "standard": {
     "content": "ISO 639-1"
+   },
+   "domain": {
+    "content": "LANGUAGES"
    },
    "targetTable": {
     "content": "/root/Language"
@@ -533,6 +563,9 @@
    "standard": {
     "content": "ISO 20275"
    },
+   "domain": {
+    "content": "LEGAL"
+   },
    "targetTable": {
     "content": "/root/LegalForm"
    },
@@ -584,6 +617,9 @@
    },
    "standard": {
     "content": "FDA NDC"
+   },
+   "domain": {
+    "content": "LIFESCI"
    },
    "targetTable": {
     "content": "/root/Product"
@@ -637,6 +673,9 @@
    "standard": {
     "content": "GLEIF RAL"
    },
+   "domain": {
+    "content": "LEGAL"
+   },
    "targetTable": {
     "content": "/root/RegistrationAuthority"
    },
@@ -688,6 +727,9 @@
    },
    "standard": {
     "content": "FDA SPL routes of administration"
+   },
+   "domain": {
+    "content": "LIFESCI"
    },
    "targetTable": {
     "content": "/root/AdministrationRoute"
@@ -741,6 +783,9 @@
    "standard": {
     "content": "ISO 3166-2"
    },
+   "domain": {
+    "content": "GEOGRAPHY"
+   },
    "targetTable": {
     "content": "/root/Subdivision"
    },
@@ -793,6 +838,9 @@
    "standard": {
     "content": "PubChem CID"
    },
+   "domain": {
+    "content": "LIFESCI"
+   },
    "targetTable": {
     "content": "/root/Substance"
    },
@@ -844,6 +892,9 @@
    },
    "standard": {
     "content": "UCUM"
+   },
+   "domain": {
+    "content": "LIFESCI"
    },
    "targetTable": {
     "content": "/root/UcumUnit"

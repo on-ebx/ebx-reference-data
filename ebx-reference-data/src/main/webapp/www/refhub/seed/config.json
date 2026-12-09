@@ -1,0 +1,1295 @@
+{
+ "_about": "Default hub configuration. Setup adds the records that are missing and never changes an existing one.",
+ "HubDomain": [
+  {
+   "content": {
+    "id": {
+     "content": "GEOGRAPHY"
+    },
+    "label": {
+     "content": "Geography"
+    },
+    "colour": {
+     "content": "#3931EC"
+    },
+    "order": {
+     "content": 10
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "CURRENCIES"
+    },
+    "label": {
+     "content": "Currencies & FX"
+    },
+    "colour": {
+     "content": "#f5a524"
+    },
+    "order": {
+     "content": 20
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "LANGUAGES"
+    },
+    "label": {
+     "content": "Languages"
+    },
+    "colour": {
+     "content": "#14b8a6"
+    },
+    "order": {
+     "content": 30
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "LEGAL"
+    },
+    "label": {
+     "content": "Legal entities"
+    },
+    "colour": {
+     "content": "#7F17FF"
+    },
+    "order": {
+     "content": 40
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "LIFESCI"
+    },
+    "label": {
+     "content": "Life sciences"
+    },
+    "colour": {
+     "content": "#ec4899"
+    },
+    "order": {
+     "content": 50
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "GS1"
+    },
+    "label": {
+     "content": "Barcodes (GS1)"
+    },
+    "colour": {
+     "content": "#0ea5e9"
+    },
+    "order": {
+     "content": 60
+    },
+    "active": {
+     "content": true
+    }
+   }
+  }
+ ],
+ "HubView": [
+  {
+   "content": {
+    "id": {
+     "content": "sources"
+    },
+    "label": {
+     "content": "Sources"
+    },
+    "order": {
+     "content": 10
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "map"
+    },
+    "label": {
+     "content": "World map"
+    },
+    "order": {
+     "content": 20
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "cur"
+    },
+    "label": {
+     "content": "Currencies"
+    },
+    "order": {
+     "content": 30
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "fx"
+    },
+    "label": {
+     "content": "Exchange rates"
+    },
+    "order": {
+     "content": 40
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "lang"
+    },
+    "label": {
+     "content": "Languages"
+    },
+    "order": {
+     "content": 50
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "cls"
+    },
+    "label": {
+     "content": "Classifications"
+    },
+    "order": {
+     "content": 60
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "ls"
+    },
+    "label": {
+     "content": "Substances & products"
+    },
+    "order": {
+     "content": 70
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "setup"
+    },
+    "label": {
+     "content": "Setup"
+    },
+    "order": {
+     "content": 80
+    },
+    "active": {
+     "content": true
+    }
+   }
+  }
+ ],
+ "MapLayer": [
+  {
+   "content": {
+    "id": {
+     "content": "LEGAL_FORMS"
+    },
+    "label": {
+     "content": "Legal forms"
+    },
+    "unit": {
+     "content": "legal forms"
+    },
+    "table": {
+     "content": "LegalForm"
+    },
+    "countryField": {
+     "content": "country"
+    },
+    "order": {
+     "content": 10
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "SUBDIVISIONS"
+    },
+    "label": {
+     "content": "Subdivisions"
+    },
+    "unit": {
+     "content": "subdivisions"
+    },
+    "table": {
+     "content": "Subdivision"
+    },
+    "countryField": {
+     "content": "country"
+    },
+    "order": {
+     "content": 20
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "REGISTERS"
+    },
+    "label": {
+     "content": "Registers"
+    },
+    "unit": {
+     "content": "registers"
+    },
+    "table": {
+     "content": "RegistrationAuthority"
+    },
+    "countryField": {
+     "content": "country"
+    },
+    "order": {
+     "content": 30
+    },
+    "active": {
+     "content": true
+    }
+   }
+  }
+ ],
+ "ClassificationSystem": [
+  {
+   "content": {
+    "id": {
+     "content": "GICS"
+    },
+    "label": {
+     "content": "GICS · MSCI"
+    },
+    "description": {
+     "content": "MSCI and S&P Global Industry Classification Standard"
+    },
+    "shape": {
+     "content": "Levels"
+    },
+    "dataspace": {
+     "content": "MSCI"
+    },
+    "dataset": {
+     "content": "GICS"
+    },
+    "order": {
+     "content": 10
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NAICS_2012"
+    },
+    "label": {
+     "content": "NAICS 2012"
+    },
+    "description": {
+     "content": "North American Industry Classification System, 2012 edition (US Census Bureau)"
+    },
+    "shape": {
+     "content": "Levels"
+    },
+    "dataspace": {
+     "content": "NAICS"
+    },
+    "dataset": {
+     "content": "NAICS_2012"
+    },
+    "order": {
+     "content": 20
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NAICS_2007"
+    },
+    "label": {
+     "content": "NAICS 2007"
+    },
+    "description": {
+     "content": "North American Industry Classification System, 2007 edition (US Census Bureau)"
+    },
+    "shape": {
+     "content": "Levels"
+    },
+    "dataspace": {
+     "content": "NAICS"
+    },
+    "dataset": {
+     "content": "NAICS_2007"
+    },
+    "order": {
+     "content": 30
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NAICS_2002"
+    },
+    "label": {
+     "content": "NAICS 2002"
+    },
+    "description": {
+     "content": "North American Industry Classification System, 2002 edition (US Census Bureau)"
+    },
+    "shape": {
+     "content": "Levels"
+    },
+    "dataspace": {
+     "content": "NAICS"
+    },
+    "dataset": {
+     "content": "NAICS_2002"
+    },
+    "order": {
+     "content": 40
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "GPC"
+    },
+    "label": {
+     "content": "GS1 GPC"
+    },
+    "description": {
+     "content": "GS1 Global Product Classification"
+    },
+    "shape": {
+     "content": "ParentChild"
+    },
+    "dataspace": {
+     "content": "GS1"
+    },
+    "dataset": {
+     "content": "GPC"
+    },
+    "table": {
+     "content": "GlobalProductClassification"
+    },
+    "codeField": {
+     "content": "Code"
+    },
+    "nameField": {
+     "content": "Description"
+    },
+    "parentField": {
+     "content": "Parent"
+    },
+    "descriptionField": {
+     "content": "Definition"
+    },
+    "levelField": {
+     "content": "Type"
+    },
+    "levelOrder": {
+     "content": "Segment,Family,Class,Brick"
+    },
+    "levelLabels": {
+     "content": "Segment,Family,Class,Brick"
+    },
+    "order": {
+     "content": 50
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NUCC"
+    },
+    "label": {
+     "content": "NUCC taxonomy"
+    },
+    "description": {
+     "content": "National Uniform Claim Committee, health care provider taxonomy"
+    },
+    "shape": {
+     "content": "BuiltIn"
+    },
+    "builtIn": {
+     "content": "NUCC"
+    },
+    "dataspace": {
+     "content": "NUCC"
+    },
+    "dataset": {
+     "content": "NUCC"
+    },
+    "levelLabels": {
+     "content": "Grouping,Provider type,Classification,Specialization"
+    },
+    "order": {
+     "content": 60
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "ICD10CM"
+    },
+    "label": {
+     "content": "ICD-10-CM"
+    },
+    "description": {
+     "content": "ICD-10-CM diagnoses: billable codes from the US National Library of Medicine, chapters and categories from the hub"
+    },
+    "shape": {
+     "content": "BuiltIn"
+    },
+    "builtIn": {
+     "content": "ICD10CM"
+    },
+    "levelLabels": {
+     "content": "Chapter,Category,Code"
+    },
+    "order": {
+     "content": 70
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "THERAPEUTIC_AREAS"
+    },
+    "label": {
+     "content": "Therapeutic areas"
+    },
+    "description": {
+     "content": "Internally managed in EBX: therapeutic area, brand and indication (coded in ICD-10-CM)"
+    },
+    "shape": {
+     "content": "Levels"
+    },
+    "order": {
+     "content": 80
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NAICS_CHANGES"
+    },
+    "label": {
+     "content": "⇄ NAICS 2007 → 2012 changes"
+    },
+    "description": {
+     "content": "NAICS concordance 2007 to 2012 (US Census Bureau)"
+    },
+    "shape": {
+     "content": "BuiltIn"
+    },
+    "builtIn": {
+     "content": "NAICS_CHANGES"
+    },
+    "dataspace": {
+     "content": "NAICS"
+    },
+    "order": {
+     "content": 90
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "GEOGRAPHY"
+    },
+    "label": {
+     "content": "Geography"
+    },
+    "description": {
+     "content": "Continents, countries (ISO 3166-1) and subdivisions (ISO 3166-2) of this hub: an example of a classification configured from your own tables"
+    },
+    "shape": {
+     "content": "Levels"
+    },
+    "order": {
+     "content": 5
+    },
+    "active": {
+     "content": true
+    }
+   }
+  }
+ ],
+ "ClassificationLevel": [
+  {
+   "content": {
+    "system": {
+     "content": "GICS"
+    },
+    "position": {
+     "content": 1
+    },
+    "label": {
+     "content": "Sector"
+    },
+    "table": {
+     "content": "Sector"
+    },
+    "codeField": {
+     "content": "id"
+    },
+    "nameField": {
+     "content": "name"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "GICS"
+    },
+    "position": {
+     "content": 2
+    },
+    "label": {
+     "content": "Industry group"
+    },
+    "table": {
+     "content": "IndustryGroup"
+    },
+    "codeField": {
+     "content": "id"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "Sector"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "GICS"
+    },
+    "position": {
+     "content": 3
+    },
+    "label": {
+     "content": "Industry"
+    },
+    "table": {
+     "content": "Industry"
+    },
+    "codeField": {
+     "content": "id"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "IndustryGroup"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "GICS"
+    },
+    "position": {
+     "content": 4
+    },
+    "label": {
+     "content": "Sub-industry"
+    },
+    "table": {
+     "content": "Sub-Industry"
+    },
+    "codeField": {
+     "content": "id"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industry"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2012"
+    },
+    "position": {
+     "content": 1
+    },
+    "label": {
+     "content": "Sector"
+    },
+    "table": {
+     "content": "Sector"
+    },
+    "codeField": {
+     "content": "sectorID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2012"
+    },
+    "position": {
+     "content": 2
+    },
+    "label": {
+     "content": "Subsector"
+    },
+    "table": {
+     "content": "subSector"
+    },
+    "codeField": {
+     "content": "subSectorID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "sectorID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2012"
+    },
+    "position": {
+     "content": 3
+    },
+    "label": {
+     "content": "Industry group"
+    },
+    "table": {
+     "content": "industryGroup"
+    },
+    "codeField": {
+     "content": "industryGroupID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "subSectorID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2012"
+    },
+    "position": {
+     "content": 4
+    },
+    "label": {
+     "content": "NAICS industry"
+    },
+    "table": {
+     "content": "industry"
+    },
+    "codeField": {
+     "content": "industryID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industryGroupID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2012"
+    },
+    "position": {
+     "content": 5
+    },
+    "label": {
+     "content": "National industry"
+    },
+    "table": {
+     "content": "nationalIndustry"
+    },
+    "codeField": {
+     "content": "nationalIndustryID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industryID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2007"
+    },
+    "position": {
+     "content": 1
+    },
+    "label": {
+     "content": "Sector"
+    },
+    "table": {
+     "content": "Sector"
+    },
+    "codeField": {
+     "content": "sectorID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2007"
+    },
+    "position": {
+     "content": 2
+    },
+    "label": {
+     "content": "Subsector"
+    },
+    "table": {
+     "content": "subSector"
+    },
+    "codeField": {
+     "content": "subSectorID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "sectorID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2007"
+    },
+    "position": {
+     "content": 3
+    },
+    "label": {
+     "content": "Industry group"
+    },
+    "table": {
+     "content": "industryGroup"
+    },
+    "codeField": {
+     "content": "industryGroupID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "subSectorID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2007"
+    },
+    "position": {
+     "content": 4
+    },
+    "label": {
+     "content": "NAICS industry"
+    },
+    "table": {
+     "content": "industry"
+    },
+    "codeField": {
+     "content": "industryID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industryGroupID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2007"
+    },
+    "position": {
+     "content": 5
+    },
+    "label": {
+     "content": "National industry"
+    },
+    "table": {
+     "content": "nationalIndustry"
+    },
+    "codeField": {
+     "content": "nationalIndustryID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industryID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2002"
+    },
+    "position": {
+     "content": 1
+    },
+    "label": {
+     "content": "Sector"
+    },
+    "table": {
+     "content": "Sector"
+    },
+    "codeField": {
+     "content": "sectorID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2002"
+    },
+    "position": {
+     "content": 2
+    },
+    "label": {
+     "content": "Subsector"
+    },
+    "table": {
+     "content": "subSector"
+    },
+    "codeField": {
+     "content": "subSectorID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "sectorID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2002"
+    },
+    "position": {
+     "content": 3
+    },
+    "label": {
+     "content": "Industry group"
+    },
+    "table": {
+     "content": "industryGroup"
+    },
+    "codeField": {
+     "content": "industryGroupID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "subSectorID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2002"
+    },
+    "position": {
+     "content": 4
+    },
+    "label": {
+     "content": "NAICS industry"
+    },
+    "table": {
+     "content": "industry"
+    },
+    "codeField": {
+     "content": "industryID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industryGroupID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2002"
+    },
+    "position": {
+     "content": 5
+    },
+    "label": {
+     "content": "National industry"
+    },
+    "table": {
+     "content": "nationalIndustry"
+    },
+    "codeField": {
+     "content": "nationalIndustryID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industryID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "THERAPEUTIC_AREAS"
+    },
+    "position": {
+     "content": 1
+    },
+    "label": {
+     "content": "Therapeutic area"
+    },
+    "table": {
+     "content": "TherapeuticArea"
+    },
+    "codeField": {
+     "content": "code"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "THERAPEUTIC_AREAS"
+    },
+    "position": {
+     "content": 2
+    },
+    "label": {
+     "content": "Brand"
+    },
+    "table": {
+     "content": "Brand"
+    },
+    "codeField": {
+     "content": "code"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "therapeuticArea"
+    },
+    "descriptionField": {
+     "content": "genericName,dosageForm,route,lifecycle"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "THERAPEUTIC_AREAS"
+    },
+    "position": {
+     "content": 3
+    },
+    "label": {
+     "content": "Indication"
+    },
+    "table": {
+     "content": "Indication"
+    },
+    "codeField": {
+     "content": "icd10,id"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "brand"
+    },
+    "descriptionField": {
+     "content": "icd10,status"
+    },
+    "keyField": {
+     "content": "id"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "GEOGRAPHY"
+    },
+    "position": {
+     "content": 1
+    },
+    "label": {
+     "content": "Continent"
+    },
+    "table": {
+     "content": "Continent"
+    },
+    "codeField": {
+     "content": "code"
+    },
+    "nameField": {
+     "content": "name"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "GEOGRAPHY"
+    },
+    "position": {
+     "content": 2
+    },
+    "label": {
+     "content": "Country"
+    },
+    "table": {
+     "content": "Country"
+    },
+    "codeField": {
+     "content": "alpha2"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "continent"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "GEOGRAPHY"
+    },
+    "position": {
+     "content": 3
+    },
+    "label": {
+     "content": "Subdivision"
+    },
+    "table": {
+     "content": "Subdivision"
+    },
+    "codeField": {
+     "content": "code"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "country"
+    }
+   }
+  }
+ ]
+}

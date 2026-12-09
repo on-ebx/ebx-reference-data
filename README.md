@@ -67,6 +67,7 @@ The Hub home then shows every source with its record count and freshness.
 4. In EBX, open the **Reference Data Hub** perspective › **Setup** and follow its four steps.
 
 Details: [OPERATIONS](ebx-reference-data/docs/OPERATIONS.md) · [USER GUIDE](ebx-reference-data/docs/USER-GUIDE.md) ·
+[CONFIGURATION](ebx-reference-data/docs/CONFIGURATION.md) ·
 [UPGRADE](ebx-reference-data/docs/UPGRADE.md) · [SECURITY](SECURITY.md) · [PERFORMANCE](ebx-reference-data/docs/PERFORMANCE.md) ·
 [RELEASE NOTES](ebx-reference-data/docs/RELEASE-NOTES.md)
 

@@ -48,6 +48,38 @@ if any(v not in ("E", "W", "I", "F") for v in sev):
     print("FAIL: ConditionIsBranchValid takes a severity flag (E, W, I, F), not " + ", ".join(sev), file=sys.stderr); sys.exit(1)
 PY
 
+step "hub configuration defaults (seed/config.json) consistent with the sources and the model"
+python3 -I - "$webapp/www/refhub/seed" "$webapp/WEB-INF/ebx/schemas/ReferenceDataHub.xsd" <<'PY' || fail=1
+import json, re, sys
+seed, xsd = sys.argv[1], open(sys.argv[2], encoding="utf-8").read()
+cfg = json.load(open(seed + "/config.json", encoding="utf-8")); srcs = json.load(open(seed + "/sources.json", encoding="utf-8"))
+c = lambda r, k: (r["content"].get(k) or {}).get("content")
+ident = re.compile(r"^[A-Za-z_][A-Za-z0-9_.\-]{0,127}$"); errors = []
+for t in ("HubDomain", "HubView", "MapLayer", "ClassificationSystem", "ClassificationLevel"):
+    if f'<xs:element name="{t}" minOccurs="0" maxOccurs="unbounded">' not in xsd: errors.append(f"table {t} missing from the model")
+    if not cfg.get(t): errors.append(f"no default {t}")
+doms = {c(r, "id") for r in cfg["HubDomain"]}
+errors += [f"source {c(r, 'id')}: domain {c(r, 'domain')} is not a HubDomain" for r in srcs if c(r, "domain") not in doms]
+errors += [f"domain {c(r, 'id')}: colour {c(r, 'colour')}" for r in cfg["HubDomain"] if not re.match(r"^#[0-9a-fA-F]{6}$", c(r, "colour") or "")]
+views = {c(r, "id") for r in cfg["HubView"]}
+errors += [f"view {x} has no default" for x in ("sources", "map", "cur", "fx", "lang", "cls", "ls", "setup") if x not in views]
+errors += [f"map layer {c(r, 'id')}: table or country field" for r in cfg["MapLayer"] if not ident.match(c(r, "table") or "") or not ident.match(c(r, "countryField") or "")]
+for r in cfg["ClassificationSystem"]:
+    sid, shape = c(r, "id"), c(r, "shape")
+    levels = [l for l in cfg["ClassificationLevel"] if c(l, "system") == sid]
+    if shape == "Levels" and not levels: errors.append(f"system {sid}: shape Levels without levels")
+    if shape == "BuiltIn" and c(r, "builtIn") not in ("ICD10CM", "NUCC", "NAICS_CHANGES"): errors.append(f"system {sid}: unknown built-in view")
+    if shape == "ParentChild" and not all(ident.match(c(r, k) or "") for k in ("table", "codeField", "nameField")): errors.append(f"system {sid}: table, code or name field")
+    for l in levels:
+        fields = [c(l, "table"), c(l, "nameField")] + (c(l, "codeField") or "").split(",") + [x for x in (c(l, "descriptionField") or "").split(",") if x] \
+            + [x for x in (c(l, "parentField"), c(l, "keyField")) if x]
+        errors += [f"system {sid} level {c(l, 'position')}: field {f!r}" for f in fields if not ident.match((f or "").strip())]
+systems = {c(r, "id") for r in cfg["ClassificationSystem"]}
+errors += [f"level of unknown system {c(l, 'system')}" for l in cfg["ClassificationLevel"] if c(l, "system") not in systems]
+print("\n".join(errors) if errors else f"{len(doms)} domains, {len(views)} views, {len(cfg['MapLayer'])} map layers, {len(systems)} classification systems: consistent")
+sys.exit(1 if errors else 0)
+PY
+
 step "hub page script"
 hub="$webapp/www/refhub/index.html"
 js="$(mktemp "${TMPDIR:-/tmp}/refhub.XXXXXX.js")"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Adds the governance layer to the hub's data model, idempotently (run after every tools/export_config.py).
 
-On every reference table (all tables of /root except the hub's own ReferenceSource catalogue):
+On every reference table (all tables of /root except the hub's own catalogue and configuration tables, EXEMPT below):
   - a "Lifecycle" group: status (Active / Retired), valid from, valid to, replaced by (a record of the same table), change note;
   - the delete guard trigger (com.on.ebx.refdata.governance.ReferenceGuardTrigger);
   - the governance toolbars (RefHubTableTop, RefHubRow, RefHubRecordTop), defined in ReferenceDataHub_toolbars.xml.
@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMAS = os.path.join(ROOT, "ebx-reference-data/src/main/webapp/WEB-INF/ebx/schemas")
 XSD = os.path.join(SCHEMAS, "ReferenceDataHub.xsd")
 TOOLBARS = os.path.join(SCHEMAS, "ReferenceDataHub_toolbars.xml")
-EXEMPT = {"ReferenceSource"}
+EXEMPT = {"ReferenceSource", "HubDomain", "HubView", "MapLayer", "ClassificationSystem", "ClassificationLevel"}
 TRIGGER = "com.on.ebx.refdata.governance.ReferenceGuardTrigger"
 EXTENSIONS = "com.on.ebx.refdata.governance.Governance"
 MODULE = "ebx-reference-data"

@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import com.on.ebx.refdata.RefDataPaths;
 import com.onwbp.adaptation.Adaptation;
 import com.onwbp.adaptation.AdaptationHome;
 import com.onwbp.adaptation.AdaptationName;
@@ -118,13 +119,14 @@ public final class HubData
 
 	// ---------------------------------------------------------------- tables
 
-	/** The hub's tables the user may see, with their key fields and labels. */
+	/** The hub's reference tables the user may see, with their key fields and labels (configuration tables left out). */
 	public List<Map<String, Object>> tables()
 	{
 		final List<Map<String, Object>> out = new ArrayList<Map<String, Object>>();
 		for (final SchemaNode node : this.dataset.getSchemaNode().getNode(Path.parse("/root")).getNodeChildren())
 		{
-			if (!node.isTableNode() || this.session.getPermissions().getNodeAccessPermission(node, this.dataset).isHidden())
+			if (!node.isTableNode() || RefDataPaths.CONFIG_TABLES.contains(node.getPathInSchema().getLastStep().format())
+				|| this.session.getPermissions().getNodeAccessPermission(node, this.dataset).isHidden())
 			{
 				continue;
 			}

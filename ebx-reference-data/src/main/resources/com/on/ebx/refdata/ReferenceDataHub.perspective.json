@@ -511,6 +511,59 @@
           "xpath": "/root/ExecutionRun",
           "labelEn": "Execution runs",
           "labelFr": "Exécutions"
+        },
+        {
+          "type": "group",
+          "labelEn": "Hub configuration",
+          "labelFr": "Configuration du hub",
+          "iconCss": "fa-sliders",
+          "children": [
+            {
+              "type": "action",
+              "labelEn": "Domains",
+              "labelFr": "Domaines",
+              "iconCss": "fa-tags",
+              "dataspace": "ReferenceData",
+              "dataset": "ReferenceDataHub",
+              "xpath": "/root/HubDomain"
+            },
+            {
+              "type": "action",
+              "labelEn": "Views (tabs)",
+              "labelFr": "Vues (onglets)",
+              "iconCss": "fa-columns",
+              "dataspace": "ReferenceData",
+              "dataset": "ReferenceDataHub",
+              "xpath": "/root/HubView"
+            },
+            {
+              "type": "action",
+              "labelEn": "Map layers",
+              "labelFr": "Couches de la carte",
+              "iconCss": "fa-map-o",
+              "dataspace": "ReferenceData",
+              "dataset": "ReferenceDataHub",
+              "xpath": "/root/MapLayer"
+            },
+            {
+              "type": "action",
+              "labelEn": "Classification systems",
+              "labelFr": "Systèmes de classification",
+              "iconCss": "fa-sitemap",
+              "dataspace": "ReferenceData",
+              "dataset": "ReferenceDataHub",
+              "xpath": "/root/ClassificationSystem"
+            },
+            {
+              "type": "action",
+              "labelEn": "Classification levels",
+              "labelFr": "Niveaux de classification",
+              "iconCss": "fa-list-ol",
+              "dataspace": "ReferenceData",
+              "dataset": "ReferenceDataHub",
+              "xpath": "/root/ClassificationLevel"
+            }
+          ]
         }
       ]
     }

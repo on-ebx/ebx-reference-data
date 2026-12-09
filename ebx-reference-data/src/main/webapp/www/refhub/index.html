@@ -278,7 +278,7 @@
   <section id="mapsec" class="hidden">
     <div class="mapwrap">
       <div class="mapcard">
-        <div class="metrics" id="metrics"><span>Colour by</span><button class="seg on" data-m="continent">Continent</button><button class="seg" data-m="LegalForm">Legal forms</button><button class="seg" data-m="Subdivision">Subdivisions</button><button class="seg" data-m="RegistrationAuthority">Registers</button></div>
+        <div class="metrics" id="metrics"><span>Colour by</span><button class="seg on" data-m="continent">Continent</button></div>
         <div class="search"><input id="q" placeholder="Find a country (name or ISO code)…" autocomplete="off"><button class="btn line" id="reset">Whole world</button></div>
         <div class="regbar hidden" id="regbar"><button class="btn small line" id="regback">← World map</button><b id="regtitle"></b><span id="regnote"></span></div>
         <svg id="regmap" class="wmap hidden"></svg>
@@ -332,6 +332,7 @@
 
   <section id="clssec" class="hidden">
     <div class="filters" id="clssys"></div>
+    <p class="mut" id="clsmissing" style="margin:-4px 0 10px;font-size:12px"></p>
     <div class="mapwrap">
       <div class="mapcard">
         <div class="search clsbar"><input id="clsq" placeholder="Search a code or a name…" autocomplete="off"><button class="btn line" id="clsup">↑ Up one level</button></div>
@@ -362,6 +363,14 @@
         <div class="domains" id="seedlist"></div>
         <div class="tb"><button class="btn line" id="seedSim">Simulate selected</button><button class="btn violet" id="seedRun">Seed selected</button><button class="btn line" id="gtin">Derive GS1 identifiers for packages</button></div>
         <pre class="log" id="seedlog"></pre></div>
+      <div class="scard wide"><h3>Hub configuration</h3>
+        <p class="mut">What this page shows is data in EBX, governed like the rest of the hub: domains and their colours, which tabs
+          appear and in which order, the map's colour options, and the classification systems of the explorer with their levels.
+          Edit a record and reload the page. Setup adds the packaged defaults that are missing and never changes a record you edited.</p>
+        <div class="checks" id="cfgstate"></div>
+        <div class="tb" id="cfglinks"></div>
+        <div class="tb"><button class="btn line" id="cfgDefaults">Add missing defaults</button></div>
+        <pre class="log" id="cfgdeflog"></pre></div>
     </div>
   </section>
   <section id="lssec" class="hidden">
@@ -390,14 +399,40 @@ const DS = SAFE_ID(URLP.get('ds')) || 'ReferenceData', D = SAFE_ID(URLP.get('dat
 const REST = `/ebx-dataservices/rest/data/v1/B${DS}/${D}/root/`;
 const LOGOS = '/ebx-connectors/www/common/images/connect/logos/';
 const LOGO = { GLEIFReferenceData: 'GLEIF', WikidataSPARQL: 'Wikidata' };
-const ACTION = { '/root/Continent':1725, '/root/Country':1726, '/root/Subdivision':1727, '/root/Currency':1729,
-  '/root/ExchangeRate':1730, '/root/Language':1732, '/root/LegalForm':1734, '/root/RegistrationAuthority':1735 };
-const DOMAIN = { '/root/Continent':'Geography', '/root/Country':'Geography', '/root/Subdivision':'Geography',
-  '/root/Currency':'Currencies & FX', '/root/ExchangeRate':'Currencies & FX', '/root/Language':'Languages',
-  '/root/LegalForm':'Legal entities', '/root/RegistrationAuthority':'Legal entities',
-  '/root/Icd10Cm':'Life sciences', '/root/UcumUnit':'Life sciences', '/root/DosageForm':'Life sciences', '/root/AdministrationRoute':'Life sciences',
-  '/root/Product':'Life sciences', '/root/Substance':'Life sciences', '/root/Gs1ApplicationIdentifier':'Barcodes (GS1)' };
-const ACCENT = { 'Geography':'#3931EC', 'Currencies & FX':'#f5a524', 'Languages':'#14b8a6', 'Legal entities':'#7F17FF', 'Life sciences':'#ec4899', 'Barcodes (GS1)':'#0ea5e9' };
+/* ---------- hub configuration: EBX tables HubDomain, HubView, MapLayer, ClassificationSystem, ClassificationLevel.
+   A table that is missing (a hub built before 1.3) or empty falls back to the defaults packaged in seed/config.json. ---------- */
+const CFG = { domains: [], domainById: {}, hiddenDomains: new Set(), views: [], layers: [], systems: [], srcDomain: {}, from: {} };
+const IDENT = /^[A-Za-z_][A-Za-z0-9_.\-]{0,127}$/, COLOUR = /^#[0-9a-fA-F]{6}$/;
+const OTHER_DOMAIN = { id: 'OTHER', label: 'Other', colour: '#8b8fa8' };
+const isOn = r => { const a = v(r, 'active'); return a !== false && a !== 'false'; };
+const byOrder = (a, b) => (+v(a, 'order') || 0) - (+v(b, 'order') || 0);
+const list = x => String(x || '').split(',').map(t => t.trim()).filter(Boolean);
+async function cfgTable(name, fallback) {
+  try { const r = await fetch(REST + name + '?pageSize=500', { headers: H, credentials: 'include' });
+    if (r.ok) { const rows = (await r.json()).rows || []; if (rows.length) { CFG.from[name] = 'EBX'; return rows; } } } catch (e) { /* table not in this model */ }
+  CFG.from[name] = 'packaged defaults'; return fallback || [];
+}
+async function loadConfig() {
+  const seed = await seedJson('config.json').catch(() => ({}));
+  const [d, vw, ml, cs, cl, ss] = await Promise.all([cfgTable('HubDomain', seed.HubDomain), cfgTable('HubView', seed.HubView), cfgTable('MapLayer', seed.MapLayer),
+    cfgTable('ClassificationSystem', seed.ClassificationSystem), cfgTable('ClassificationLevel', seed.ClassificationLevel), seedJson('sources.json').catch(() => [])]);
+  CFG.domains = d.filter(isOn).sort(byOrder).map(r => ({ id: v(r, 'id'), label: v(r, 'label') || v(r, 'id'), colour: COLOUR.test(v(r, 'colour') || '') ? v(r, 'colour') : '#7F17FF' }));
+  CFG.domainById = Object.fromEntries(CFG.domains.map(x => [x.id, x]));
+  CFG.hiddenDomains = new Set(d.filter(r => !isOn(r)).map(r => v(r, 'id')));
+  CFG.views = vw.slice().sort(byOrder).map(r => ({ id: v(r, 'id'), label: v(r, 'label'), on: isOn(r) || v(r, 'id') === 'setup' }));
+  CFG.layers = ml.filter(isOn).sort(byOrder).map(r => ({ id: v(r, 'id'), label: v(r, 'label') || v(r, 'id'), unit: v(r, 'unit') || 'records',
+    table: v(r, 'table'), countryField: v(r, 'countryField') || 'country' })).filter(l => l.id && IDENT.test(l.table || '') && IDENT.test(l.countryField));
+  ss.forEach(r => { CFG.srcDomain[v(r, 'id')] = v(r, 'domain'); });
+  CFG.systems = buildSystems(cs.filter(isOn).sort(byOrder), cl);
+}
+function domainOf(s) { const id = s.domain || CFG.srcDomain[s.id]; return CFG.domainById[id] || (CFG.hiddenDomains.has(id) ? null : OTHER_DOMAIN); }
+const shownSources = () => sources.filter(s => domainOf(s));
+function applyViews() {
+  const bar = document.querySelector('.tab').parentNode;
+  CFG.views.forEach(x => { const t = bar.querySelector(`.tab[data-tab="${x.id}"]`); if (!t) return;
+    if (x.label) t.textContent = x.label; t.classList.toggle('hidden', !x.on); bar.appendChild(t); });
+  if (CFG.views.find(x => x.id === 'sources' && !x.on)) { const first = bar.querySelector('.tab:not(.hidden)'); if (first) first.click(); }
+}
 const CADENCE_DAYS = { DAILY:1, WEEKLY:7, MONTHLY:31, QUARTERLY:92 };
 const CONT = { AF:'Africa', AN:'Antarctica', AS:'Asia', EU:'Europe', NA:'North America', OC:'Oceania', SA:'South America' };
 const H = { Accept:'application/json', 'X-Requested-With':'XMLHttpRequest' };
@@ -484,13 +519,14 @@ function freshness(s) {
 
 let domFilter = 'All';
 function renderTiles() {
-  const doms = ['All', ...new Set(sources.map(s => DOMAIN[s.targetTable]))];
+  const shown = shownSources(), used = new Set(shown.map(s => domainOf(s).id));
+  const doms = ['All', ...[...CFG.domains, OTHER_DOMAIN].filter(x => used.has(x.id)).map(x => x.label)];
   $('#domFilters').innerHTML = doms.map(d => `<span class="chip ${d === domFilter ? 'on' : ''}" data-d="${esc(d)}">${esc(d)}</span>`).join('');
   $('#domFilters').querySelectorAll('.chip').forEach(c => c.onclick = () => { domFilter = c.dataset.d; renderTiles(); });
-  const list = sources.filter(s => domFilter === 'All' || DOMAIN[s.targetTable] === domFilter);
+  const list = shown.filter(s => domFilter === 'All' || domainOf(s).label === domFilter);
   $('#tiles').innerHTML = list.map(s => {
-    const st = stats[s.targetTable] || {}, [fc, fl] = freshness(s), dom = DOMAIN[s.targetTable];
-    return `<article class="tile" style="--accent:${ACCENT[dom]}" data-id="${esc(s.id)}">
+    const st = stats[s.targetTable] || {}, [fc, fl] = freshness(s), dd = domainOf(s), dom = dd.label;
+    return `<article class="tile" style="--accent:${dd.colour}" data-id="${esc(s.id)}">
       <div class="th"><div class="logo"><img src="${LOGOS}${esc(LOGO[s.connector] || s.connector)}.svg" alt="" onerror="this.src='${LOGOS}default.svg'"></div>
         <div><h3>${esc(s.label)}</h3><small>${esc(s.publisher)}</small></div><span class="pill ${fc}">${fl}</span></div>
       <p class="desc">${esc(s.description)}</p>
@@ -512,11 +548,11 @@ function renderTiles() {
 }
 
 function renderKpis() {
-  const tables = [...new Set(sources.map(s => s.targetTable))];
-  $('#kSources').textContent = sources.length;
+  const shown = shownSources(), tables = [...new Set(shown.map(s => s.targetTable))];
+  $('#kSources').textContent = shown.length;
   $('#kRecords').textContent = fmt(tables.reduce((a, t) => a + (stats[t]?.n || 0), 0));
-  $('#kDomains').textContent = new Set(sources.map(s => DOMAIN[s.targetTable]).filter(Boolean)).size;
-  $('#kFresh').textContent = sources.filter(s => freshness(s)[0] === 'ok').length + ' / ' + sources.length;
+  $('#kDomains').textContent = new Set(shown.map(s => domainOf(s).id)).size;
+  $('#kFresh').textContent = shown.filter(s => freshness(s)[0] === 'ok').length + ' / ' + shown.length;
   const last = Math.max(...tables.map(t => +(stats[t]?.d || 0))); $('#kLast').textContent = last ? ago(new Date(last)) : 'never';
 }
 
@@ -636,18 +672,23 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
 
 /* ---------- map ---------- */
 let metric = 'continent'; const metricCache = {};
-const METRIC_LABEL = { LegalForm:'legal forms', Subdivision:'subdivisions', RegistrationAuthority:'registers' };
-async function loadMetric(t) {
-  if (metricCache[t]) return metricCache[t];
+const layerOf = id => CFG.layers.find(l => l.id === id) || { unit: 'records' };
+function renderLayers() {
+  $('#metrics').innerHTML = '<span>Colour by</span><button class="seg on" data-m="continent">Continent</button>'
+    + CFG.layers.map(l => `<button class="seg" data-m="${esc(l.id)}">${esc(l.label)}</button>`).join('');
+}
+async function loadMetric(id) {
+  if (metricCache[id]) return metricCache[id];
+  const L = layerOf(id), t = L.table, cf = L.countryField;
   const out = {}; let off = 0;
   while (off < 400) {
     const txt = await mcp('execute_query', { dataspace: DS, dataset: D, limit: 50,
-      sql: `SELECT t."country" AS c, COUNT(*) AS n FROM "${t}" t WHERE t."country" IS NOT NULL GROUP BY t."country" ORDER BY t."country" LIMIT 50 OFFSET ${off}` });
+      sql: `SELECT t."${cf}" AS c, COUNT(*) AS n FROM "${t}" t WHERE t."${cf}" IS NOT NULL GROUP BY t."${cf}" ORDER BY t."${cf}" LIMIT 50 OFFSET ${off}` });
     const rows = String(txt).split('\n').filter(l => /^\| [A-Z]{2} \|/.test(l));
     rows.forEach(l => { const p = l.split('|').map(x => x.trim()); out[p[1]] = +p[2]; });
     if (rows.length < 50) break; off += 50;
   }
-  return metricCache[t] = out;
+  return metricCache[id] = out;
 }
 function colourOf(f) {
   const c = byNum[+f.id]; if (!c) return '#d5d7e6';
@@ -656,11 +697,11 @@ function colourOf(f) {
   return d3.interpolateRgb('#d9ccff', '#3b0a96')(Math.log(n + 1) / Math.log((window._mmax || 1) + 1));
 }
 async function setMetric(m) {
-  metric = m; document.querySelectorAll('.seg').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  if (m !== 'continent') { toast('Counting ' + METRIC_LABEL[m] + ' per country…', 1500); const d = await loadMetric(m); window._mmax = Math.max(1, ...Object.values(d));
-    $('#grad').innerHTML = `0 <i style="background:linear-gradient(90deg,#eceaf6,#d9ccff,#3b0a96)"></i> ${fmt(window._mmax)} ${METRIC_LABEL[m]} per country`;
+  metric = m; document.querySelectorAll('#metrics .seg').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  if (m !== 'continent') { toast('Counting ' + layerOf(m).unit + ' per country…', 1500); const d = await loadMetric(m); window._mmax = Math.max(1, ...Object.values(d));
+    $('#grad').innerHTML = `0 <i style="background:linear-gradient(90deg,#eceaf6,#d9ccff,#3b0a96)"></i> ${fmt(window._mmax)} ${esc(layerOf(m).unit)} per country`;
     const top = Object.entries(d).sort((a, b) => b[1] - a[1]).slice(0, 12);
-    $('#side').innerHTML = `<div class="flag">📊</div><h2>Most ${METRIC_LABEL[m]}</h2><p class="native">${fmt(Object.values(d).reduce((a, b) => a + b, 0))} ${METRIC_LABEL[m]} across ${Object.keys(d).length} countries</p>
+    $('#side').innerHTML = `<div class="flag">📊</div><h2>Most ${esc(layerOf(m).unit)}</h2><p class="native">${fmt(Object.values(d).reduce((a, b) => a + b, 0))} ${esc(layerOf(m).unit)} across ${Object.keys(d).length} countries</p>
       <div class="list" style="max-height:440px">${top.map(([a2, n]) => `<div data-a2="${esc(a2)}" style="cursor:pointer"><span>${esc(byA2[a2]?.flag || '')} ${esc(byA2[a2]?.name || a2)}</span><span><b>${fmt(n)}</b></span></div>`).join('')}</div>`;
     $('#side').querySelectorAll('[data-a2]').forEach(x => x.onclick = () => selectCountry(x.dataset.a2, true)); }
   $('#grad').classList.toggle('hidden', m === 'continent'); $('#legend').classList.toggle('hidden', m !== 'continent');
@@ -684,7 +725,7 @@ async function drawMap() {
     .attr('d', path)
     .attr('fill', colourOf)
     .on('mousemove', (ev, f) => { const c = byNum[+f.id]; tip.style.opacity = 1; tip.style.left = ev.clientX + 14 + 'px'; tip.style.top = ev.clientY + 12 + 'px';
-      tip.innerHTML = c ? `${esc(c.flag || '')} <b>${esc(c.name)}</b> · ${esc(c.alpha2)}<br><span style="opacity:.75">${metric === 'continent' ? esc(c.capital || '') + ' · ' + esc(c.primaryCurrency || '') : fmt((metricCache[metric] || {})[c.alpha2] || 0) + ' ' + METRIC_LABEL[metric]}</span>` : esc(f.properties.name) + ' · not in the hub'; })
+      tip.innerHTML = c ? `${esc(c.flag || '')} <b>${esc(c.name)}</b> · ${esc(c.alpha2)}<br><span style="opacity:.75">${metric === 'continent' ? esc(c.capital || '') + ' · ' + esc(c.primaryCurrency || '') : fmt((metricCache[metric] || {})[c.alpha2] || 0) + ' ' + esc(layerOf(metric).unit)}</span>` : esc(f.properties.name) + ' · not in the hub'; })
     .on('mouseleave', () => tip.style.opacity = 0)
     .on('click', (ev, f) => { ev.stopPropagation(); const c = byNum[+f.id]; if (c) selectCountry(c.alpha2); });
   zoom = d3.zoom().scaleExtent([1, 14]).on('zoom', ev => { g.attr('transform', ev.transform); });
@@ -693,7 +734,7 @@ async function drawMap() {
   $('#zout').onclick = () => svg.transition().call(zoom.scaleBy, 1 / 1.6);
   $('#reset').onclick = () => resetView();
   $('#regback').onclick = () => hideRegions();
-  document.querySelectorAll('.seg').forEach(b => b.onclick = () => setMetric(b.dataset.m));
+  renderLayers(); document.querySelectorAll('#metrics .seg').forEach(b => b.onclick = () => setMetric(b.dataset.m));
   const counts = {}; countries.forEach(c => counts[c.continent] = (counts[c.continent] || 0) + 1);
   $('#legend').innerHTML = Object.entries(CONT).map(([k, n]) => `<span class="chip" data-c="${k}"><i style="background:var(--${k})"></i>${n} · ${counts[k] || 0}</span>`).join('');
   $('#legend').querySelectorAll('.chip').forEach(ch => ch.onclick = () => focusContinent(ch.dataset.c));
@@ -1094,36 +1135,59 @@ function linkTree(rootName, levels) { // levels: [{rows, code, name, parent, des
       m[n.code] = n; const p = i === 0 ? root : maps[i - 1][L.parent(r)]; (p || root).children.push(n); }); });
   return root;
 }
-async function loadGics() {
-  const [s, ig, ind, sub] = await Promise.all(['Sector', 'IndustryGroup', 'Industry', 'Sub-Industry'].map(t => restAll(DSR('MSCI', 'GICS', t))));
-  const rec = t => r => ({ ds: 'MSCI', dset: 'GICS', table: '/root/' + t, pred: `./id="${v(r, 'id')}"` });
-  return linkTree('GICS', [
-    { rows: s, code: r => v(r, 'id'), name: r => v(r, 'name'), rec: rec('Sector') },
-    { rows: ig, code: r => v(r, 'id'), name: r => v(r, 'name'), parent: r => v(r, 'Sector'), rec: rec('IndustryGroup') },
-    { rows: ind, code: r => v(r, 'id'), name: r => v(r, 'name'), parent: r => v(r, 'IndustryGroup'), rec: rec('Industry') },
-    { rows: sub, code: r => v(r, 'id'), name: r => v(r, 'name'), desc: r => v(r, 'description'), parent: r => v(r, 'industry'), rec: rec('Sub-Industry') }]);
+const fieldVal = (r, f) => { let x = v(r, f); if (x && typeof x === 'object') x = 'content' in x ? x.content : null; return x === '' ? null : x; };
+const firstVal = (r, fs) => { for (const f of fs) { const x = fieldVal(r, f); if (x != null) return x; } return null; };
+const keyPred = (field, x) => `./${field}="${String(x ?? '').replace(/"/g, '')}"`;
+async function loadLevels(S, L) { // one table per level
+  const data = await Promise.all(L.map(l => restAll(DSR(S.ds, S.dset, l.table))));
+  return linkTree(S.label, L.map((l, i) => ({ rows: data[i], code: r => firstVal(r, l.code), name: r => fieldVal(r, l.name),
+    desc: l.desc.length ? r => l.desc.map(f => fieldVal(r, f)).filter(x => x != null).join(' · ') || null : null,
+    parent: r => (l.parent ? fieldVal(r, l.parent) : null),
+    rec: r => ({ ds: S.ds, dset: S.dset, table: '/root/' + l.table, pred: keyPred(l.key, fieldVal(r, l.key)) }) })));
 }
-async function loadNaics(dset) {
-  const T = [['Sector', 'sectorID', null], ['subSector', 'subSectorID', 'sectorID'], ['industryGroup', 'industryGroupID', 'subSectorID'], ['industry', 'industryID', 'industryGroupID'], ['nationalIndustry', 'nationalIndustryID', 'industryID']];
-  const data = await Promise.all(T.map(t => restAll(DSR('NAICS', dset, t[0]))));
-  return linkTree(dset.replace('_', ' '), T.map((t, i) => ({ rows: data[i], code: r => v(r, t[1]), name: r => v(r, 'name'), desc: r => v(r, 'description/content') || v(r, 'description'),
-    parent: r => v(r, t[2]), rec: r => ({ ds: 'NAICS', dset, table: '/root/' + t[0], pred: `./${t[1]}="${v(r, t[1])}"` }) })));
-}
-async function loadGpc() {
-  const rows = await restAll(DSR('GS1', 'GPC', 'GlobalProductClassification'));
-  const root = node('*', 'GS1 GPC'), m = {}, ORDER = { Segment: 0, Family: 1, Class: 2, Brick: 3 };
-  rows.forEach(r => { m[v(r, 'Code')] = node(v(r, 'Code'), v(r, 'Description'), { desc: v(r, 'Definition'), type: v(r, 'Type'), level: ORDER[v(r, 'Type')] ?? 0, rec: { ds: 'GS1', dset: 'GPC', table: '/root/GlobalProductClassification', pred: `./Code="${v(r, 'Code')}"` } }); });
-  rows.forEach(r => { const n = m[v(r, 'Code')], p = m[v(r, 'Parent')]; (p || root).children.push(n); });
+async function loadParentChild(S, f) { // one table with a parent column
+  const rows = await restAll(DSR(S.ds, S.dset, f.table)), order = list(f.levelOrder);
+  const root = node('*', S.label), m = {};
+  rows.forEach(r => { const c = fieldVal(r, f.code), t = f.levelField ? fieldVal(r, f.levelField) : null;
+    m[c] = node(c, fieldVal(r, f.name), { desc: f.desc ? fieldVal(r, f.desc) : null, type: t, level: order.length ? Math.max(0, order.indexOf(t)) : 0,
+      rec: { ds: S.ds, dset: S.dset, table: '/root/' + f.table, pred: keyPred(f.code, c) } }); });
+  rows.forEach(r => { const n = m[fieldVal(r, f.code)], p = f.parent ? m[fieldVal(r, f.parent)] : null; (p && p !== n ? p : root).children.push(n); });
   return root;
 }
-async function loadNucc() {
-  const [types, codes] = await Promise.all([restAll(DSR('NUCC', 'NUCC', 'nucc_type')), restAll(DSR('NUCC', 'NUCC', 'nucc'))]);
+function buildSystems(rows, levelRows) {
+  return rows.map(r => {
+    const id = v(r, 'id'), shape = v(r, 'shape') || 'Levels', ds = v(r, 'dataspace') || DS, dset = v(r, 'dataset') || D;
+    const S = { id, label: v(r, 'label') || id, src: v(r, 'description') || '', ds, dset, levels: list(v(r, 'levelLabels')) };
+    if (!SAFE_ID(ds) || !SAFE_ID(dset)) return null;
+    if (shape === 'BuiltIn') {
+      const b = v(r, 'builtIn');
+      if (b === 'NAICS_CHANGES') return { ...S, diff: true, probe: DSR(ds, 'NAICS_Crosswalk', 'crosswalk') };
+      if (b === 'NUCC') return { ...S, load: () => loadNucc(ds, dset), probe: DSR(ds, dset, 'nucc') };
+      if (b === 'ICD10CM') return { ...S, load: () => loadIcd(ds, dset), probe: DSR(ds, dset, 'Icd10Cm') };
+      return null;
+    }
+    if (shape === 'ParentChild') {
+      const f = { table: v(r, 'table'), code: v(r, 'codeField'), name: v(r, 'nameField'), parent: v(r, 'parentField'), desc: v(r, 'descriptionField'),
+        levelField: v(r, 'levelField'), levelOrder: v(r, 'levelOrder') };
+      if (![f.table, f.code, f.name].every(x => IDENT.test(x || '')) || [f.parent, f.desc, f.levelField].some(x => x && !IDENT.test(x))) return null;
+      return { ...S, load: () => loadParentChild(S, f), probe: DSR(ds, dset, f.table) };
+    }
+    const L = levelRows.filter(x => String(v(x, 'system')) === String(id)).sort((a, b) => (+v(a, 'position') || 0) - (+v(b, 'position') || 0))
+      .map(x => ({ label: v(x, 'label'), table: v(x, 'table'), code: list(v(x, 'codeField')), name: v(x, 'nameField'), parent: v(x, 'parentField'),
+        desc: list(v(x, 'descriptionField')), key: v(x, 'keyField') || list(v(x, 'codeField'))[0] }));
+    if (!L.length || L.some(l => !IDENT.test(l.table || '') || !IDENT.test(l.name || '') || !l.code.length || l.code.concat(l.desc, [l.key]).some(f => !IDENT.test(f || ''))
+      || (l.parent && !IDENT.test(l.parent)))) return null;
+    return { ...S, levels: L.map(l => l.label), load: () => loadLevels(S, L), probe: DSR(ds, dset, L[0].table) };
+  }).filter(Boolean);
+}
+async function loadNucc(ds, dset) {
+  const [types, codes] = await Promise.all([restAll(DSR(ds, dset, 'nucc_type')), restAll(DSR(ds, dset, 'nucc'))]);
   const root = node('*', 'NUCC'), grp = {}, typ = {};
   types.forEach(r => { const g = v(r, 'parent_Type') || 'Other'; grp[g] = grp[g] || node(g, g, { level: 0 }); });
   Object.values(grp).forEach(g => root.children.push(g));
   types.forEach(r => { const t = node(v(r, 'Type'), v(r, 'Type'), { level: 1 }); typ[t.code] = t; grp[v(r, 'parent_Type') || 'Other'].children.push(t); });
   const cls = {};
-  const rec = r => ({ ds: 'NUCC', dset: 'NUCC', table: '/root/nucc', pred: `./Code="${v(r, 'Code')}"` });
+  const rec = r => ({ ds, dset, table: '/root/nucc', pred: `./Code="${v(r, 'Code')}"` });
   const typeOf = name => { if (!typ[name]) { grp.Other = grp.Other || (() => { const g = node('Other', 'Other', { level: 0 }); root.children.push(g); return g; })();
       typ[name] = node(name, name, { level: 1 }); grp.Other.children.push(typ[name]); } return typ[name]; };
   codes.filter(r => !v(r, 'Specialization')).forEach(r => { const t = typeOf(v(r, 'Type'));
@@ -1133,41 +1197,32 @@ async function loadNucc() {
     p.children.push(node(v(r, 'Code'), v(r, 'Specialization'), { desc: v(r, 'Definition'), level: 3, rec: rec(r) })); });
   return root;
 }
-async function loadIcd() {
-  const rows = await restAll(DSR('ReferenceData', 'ReferenceDataHub', 'Icd10Cm'));
+async function loadIcd(ds, dset) {
+  const rows = await restAll(DSR(ds, dset, 'Icd10Cm'));
   const root = node('*', 'ICD-10-CM'), m = {}, LV = { Chapter: 0, Category: 1, Subcategory: 2, Code: 2 };
   rows.forEach(r => { const c = v(r, 'code'); m[c] = node(c, v(r, 'name'), { level: LV[v(r, 'level')] ?? 2, desc: v(r, 'level') === 'Chapter' ? 'Codes ' + v(r, 'codeRange') : (v(r, 'billable') ? 'Billable code' : null),
-    rec: { ds: 'ReferenceData', dset: 'ReferenceDataHub', table: '/root/Icd10Cm', pred: `./code="${c}"` } }); });
+    rec: { ds, dset, table: '/root/Icd10Cm', pred: `./code="${c}"` } }); });
   rows.sort((a, b) => String(v(a, 'code')).localeCompare(String(v(b, 'code'))));
   rows.forEach(r => { const n = m[v(r, 'code')], pc = v(r, 'parent'), p = pc && pc !== n.code ? m[pc] : null; (p || (v(r, 'level') === 'Chapter' ? root : (m['CH' + v(r, 'chapter')] || root))).children.push(n); });
   return root;
 }
-async function loadTherapy() {
-  const [ta, br, ind] = await Promise.all(['TherapeuticArea', 'Brand', 'Indication'].map(t => restAll(DSR('ReferenceData', 'ReferenceDataHub', t))));
-  const rec = (t, k, x) => ({ ds: 'ReferenceData', dset: 'ReferenceDataHub', table: '/root/' + t, pred: `./${k}="${x}"` });
-  return linkTree('Therapeutic areas', [
-    { rows: ta, code: r => v(r, 'code'), name: r => v(r, 'name'), desc: r => v(r, 'description'), rec: r => rec('TherapeuticArea', 'code', v(r, 'code')) },
-    { rows: br, code: r => v(r, 'code'), name: r => v(r, 'name') + (v(r, 'genericName') ? ' (' + v(r, 'genericName') + ')' : ''), desc: r => [v(r, 'dosageForm'), v(r, 'route'), v(r, 'lifecycle')].filter(Boolean).join(' · '), parent: r => v(r, 'therapeuticArea'), rec: r => rec('Brand', 'code', v(r, 'code')) },
-    { rows: ind, code: r => v(r, 'icd10') || v(r, 'id'), name: r => v(r, 'name'), desc: r => 'ICD-10-CM ' + (v(r, 'icd10') || '—') + ' · ' + (v(r, 'status') || ''), parent: r => v(r, 'brand'), rec: r => rec('Indication', 'id', v(r, 'id')) }]);
-}
-const SYS = [
-  { id: 'gics', label: 'GICS · MSCI', levels: ['Sector', 'Industry group', 'Industry', 'Sub-industry'], load: loadGics, src: 'MSCI and S&P Global Industry Classification Standard' },
-  { id: 'n2012', label: 'NAICS 2012', levels: ['Sector', 'Subsector', 'Industry group', 'NAICS industry', 'National industry'], load: () => loadNaics('NAICS_2012'), src: 'North American Industry Classification System, US Census Bureau' },
-  { id: 'n2007', label: 'NAICS 2007', levels: ['Sector', 'Subsector', 'Industry group', 'NAICS industry', 'National industry'], load: () => loadNaics('NAICS_2007'), src: 'North American Industry Classification System, US Census Bureau' },
-  { id: 'n2002', label: 'NAICS 2002', levels: ['Sector', 'Subsector', 'Industry group', 'NAICS industry', 'National industry'], load: () => loadNaics('NAICS_2002'), src: 'North American Industry Classification System, US Census Bureau' },
-  { id: 'gpc', label: 'GS1 GPC', levels: ['Segment', 'Family', 'Class', 'Brick'], load: loadGpc, src: 'GS1 Global Product Classification' },
-  { id: 'nucc', label: 'NUCC taxonomy', levels: ['Grouping', 'Provider type', 'Classification', 'Specialization'], load: loadNucc, src: 'National Uniform Claim Committee, health care provider taxonomy' },
-  { id: 'icd', label: 'ICD-10-CM', levels: ['Chapter', 'Category', 'Code'], load: loadIcd, src: 'ICD-10-CM diagnoses: billable codes from the US National Library of Medicine, chapters and categories from the CMS tabular list' },
-  { id: 'ta', label: 'Therapeutic areas', levels: ['Therapeutic area', 'Brand', 'Indication'], load: loadTherapy, src: 'Internally managed in EBX: therapeutic area, brand and indication (coded in ICD-10-CM)' },
-  { id: 'diff', label: '⇄ NAICS 2007 → 2012 changes', diff: true }];
+let SYS = []; // the available classification systems, from CFG.systems
 let clsReady = false, clsSys = null; const clsCache = {}, CLS = {};
 async function drawClasses() {
   if (clsReady) return; clsReady = true;
+  // only the systems whose data is on this server: a missing dataspace, dataset or table is listed as not installed
+  // (only "not found" or "no access" hides a system: any other answer keeps it, so its real error shows when it is opened)
+  const ok = await Promise.all(CFG.systems.map(x => fetch(x.probe + '?pageSize=3', { headers: H, credentials: 'include' })
+    .then(r => r.ok || ![403, 404].includes(r.status)).catch(() => true)));
+  SYS = CFG.systems.filter((x, i) => ok[i]);
+  const missing = CFG.systems.filter((x, i) => !ok[i]).map(x => x.label);
+  $('#clsmissing').textContent = missing.length ? 'Not installed on this server: ' + missing.join(' · ') + '. Configure in Hub configuration › Classification systems.' : '';
+  if (!SYS.length) { $('#clsside').innerHTML = '<p class="mut">No classification system is available. Add one in Hub configuration › Classification systems.</p>'; return; }
   $('#clssys').innerHTML = SYS.map(s => `<span class="chip ${s.diff ? 'diffchip' : ''}" data-s="${esc(s.id)}">${esc(s.label)}</span>`).join('');
   $('#clssys').querySelectorAll('.chip').forEach(c => c.onclick = () => openSystem(c.dataset.s));
   $('#clsq').oninput = suggest; $('#clsq').onkeydown = e => { if (e.key === 'Escape') { $('#clsq').value = ''; suggest(); } };
   $('#clsup').onclick = () => CLS.cur && CLS.zoom(CLS.cur.parent || CLS.root);
-  await openSystem('gics');
+  await openSystem((SYS.find(x => !x.diff) || SYS[0]).id);
 }
 async function openSystem(id) {
   clsSys = SYS.find(s => s.id === id);
@@ -1253,8 +1308,8 @@ function suggest() {
 let diffData = null, diffSector = null;
 async function drawDiff() {
   if (!diffData) {
-    const [cw, n07, n12, sec] = await Promise.all([restAll(DSR('NAICS', 'NAICS_Crosswalk', 'crosswalk')), restAll(DSR('NAICS', 'NAICS_2007', 'nationalIndustry')),
-      restAll(DSR('NAICS', 'NAICS_2012', 'nationalIndustry')), restAll(DSR('NAICS', 'NAICS_2012', 'Sector'))]);
+    const [cw, n07, n12, sec] = await Promise.all([restAll(DSR(clsSys.ds, 'NAICS_Crosswalk', 'crosswalk')), restAll(DSR(clsSys.ds, 'NAICS_2007', 'nationalIndustry')),
+      restAll(DSR(clsSys.ds, 'NAICS_2012', 'nationalIndustry')), restAll(DSR(clsSys.ds, 'NAICS_2012', 'Sector'))]);
     const nm07 = {}, nm12 = {}; n07.forEach(r => nm07[v(r, 'nationalIndustryID')] = v(r, 'name')); n12.forEach(r => nm12[v(r, 'nationalIndustryID')] = v(r, 'name'));
     const secOf = {}; sec.forEach(r => { const id = String(v(r, 'sectorID')), m = /^(\d+)-(\d+)$/.exec(id); if (m) for (let i = +m[1]; i <= +m[2]; i++) secOf[i] = { id, name: v(r, 'name') }; else secOf[+id] = { id, name: v(r, 'name') }; });
     const pairs = []; const seen = {};
@@ -1414,6 +1469,7 @@ async function drawSetup() {
   }
   $('#prereq').innerHTML = out.join('');
   $('#installCfg').onclick = () => installConfig(false); $('#installDry').onclick = () => installConfig(true);
+  drawCfgState();
   // static tables
   let man = {}; try { man = await seedJson('manifest.json'); } catch (e) { }
   const statics = Object.keys(man.files || {}).filter(f => f.startsWith('tables/')).map(f => f.slice(7, -5));
@@ -1428,10 +1484,35 @@ async function drawSetup() {
 }
 function renderSeedList() {
   const by = {};
-  sources.forEach(s => (by[DOMAIN[s.targetTable] || 'Other'] = by[DOMAIN[s.targetTable] || 'Other'] || []).push(s));
+  sources.forEach(s => { const dl = (domainOf(s) || OTHER_DOMAIN).label; (by[dl] = by[dl] || []).push(s); });
   $('#seedlist').innerHTML = Object.entries(by).map(([d, list]) => `<fieldset><legend>${esc(d)}</legend>${list.map(s =>
     `<label><input type="checkbox" value="${esc(s.id)}" ${s.mappingId ? 'checked' : 'disabled'}> ${esc(s.label)} <small>${s.mappingId ? (stats[s.targetTable] ? fmt(stats[s.targetTable].n) + ' rows' : 'empty') : 'no feed yet: run step 1'}</small></label>`).join('')}</fieldset>`).join('')
     || '<div class="mut">No source yet: run step 1.</div>';
+}
+const CFG_TABLES = [['HubDomain', 'Domains', r => [v(r, 'id')]], ['HubView', 'Views (tabs)', r => [v(r, 'id')]], ['MapLayer', 'Map layers', r => [v(r, 'id')]],
+  ['ClassificationSystem', 'Classification systems', r => [v(r, 'id')]], ['ClassificationLevel', 'Classification levels', r => [v(r, 'system'), v(r, 'position')]]];
+async function addConfigDefaults(log) {
+  const seed = await seedJson('config.json');
+  for (const [t, label, key] of CFG_TABLES) {
+    let have;
+    try { have = new Set((await restAll(t)).map(r => JSON.stringify(key(r).map(String)))); }
+    catch (e) { log(`  ${label}: not in this data model (import and publish the module's model, see UPGRADE.md): the page uses the packaged defaults`); continue; }
+    const fresh = (seed[t] || []).filter(r => !have.has(JSON.stringify(key(r).map(String))));
+    if (fresh.length) await upsert(REST + t, fresh, log, label + ' (missing defaults)'); else log(`  ${label}: all defaults present, nothing changed`);
+  }
+  // sources installed before 1.3 have no domain yet: fill in the packaged one, never replace a domain already set
+  try {
+    const dom = Object.fromEntries((await seedJson('sources.json')).map(r => [r.content.id.content, (r.content.domain || {}).content]));
+    const empty = (await restAll('ReferenceSource')).filter(r => !v(r, 'domain') && dom[v(r, 'id')]);
+    if (empty.length) await upsert(REST + 'ReferenceSource', empty.map(r => ({ content: { id: { content: v(r, 'id') }, domain: { content: dom[v(r, 'id')] } } })), log, 'Source domains filled in');
+  } catch (e) { log('  source domains: ' + e.message); }
+}
+async function drawCfgState() {
+  $('#cfgstate').innerHTML = CFG_TABLES.map(([t, label]) => `<div class="${CFG.from[t] === 'EBX' ? 'ok' : ''}">${CFG.from[t] === 'EBX' ? '✓' : '·'} ${esc(label)}: ${CFG.from[t] === 'EBX' ? 'configured in EBX' : 'packaged defaults (Add missing defaults to edit them)'}</div>`).join('');
+  $('#cfglinks').innerHTML = CFG_TABLES.map(([t, label]) => `<button class="btn small line" data-cfg="${t}">${esc(label)} ↗</button>`).join('');
+  $('#cfglinks').querySelectorAll('[data-cfg]').forEach(b => b.onclick = () => openRecord(tableUrl('/root/' + b.dataset.cfg), b.textContent.replace(' ↗', '')));
+  $('#cfgDefaults').onclick = async () => { const log = logTo($('#cfgdeflog')); $('#cfgdeflog').textContent = '';
+    try { await addConfigDefaults(log); await loadConfig(); drawCfgState(); log('Done: reload the page to apply.'); } catch (e) { log('Failed: ' + e.message); } };
 }
 async function installConfig(dry) {
   const log = logTo($('#cfglog')); $('#cfglog').textContent = ''; const b = $('#installCfg'); b.disabled = true;
@@ -1445,9 +1526,15 @@ async function installConfig(dry) {
     const maps = (await (await fetch('/ebx-connectors/rest/v1/mappings', { headers: H, credentials: 'include' })).json()).mappings;
     const byLabel = Object.fromEntries(maps.map(m => [m.label, String(m.id)]));
     const src = await seedJson('sources.json'); const missing = [];
+    // a source that exists keeps what an administrator changed: only its feed id (server-specific) and an empty domain are filled in
+    const have = {}; try { (await restAll('ReferenceSource')).forEach(r => { have[v(r, 'id')] = r; }); } catch (e) { /* first install */ }
     const rows = src.map(r => { const c = { ...r.content }; const lab = c.mappingLabel && c.mappingLabel.content; delete c.mappingLabel;
-      if (lab) { if (byLabel[lab]) c.mappingId = { content: byLabel[lab] }; else missing.push(lab); } return { content: c }; });
-    await upsert(REST + 'ReferenceSource', rows, log, 'Sources');
+      if (lab) { if (byLabel[lab]) c.mappingId = { content: byLabel[lab] }; else missing.push(lab); }
+      const old = have[c.id.content]; if (!old) return { content: c };
+      const keep = { id: c.id }; if (c.mappingId) keep.mappingId = c.mappingId; if (!v(old, 'domain') && c.domain) keep.domain = c.domain;
+      return { content: keep }; });
+    await addConfigDefaults(log); // the domains first: sources refer to them
+    await upsert(REST + 'ReferenceSource', rows, log, 'Sources (' + rows.filter(r => !have[r.content.id.content]).length + ' new, the others keep their settings)');
     if (missing.length) log('  ⚠ feeds not found after import: ' + missing.join(' · '));
     try {
       const dama = await seedJson('dama.json'); const base = DSR('ebx-addon-dama', 'ebx-addon-dama', '');
@@ -1502,7 +1589,7 @@ async function loadStatics() {
 async function reloadSources() {
   const src = await rest('ReferenceSource?pageSize=200');
   sources = src.rows.map(r => ({ id: v(r, 'id'), label: v(r, 'label'), publisher: v(r, 'publisher'), standard: v(r, 'standard'), targetTable: v(r, 'targetTable'),
-    connector: v(r, 'connector'), mappingId: v(r, 'mappingId'), refreshOrder: v(r, 'refreshOrder'), cadence: v(r, 'cadence'), license: v(r, 'license'), description: v(r, 'description') }))
+    connector: v(r, 'connector'), mappingId: v(r, 'mappingId'), refreshOrder: v(r, 'refreshOrder'), cadence: v(r, 'cadence'), license: v(r, 'license'), description: v(r, 'description'), domain: v(r, 'domain') }))
     .sort((a, b) => (a.refreshOrder || 0) - (b.refreshOrder || 0));
   await loadStats(); renderTiles(); renderKpis();
 }
@@ -1542,9 +1629,10 @@ async function deriveGtins() {
 /* ---------- boot ---------- */
 (async () => {
   try {
-    const [src, ctry] = await Promise.all([rest('ReferenceSource?pageSize=50'), rest('Country?pageSize=300')]);
+    const [src, ctry] = await Promise.all([rest('ReferenceSource?pageSize=200'), rest('Country?pageSize=300'), loadConfig()]);
+    applyViews();
     sources = src.rows.map(r => ({ id: v(r, 'id'), label: v(r, 'label'), publisher: v(r, 'publisher'), standard: v(r, 'standard'), targetTable: v(r, 'targetTable'),
-      connector: v(r, 'connector'), mappingId: v(r, 'mappingId'), refreshOrder: v(r, 'refreshOrder'), cadence: v(r, 'cadence'), license: v(r, 'license'), description: v(r, 'description') }))
+      connector: v(r, 'connector'), mappingId: v(r, 'mappingId'), refreshOrder: v(r, 'refreshOrder'), cadence: v(r, 'cadence'), license: v(r, 'license'), description: v(r, 'description'), domain: v(r, 'domain') }))
       .sort((a, b) => (a.refreshOrder || 0) - (b.refreshOrder || 0));
     countries = ctry.rows.map(r => ({ alpha2: v(r, 'alpha2'), alpha3: v(r, 'alpha3'), numericCode: v(r, 'numericCode'), name: v(r, 'name'), nativeName: v(r, 'nativeName'),
       capital: v(r, 'capital'), continent: v(r, 'continent'), phonePrefix: v(r, 'phonePrefix'), flag: v(r, 'flag'), primaryCurrency: v(r, 'primaryCurrency'),

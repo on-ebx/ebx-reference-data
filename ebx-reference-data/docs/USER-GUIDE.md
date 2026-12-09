@@ -10,11 +10,14 @@ Open the **Reference Data Hub** perspective (or the dataset's Actions menu in `R
 | World map | countries by continent, currency, language or any metric; click a country for its subdivisions, currencies and languages |
 | Currencies, Exchange rates | ISO 4217 currencies and where they are used; ECB reference rates with history and a converter |
 | Languages | ISO 639-1 by country, native names, script direction |
-| Classifications | ICD-10-CM chapter › category › code explorer; industry classifications and crosswalks |
+| Classifications | one explorer for every configured classification: geography, ICD-10-CM, GICS, NAICS and its 2007 → 2012 changes, GS1 GPC, NUCC, therapeutic areas, and your own |
 | Substances & products | PubChem substances with structures, FDA products, ingredients and packages with their GTIN, UPC-A and DataMatrix |
 | Setup | first installation on a server: configuration, static data, seeding (below) |
 
 Every record opens in EBX (the drawer on the right), where the usual governance applies: history, permissions, workflow.
+
+The tabs, domains, map layers and classification systems are configured in EBX (Setup › Hub configuration), so your
+page may differ from this list. See [CONFIGURATION.md](CONFIGURATION.md).
 
 ### Changing reference data (change requests)
 

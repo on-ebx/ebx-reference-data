@@ -1,5 +1,28 @@
 # Release notes
 
+## 1.3.0 — 2026-12-08
+
+### New: the hub page is configured in EBX
+- Five configuration tables in the hub dataset decide what the page shows: **domains** (label, colour, order),
+  **views** (which tabs, their names and order), **map layers** (count per country of any hub table), and
+  **classification systems** with their **levels**. Edit a record and reload: no code, no redeploy. See
+  docs/CONFIGURATION.md.
+- Classification systems in three shapes: one table per level, one table with a parent column, or a built-in view
+  (ICD-10-CM, NUCC, NAICS changes). A classification kept in another dataset is shown where it is.
+- A system whose dataset is not on the server is listed as *not installed* instead of failing.
+- New default system *Geography* (continent › country › subdivision), built on the hub's own tables.
+- Each source has a **Domain** field.
+- Setup › Hub configuration: where the page's configuration comes from, links to the five tables, and *Add missing
+  defaults*.
+- Perspective: Setup › Hub configuration (new installations; an existing perspective is never modified).
+
+### Changes
+- Setup never overwrites what an administrator changed: missing configuration records and sources are added, existing
+  ones keep their values (a source only gets its feed id refreshed, and a domain when it has none).
+- The API's table list leaves out the configuration tables.
+- `tools/export_config.py` exports the configuration to `seed/config.json`; `tools/config_xsd.py` adds the
+  configuration tables to an exported model.
+
 ## 1.2.2 — 2026-12-07
 
 - Install in a development workspace without a fixed folder layout: `tools/install.sh workspace` finds the server folder

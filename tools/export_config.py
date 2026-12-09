@@ -10,6 +10,7 @@ Writes (paths relative to the module folder):
     src/main/webapp/WEB-INF/ebx/schemas/ReferenceDataHub.xsd      data model (Data Model Assistant export, via MCP)
     src/main/webapp/www/refhub/seed/connectors.json               connectors + RefHub mappings (connector accelerator format, no secrets)
     src/main/webapp/www/refhub/seed/sources.json                  ReferenceSource rows, feeds named by label (ids differ between servers)
+    src/main/webapp/www/refhub/seed/config.json                   hub page configuration: domains, views, map layers, classification systems
     src/main/webapp/www/refhub/seed/tables/<Table>.json           static seeds: ICD-10-CM chapters and categories, internal hierarchy, GS1 tables
     src/main/webapp/www/refhub/seed/keys/*.json                   key lists for one-call-per-key feeds (PubChem names, NDC products)
     src/main/webapp/www/refhub/seed/dama.json                     digital-asset drives and components used by the hub
@@ -159,7 +160,9 @@ def main():
     # the governance layer (lifecycle, triggers, toolbars, master lock) is re-applied on every export: a model edited in the
     # Data Model Assistant keeps it, whether or not the DMA copy carried it
     import subprocess
-    subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "governance_xsd.py")], check=True)
+    tools = os.path.dirname(os.path.abspath(__file__))
+    subprocess.run([sys.executable, "-I", os.path.join(tools, "config_xsd.py"), os.path.join(SCHEMAS, "ReferenceDataHub.xsd")], check=True)
+    subprocess.run([sys.executable, "-I", os.path.join(tools, "governance_xsd.py")], check=True)
 
     # 2. connectors and mappings (connector accelerator transfer format; secrets are never exported)
     print("Connectors and feeds")
@@ -180,6 +183,17 @@ def main():
         sources.append({"content": content})
     write(os.path.join(SEED, "sources.json"), sources)
     manifest["files"]["sources.json"] = len(sources)
+
+    # 3b. the hub page's configuration (domains, views, map layers, classification systems and levels)
+    config = {"_about": "Default hub configuration. Setup adds the records that are missing and never changes an existing one."}
+    for table in ("HubDomain", "HubView", "MapLayer", "ClassificationSystem", "ClassificationLevel"):
+        try:
+            config[table] = [{"content": clean(r)["content"]} for r in rows(hub + table)]
+        except Exception as e:  # a hub on a model older than 1.3 has no configuration tables
+            print("  %s not exported: %s" % (table, e))
+    if any(config.get(t) for t in ("HubDomain", "ClassificationSystem")):
+        write(os.path.join(SEED, "config.json"), config)
+        manifest["files"]["config.json"] = {t: len(v) for t, v in config.items() if isinstance(v, list)}
 
     # 4. static tables
     for table, flt, drop in STATIC_TABLES:
