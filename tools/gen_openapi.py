@@ -64,6 +64,7 @@ paths = {
   "/v1/governance/setup": {"post": op("Create the steward role (administrators)", tag="Governance")},
   "/v1/governance/expire": {"post": op("Retire the records whose end of validity has passed (stewards)",
       [p("dryRun", "query", "true: only list them", schema={"type": "boolean", "default": True})], tag="Governance")},
+  "/v1/setup/perspective": {"post": op("Delete the Reference Data Hub perspective and install the one packaged with this release (administrators; manual menu changes are lost)", tag="Module")},
   "/v1/setup/naics-editions": {"post": op("Add the NAICS 2017 and 2022 editions and the 2002-2022 crosswalk datasets when missing (administrators)", tag="Module")},
   "/v1/crosswalk": {"get": op("Crosswalk overview: totals, categories, and one page of reference domains with their applications, mapping coverage and missing translations",
       [p("category", "query", "Only this category"), p("q", "query", "Text in the domain id, label or standard"),
@@ -112,7 +113,7 @@ paths = {
 }
 doc = {
   "openapi": "3.0.3",
-  "info": {"title": "EBX Reference Data Hub API", "version": "1.5.0",
+  "info": {"title": "EBX Reference Data Hub API", "version": "1.5.1",
            "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1, "
                           "and the Reference Data Crosswalk that maps every application's code lists to them. "
                           "Every call runs with the caller's EBX permissions.",

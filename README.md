@@ -43,7 +43,7 @@ You need: an EBX 6.3 server with the connector accelerator, a JDK (8 or later), 
 ```
 git clone https://github.com/on-ebx/ebx-reference-data.git && cd ebx-reference-data
 export EBX_LIB_DIR=/path/to/ebx/server/lib          # the folder holding ebx.jar (or ebx-lib.jar)
-bash tools/test_local.sh                           # optional: the offline gate (117 tests)
+bash tools/test_local.sh                           # optional: the offline gate (192 tests)
 bash tools/package.sh                              # dist/ebx-reference-data-<version>.war and .zip
 bash tools/install.sh war /path/to/tomcat/webapps  # or copy the war beside ebx.war
 EBX_AUTH=user:password bash tools/smoke.sh https://<your-ebx>
@@ -59,7 +59,9 @@ Then load the data, in EBX: **Reference Data Hub** perspective › **Setup**:
 3. Tick the domains you want, **Simulate selected**, then **Seed selected** (loads from the publishers; the full ICD-10-CM
    takes a few minutes, the rest seconds).
 4. Optional: **Derive GS1 identifiers** for the packages.
+5. Optional: **Install the crosswalk demo** (four fictional applications mapped to five reference domains).
 
+What the war creates by itself and what each Setup step adds: [USER GUIDE › Installation](ebx-reference-data/docs/USER-GUIDE.md#installation-what-gets-created).
 The Hub home then shows every source with its record count and freshness.
 
 ## Install (release zip)
@@ -68,7 +70,7 @@ The Hub home then shows every source with its record count and freshness.
    `shasum -a 256 -c ebx-reference-data-<version>.zip.sha256`; unzip.
 2. `tools/install.sh war <tomcat>/webapps` (or copy `ebx-reference-data.war` beside `ebx.war`).
 3. `EBX_AUTH=user:password tools/smoke.sh https://<your-ebx>` checks the installation.
-4. In EBX, open the **Reference Data Hub** perspective › **Setup** and follow its four steps.
+4. In EBX, open the **Reference Data Hub** perspective › **Setup** and follow its steps.
 
 Details: [OPERATIONS](ebx-reference-data/docs/OPERATIONS.md) · [USER GUIDE](ebx-reference-data/docs/USER-GUIDE.md) ·
 [CONFIGURATION](ebx-reference-data/docs/CONFIGURATION.md) ·

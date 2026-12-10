@@ -10,9 +10,10 @@ Open the **Reference Data Hub** perspective (or the dataset's Actions menu in `R
 | World map | countries by continent, currency, language or any metric; click a country for its subdivisions, currencies and languages |
 | Currencies, Exchange rates | ISO 4217 currencies and where they are used; ECB reference rates with history and a converter |
 | Languages | ISO 639-1 by country, native names, script direction |
-| Classifications | one explorer for every configured classification: geography, ICD-10-CM, GICS, NAICS and its 2007 → 2012 changes, GS1 GPC, NUCC, therapeutic areas, and your own |
+| Classifications | one explorer for every configured classification: geography, ICD-10-CM, GICS, NAICS 2002 to 2022 and the changes between any two editions, GS1 GPC, NUCC, therapeutic areas, and your own |
 | Substances & products | PubChem substances with structures, FDA products, ingredients and packages with their GTIN, UPC-A and DataMatrix |
-| Setup | first installation on a server: configuration, static data, seeding (below) |
+| Crosswalk | each application's code lists mapped to the reference values, in several languages: coverage, the review queue, resolve and translate, lineage ([CROSSWALK.md](CROSSWALK.md)) |
+| Setup | first installation on a server: configuration, static data, seeding, the crosswalk demo (below) |
 
 Every record opens in EBX (the drawer on the right), where the usual governance applies: history, permissions, workflow.
 
@@ -28,7 +29,66 @@ EBX opens the change in your own draft dataspace, checks it, and a reference dat
 the master. A record that is still used cannot be deleted: retire it instead (it stays valid for the data that uses
 it, and you can name its replacement). Details: [GOVERNANCE.md](GOVERNANCE.md).
 
-### First installation (Setup)
+## Installation: what gets created
+
+The module does not use EBX staging or an archive import. It creates what it needs in two stages.
+
+**Automatically, the first time EBX starts with the module deployed** (from a release war, or from a build of the
+GitHub repository); nothing to click:
+
+| Created | Name | Notes |
+|---|---|---|
+| Dataspace | `ReferenceData` (child of Reference) | |
+| Dataset | `ReferenceDataHub` | on the data model packaged in the module (`/WEB-INF/ebx/schemas/ReferenceDataHub.xsd`), so it does not appear in the Data Model Assistant |
+| Perspective | **Reference Data Hub** | the full menu with an icon on every group and item, and its Atlas icon |
+| Services | hub page views, Seed, Request a new record / change / retirement / deletion, Where used | offered on the hub's tables |
+| APIs | REST `/ebx-reference-data/rest/v1`, MCP server `/ebx-reference-data/rest/mcp` | |
+
+What already exists is never changed: on a server that has the dataspace, the dataset or the perspective, they are
+left as they are (see *Rebuilding the menu* below). `ebx.refdata.install=false` and `ebx.refdata.perspective=false`
+turn this off (OPERATIONS.md).
+
+**From Setup, by an administrator** (Reference Data Hub › Setup):
+
+| Step | What it creates | Run again? |
+|---|---|---|
+| 1 · Install configuration | connectors and feeds in the connector accelerator, the data sources, the digital-asset drives, the refresh workflow (imported and published), the role `ReferenceDataSteward` and the change request workflow (published) | safe: existing items are matched by name and updated, secrets are never read or written |
+| 2 · Load the static reference data | ICD-10-CM chapters and categories, GS1 prefixes and symbologies, a demo internal hierarchy | fills empty tables only, unless you tick *overwrite* |
+| 3 · Seed | the reference data itself, read from the publishers (ISO, GLEIF, ECB, US Census, FDA, PubChem, GS1…); *Simulate* first writes nothing | refreshes |
+| 4 · Crosswalk demo (optional) | categories, five reference domains with French labels, four fictional applications as connectors, their mappings, the first load and matching | keeps what you changed |
+| Hub configuration › Add missing defaults | the packaged tabs, domains, map layers and classification systems | never changes a record you edited |
+
+**What stays with you**
+
+- Put the approvers in the role `ReferenceDataSteward` (EBX directory; with LDAP or SSO, create the role there).
+- Write access is enforced by the module, not by EBX permission rules: with `ebx.refdata.governance=enforced` (the
+  default) only stewards, administrators, the refresh jobs and approved change requests write to `ReferenceData`;
+  everybody else goes through change requests (GOVERNANCE.md).
+- Your own data models that point to hub tables (countries, currencies, languages…) are yours to publish.
+- NAICS 2017 and 2022: when the server has the `NAICS` dataspace with `NAICS_2012`, an administrator calls
+  `POST /ebx-reference-data/rest/v1/setup/naics-editions` to create the `NAICS_2017`, `NAICS_2022` and
+  `NAICS_Crosswalk_2002_2022` datasets; they start empty: load the US Census Bureau files into them with an EBX import or the Data Services REST API
+  (there is no Setup feed for them yet).
+  Their menu groups appear once the datasets exist (after *Rebuilding the menu*).
+
+**Requirements**: EBX 6.3 and the connector accelerator 1.1 or later in the same Tomcat (Setup and every refresh go
+through it).
+
+### Rebuilding the menu
+
+The perspective is installed once and then left alone, so a server installed with an older release keeps its older
+menu. An administrator rebuilds it from the current release with
+
+```
+POST /ebx-reference-data/rest/v1/setup/perspective
+```
+
+It deletes the Reference Data Hub perspective and installs the packaged one. Changes made to the menu by hand in EBX
+are lost, and menu item numbers change (bookmarked item links stop working). Menu items for datasets that are not on
+the server (NAICS editions, for example) are left out.
+
+### First installation (Setup), step by step
+
 
 1. **Install configuration**: connectors and feeds of the connector accelerator (matched by label; their secrets are never
    read or written), the data sources, the asset drives, the refresh workflow, the steward role and the change request
@@ -36,6 +96,7 @@ it, and you can name its replacement). Details: [GOVERNANCE.md](GOVERNANCE.md).
 2. **Load the static reference data**: ICD-10-CM chapters and categories, GS1 prefixes and symbologies.
 3. **Choose the reference data to seed**: tick the domains, **Simulate selected** (nothing is written), then **Seed selected**.
 4. Optional: **Derive GS1 identifiers** for the packages.
+5. Optional: **Install the crosswalk demo** (Setup › 4).
 
 ### Keeping it fresh
 

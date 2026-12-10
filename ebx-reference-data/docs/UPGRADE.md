@@ -1,5 +1,14 @@
 # Upgrade
 
+## From 1.5.0 to 1.5.1
+
+1. Replace the war and run `tools/smoke.sh`.
+2. To get the new menu (icons on every item, Barcodes (GS1), NAICS 2002–2022, Value labels), as an administrator:
+   `POST /ebx-reference-data/rest/v1/setup/perspective`. It replaces the Reference Data Hub perspective: changes made
+   to its menu by hand are lost and item numbers change. Skip it to keep your menu.
+
+No data or data model changes.
+
 ## From 1.4.x to 1.5.0
 
 1. Replace the war and run `tools/smoke.sh`.
@@ -79,6 +88,7 @@ Development workspaces: the module moved one folder down (`ebx-reference-data/eb
 
 ## General rules
 
-- The module never changes an existing dataset or perspective at startup. When a release changes the data model, its
+- The module never changes an existing dataset or perspective at startup (rebuild the perspective with
+  `POST /v1/setup/perspective`). When a release changes the data model, its
   release notes say so and the new model is published with the war (EBX applies it to the dataset; added fields start empty).
 - Roll back by putting the previous war back (`.bak-<date>`) and restarting.

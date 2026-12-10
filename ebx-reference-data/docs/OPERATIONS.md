@@ -12,7 +12,9 @@ Then check it: `EBX_AUTH=user:password tools/smoke.sh https://ebx.example.com` (
 `SMOKE_REFRESH=0` skips that one). Set `EXPECT_VERSION=1.1.0` to make sure the right build answers.
 
 At startup the module creates, when absent, the `ReferenceData` dataspace, the `ReferenceDataHub` dataset and the
-Reference Data Hub perspective. It never changes them once they exist.
+Reference Data Hub perspective. It never changes them once they exist. To bring an existing perspective to the
+current release: `POST /ebx-reference-data/rest/v1/setup/perspective` as an administrator (manual menu changes are
+lost). The full list of what the installation and Setup create: USER-GUIDE.md › Installation.
 
 ## Requirements
 

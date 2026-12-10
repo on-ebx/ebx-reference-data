@@ -1,5 +1,21 @@
 # Release notes
 
+## 1.5.1 — 2026-12-10
+
+### Perspective
+- Every group and item of the Reference Data Hub menu has an icon (one FontAwesome style); the Atlas icon ships in the
+  module (`/ebx-reference-data/www/refhub/atlas.svg`), so the tile has its icon on any server.
+- The packaged menu matches the hub: a Barcodes (GS1) section; NAICS 2022, 2017, 2012, 2007 and 2002 groups with their
+  sectors to national industries, and the 2002 → 2022 and 2007 → 2012 cross-references; *Value labels (languages)* in
+  the Crosswalk; Setup with Hub configuration. Items whose dataset is not on the server are left out.
+- `POST /v1/setup/perspective` (administrators) rebuilds the perspective from the release. An existing perspective is
+  still never changed at startup.
+- The offline tests check that every packaged menu item has an icon.
+
+### Documentation
+- User guide › *Installation: what gets created*: what the first start creates, what each Setup step adds, what stays
+  with you; *Rebuilding the menu*. The Crosswalk and NAICS 2002–2022 are in the user guide.
+
 ## 1.5.0 — 2026-12-10
 
 ### New: the crosswalk in several languages

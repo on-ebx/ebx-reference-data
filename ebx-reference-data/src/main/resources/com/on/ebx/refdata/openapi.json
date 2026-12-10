@@ -2,7 +2,7 @@
  "openapi": "3.0.3",
  "info": {
   "title": "EBX Reference Data Hub API",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1, and the Reference Data Crosswalk that maps every application's code lists to them. Every call runs with the caller's EBX permissions.",
   "license": {
    "name": "Apache-2.0",
@@ -947,6 +947,39 @@
       }
      }
     ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/setup/perspective": {
+   "post": {
+    "summary": "Delete the Reference Data Hub perspective and install the one packaged with this release (administrators; manual menu changes are lost)",
+    "tags": [
+     "Module"
+    ],
+    "parameters": [],
     "responses": {
      "200": {
       "description": "OK",
