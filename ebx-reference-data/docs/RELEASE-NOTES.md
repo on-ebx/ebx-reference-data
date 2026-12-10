@@ -1,5 +1,37 @@
 # Release notes
 
+## 1.4.0 — 2026-12-09
+
+### New: the Reference Data Crosswalk
+- Application code lists mapped to the enterprise reference lists: categories, reference and application domains,
+  reference values (language, golden flag, hierarchy, synonyms), response attributes, application values with their
+  status, proposal, confidence and approval. Six tables in the hub dataset, governed like the rest of the hub. See
+  docs/CROSSWALK.md.
+- Hub-backed reference domains: countries and currencies are synchronised from the hub's ISO tables, never typed twice.
+- Applications are connectors of the connector accelerator: an inbound mapping loads their codes; an outbound write
+  operation receives the approved crosswalk.
+- Matching proposes a value for every new code (approved elsewhere, exact code in any code form, exact or native name,
+  close spelling, abbreviation) with a confidence; above the domain's threshold it maps at once, sensitive domains are
+  always reviewed.
+- Review in the hub page's new **Crosswalk** tab (coverage, queue, resolve and translate, lineage) or through a change
+  request (new action `review`).
+- REST `/v1/crosswalk/...` (resolve, translate, lineage, export, publish, load, propose, decide, sync, queue) and six MCP
+  tools (`crosswalk_*`).
+- Setup › 4 installs a demo: four fictional applications and five reference domains.
+- Perspective: section Reference Data Crosswalk (new installations; an existing perspective is never modified).
+
+### New: NAICS editions
+- `POST /v1/setup/naics-editions` (administrators) adds the NAICS 2017 and 2022 datasets next to 2002–2012 and the
+  five-edition crosswalk `NAICS_Crosswalk_2002_2022` (model packaged as `NAICSCrosswalk5.xsd`).
+- The NAICS changes view compares any two editions from 2002 to 2022 (default 2017 → 2022); the 2007 → 2012 crosswalk
+  still works on its own.
+- Default classification systems NAICS 2017 and NAICS 2022.
+
+### Changes
+- The change request workflow accepts action `review` (a filtered table in the child dataspace).
+- The governance trigger can be extended (the crosswalk trigger inherits the master lock, lifecycle checks and delete
+  guard).
+
 ## 1.3.0 — 2026-12-08
 
 ### New: the hub page is configured in EBX

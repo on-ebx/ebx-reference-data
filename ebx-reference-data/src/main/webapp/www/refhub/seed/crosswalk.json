@@ -1,0 +1,2650 @@
+{
+ "format": "refhub-crosswalk",
+ "version": 1,
+ "note": "Demo data only: fictional applications. Installed by Setup › Crosswalk demo (tables, then connectors, then loads).",
+ "XwCategory": [
+  {
+   "content": {
+    "id": {
+     "content": "GEO"
+    },
+    "label": {
+     "content": "Geography"
+    },
+    "description": {
+     "content": "Countries and places"
+    },
+    "owner": {
+     "content": "Reference data team"
+    },
+    "order": {
+     "content": 1
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "FIN"
+    },
+    "label": {
+     "content": "Finance"
+    },
+    "description": {
+     "content": "Currencies and money"
+    },
+    "owner": {
+     "content": "Finance data office"
+    },
+    "order": {
+     "content": 2
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "PERSON"
+    },
+    "label": {
+     "content": "Person"
+    },
+    "description": {
+     "content": "Attributes of people: handled as sensitive"
+    },
+    "owner": {
+     "content": "HR data office"
+    },
+    "order": {
+     "content": 3
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "IDENT"
+    },
+    "label": {
+     "content": "Identity"
+    },
+    "description": {
+     "content": "Identity documents"
+    },
+    "owner": {
+     "content": "Compliance"
+    },
+    "order": {
+     "content": 4
+    }
+   }
+  }
+ ],
+ "XwDomainReference": [
+  {
+   "content": {
+    "id": {
+     "content": "CNTRY"
+    },
+    "label": {
+     "content": "Country"
+    },
+    "kind": {
+     "content": "Reference"
+    },
+    "category": {
+     "content": "GEO"
+    },
+    "standard": {
+     "content": "ISO 3166-1"
+    },
+    "hubTable": {
+     "content": "Country"
+    },
+    "hubCodeField": {
+     "content": "alpha2"
+    },
+    "hubLabelField": {
+     "content": "name"
+    },
+    "hubAltFields": {
+     "content": "alpha3,numericCode,nativeName"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 100
+    },
+    "sensitive": {
+     "content": false
+    },
+    "order": {
+     "content": 1
+    },
+    "description": {
+     "content": "The enterprise country list: the hub's ISO 3166-1 table, never typed twice."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "CUR"
+    },
+    "label": {
+     "content": "Currency"
+    },
+    "kind": {
+     "content": "Reference"
+    },
+    "category": {
+     "content": "FIN"
+    },
+    "standard": {
+     "content": "ISO 4217"
+    },
+    "hubTable": {
+     "content": "Currency"
+    },
+    "hubCodeField": {
+     "content": "code"
+    },
+    "hubLabelField": {
+     "content": "name"
+    },
+    "hubAltFields": {
+     "content": "numericCode"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 100
+    },
+    "sensitive": {
+     "content": false
+    },
+    "order": {
+     "content": 2
+    },
+    "description": {
+     "content": "The enterprise currency list: the hub's ISO 4217 table."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "GENDER"
+    },
+    "label": {
+     "content": "Administrative gender"
+    },
+    "kind": {
+     "content": "Reference"
+    },
+    "category": {
+     "content": "PERSON"
+    },
+    "standard": {
+     "content": "HL7 FHIR AdministrativeGender; ISO/IEC 5218 codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 101
+    },
+    "sensitive": {
+     "content": true
+    },
+    "order": {
+     "content": 3
+    },
+    "description": {
+     "content": "Administrative gender for records about people. Every mapping is reviewed by a steward."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "MARITAL"
+    },
+    "label": {
+     "content": "Marital status"
+    },
+    "kind": {
+     "content": "Reference"
+    },
+    "category": {
+     "content": "PERSON"
+    },
+    "standard": {
+     "content": "HL7 v3 MaritalStatus"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 101
+    },
+    "sensitive": {
+     "content": true
+    },
+    "order": {
+     "content": 4
+    },
+    "description": {
+     "content": "Marital status for records about people. Every mapping is reviewed by a steward."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "IDDOC"
+    },
+    "label": {
+     "content": "Identity document type"
+    },
+    "kind": {
+     "content": "Reference"
+    },
+    "category": {
+     "content": "IDENT"
+    },
+    "standard": {
+     "content": "Enterprise list"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 100
+    },
+    "sensitive": {
+     "content": false
+    },
+    "order": {
+     "content": 5
+    },
+    "description": {
+     "content": "Types of identity documents accepted by the enterprise."
+    }
+   }
+  }
+ ],
+ "XwDomainApplication": [
+  {
+   "content": {
+    "id": {
+     "content": "NWCRM_CNTRY"
+    },
+    "label": {
+     "content": "Northwind CRM · COUNTRY_ISO3"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "CNTRY"
+    },
+    "application": {
+     "content": "NorthwindCRM"
+    },
+    "applicationDomainName": {
+     "content": "COUNTRY_ISO3"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Northwind CRM codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 98
+    },
+    "category": {
+     "content": "GEO"
+    },
+    "sensitive": {
+     "content": false
+    },
+    "description": {
+     "content": "The COUNTRY_ISO3 list of Northwind CRM (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NWCRM_CUR"
+    },
+    "label": {
+     "content": "Northwind CRM · CURRENCY"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "CUR"
+    },
+    "application": {
+     "content": "NorthwindCRM"
+    },
+    "applicationDomainName": {
+     "content": "CURRENCY"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Northwind CRM codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 98
+    },
+    "category": {
+     "content": "FIN"
+    },
+    "sensitive": {
+     "content": false
+    },
+    "description": {
+     "content": "The CURRENCY list of Northwind CRM (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NWCRM_GENDER"
+    },
+    "label": {
+     "content": "Northwind CRM · GENDER"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "GENDER"
+    },
+    "application": {
+     "content": "NorthwindCRM"
+    },
+    "applicationDomainName": {
+     "content": "GENDER"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Northwind CRM codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 101
+    },
+    "category": {
+     "content": "PERSON"
+    },
+    "sensitive": {
+     "content": true
+    },
+    "description": {
+     "content": "The GENDER list of Northwind CRM (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NWCRM_MARITAL"
+    },
+    "label": {
+     "content": "Northwind CRM · MARITAL_STATUS"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "MARITAL"
+    },
+    "application": {
+     "content": "NorthwindCRM"
+    },
+    "applicationDomainName": {
+     "content": "MARITAL_STATUS"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Northwind CRM codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 101
+    },
+    "category": {
+     "content": "PERSON"
+    },
+    "sensitive": {
+     "content": true
+    },
+    "description": {
+     "content": "The MARITAL_STATUS list of Northwind CRM (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NWCRM_IDDOC"
+    },
+    "label": {
+     "content": "Northwind CRM · ID_TYPE"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "IDDOC"
+    },
+    "application": {
+     "content": "NorthwindCRM"
+    },
+    "applicationDomainName": {
+     "content": "ID_TYPE"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Northwind CRM codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 98
+    },
+    "category": {
+     "content": "IDENT"
+    },
+    "sensitive": {
+     "content": false
+    },
+    "description": {
+     "content": "The ID_TYPE list of Northwind CRM (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "TSERP_CNTRY"
+    },
+    "label": {
+     "content": "Tailspin ERP · LAND1"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "CNTRY"
+    },
+    "application": {
+     "content": "TailspinERP"
+    },
+    "applicationDomainName": {
+     "content": "LAND1"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Tailspin ERP codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 98
+    },
+    "category": {
+     "content": "GEO"
+    },
+    "sensitive": {
+     "content": false
+    },
+    "description": {
+     "content": "The LAND1 list of Tailspin ERP (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "TSERP_CUR"
+    },
+    "label": {
+     "content": "Tailspin ERP · WAERS_NUM"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "CUR"
+    },
+    "application": {
+     "content": "TailspinERP"
+    },
+    "applicationDomainName": {
+     "content": "WAERS_NUM"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Tailspin ERP codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 98
+    },
+    "category": {
+     "content": "FIN"
+    },
+    "sensitive": {
+     "content": false
+    },
+    "description": {
+     "content": "The WAERS_NUM list of Tailspin ERP (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "CTB_CNTRY"
+    },
+    "label": {
+     "content": "Contoso Billing · CTRY_ID"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "CNTRY"
+    },
+    "application": {
+     "content": "ContosoBilling"
+    },
+    "applicationDomainName": {
+     "content": "CTRY_ID"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Contoso Billing codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 100
+    },
+    "category": {
+     "content": "GEO"
+    },
+    "sensitive": {
+     "content": false
+    },
+    "description": {
+     "content": "The CTRY_ID list of Contoso Billing (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "CTB_CUR"
+    },
+    "label": {
+     "content": "Contoso Billing · CCY_NAME"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "CUR"
+    },
+    "application": {
+     "content": "ContosoBilling"
+    },
+    "applicationDomainName": {
+     "content": "CCY_NAME"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Contoso Billing codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 100
+    },
+    "category": {
+     "content": "FIN"
+    },
+    "sensitive": {
+     "content": false
+    },
+    "description": {
+     "content": "The CCY_NAME list of Contoso Billing (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "FHR_CNTRY"
+    },
+    "label": {
+     "content": "Fabrikam HR · NATIONALITY"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "CNTRY"
+    },
+    "application": {
+     "content": "FabrikamHR"
+    },
+    "applicationDomainName": {
+     "content": "NATIONALITY"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Fabrikam HR codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 101
+    },
+    "category": {
+     "content": "GEO"
+    },
+    "sensitive": {
+     "content": false
+    },
+    "description": {
+     "content": "The NATIONALITY list of Fabrikam HR (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "FHR_GENDER"
+    },
+    "label": {
+     "content": "Fabrikam HR · SEX"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "GENDER"
+    },
+    "application": {
+     "content": "FabrikamHR"
+    },
+    "applicationDomainName": {
+     "content": "SEX"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Fabrikam HR codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 101
+    },
+    "category": {
+     "content": "PERSON"
+    },
+    "sensitive": {
+     "content": true
+    },
+    "description": {
+     "content": "The SEX list of Fabrikam HR (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "FHR_MARITAL"
+    },
+    "label": {
+     "content": "Fabrikam HR · MAR_STAT"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "MARITAL"
+    },
+    "application": {
+     "content": "FabrikamHR"
+    },
+    "applicationDomainName": {
+     "content": "MAR_STAT"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Fabrikam HR codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 101
+    },
+    "category": {
+     "content": "PERSON"
+    },
+    "sensitive": {
+     "content": true
+    },
+    "description": {
+     "content": "The MAR_STAT list of Fabrikam HR (demo application)."
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "FHR_IDDOC"
+    },
+    "label": {
+     "content": "Fabrikam HR · DOC_TYPE"
+    },
+    "kind": {
+     "content": "Application"
+    },
+    "parentDomain": {
+     "content": "IDDOC"
+    },
+    "application": {
+     "content": "FabrikamHR"
+    },
+    "applicationDomainName": {
+     "content": "DOC_TYPE"
+    },
+    "inboundMapping": {
+     "content": "Crosswalk: Fabrikam HR codes"
+    },
+    "matchPolicy": {
+     "content": "Standard"
+    },
+    "autoApproveAt": {
+     "content": 101
+    },
+    "category": {
+     "content": "IDENT"
+    },
+    "sensitive": {
+     "content": false
+    },
+    "description": {
+     "content": "The DOC_TYPE list of Fabrikam HR (demo application)."
+    }
+   }
+  }
+ ],
+ "XwReferenceValue": [
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "male"
+    },
+    "label": {
+     "content": "Male"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "1|man"
+    },
+    "order": {
+     "content": 1
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "female"
+    },
+    "label": {
+     "content": "Female"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "2|woman"
+    },
+    "order": {
+     "content": 2
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "other"
+    },
+    "label": {
+     "content": "Other"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "order": {
+     "content": 3
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "unknown"
+    },
+    "label": {
+     "content": "Unknown"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "0|not known"
+    },
+    "order": {
+     "content": 4
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "not-applicable"
+    },
+    "label": {
+     "content": "Not applicable"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "9"
+    },
+    "order": {
+     "content": 5
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "A"
+    },
+    "label": {
+     "content": "Annulled"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "order": {
+     "content": 1
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "D"
+    },
+    "label": {
+     "content": "Divorced"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "Div"
+    },
+    "order": {
+     "content": 2
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "I"
+    },
+    "label": {
+     "content": "Interlocutory"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "order": {
+     "content": 3
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "L"
+    },
+    "label": {
+     "content": "Legally Separated"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "Separated"
+    },
+    "order": {
+     "content": 4
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "M"
+    },
+    "label": {
+     "content": "Married"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "order": {
+     "content": 5
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "C"
+    },
+    "label": {
+     "content": "Common Law"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "parentCode": {
+     "content": "M"
+    },
+    "order": {
+     "content": 6
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "P"
+    },
+    "label": {
+     "content": "Polygamous"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "parentCode": {
+     "content": "M"
+    },
+    "order": {
+     "content": 7
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "T"
+    },
+    "label": {
+     "content": "Domestic partner"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "Civil partnership|Registered partner"
+    },
+    "order": {
+     "content": 8
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "U"
+    },
+    "label": {
+     "content": "unmarried"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "Not married"
+    },
+    "order": {
+     "content": 9
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "S"
+    },
+    "label": {
+     "content": "Never Married"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "parentCode": {
+     "content": "U"
+    },
+    "synonyms": {
+     "content": "Single"
+    },
+    "order": {
+     "content": 10
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "W"
+    },
+    "label": {
+     "content": "Widowed"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "Widow|Widower"
+    },
+    "order": {
+     "content": 11
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "PPT"
+    },
+    "label": {
+     "content": "Passport"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "order": {
+     "content": 1
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "NID"
+    },
+    "label": {
+     "content": "National identity card"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "National ID|Identity card|ID card"
+    },
+    "order": {
+     "content": 2
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "DL"
+    },
+    "label": {
+     "content": "Driving licence"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "synonyms": {
+     "content": "Driving license|Driver's license|Driver licence"
+    },
+    "order": {
+     "content": 3
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "RP"
+    },
+    "label": {
+     "content": "Residence permit"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "order": {
+     "content": 4
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "BC"
+    },
+    "label": {
+     "content": "Birth certificate"
+    },
+    "language": {
+     "content": "en"
+    },
+    "golden": {
+     "content": true
+    },
+    "order": {
+     "content": 5
+    }
+   }
+  }
+ ],
+ "XwAttribute": [
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "name": {
+     "content": "countryCode3"
+    },
+    "label": {
+     "content": "Country code (alpha-3)"
+    },
+    "type": {
+     "content": "Code"
+    },
+    "required": {
+     "content": true
+    },
+    "hubField": {
+     "content": "alpha3"
+    },
+    "order": {
+     "content": 1
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "name": {
+     "content": "numeric"
+    },
+    "label": {
+     "content": "Numeric code"
+    },
+    "type": {
+     "content": "Code"
+    },
+    "hubField": {
+     "content": "numericCode"
+    },
+    "order": {
+     "content": 2
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "name": {
+     "content": "status"
+    },
+    "label": {
+     "content": "Status"
+    },
+    "type": {
+     "content": "Text"
+    },
+    "hubField": {
+     "content": "lifecycle/status"
+    },
+    "order": {
+     "content": 3
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "name": {
+     "content": "capital"
+    },
+    "label": {
+     "content": "Capital"
+    },
+    "type": {
+     "content": "Text"
+    },
+    "hubField": {
+     "content": "capital"
+    },
+    "order": {
+     "content": 4
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "name": {
+     "content": "currency"
+    },
+    "label": {
+     "content": "Main currency"
+    },
+    "type": {
+     "content": "Code"
+    },
+    "hubField": {
+     "content": "primaryCurrency"
+    },
+    "order": {
+     "content": 5
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "name": {
+     "content": "numeric"
+    },
+    "label": {
+     "content": "Numeric code"
+    },
+    "type": {
+     "content": "Code"
+    },
+    "hubField": {
+     "content": "numericCode"
+    },
+    "order": {
+     "content": 1
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "name": {
+     "content": "symbol"
+    },
+    "label": {
+     "content": "Symbol"
+    },
+    "type": {
+     "content": "Text"
+    },
+    "hubField": {
+     "content": "symbol"
+    },
+    "order": {
+     "content": 2
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "name": {
+     "content": "status"
+    },
+    "label": {
+     "content": "Status"
+    },
+    "type": {
+     "content": "Text"
+    },
+    "hubField": {
+     "content": "lifecycle/status"
+    },
+    "order": {
+     "content": 3
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "name": {
+     "content": "iso5218"
+    },
+    "label": {
+     "content": "ISO/IEC 5218 code"
+    },
+    "type": {
+     "content": "Code"
+    },
+    "required": {
+     "content": true
+    },
+    "order": {
+     "content": 1
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "name": {
+     "content": "partnered"
+    },
+    "label": {
+     "content": "Living with a partner"
+    },
+    "type": {
+     "content": "Boolean"
+    },
+    "order": {
+     "content": 1
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "name": {
+     "content": "travelDocument"
+    },
+    "label": {
+     "content": "Valid for travel"
+    },
+    "type": {
+     "content": "Boolean"
+    },
+    "order": {
+     "content": 1
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "name": {
+     "content": "photo"
+    },
+    "label": {
+     "content": "Carries a photo"
+    },
+    "type": {
+     "content": "Boolean"
+    },
+    "order": {
+     "content": 2
+    }
+   }
+  }
+ ],
+ "XwAttributeValue": [
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "male"
+    },
+    "attribute": {
+     "content": "iso5218"
+    },
+    "value": {
+     "content": "1"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "female"
+    },
+    "attribute": {
+     "content": "iso5218"
+    },
+    "value": {
+     "content": "2"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "unknown"
+    },
+    "attribute": {
+     "content": "iso5218"
+    },
+    "value": {
+     "content": "0"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "not-applicable"
+    },
+    "attribute": {
+     "content": "iso5218"
+    },
+    "value": {
+     "content": "9"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "M"
+    },
+    "attribute": {
+     "content": "partnered"
+    },
+    "value": {
+     "content": "true"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "C"
+    },
+    "attribute": {
+     "content": "partnered"
+    },
+    "value": {
+     "content": "true"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "P"
+    },
+    "attribute": {
+     "content": "partnered"
+    },
+    "value": {
+     "content": "true"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "T"
+    },
+    "attribute": {
+     "content": "partnered"
+    },
+    "value": {
+     "content": "true"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "D"
+    },
+    "attribute": {
+     "content": "partnered"
+    },
+    "value": {
+     "content": "false"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "S"
+    },
+    "attribute": {
+     "content": "partnered"
+    },
+    "value": {
+     "content": "false"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "W"
+    },
+    "attribute": {
+     "content": "partnered"
+    },
+    "value": {
+     "content": "false"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "L"
+    },
+    "attribute": {
+     "content": "partnered"
+    },
+    "value": {
+     "content": "false"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "A"
+    },
+    "attribute": {
+     "content": "partnered"
+    },
+    "value": {
+     "content": "false"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "U"
+    },
+    "attribute": {
+     "content": "partnered"
+    },
+    "value": {
+     "content": "false"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "PPT"
+    },
+    "attribute": {
+     "content": "travelDocument"
+    },
+    "value": {
+     "content": "true"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "PPT"
+    },
+    "attribute": {
+     "content": "photo"
+    },
+    "value": {
+     "content": "true"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "NID"
+    },
+    "attribute": {
+     "content": "travelDocument"
+    },
+    "value": {
+     "content": "true"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "NID"
+    },
+    "attribute": {
+     "content": "photo"
+    },
+    "value": {
+     "content": "true"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "DL"
+    },
+    "attribute": {
+     "content": "travelDocument"
+    },
+    "value": {
+     "content": "false"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "DL"
+    },
+    "attribute": {
+     "content": "photo"
+    },
+    "value": {
+     "content": "true"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "RP"
+    },
+    "attribute": {
+     "content": "travelDocument"
+    },
+    "value": {
+     "content": "false"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "RP"
+    },
+    "attribute": {
+     "content": "photo"
+    },
+    "value": {
+     "content": "true"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "BC"
+    },
+    "attribute": {
+     "content": "travelDocument"
+    },
+    "value": {
+     "content": "false"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "BC"
+    },
+    "attribute": {
+     "content": "photo"
+    },
+    "value": {
+     "content": "false"
+    }
+   }
+  }
+ ],
+ "connectors": {
+  "format": "ebx-connectors-config",
+  "version": 1,
+  "connectors": [
+   {
+    "id": "NorthwindCRM",
+    "label": "Northwind CRM (demo application)",
+    "type": "sample-file",
+    "baseUrl": "https://northwindcrm.sample-file.local/data",
+    "authType": "NONE",
+    "connectTimeoutMs": 10000,
+    "readTimeoutMs": 30000,
+    "active": true,
+    "trust": 50,
+    "pricing": "FREE",
+    "pricingNote": "Fictional application for the Reference Data Crosswalk demo.",
+    "description": "Fictional application Northwind CRM: the code lists it uses, as an uploaded sample file (demo data only).",
+    "secrets": {
+     "apiKey": false,
+     "password": false
+    },
+    "properties": {}
+   },
+   {
+    "id": "TailspinERP",
+    "label": "Tailspin ERP (demo application)",
+    "type": "sample-file",
+    "baseUrl": "https://tailspinerp.sample-file.local/data",
+    "authType": "NONE",
+    "connectTimeoutMs": 10000,
+    "readTimeoutMs": 30000,
+    "active": true,
+    "trust": 50,
+    "pricing": "FREE",
+    "pricingNote": "Fictional application for the Reference Data Crosswalk demo.",
+    "description": "Fictional application Tailspin ERP: the code lists it uses, as an uploaded sample file (demo data only).",
+    "secrets": {
+     "apiKey": false,
+     "password": false
+    },
+    "properties": {}
+   },
+   {
+    "id": "ContosoBilling",
+    "label": "Contoso Billing (demo application)",
+    "type": "sample-file",
+    "baseUrl": "https://contosobilling.sample-file.local/data",
+    "authType": "NONE",
+    "connectTimeoutMs": 10000,
+    "readTimeoutMs": 30000,
+    "active": true,
+    "trust": 50,
+    "pricing": "FREE",
+    "pricingNote": "Fictional application for the Reference Data Crosswalk demo.",
+    "description": "Fictional application Contoso Billing: the code lists it uses, as an uploaded sample file (demo data only).",
+    "secrets": {
+     "apiKey": false,
+     "password": false
+    },
+    "properties": {}
+   },
+   {
+    "id": "FabrikamHR",
+    "label": "Fabrikam HR (demo application)",
+    "type": "sample-file",
+    "baseUrl": "https://fabrikamhr.sample-file.local/data",
+    "authType": "NONE",
+    "connectTimeoutMs": 10000,
+    "readTimeoutMs": 30000,
+    "active": true,
+    "trust": 50,
+    "pricing": "FREE",
+    "pricingNote": "Fictional application for the Reference Data Crosswalk demo.",
+    "description": "Fictional application Fabrikam HR: the code lists it uses, as an uploaded sample file (demo data only).",
+    "secrets": {
+     "apiKey": false,
+     "password": false
+    },
+    "properties": {}
+   }
+  ],
+  "mappings": [
+   {
+    "connector": "NorthwindCRM",
+    "operation": "read",
+    "direction": "INBOUND",
+    "label": "Crosswalk: Northwind CRM codes",
+    "dataspace": "ReferenceData",
+    "dataset": "ReferenceDataHub",
+    "tablePath": "/root/XwApplicationValue",
+    "active": true,
+    "deleteMissing": false,
+    "keyPredicate": "./domain='${domain}' and ./sourceCode='${code}'",
+    "createIfMissing": true,
+    "loadMode": "FULL",
+    "maxAttempts": 1,
+    "retryDelayMinutes": 30,
+    "provenance": true,
+    "batchSize": 500,
+    "logEveryRecord": false,
+    "inputs": {
+     "path": "Northwind_CRM_codes",
+     "separator": ";"
+    },
+    "rules": [
+     {
+      "position": 10,
+      "targetPath": "./domain",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "domain"
+     },
+     {
+      "position": 20,
+      "targetPath": "./sourceCode",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "code"
+     },
+     {
+      "position": 30,
+      "targetPath": "./sourceLabel",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "label"
+     },
+     {
+      "position": 40,
+      "targetPath": "./firstSeen",
+      "transformation": "now",
+      "policy": "IF_EMPTY",
+      "active": true
+     },
+     {
+      "position": 50,
+      "targetPath": "./lastSeen",
+      "transformation": "now",
+      "policy": "ALWAYS",
+      "active": true
+     },
+     {
+      "position": 60,
+      "targetPath": "./status",
+      "transformation": "constant(Unmapped)",
+      "policy": "IF_EMPTY",
+      "active": true
+     }
+    ],
+    "children": []
+   },
+   {
+    "connector": "TailspinERP",
+    "operation": "read",
+    "direction": "INBOUND",
+    "label": "Crosswalk: Tailspin ERP codes",
+    "dataspace": "ReferenceData",
+    "dataset": "ReferenceDataHub",
+    "tablePath": "/root/XwApplicationValue",
+    "active": true,
+    "deleteMissing": false,
+    "keyPredicate": "./domain='${domain}' and ./sourceCode='${code}'",
+    "createIfMissing": true,
+    "loadMode": "FULL",
+    "maxAttempts": 1,
+    "retryDelayMinutes": 30,
+    "provenance": true,
+    "batchSize": 500,
+    "logEveryRecord": false,
+    "inputs": {
+     "path": "Tailspin_ERP_codes",
+     "separator": ";"
+    },
+    "rules": [
+     {
+      "position": 10,
+      "targetPath": "./domain",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "domain"
+     },
+     {
+      "position": 20,
+      "targetPath": "./sourceCode",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "code"
+     },
+     {
+      "position": 30,
+      "targetPath": "./sourceLabel",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "label"
+     },
+     {
+      "position": 40,
+      "targetPath": "./firstSeen",
+      "transformation": "now",
+      "policy": "IF_EMPTY",
+      "active": true
+     },
+     {
+      "position": 50,
+      "targetPath": "./lastSeen",
+      "transformation": "now",
+      "policy": "ALWAYS",
+      "active": true
+     },
+     {
+      "position": 60,
+      "targetPath": "./status",
+      "transformation": "constant(Unmapped)",
+      "policy": "IF_EMPTY",
+      "active": true
+     }
+    ],
+    "children": []
+   },
+   {
+    "connector": "ContosoBilling",
+    "operation": "read",
+    "direction": "INBOUND",
+    "label": "Crosswalk: Contoso Billing codes",
+    "dataspace": "ReferenceData",
+    "dataset": "ReferenceDataHub",
+    "tablePath": "/root/XwApplicationValue",
+    "active": true,
+    "deleteMissing": false,
+    "keyPredicate": "./domain='${domain}' and ./sourceCode='${code}'",
+    "createIfMissing": true,
+    "loadMode": "FULL",
+    "maxAttempts": 1,
+    "retryDelayMinutes": 30,
+    "provenance": true,
+    "batchSize": 500,
+    "logEveryRecord": false,
+    "inputs": {
+     "path": "Contoso_Billing_codes",
+     "separator": ";"
+    },
+    "rules": [
+     {
+      "position": 10,
+      "targetPath": "./domain",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "domain"
+     },
+     {
+      "position": 20,
+      "targetPath": "./sourceCode",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "code"
+     },
+     {
+      "position": 30,
+      "targetPath": "./sourceLabel",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "label"
+     },
+     {
+      "position": 40,
+      "targetPath": "./firstSeen",
+      "transformation": "now",
+      "policy": "IF_EMPTY",
+      "active": true
+     },
+     {
+      "position": 50,
+      "targetPath": "./lastSeen",
+      "transformation": "now",
+      "policy": "ALWAYS",
+      "active": true
+     },
+     {
+      "position": 60,
+      "targetPath": "./status",
+      "transformation": "constant(Unmapped)",
+      "policy": "IF_EMPTY",
+      "active": true
+     }
+    ],
+    "children": []
+   },
+   {
+    "connector": "FabrikamHR",
+    "operation": "read",
+    "direction": "INBOUND",
+    "label": "Crosswalk: Fabrikam HR codes",
+    "dataspace": "ReferenceData",
+    "dataset": "ReferenceDataHub",
+    "tablePath": "/root/XwApplicationValue",
+    "active": true,
+    "deleteMissing": false,
+    "keyPredicate": "./domain='${domain}' and ./sourceCode='${code}'",
+    "createIfMissing": true,
+    "loadMode": "FULL",
+    "maxAttempts": 1,
+    "retryDelayMinutes": 30,
+    "provenance": true,
+    "batchSize": 500,
+    "logEveryRecord": false,
+    "inputs": {
+     "path": "Fabrikam_HR_codes",
+     "separator": ";"
+    },
+    "rules": [
+     {
+      "position": 10,
+      "targetPath": "./domain",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "domain"
+     },
+     {
+      "position": 20,
+      "targetPath": "./sourceCode",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "code"
+     },
+     {
+      "position": 30,
+      "targetPath": "./sourceLabel",
+      "transformation": "trim",
+      "policy": "ALWAYS",
+      "active": true,
+      "sourcePath": "label"
+     },
+     {
+      "position": 40,
+      "targetPath": "./firstSeen",
+      "transformation": "now",
+      "policy": "IF_EMPTY",
+      "active": true
+     },
+     {
+      "position": 50,
+      "targetPath": "./lastSeen",
+      "transformation": "now",
+      "policy": "ALWAYS",
+      "active": true
+     },
+     {
+      "position": 60,
+      "targetPath": "./status",
+      "transformation": "constant(Unmapped)",
+      "policy": "IF_EMPTY",
+      "active": true
+     }
+    ],
+    "children": []
+   }
+  ]
+ },
+ "samples": {
+  "NorthwindCRM": "data:text/csv;name=Northwind_CRM_codes.csv;base64,ZG9tYWluO2NvZGU7bGFiZWwNCk5XQ1JNX0NOVFJZO1VTQTtVbml0ZWQgU3RhdGVzDQpOV0NSTV9DTlRSWTtGUkE7RnJhbmNlDQpOV0NSTV9DTlRSWTtERVU7R2VybWFueQ0KTldDUk1fQ05UUlk7R0JSO1VuaXRlZCBLaW5nZG9tDQpOV0NSTV9DTlRSWTtFU1A7U3BhaW4NCk5XQ1JNX0NOVFJZO0lUQTtJdGFseQ0KTldDUk1fQ05UUlk7Q0FOO0NhbmFkYQ0KTldDUk1fQ05UUlk7TUVYO01leGljbw0KTldDUk1fQ05UUlk7SlBOO0phcGFuDQpOV0NSTV9DTlRSWTtJTkQ7SW5kaWENCk5XQ1JNX0NVUjtVU0Q7VVMgRG9sbGFyDQpOV0NSTV9DVVI7RVVSTztFdXJvDQpOV0NSTV9DVVI7R0JQO1BvdW5kDQpOV0NSTV9DVVI7SlBZO1llbg0KTldDUk1fQ1VSO0NBRDtDYW5hZGlhbiBEb2xsYXINCk5XQ1JNX0dFTkRFUjtNYWxlOw0KTldDUk1fR0VOREVSO0ZlbWFsZTsNCk5XQ1JNX0dFTkRFUjtVbmtub3duOw0KTldDUk1fR0VOREVSO1ByZWZlciBub3QgdG8gc2F5Ow0KTldDUk1fTUFSSVRBTDtTaW5nbGU7DQpOV0NSTV9NQVJJVEFMO01hcnJpZWQ7DQpOV0NSTV9NQVJJVEFMO0Rpdm9yY2VkOw0KTldDUk1fTUFSSVRBTDtXaWRvd2VkOw0KTldDUk1fTUFSSVRBTDtTZXBhcmF0ZWQ7DQpOV0NSTV9JRERPQztQYXNzcG9ydDsNCk5XQ1JNX0lERE9DO05hdGlvbmFsIElEOw0KTldDUk1fSURET0M7RHJpdmVyJ3MgTGljZW5zZTsNCg==",
+  "TailspinERP": "data:text/csv;name=Tailspin_ERP_codes.csv;base64,ZG9tYWluO2NvZGU7bGFiZWwNClRTRVJQX0NOVFJZO1VTO1VuaXRlZCBTdGF0ZXMNClRTRVJQX0NOVFJZO0ZSO0ZyYW5jZQ0KVFNFUlBfQ05UUlk7REU7R2VybWFueQ0KVFNFUlBfQ05UUlk7R0I7R3JlYXQgQnJpdGFpbg0KVFNFUlBfQ05UUlk7RVM7U3BhaW4NClRTRVJQX0NOVFJZO0lUO0l0YWx5DQpUU0VSUF9DTlRSWTtDQTtDYW5hZGENClRTRVJQX0NOVFJZO0NOO0NoaW5hDQpUU0VSUF9DTlRSWTtCUjtCcmF6aWwNClRTRVJQX0NOVFJZO0FVO0F1c3RyYWxpYQ0KVFNFUlBfQ1VSOzg0MDtVU0QNClRTRVJQX0NVUjs5Nzg7RVVSDQpUU0VSUF9DVVI7ODI2O0dCUA0KVFNFUlBfQ1VSOzM5MjtKUFkNClRTRVJQX0NVUjsxMjQ7Q0FEDQo=",
+  "ContosoBilling": "data:text/csv;name=Contoso_Billing_codes.csv;base64,ZG9tYWluO2NvZGU7bGFiZWwNCkNUQl9DTlRSWTtDMDAxO1VuaXRlZCBTdGF0ZXMgb2YgQW1lcmljYQ0KQ1RCX0NOVFJZO0MwMDI7RnJhbmNlDQpDVEJfQ05UUlk7QzAwMztEZXV0c2NobGFuZA0KQ1RCX0NOVFJZO0MwMDQ7VW5pdGVkIEtpbmdkb20NCkNUQl9DTlRSWTtDMDA1O0VzcGFnbmUNCkNUQl9DTlRSWTtDMDA2O0l0bGF5DQpDVEJfQ05UUlk7QzAwNztDw7R0ZSBkJ0l2b2lyZQ0KQ1RCX0NOVFJZO0MwMDg7SG9sbGFuZA0KQ1RCX0NVUjtFVVItMTtFdXJvDQpDVEJfQ1VSO1VTRC0xO1VTIERvbGxhcg0KQ1RCX0NVUjtHQlAtMTtQb3VuZCBTdGVybGluZw0KQ1RCX0NVUjtKUFktMTtZZW4NCg==",
+  "FabrikamHR": "data:text/csv;name=Fabrikam_HR_codes.csv;base64,ZG9tYWluO2NvZGU7bGFiZWwNCkZIUl9DTlRSWTtVLlMuQS47DQpGSFJfQ05UUlk7RlJBTjsNCkZIUl9DTlRSWTtHRVJNOw0KRkhSX0NOVFJZO1UuSy47DQpGSFJfQ05UUlk7TUVYOw0KRkhSX0NOVFJZO0hvbGxhbmQ7DQpGSFJfR0VOREVSO007TWFsZQ0KRkhSX0dFTkRFUjtGO0ZlbWFsZQ0KRkhSX0dFTkRFUjtYO05vbi1iaW5hcnkNCkZIUl9HRU5ERVI7VTtVbmRpc2Nsb3NlZA0KRkhSX01BUklUQUw7UztTaW5nbGUNCkZIUl9NQVJJVEFMO007TWFycmllZA0KRkhSX01BUklUQUw7RDtEaXZvcmNlZA0KRkhSX01BUklUQUw7VztXaWRvd2VkDQpGSFJfTUFSSVRBTDtQO1BhcnRuZXINCkZIUl9JRERPQztQQVNTO1Bhc3Nwb3J0DQpGSFJfSURET0M7SUQ7SWRlbnRpdHkgY2FyZA0KRkhSX0lERE9DO0RSVjtEcml2aW5nIHBlcm1pdA0KRkhSX0lERE9DO1JFUztSZXNpZGVuY2UgY2FyZA0K"
+ },
+ "values": {
+  "NWCRM_CNTRY": [
+   {
+    "code": "USA",
+    "label": "United States"
+   },
+   {
+    "code": "FRA",
+    "label": "France"
+   },
+   {
+    "code": "DEU",
+    "label": "Germany"
+   },
+   {
+    "code": "GBR",
+    "label": "United Kingdom"
+   },
+   {
+    "code": "ESP",
+    "label": "Spain"
+   },
+   {
+    "code": "ITA",
+    "label": "Italy"
+   },
+   {
+    "code": "CAN",
+    "label": "Canada"
+   },
+   {
+    "code": "MEX",
+    "label": "Mexico"
+   },
+   {
+    "code": "JPN",
+    "label": "Japan"
+   },
+   {
+    "code": "IND",
+    "label": "India"
+   }
+  ],
+  "NWCRM_CUR": [
+   {
+    "code": "USD",
+    "label": "US Dollar"
+   },
+   {
+    "code": "EURO",
+    "label": "Euro"
+   },
+   {
+    "code": "GBP",
+    "label": "Pound"
+   },
+   {
+    "code": "JPY",
+    "label": "Yen"
+   },
+   {
+    "code": "CAD",
+    "label": "Canadian Dollar"
+   }
+  ],
+  "NWCRM_GENDER": [
+   {
+    "code": "Male",
+    "label": null
+   },
+   {
+    "code": "Female",
+    "label": null
+   },
+   {
+    "code": "Unknown",
+    "label": null
+   },
+   {
+    "code": "Prefer not to say",
+    "label": null
+   }
+  ],
+  "NWCRM_MARITAL": [
+   {
+    "code": "Single",
+    "label": null
+   },
+   {
+    "code": "Married",
+    "label": null
+   },
+   {
+    "code": "Divorced",
+    "label": null
+   },
+   {
+    "code": "Widowed",
+    "label": null
+   },
+   {
+    "code": "Separated",
+    "label": null
+   }
+  ],
+  "NWCRM_IDDOC": [
+   {
+    "code": "Passport",
+    "label": null
+   },
+   {
+    "code": "National ID",
+    "label": null
+   },
+   {
+    "code": "Driver's License",
+    "label": null
+   }
+  ],
+  "TSERP_CNTRY": [
+   {
+    "code": "US",
+    "label": "United States"
+   },
+   {
+    "code": "FR",
+    "label": "France"
+   },
+   {
+    "code": "DE",
+    "label": "Germany"
+   },
+   {
+    "code": "GB",
+    "label": "Great Britain"
+   },
+   {
+    "code": "ES",
+    "label": "Spain"
+   },
+   {
+    "code": "IT",
+    "label": "Italy"
+   },
+   {
+    "code": "CA",
+    "label": "Canada"
+   },
+   {
+    "code": "CN",
+    "label": "China"
+   },
+   {
+    "code": "BR",
+    "label": "Brazil"
+   },
+   {
+    "code": "AU",
+    "label": "Australia"
+   }
+  ],
+  "TSERP_CUR": [
+   {
+    "code": "840",
+    "label": "USD"
+   },
+   {
+    "code": "978",
+    "label": "EUR"
+   },
+   {
+    "code": "826",
+    "label": "GBP"
+   },
+   {
+    "code": "392",
+    "label": "JPY"
+   },
+   {
+    "code": "124",
+    "label": "CAD"
+   }
+  ],
+  "CTB_CNTRY": [
+   {
+    "code": "C001",
+    "label": "United States of America"
+   },
+   {
+    "code": "C002",
+    "label": "France"
+   },
+   {
+    "code": "C003",
+    "label": "Deutschland"
+   },
+   {
+    "code": "C004",
+    "label": "United Kingdom"
+   },
+   {
+    "code": "C005",
+    "label": "Espagne"
+   },
+   {
+    "code": "C006",
+    "label": "Itlay"
+   },
+   {
+    "code": "C007",
+    "label": "Côte d'Ivoire"
+   },
+   {
+    "code": "C008",
+    "label": "Holland"
+   }
+  ],
+  "CTB_CUR": [
+   {
+    "code": "EUR-1",
+    "label": "Euro"
+   },
+   {
+    "code": "USD-1",
+    "label": "US Dollar"
+   },
+   {
+    "code": "GBP-1",
+    "label": "Pound Sterling"
+   },
+   {
+    "code": "JPY-1",
+    "label": "Yen"
+   }
+  ],
+  "FHR_CNTRY": [
+   {
+    "code": "U.S.A.",
+    "label": null
+   },
+   {
+    "code": "FRAN",
+    "label": null
+   },
+   {
+    "code": "GERM",
+    "label": null
+   },
+   {
+    "code": "U.K.",
+    "label": null
+   },
+   {
+    "code": "MEX",
+    "label": null
+   },
+   {
+    "code": "Holland",
+    "label": null
+   }
+  ],
+  "FHR_GENDER": [
+   {
+    "code": "M",
+    "label": "Male"
+   },
+   {
+    "code": "F",
+    "label": "Female"
+   },
+   {
+    "code": "X",
+    "label": "Non-binary"
+   },
+   {
+    "code": "U",
+    "label": "Undisclosed"
+   }
+  ],
+  "FHR_MARITAL": [
+   {
+    "code": "S",
+    "label": "Single"
+   },
+   {
+    "code": "M",
+    "label": "Married"
+   },
+   {
+    "code": "D",
+    "label": "Divorced"
+   },
+   {
+    "code": "W",
+    "label": "Widowed"
+   },
+   {
+    "code": "P",
+    "label": "Partner"
+   }
+  ],
+  "FHR_IDDOC": [
+   {
+    "code": "PASS",
+    "label": "Passport"
+   },
+   {
+    "code": "ID",
+    "label": "Identity card"
+   },
+   {
+    "code": "DRV",
+    "label": "Driving permit"
+   },
+   {
+    "code": "RES",
+    "label": "Residence card"
+   }
+  ]
+ }
+}

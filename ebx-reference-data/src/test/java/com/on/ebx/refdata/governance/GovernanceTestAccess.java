@@ -16,7 +16,8 @@ public final class GovernanceTestAccess
 		OfflineTests.eq("verb edit", "Change", ChangeRequests.verb("edit"));
 		OfflineTests.eq("verb retire", "Retire", ChangeRequests.verb("retire"));
 		OfflineTests.eq("verb delete", "Delete", ChangeRequests.verb("delete"));
-		OfflineTests.eq("actions", 4, ChangeRequests.ACTIONS.length);
+		OfflineTests.eq("actions", 5, ChangeRequests.ACTIONS.length);
+		OfflineTests.eq("verb review", "Review", ChangeRequests.verb("review"));
 		final ChangeRequestPrepareBean bean = new ChangeRequestPrepareBean();
 		OfflineTests.eq("predicate of a record xpath", "./code='AN'", bean.predicateOf("/root/Continent[./code='AN']"));
 		OfflineTests.eq("predicate of a bare predicate", "./code='AN'", bean.predicateOf("./code='AN'"));

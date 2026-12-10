@@ -2,8 +2,8 @@
  "openapi": "3.0.3",
  "info": {
   "title": "EBX Reference Data Hub API",
-  "version": "1.3.0",
-  "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1. Every call runs with the caller's EBX permissions.",
+  "version": "1.4.0",
+  "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1, and the Reference Data Crosswalk that maps every application's code lists to them. Every call runs with the caller's EBX permissions.",
   "license": {
    "name": "Apache-2.0",
    "url": "https://www.apache.org/licenses/LICENSE-2.0"
@@ -825,7 +825,8 @@
            "create",
            "edit",
            "retire",
-           "delete"
+           "delete",
+           "review"
           ]
          },
          "table": {
@@ -943,6 +944,783 @@
       "schema": {
        "type": "boolean",
        "default": true
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/setup/naics-editions": {
+   "post": {
+    "summary": "Add the NAICS 2017 and 2022 editions and the 2002-2022 crosswalk datasets when missing (administrators)",
+    "tags": [
+     "Module"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk": {
+   "get": {
+    "summary": "Crosswalk overview: categories, reference domains, their applications and mapping coverage",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/queue": {
+   "get": {
+    "summary": "Application codes waiting for a steward: proposals first, then codes without a match",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "query",
+      "required": false,
+      "description": "Application domain (default: all)",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "1-500",
+      "schema": {
+       "type": "integer",
+       "default": 100
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/domains/{domain}": {
+   "get": {
+    "summary": "Values of a domain: reference values with their attributes, or application values with their mapping",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Domain id",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "description": "Application domains: Mapped, Proposed, Unmapped or Rejected",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/domains/{domain}/sync": {
+   "post": {
+    "summary": "Synchronise a hub-backed reference domain from its hub table",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Reference domain id",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/domains/{domain}/load": {
+   "post": {
+    "summary": "Load an application's codes, then match them",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Application domain id",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "values"
+        ],
+        "properties": {
+         "values": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+           "type": "object",
+           "required": [
+            "code"
+           ],
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "label": {
+             "type": "string"
+            }
+           }
+          }
+         },
+         "propose": {
+          "type": "boolean",
+          "default": true
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Received, created, seen again, and the matching result"
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/domains/{domain}/connector": {
+   "post": {
+    "summary": "Load the application's codes through its connector's inbound mapping, then match every domain that mapping loads",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Application domain id",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "dryRun",
+      "in": "query",
+      "required": false,
+      "description": "Read only",
+      "schema": {
+       "type": "boolean",
+       "default": false
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/domains/{domain}/propose": {
+   "post": {
+    "summary": "Match the codes not mapped yet",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Application domain id",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "rematch",
+      "in": "query",
+      "required": false,
+      "description": "Also match pending proposals again",
+      "schema": {
+       "type": "boolean",
+       "default": false
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/domains/{domain}/decide": {
+   "post": {
+    "summary": "A steward's decision on one application code: approve, map, reject or reset",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Application domain id",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "code",
+         "decision"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         },
+         "decision": {
+          "type": "string",
+          "enum": [
+           "approve",
+           "map",
+           "reject",
+           "reset"
+          ]
+         },
+         "value": {
+          "type": "string"
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 2000
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The application value after the decision"
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/domains/{domain}/review": {
+   "post": {
+    "summary": "Start a change request reviewing the domain's pending proposals",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Application domain id",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     },
+     "201": {
+      "description": "Started: processInstance, workItem, url"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/domains/{domain}/publish": {
+   "post": {
+    "summary": "The approved crosswalk sent back to the application through its connector",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Application domain id",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "dryRun",
+      "in": "query",
+      "required": false,
+      "description": "Only build the document",
+      "schema": {
+       "type": "boolean",
+       "default": true
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/resolve/{domain}/{code}": {
+   "get": {
+    "summary": "What a code means: the approved value for an application code, or the matched value for any text in a reference domain, with its response attributes",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Domain id",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "description": "Code or text",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/translate": {
+   "get": {
+    "summary": "One application's code in another application's terms, through the approved crosswalk",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": true,
+      "description": "Domain of the code",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "code",
+      "in": "query",
+      "required": true,
+      "description": "The code",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "description": "Target domain",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/lineage/{domain}/{code}": {
+   "get": {
+    "summary": "Where a reference value comes from and which application codes stand for it",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Reference domain id",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "description": "Reference code",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/export/{domain}": {
+   "get": {
+    "summary": "The approved crosswalk of one application, with the response attributes",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Application domain id",
+      "schema": {
+       "type": "string"
       }
      }
     ],

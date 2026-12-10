@@ -19,6 +19,10 @@ XSD = os.path.join(SCHEMAS, "ReferenceDataHub.xsd")
 TOOLBARS = os.path.join(SCHEMAS, "ReferenceDataHub_toolbars.xml")
 EXEMPT = {"ReferenceSource", "HubDomain", "HubView", "MapLayer", "ClassificationSystem", "ClassificationLevel"}
 TRIGGER = "com.on.ebx.refdata.governance.ReferenceGuardTrigger"
+XW_TRIGGER = "com.on.ebx.refdata.crosswalk.CrosswalkTrigger"
+# crosswalk tables: their own trigger (governance + crosswalk rules); the mapping tables carry a status of their own, no lifecycle
+XW_TABLES = {"XwCategory", "XwDomain", "XwReferenceValue", "XwAttribute", "XwAttributeValue", "XwApplicationValue"}
+NO_LIFECYCLE = {"XwAttribute", "XwAttributeValue", "XwApplicationValue"}
 EXTENSIONS = "com.on.ebx.refdata.governance.Governance"
 MODULE = "ebx-reference-data"
 
@@ -59,8 +63,13 @@ TOOLBAR_VIEW = ("                                <defaultView>\n                
                 "                                        <tabularViewRow>RefHubRow</tabularViewRow>\n"
                 "                                        <recordTop>RefHubRecordTop</recordTop>\n"
                 "                                    </toolbars>\n                                </defaultView>\n")
-TRIGGER_XML = (f'                            <osd:trigger class="{TRIGGER}">\n                                <enabled>true</enabled>\n'
-               '                            </osd:trigger>\n')
+def trigger_xml(cls):
+    return (f'                            <osd:trigger class="{cls}">\n                                <enabled>true</enabled>\n'
+            '                            </osd:trigger>\n')
+
+
+def trigger_of(name):
+    return XW_TRIGGER if name in XW_TABLES else TRIGGER
 
 
 def transform(xsd):
@@ -77,9 +86,9 @@ def transform(xsd):
                 body = body.replace("<defaultView>\n", "<defaultView>\n" + toolbars, 1)
             else:
                 body = body.replace("                            </osd:table>\n", TOOLBAR_VIEW + "                            </osd:table>\n", 1)
-        if TRIGGER not in body:
-            body = body.replace("                            </osd:table>\n", "                            </osd:table>\n" + TRIGGER_XML, 1)
-        if '<xs:element name="lifecycle"' not in body:
+        if trigger_of(name) not in body:
+            body = body.replace("                            </osd:table>\n", "                            </osd:table>\n" + trigger_xml(trigger_of(name)), 1)
+        if '<xs:element name="lifecycle"' not in body and name not in NO_LIFECYCLE:
             closing = "                        </xs:sequence>\n                    </xs:complexType>\n"
             k = body.rfind(closing)
             if k < 0:
@@ -107,7 +116,9 @@ def check(xsd):
         name, body = m.group(2), m.group(3)
         if name in EXEMPT:
             continue
-        for what, needle in (("trigger", TRIGGER), ("toolbars", "RefHubTableTop"), ("lifecycle", '<xs:element name="lifecycle"')):
+        for what, needle in (("trigger", trigger_of(name)), ("toolbars", "RefHubTableTop"), ("lifecycle", '<xs:element name="lifecycle"')):
+            if what == "lifecycle" and name in NO_LIFECYCLE:
+                continue
             if needle not in body:
                 missing.append(f"{name}: {what}")
     return missing

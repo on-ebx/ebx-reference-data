@@ -20,7 +20,7 @@ import com.orchestranetworks.service.OperationException;
  * <p>
  * Switched off with {@code -Debx.refdata.deleteGuard=false} (bulk clean-ups by an administrator).
  */
-public final class ReferenceGuardTrigger extends TableTrigger
+public class ReferenceGuardTrigger extends TableTrigger
 {
 	/** {@code <enabled>false</enabled>} in the data model switches the trigger off for one table. */
 	private boolean enabled = true;

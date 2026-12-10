@@ -30,6 +30,8 @@ public final class HubPageServiceDeclaration implements UserServiceDeclaration.O
 			"NAICS, GICS, ICD-10-CM and internal hierarchies"),
 		new HubPageServiceDeclaration("HubSubstances", "substances", "Substances & products explorer",
 			"Substances with their structure, drug products with packages and GS1 barcodes"),
+		new HubPageServiceDeclaration("HubCrosswalk", "crosswalk", "Reference Data Crosswalk",
+			"Application code lists mapped to the enterprise reference lists: coverage, review, resolve, lineage"),
 		new HubPageServiceDeclaration("Seed", "setup", "Seed reference data",
 			"Installs the connector configuration, the asset drives and the refresh workflow, then loads the reference data you select"));
 

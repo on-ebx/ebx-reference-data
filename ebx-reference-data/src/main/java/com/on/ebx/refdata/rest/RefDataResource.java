@@ -193,6 +193,14 @@ public final class RefDataResource
 		return RefDataResource.answer(() -> this.service(pDs, pDataset).governanceExpire(pDryRun));
 	}
 
+	/** Adds the NAICS 2017 and 2022 editions and the 2002-2022 crosswalk datasets when missing (administrators). */
+	@POST
+	@Path("/setup/naics-editions")
+	public Response naicsEditions()
+	{
+		return RefDataResource.answer(() -> com.on.ebx.refdata.NaicsEditions.install(this.sessionContext.getRepository(), this.sessionContext.getSession()));
+	}
+
 	@GET
 	@Path("/jobs")
 	public Response jobs()

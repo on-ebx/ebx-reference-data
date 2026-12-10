@@ -34,7 +34,7 @@ Adding a domain: create the record, then set it as the **Domain** of its sources
 ## Views (tabs)
 
 One record per tab: `sources`, `map`, `cur` (currencies), `fx` (exchange rates), `lang`, `cls` (classifications),
-`ls` (substances and products), `setup`. Change the label and order, or clear **Shown** to hide a tab. Setup is always
+`ls` (substances and products), `xw` (Reference Data Crosswalk, see CROSSWALK.md), `setup`. Change the label and order, or clear **Shown** to hide a tab. Setup is always
 shown. A perspective item that opens a hidden view still opens it.
 
 The charts of each view are part of the module: a new kind of view needs a new module version.
@@ -76,7 +76,8 @@ description fields, and optionally a *level field* (e.g. `Type`) with its *level
 (`Segment,Family,Class,Brick`). *Level names* (comma-separated) label the levels.
 
 **Built in**: three views packaged with the module, whose data does not fit the two shapes: `ICD10CM` (chapters and
-categories), `NUCC` (provider taxonomy), `NAICS_CHANGES` (the 2007 → 2012 concordance as a flow).
+categories), `NUCC` (provider taxonomy), `NAICS_CHANGES` (NAICS concordances as a flow: *Level names* holds the two editions shown first, e.g. `2017,2022`;
+with the dataset `NAICS_Crosswalk_2002_2022` any two editions from 2002 to 2022 can be compared, without it only 2007 → 2012).
 
 A system whose dataspace, dataset or first table does not exist on the server is not offered, and the explorer lists it
 as *not installed*. The defaults include GICS, NAICS, GS1 GPC and NUCC, which are separate datasets: on a server without

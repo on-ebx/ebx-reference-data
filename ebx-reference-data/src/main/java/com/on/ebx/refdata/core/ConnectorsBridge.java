@@ -55,7 +55,7 @@ public final class ConnectorsBridge
 	}
 
 	/** connectors_sync of one inbound feed; the tool's result (count, created, updated, errors…) as a map. */
-	static Map<String, Object> sync(final Session pSession, final String pMapping, final String pInputs, final int pMax, final boolean pDryRun)
+	public static Map<String, Object> sync(final Session pSession, final String pMapping, final String pInputs, final int pMax, final boolean pDryRun)
 		throws IOException
 	{
 		final Map<String, Object> args = new LinkedHashMap<String, Object>();
@@ -69,7 +69,7 @@ public final class ConnectorsBridge
 		return ConnectorsBridge.call(pSession, "connectors_sync", args);
 	}
 
-	static Map<String, Object> call(final Session pSession, final String pTool, final Map<String, Object> pArgs) throws IOException
+	public static Map<String, Object> call(final Session pSession, final String pTool, final Map<String, Object> pArgs) throws IOException
 	{
 		final Map<String, Object> params = new LinkedHashMap<String, Object>();
 		params.put("name", pTool);

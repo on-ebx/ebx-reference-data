@@ -232,6 +232,22 @@
   {
    "content": {
     "id": {
+     "content": "xw"
+    },
+    "label": {
+     "content": "Crosswalk"
+    },
+    "order": {
+     "content": 75
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
      "content": "setup"
     },
     "label": {
@@ -346,6 +362,62 @@
     },
     "order": {
      "content": 10
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NAICS_2017"
+    },
+    "label": {
+     "content": "NAICS 2017"
+    },
+    "description": {
+     "content": "North American Industry Classification System, 2017 edition (US Census Bureau)"
+    },
+    "shape": {
+     "content": "Levels"
+    },
+    "dataspace": {
+     "content": "NAICS"
+    },
+    "dataset": {
+     "content": "NAICS_2017"
+    },
+    "order": {
+     "content": 18
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
+     "content": "NAICS_2022"
+    },
+    "label": {
+     "content": "NAICS 2022"
+    },
+    "description": {
+     "content": "North American Industry Classification System, 2022 edition (US Census Bureau)"
+    },
+    "shape": {
+     "content": "Levels"
+    },
+    "dataspace": {
+     "content": "NAICS"
+    },
+    "dataset": {
+     "content": "NAICS_2022"
+    },
+    "order": {
+     "content": 15
     },
     "active": {
      "content": true
@@ -578,10 +650,10 @@
      "content": "NAICS_CHANGES"
     },
     "label": {
-     "content": "⇄ NAICS 2007 → 2012 changes"
+     "content": "⇄ NAICS changes between editions"
     },
     "description": {
-     "content": "NAICS concordance 2007 to 2012 (US Census Bureau)"
+     "content": "NAICS concordances 2002, 2007, 2012, 2017 and 2022 (US Census Bureau): choose the two editions to compare"
     },
     "shape": {
      "content": "BuiltIn"
@@ -597,6 +669,9 @@
     },
     "active": {
      "content": true
+    },
+    "levelLabels": {
+     "content": "2017,2022"
     }
    }
   },
@@ -1288,6 +1363,280 @@
     },
     "parentField": {
      "content": "country"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2022"
+    },
+    "position": {
+     "content": 1
+    },
+    "label": {
+     "content": "Sector"
+    },
+    "table": {
+     "content": "Sector"
+    },
+    "codeField": {
+     "content": "sectorID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2022"
+    },
+    "position": {
+     "content": 2
+    },
+    "label": {
+     "content": "Subsector"
+    },
+    "table": {
+     "content": "subSector"
+    },
+    "codeField": {
+     "content": "subSectorID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "sectorID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2022"
+    },
+    "position": {
+     "content": 3
+    },
+    "label": {
+     "content": "Industry group"
+    },
+    "table": {
+     "content": "industryGroup"
+    },
+    "codeField": {
+     "content": "industryGroupID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "subSectorID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2022"
+    },
+    "position": {
+     "content": 4
+    },
+    "label": {
+     "content": "NAICS industry"
+    },
+    "table": {
+     "content": "industry"
+    },
+    "codeField": {
+     "content": "industryID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industryGroupID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2022"
+    },
+    "position": {
+     "content": 5
+    },
+    "label": {
+     "content": "National industry"
+    },
+    "table": {
+     "content": "nationalIndustry"
+    },
+    "codeField": {
+     "content": "nationalIndustryID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industryID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2017"
+    },
+    "position": {
+     "content": 1
+    },
+    "label": {
+     "content": "Sector"
+    },
+    "table": {
+     "content": "Sector"
+    },
+    "codeField": {
+     "content": "sectorID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2017"
+    },
+    "position": {
+     "content": 2
+    },
+    "label": {
+     "content": "Subsector"
+    },
+    "table": {
+     "content": "subSector"
+    },
+    "codeField": {
+     "content": "subSectorID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "sectorID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2017"
+    },
+    "position": {
+     "content": 3
+    },
+    "label": {
+     "content": "Industry group"
+    },
+    "table": {
+     "content": "industryGroup"
+    },
+    "codeField": {
+     "content": "industryGroupID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "subSectorID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2017"
+    },
+    "position": {
+     "content": 4
+    },
+    "label": {
+     "content": "NAICS industry"
+    },
+    "table": {
+     "content": "industry"
+    },
+    "codeField": {
+     "content": "industryID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industryGroupID"
+    },
+    "descriptionField": {
+     "content": "description"
+    }
+   }
+  },
+  {
+   "content": {
+    "system": {
+     "content": "NAICS_2017"
+    },
+    "position": {
+     "content": 5
+    },
+    "label": {
+     "content": "National industry"
+    },
+    "table": {
+     "content": "nationalIndustry"
+    },
+    "codeField": {
+     "content": "nationalIndustryID"
+    },
+    "nameField": {
+     "content": "name"
+    },
+    "parentField": {
+     "content": "industryID"
+    },
+    "descriptionField": {
+     "content": "description"
     }
    }
   }

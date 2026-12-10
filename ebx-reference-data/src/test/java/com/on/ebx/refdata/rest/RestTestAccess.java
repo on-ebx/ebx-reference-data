@@ -44,11 +44,11 @@ public final class RestTestAccess
 		OfflineTests.eq("mcp protocol", RefDataMcpEndpoint.PROTOCOL_VERSION, MiniJson.text(MiniJson.object(init.get("result")), "protocolVersion"));
 		final Map<String, Object> list = RestTestAccess.call(mcp, "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}");
 		final List<Object> tools = MiniJson.array(MiniJson.object(list.get("result")).get("tools"));
-		OfflineTests.eq("mcp tool count", 16, tools.size());
+		OfflineTests.eq("mcp tool count", 22, tools.size());
 		for (final Object t : tools)
 		{
 			final Map<String, Object> tool = MiniJson.object(t);
-			OfflineTests.ok("mcp tool name " + tool.get("name"), String.valueOf(tool.get("name")).matches("refdata_[a-z0-9_]+"));
+			OfflineTests.ok("mcp tool name " + tool.get("name"), String.valueOf(tool.get("name")).matches("(refdata|crosswalk)_[a-z0-9_]+"));
 			OfflineTests.ok("mcp tool schema " + tool.get("name"), MiniJson.object(tool.get("inputSchema")).containsKey("properties"));
 		}
 		OfflineTests.eq("mcp notification", null, mcp.dispatch(MiniJson.object(MiniJson.parse("{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}")), null));

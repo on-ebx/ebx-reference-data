@@ -28,7 +28,7 @@ import com.orchestranetworks.workflow.WorkflowEngine;
  */
 public final class ChangeRequests
 {
-	public static final String[] ACTIONS = { "create", "edit", "retire", "delete" };
+	public static final String[] ACTIONS = { "create", "edit", "retire", "delete", "review" };
 
 	private ChangeRequests()
 	{
@@ -45,7 +45,7 @@ public final class ChangeRequests
 	{
 		if (pAction == null || !java.util.Arrays.asList(ChangeRequests.ACTIONS).contains(pAction))
 		{
-			throw new HubData.Refused(400, "action must be one of create, edit, retire, delete");
+			throw new HubData.Refused(400, "action must be one of create, edit, retire, delete, review");
 		}
 		if (pReason != null && pReason.length() > 2000)
 		{
@@ -53,7 +53,25 @@ public final class ChangeRequests
 		}
 		final AdaptationTable table = pHub.table(pTable);
 		Adaptation record = null;
-		if (!"create".equals(pAction))
+		String reviewXpath = null;
+		String reviewImpact = null;
+		if ("review".equals(pAction))
+		{
+			// review of a crosswalk: pKey is the application domain; the work item opens its pending proposals
+			if (!"XwApplicationValue".equals(pTable) || pKey == null || !pKey.matches("[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}"))
+			{
+				throw new HubData.Refused(400, "A review names an application domain of the crosswalk");
+			}
+			final String filter = "./domain='" + pKey + "' and (./status='Proposed' or ./status='Unmapped')";
+			final int pending = pHub.count(table, filter);
+			if (pending == 0)
+			{
+				throw new HubData.Refused(409, pKey + " has nothing waiting for review");
+			}
+			reviewXpath = table.getTablePath().format() + "[" + filter + "]";
+			reviewImpact = pending + " application value" + (pending == 1 ? "" : "s") + " to review";
+		}
+		else if (!"create".equals(pAction))
 		{
 			if (pKey == null || !Checks.matches(Checks.CODE, pKey))
 			{
@@ -94,7 +112,11 @@ public final class ChangeRequests
 		{
 			throw new HubData.Refused(403, "You may not start a change request on this server: ask an administrator");
 		}
-		final String what = table.getTableNode().getLabel(pLocale) + (record == null ? "" : " " + record.getLabelOrName(pLocale));
+		if (reviewImpact != null)
+		{
+			impact = reviewImpact;
+		}
+		final String what = reviewXpath != null ? "crosswalk " + pKey : table.getTableNode().getLabel(pLocale) + (record == null ? "" : " " + record.getLabelOrName(pLocale));
 		final String title = ChangeRequests.verb(pAction) + " " + what;
 		launcher.setLabel(UserMessage.createInfo(title));
 		launcher.setDescription(UserMessage.createInfo((pReason == null || pReason.trim().isEmpty() ? "" : pReason.trim() + " · ") + "requested by "
@@ -103,7 +125,7 @@ public final class ChangeRequests
 		launcher.setInputParameter("dataspace", pHub.dataset().getHome().getKey().getName());
 		launcher.setInputParameter("dataset", pHub.dataset().getAdaptationName().getStringName());
 		launcher.setInputParameter("table", table.getTablePath().format());
-		launcher.setInputParameter("recordXpath", record == null ? "" : record.toXPathExpression());
+		launcher.setInputParameter("recordXpath", reviewXpath != null ? reviewXpath : record == null ? "" : record.toXPathExpression());
 		launcher.setInputParameter("recordLabel", what);
 		launcher.setInputParameter("reason", pReason == null ? "" : pReason.trim());
 		launcher.setInputParameter("requester", pSession.getUserReference().getUserId());
@@ -121,7 +143,7 @@ public final class ChangeRequests
 		out.put("processInstance", result.getProcessInstanceKey() == null ? null : result.getProcessInstanceKey().format());
 		out.put("action", pAction);
 		out.put("table", table.getTablePath().getLastStep().format());
-		out.put("key", record == null ? null : record.getOccurrencePrimaryKey().format());
+		out.put("key", reviewXpath != null ? pKey : record == null ? null : record.getOccurrencePrimaryKey().format());
 		out.put("title", title);
 		out.put("impact", impact);
 		final WorkItemKey item = result.getWorkItemKey();
@@ -156,6 +178,8 @@ public final class ChangeRequests
 			return "Change";
 		case "retire":
 			return "Retire";
+		case "review":
+			return "Review";
 		default:
 			return "Delete";
 		}

@@ -1,5 +1,19 @@
 # Upgrade
 
+## From 1.3.x to 1.4.0
+
+1. Back up, or snapshot the `ReferenceData` dataspace.
+2. Replace the war (`tools/install.sh war <tomcat>/webapps`) and run `tools/smoke.sh`.
+3. If your dataset uses a data model published from the Data Model Assistant, re-import the model from the module and
+   publish it (`import_data_model_from_module`, then `publish_data_model`), so it gets the six crosswalk tables and the
+   view `xw`. A dataset bound to the module's schema has them already.
+4. Hub › Setup › Hub configuration › **Add missing defaults** adds the Crosswalk tab and the NAICS 2017 and 2022
+   systems. To compare any two NAICS editions, set *Level names* of the system NAICS_CHANGES to two editions
+   (e.g. `2017,2022`) and create the datasets with `POST /v1/setup/naics-editions`, then load their rows.
+5. Optional: Setup › 4 installs the crosswalk demo.
+
+Nothing existing changes: the crosswalk tables start empty.
+
 ## From 1.2.x to 1.3.0
 
 1. Back up, or snapshot the `ReferenceData` dataspace.

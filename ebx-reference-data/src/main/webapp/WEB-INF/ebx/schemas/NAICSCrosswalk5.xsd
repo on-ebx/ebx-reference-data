@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- NAICS crosswalk across the 2002, 2007, 2012, 2017 and 2022 editions (US Census Bureau concordances), packaged with the
+     Reference Data Hub module. One row per chain of codes; a code split or merged between editions appears on several rows. -->
+<xs:schema xmlns:osd="urn:ebx-schemas:common_1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:import namespace="urn:ebx-schemas:common_1.0" schemaLocation="http://schema.orchestranetworks.com/common_1.0.xsd"/>
+    <xs:element name="root" osd:access="--">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Crosswalk" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>NAICS Crosswalk 2002-2022</osd:label>
+                            <osd:description>Cross-reference among the 2002, 2007, 2012, 2017 and 2022 NAICS editions.</osd:description>
+                        </xs:documentation>
+                        <xs:appinfo>
+                            <osd:table>
+                                <primaryKeys>/naics2002 /naics2007 /naics2012 /naics2017 /naics2022 </primaryKeys>
+                                <defaultLabel>${./naics2002} → ${./naics2022}</defaultLabel>
+                            </osd:table>
+                        </xs:appinfo>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                        <xs:element name="naics2002" type="xs:string" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>NAICS 2002</osd:label>
+                            <osd:description>Code of the 2002 edition (2 to 6 digits).</osd:description>
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                        <xs:element name="naics2007" type="xs:string" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>NAICS 2007</osd:label>
+                            <osd:description>Code of the 2007 edition (2 to 6 digits).</osd:description>
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                        <xs:element name="naics2012" type="xs:string" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>NAICS 2012</osd:label>
+                            <osd:description>Code of the 2012 edition (2 to 6 digits).</osd:description>
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                        <xs:element name="naics2017" type="xs:string" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>NAICS 2017</osd:label>
+                            <osd:description>Code of the 2017 edition (2 to 6 digits).</osd:description>
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                        <xs:element name="naics2022" type="xs:string" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>NAICS 2022</osd:label>
+                            <osd:description>Code of the 2022 edition (2 to 6 digits).</osd:description>
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

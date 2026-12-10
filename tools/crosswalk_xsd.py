@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Usage: python3 tools/crosswalk_xsd.py <ReferenceDataHub.xsd>
+Inserts the Reference Data Crosswalk tables into ReferenceDataHub.xsd (idempotent), after the hub configuration tables.
+Run tools/governance_xsd.py afterwards: it adds the toolbars, the crosswalk trigger and (except on the mapping tables) the lifecycle."""
+import re, sys
+X = sys.argv[1]
+s = open(X, encoding="utf-8").read()
+I = " " * 16
+TABLES = ["XwCategory", "XwDomain", "XwReferenceValue", "XwAttribute", "XwAttributeValue", "XwApplicationValue"]
+
+def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+def field(name, label, desc=None, typ="xs:string", req=False, default=None, enum=None, fk=None, ind=28):
+    i = " " * ind
+    t = "" if enum else f' type="{typ}"'
+    d = f' default="{default}"' if default is not None else ""
+    out = f'{i}<xs:element name="{name}"{t} minOccurs="{1 if req else 0}" maxOccurs="1"{d}>\n'
+    out += f'{i}    <xs:annotation>\n{i}        <xs:documentation xml:lang="en-US">\n{i}            <osd:label>{esc(label)}</osd:label>\n'
+    if desc: out += f'{i}            <osd:description>{esc(desc)}</osd:description>\n'
+    out += f'{i}        </xs:documentation>\n'
+    if fk: out += f'{i}        <xs:appinfo>\n{i}            <osd:otherFacets>\n{i}                <osd:tableRef>\n{i}                    <tablePath>{fk}</tablePath>\n{i}                </osd:tableRef>\n{i}            </osd:otherFacets>\n{i}        </xs:appinfo>\n'
+    out += f'{i}    </xs:annotation>\n'
+    if enum:
+        out += f'{i}    <xs:simpleType>\n{i}        <xs:restriction base="xs:string">\n'
+        out += "".join(f'{i}            <xs:enumeration value="{e}"/>\n' for e in enum)
+        out += f'{i}        </xs:restriction>\n{i}    </xs:simpleType>\n'
+    return out + f'{i}</xs:element>\n'
+
+def table(name, label, desc, pk, deflabel, fields):
+    out = f'{I}<xs:element name="{name}" minOccurs="0" maxOccurs="unbounded">\n{I}    <xs:annotation>\n{I}        <xs:documentation xml:lang="en-US">\n'
+    out += f'{I}            <osd:label>{esc(label)}</osd:label>\n{I}            <osd:description>{esc(desc)}</osd:description>\n{I}        </xs:documentation>\n'
+    out += f'{I}        <xs:appinfo>\n{I}            <osd:table>\n{I}                <primaryKeys>{pk} </primaryKeys>\n{I}                <defaultLabel>{esc(deflabel)}</defaultLabel>\n{I}            </osd:table>\n{I}        </xs:appinfo>\n{I}    </xs:annotation>\n'
+    out += f'{I}    <xs:complexType>\n{I}        <xs:sequence>\n' + "".join(fields) + f'{I}        </xs:sequence>\n{I}    </xs:complexType>\n{I}</xs:element>\n'
+    return out
+
+DOMAIN = lambda desc: field("domain", "Domain", desc, req=True, fk="/root/XwDomain")
+T = []
+T.append(table("XwCategory", "Crosswalk: categories", "Groups the crosswalk domains (Geography, Person, Finance…) for browsing and ownership.", "/id", "${./label}", [
+    field("id", "Id", req=True), field("label", "Label", req=True), field("description", "Description"),
+    field("owner", "Owner", "Team or steward who answers for the category."), field("order", "Order", typ="xs:int")]))
+T.append(table("XwDomain", "Crosswalk: domains", "A list of values. Reference: the enterprise list (its values in Crosswalk: reference values, or a hub table). Application: the same list as one application holds it, mapped to its reference domain.", "/id", "${./label} (${./kind})", [
+    field("id", "Id", "Short code, e.g. CNTRY, or NWCRM_CNTRY for an application domain.", req=True), field("label", "Label", req=True),
+    field("kind", "Kind", "Reference: the golden list. Application: one application's codes, mapped to a reference domain.", req=True, default="Reference", enum=["Reference", "Application"]),
+    field("category", "Category", fk="/root/XwCategory"),
+    field("description", "Description"),
+    field("parentDomain", "Reference domain", "Application domains only: the reference domain its values map to.", fk="/root/XwDomain"),
+    field("application", "Application", "Application domains only: the application, as the id of its connector in the connector catalog."),
+    field("applicationDomainName", "Name in the application", "What the application calls the list, e.g. COUNTRY_CD."),
+    field("inboundMapping", "Inbound mapping", "Connector mapping that loads the application's values into Crosswalk: application values."),
+    field("outboundMapping", "Outbound operation", "Write operation of the application's connector that receives the approved crosswalk (Publish)."),
+    field("hubTable", "Hub table", "Reference domains backed by a hub table (e.g. Country): its values are synchronised from it, never typed twice."),
+    field("hubCodeField", "Hub code field", "Field of the hub table used as the reference code, e.g. alpha2."),
+    field("hubLabelField", "Hub label field", "Field of the hub table used as the label, e.g. name."),
+    field("hubAltFields", "Hub alternative fields", "Comma-separated fields whose values also identify a value (other code forms, native or official names), e.g. alpha3,numericCode,nativeName."),
+    field("matchPolicy", "Match policy", "Strict: exact codes and names only. Standard: also close spelling and abbreviations. Loose: lower thresholds.", default="Standard", enum=["Strict", "Standard", "Loose"]),
+    field("autoApproveAt", "Approve automatically from", "Confidence (0 to 100) from which a proposal is mapped without review; 101 sends everything to review. Sensitive domains are always reviewed.", "xs:int", default="100"),
+    field("sensitive", "Sensitive", "The values describe people (gender, marital status…): shown only to those allowed to read the domain, never sent to AI agents' answers in full.", "xs:boolean", default="false"),
+    field("standard", "Standard", "Standard the reference list follows, e.g. ISO 3166-1, ISO/IEC 5218, HL7 v3 MaritalStatus."),
+    field("order", "Order", typ="xs:int")]))
+T.append(table("XwReferenceValue", "Crosswalk: reference values", "The golden values of a reference domain, with their language and their place in a hierarchy. Hub-backed domains are synchronised from the hub table.", "/domain /code", "${./code} ${./label}", [
+    DOMAIN("A reference domain."), field("code", "Code", req=True), field("label", "Label", req=True),
+    field("language", "Language", "Language of the label, ISO 639-1.", default="en"),
+    field("golden", "Golden", "The value applications should use. Clear for an alternative that is kept for history.", "xs:boolean", default="true"),
+    field("parentCode", "Parent", "Code of the broader value in the same domain (e.g. Common law under Married)."),
+    field("synonyms", "Synonyms", "Other names and code forms that mean this value, separated by |. Used by matching."),
+    field("hubKey", "Hub record", "Key of the hub record the value comes from (hub-backed domains)."),
+    field("order", "Order", typ="xs:int")]))
+T.append(table("XwAttribute", "Crosswalk: response attributes", "The attributes a reference value answers with when an application resolves it (Country Code, Status, Province…).", "/domain /name", "${./domain} ${./label}", [
+    DOMAIN("A reference domain."), field("name", "Name", "Identifier, e.g. countryCode.", req=True), field("label", "Label", req=True),
+    field("type", "Type", default="Text", enum=["Text", "Number", "Date", "Boolean", "Code"]),
+    field("required", "Required", "Every golden value must answer it.", "xs:boolean", default="false"),
+    field("hubField", "Hub field", "Hub-backed domains: field of the hub table the value is read from, instead of typing it."),
+    field("order", "Order", typ="xs:int")]))
+T.append(table("XwAttributeValue", "Crosswalk: attribute values", "The answer of one reference value for one response attribute.", "/domain /code /attribute", "${./domain} ${./code} ${./attribute}", [
+    DOMAIN("The reference domain."), field("code", "Code", "Code of the reference value.", req=True),
+    field("attribute", "Attribute", "Name of the response attribute.", req=True), field("value", "Value")]))
+T.append(table("XwApplicationValue", "Crosswalk: application values", "Each code an application holds, as loaded from it, and the reference value it maps to: proposed by matching, approved by a steward.", "/domain /sourceCode", "${./domain} ${./sourceCode}", [
+    DOMAIN("The application domain."), field("sourceCode", "Code in the application", req=True),
+    field("sourceLabel", "Label in the application"),
+    field("status", "Status", "Unmapped: no proposal yet. Proposed: matching found a value, waiting for review. Mapped: approved. Rejected: not to be mapped.", req=True, default="Unmapped", enum=["Unmapped", "Proposed", "Mapped", "Rejected"]),
+    field("referenceValue", "Reference value", "The approved value (status Mapped).", fk="/root/XwReferenceValue"),
+    field("proposedValue", "Proposed value", "The value matching found.", fk="/root/XwReferenceValue"),
+    field("method", "Method", "How the value was found: approved elsewhere, exact code, exact name, close spelling, abbreviation, manual."),
+    field("confidence", "Confidence", "0 to 100.", "xs:int"),
+    field("candidates", "Other candidates", "Other values matching found, best first: code (confidence)."),
+    field("approvedBy", "Approved by"), field("approvedAt", "Approved at", typ="xs:dateTime"),
+    field("firstSeen", "First seen", typ="xs:dateTime"), field("lastSeen", "Last seen", typ="xs:dateTime"),
+    field("occurrences", "Loads", "How many loads carried the code.", "xs:int"),
+    field("note", "Note")]))
+block = "".join(T)
+for n in TABLES:
+    s = re.sub(r'(?ms)^ {16}<xs:element name="%s" minOccurs="0" maxOccurs="unbounded">\n.*?^ {16}</xs:element>\n' % n, "", s)
+m = re.search(r'(?ms)^ {16}<xs:element name="ClassificationLevel" minOccurs="0" maxOccurs="unbounded">\n.*?^ {16}</xs:element>\n', s)
+s = s[:m.end()] + block + s[m.end():]
+open(X, "w", encoding="utf-8").write(s)
+print("ok")

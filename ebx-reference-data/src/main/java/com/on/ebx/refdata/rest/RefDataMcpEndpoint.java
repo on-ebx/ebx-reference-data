@@ -112,7 +112,25 @@ public final class RefDataMcpEndpoint
 			new String[] { "action", "string", "create, edit, retire or delete", "true" }, new String[] { "table", "string", "Table name", "true" },
 			new String[] { "key", "string", "Primary key (not for create)", "false" }, new String[] { "reason", "string", "Why the change is needed", "true" }),
 		new Tool("refdata_governance", true,
-			"How the hub is governed here: whether the master dataspace is locked to stewards, the steward and requester roles, whether the change request workflow is published, and the caller's own rights."));
+			"How the hub is governed here: whether the master dataspace is locked to stewards, the steward and requester roles, whether the change request workflow is published, and the caller's own rights."),
+		new Tool("crosswalk_coverage", true,
+			"The Reference Data Crosswalk: the reference domains (country, currency, gender, marital status…), the applications mapped to each, and how much of each application's codes is mapped, proposed, unmapped or rejected."),
+		new Tool("crosswalk_resolve", true,
+			"What a code means. With an application domain (e.g. NWCRM_CNTRY): the approved reference value of that application's code, or why there is none yet. With a reference domain (e.g. CNTRY): the value any text stands for (code form, name, spelling, abbreviation), with a confidence. Returns the reference value's response attributes.",
+			new String[] { "domain", "string", "Crosswalk domain id", "true" }, new String[] { "code", "string", "The code or text to resolve", "true" }),
+		new Tool("crosswalk_translate", true,
+			"Translates one application's code into another application's code (or into the reference code), through the approved crosswalk.",
+			new String[] { "from", "string", "Application (or reference) domain of the code", "true" }, new String[] { "code", "string", "The code", "true" },
+			new String[] { "to", "string", "Target application or reference domain", "true" }),
+		new Tool("crosswalk_lineage", true,
+			"Lineage of one reference value: the hub record it comes from, every application code mapped (or proposed) to it with who approved it, and the connector mappings that load and publish it. Refused on sensitive domains.",
+			new String[] { "domain", "string", "Reference domain id, e.g. CNTRY", "true" }, new String[] { "code", "string", "Reference code, e.g. US", "true" }),
+		new Tool("crosswalk_review_queue", true,
+			"Application codes waiting for a steward: proposals (with the proposed value, method and confidence) first, then codes matching found nothing for. Agents may read it and request a review; only a steward decides.",
+			new String[] { "domain", "string", "Application domain (default: all)", "false" }, new String[] { "limit", "integer", "1-500 (default 50)", "false" }),
+		new Tool("crosswalk_request_review", false,
+			"Starts a governed change request to review an application domain's pending crosswalk proposals. Nothing is mapped until a steward approves.",
+			new String[] { "domain", "string", "Application domain id", "true" }, new String[] { "reason", "string", "Why the review is needed", "true" }));
 
 	private final SessionContext sessionContext;
 	private final HttpServletRequest request;
@@ -343,6 +361,28 @@ public final class RefDataMcpEndpoint
 				MiniJson.text(pArgs, "reason"), null);
 		case "refdata_governance":
 			return pService.governance();
+		case "crosswalk_coverage":
+			return pService.crosswalk().overview();
+		case "crosswalk_resolve":
+			return pService.crosswalk().resolve(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "code"));
+		case "crosswalk_translate":
+			return pService.crosswalk().translate(MiniJson.text(pArgs, "from"), MiniJson.text(pArgs, "code"), MiniJson.text(pArgs, "to"));
+		case "crosswalk_lineage":
+		{
+			final com.on.ebx.refdata.crosswalk.Crosswalk xw = pService.crosswalk();
+			if (xw.sensitive(MiniJson.text(pArgs, "domain")))
+			{
+				throw new HubData.Refused(403, MiniJson.text(pArgs, "domain") + " describes people: its lineage is shown in EBX only, to those allowed to read it");
+			}
+			return xw.lineage(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "code"));
+		}
+		case "crosswalk_review_queue":
+		{
+			final Integer limit = RefDataMcpEndpoint.integer(pArgs.get("limit"));
+			return pService.crosswalk().queue(MiniJson.text(pArgs, "domain"), limit == null ? 50 : limit.intValue());
+		}
+		case "crosswalk_request_review":
+			return pService.requestReview(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "reason"), null);
 		default:
 			throw new HubData.Refused(400, "Unknown tool");
 		}

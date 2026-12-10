@@ -115,6 +115,46 @@
   .search input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;z-index:10}
   .toast.on{opacity:1}
+  /* crosswalk */
+  .xwk{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+  .xwk div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .xwk b{display:block;font-size:22px;letter-spacing:-.4px}.xwk span{font-size:12px;color:var(--muted)}
+  .xwgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+  .xwcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+  .xwcard h3{margin:0 0 4px;font-size:15px}.xwcard h3 small{font-weight:500;color:var(--muted);font-size:12px;margin-left:6px}
+  .xwdom{border-top:1px solid var(--line);padding:12px 0 6px}
+  .xwdom:first-of-type{border-top:0}
+  .xwdom .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .xwdom .hd b{font-size:14px}
+  .xwapp{display:grid;grid-template-columns:170px 1fr 44px auto;gap:10px;align-items:center;padding:6px 0;font-size:12.5px}
+  .xwapp .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xwapp .nm small{display:block;color:var(--muted);font-size:11px}
+  .bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#eef}
+  .bar i{display:block;height:100%}
+  .bar .m{background:var(--ok)}.bar .p{background:var(--due)}.bar .u{background:#c9c9da}.bar .r{background:var(--late)}
+  .xwleg{display:flex;gap:12px;font-size:11px;color:var(--muted);margin:6px 0 0}
+  .xwleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  .xwq{width:100%;border-collapse:collapse;font-size:12.5px}
+  .xwq th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.3px;padding:6px 6px;border-bottom:1px solid var(--line)}
+  .xwq td{padding:7px 6px;border-bottom:1px dashed #eee;vertical-align:middle}
+  .xwq code{font-family:ui-monospace,Menlo,monospace;background:#f4f3fb;border-radius:5px;padding:1px 5px}
+  .conf{display:inline-block;width:46px;height:6px;border-radius:3px;background:#eee;vertical-align:middle;margin-right:5px;overflow:hidden}
+  .conf i{display:block;height:100%;background:var(--violet)}
+  .xwq select{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:3px 4px;max-width:150px}
+  .xwq .acts{white-space:nowrap;text-align:right}
+  .sens{font-size:10.5px;font-weight:700;background:#fde8e8;color:#b42318;border-radius:6px;padding:2px 6px}
+  .xwform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .xwform select,.xwform input{font:inherit;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+  .xwout{background:#f7f7fc;border-radius:12px;padding:12px;margin-top:10px;font-size:12.5px;min-height:40px}
+  .xwout dl{grid-template-columns:130px 1fr;margin:6px 0 0}
+  .lin{width:100%;height:auto;display:block}
+  .lin text{font:12px Inter,system-ui,sans-serif;fill:var(--ink)}
+  .lin .lbl{font-size:10.5px;fill:var(--muted)}
+  .lin rect.n{rx:10;stroke:var(--line);fill:#fff}
+  .lin rect.ref{fill:var(--navy);stroke:var(--navy)}
+  .lin rect.hub{fill:#f0eefc;stroke:#cfc8f5}
+  .lin path{fill:none;stroke:#bdb8e6;stroke-width:1.6}
+  .lin path.prop{stroke-dasharray:4 3;stroke:var(--due)}
   /* extra views */
   .sym{font-size:40px;font-weight:700;line-height:1.1;color:var(--navy)}
   .h4{margin:14px 0 4px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
@@ -265,6 +305,7 @@
     <div class="tab" data-tab="lang">Languages</div>
     <div class="tab" data-tab="cls">Classifications</div>
     <div class="tab" data-tab="ls">Substances &amp; products</div>
+    <div class="tab" data-tab="xw">Crosswalk</div>
     <div class="tab" data-tab="setup">Setup</div>
   </div>
 </header>
@@ -344,6 +385,31 @@
       <aside class="side" id="clsside"></aside>
     </div>
   </section>
+  <section id="xwsec" class="hidden">
+    <div class="xwk" id="xwkpis"></div>
+    <div class="xwgrid">
+      <div>
+        <div class="xwcard"><h3>Coverage by reference domain <small>each application's codes, mapped to the enterprise list</small></h3>
+          <div id="xwdomains"><div class="mut">Loading…</div></div>
+          <div class="xwleg"><span><i style="background:var(--ok)"></i>mapped</span><span><i style="background:var(--due)"></i>proposed, waiting for a steward</span><span><i style="background:#c9c9da"></i>unmapped</span><span><i style="background:var(--late)"></i>rejected</span></div>
+        </div>
+        <div class="xwcard"><h3>Review queue <small id="xwqnote"></small></h3>
+          <div class="xwform" style="margin:6px 0 8px"><select id="xwqdom"><option value="">All applications</option></select><button class="btn small line" id="xwreview">Request a review (change request)</button></div>
+          <div id="xwqueue"><div class="mut">Loading…</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="xwcard"><h3>Resolve and translate <small>what applications call through the API or an AI agent through MCP</small></h3>
+          <div class="xwform"><select id="xwrdom"></select><input id="xwrcode" placeholder="Code or text, e.g. U.S.A." size="16"><span class="mut">→</span><select id="xwrto"><option value="">(meaning only)</option></select><button class="btn small violet" id="xwrgo">Resolve</button></div>
+          <div class="xwout" id="xwrout"><span class="mut">Try FHR_CNTRY · FRAN, CNTRY · Deutschland, or NWCRM_CNTRY · USA → TSERP_CNTRY.</span></div>
+        </div>
+        <div class="xwcard"><h3>Lineage <small>where a reference value comes from and which application codes it stands for</small></h3>
+          <div class="xwform"><select id="xwldom"></select><select id="xwlval"></select></div>
+          <div id="xwlin" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section id="setupsec" class="hidden">
     <div class="setup">
       <div class="scard"><h3>1 · Install the configuration</h3>
@@ -363,6 +429,12 @@
         <div class="domains" id="seedlist"></div>
         <div class="tb"><button class="btn line" id="seedSim">Simulate selected</button><button class="btn violet" id="seedRun">Seed selected</button><button class="btn line" id="gtin">Derive GS1 identifiers for packages</button></div>
         <pre class="log" id="seedlog"></pre></div>
+      <div class="scard wide"><h3>4 · Reference Data Crosswalk demo</h3>
+        <p class="mut">Categories and reference domains (countries and currencies from the hub's ISO tables, gender, marital status, identity documents),
+          four fictional applications as sample-file connectors of the connector accelerator, their inbound mappings, then the first load and matching.
+          Records that already exist keep what you changed. Demo data only.</p>
+        <div class="tb"><button class="btn violet" id="xwInstall">Install the crosswalk demo</button></div>
+        <pre class="log" id="xwlog"></pre></div>
       <div class="scard wide"><h3>Hub configuration</h3>
         <p class="mut">What this page shows is data in EBX, governed like the rest of the hub: domains and their colours, which tabs
           appear and in which order, the map's colour options, and the classification systems of the explorer with their levels.
@@ -402,6 +474,7 @@ const LOGO = { GLEIFReferenceData: 'GLEIF', WikidataSPARQL: 'Wikidata' };
 /* ---------- hub configuration: EBX tables HubDomain, HubView, MapLayer, ClassificationSystem, ClassificationLevel.
    A table that is missing (a hub built before 1.3) or empty falls back to the defaults packaged in seed/config.json. ---------- */
 const CFG = { domains: [], domainById: {}, hiddenDomains: new Set(), views: [], layers: [], systems: [], srcDomain: {}, from: {} };
+const NAICS_EDS = ['2002', '2007', '2012', '2017', '2022'];
 const IDENT = /^[A-Za-z_][A-Za-z0-9_.\-]{0,127}$/, COLOUR = /^#[0-9a-fA-F]{6}$/;
 const OTHER_DOMAIN = { id: 'OTHER', label: 'Other', colour: '#8b8fa8' };
 const isOn = r => { const a = v(r, 'active'); return a !== false && a !== 'false'; };
@@ -662,8 +735,8 @@ try { const td = topDoc(); (td || document).addEventListener('fullscreenchange',
 $('#reload').onclick = async () => { await loadStats(); renderTiles(); renderKpis(); toast('Figures reloaded'); };
 
 /* ---------- tabs ---------- */
-const SECTIONS = { sources: '#sources', map: '#mapsec', cur: '#cursec', fx: '#fxsec', lang: '#langsec', cls: '#clssec', ls: '#lssec', setup: '#setupsec' };
-const DRAW = { map: () => drawMap(), cur: () => drawCurrencies(), fx: () => drawFx(), lang: () => drawLanguages(), cls: () => drawClasses(), ls: () => drawLs(), setup: () => drawSetup() };
+const SECTIONS = { sources: '#sources', map: '#mapsec', cur: '#cursec', fx: '#fxsec', lang: '#langsec', cls: '#clssec', ls: '#lssec', xw: '#xwsec', setup: '#setupsec' };
+const DRAW = { map: () => drawMap(), cur: () => drawCurrencies(), fx: () => drawFx(), lang: () => drawLanguages(), cls: () => drawClasses(), ls: () => drawLs(), xw: () => drawCrosswalk(), setup: () => drawSetup() };
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
   for (const [k, sel] of Object.entries(SECTIONS)) $(sel).classList.toggle('hidden', t.dataset.tab !== k);
@@ -1161,7 +1234,10 @@ function buildSystems(rows, levelRows) {
     if (!SAFE_ID(ds) || !SAFE_ID(dset)) return null;
     if (shape === 'BuiltIn') {
       const b = v(r, 'builtIn');
-      if (b === 'NAICS_CHANGES') return { ...S, diff: true, probe: DSR(ds, 'NAICS_Crosswalk', 'crosswalk') };
+      // NAICS changes between two editions: "Level names" holds the default pair (e.g. 2017,2022); the five-edition crosswalk
+      // (NAICS_Crosswalk_2002_2022) answers any pair, the older 2007-2012 crosswalk only that one
+      if (b === 'NAICS_CHANGES') { const eds = S.levels.filter(y => NAICS_EDS.includes(y)); const pair = eds.length === 2 ? eds : ['2007', '2012'];
+        return { ...S, diff: true, eds: pair, levels: [], probe: DSR(ds, pair.join() === '2007,2012' ? 'NAICS_Crosswalk' : 'NAICS_Crosswalk_2002_2022', pair.join() === '2007,2012' ? 'crosswalk' : 'Crosswalk') }; }
       if (b === 'NUCC') return { ...S, load: () => loadNucc(ds, dset), probe: DSR(ds, dset, 'nucc') };
       if (b === 'ICD10CM') return { ...S, load: () => loadIcd(ds, dset), probe: DSR(ds, dset, 'Icd10Cm') };
       return null;
@@ -1304,16 +1380,24 @@ function suggest() {
   box.querySelectorAll('[data-i]').forEach(x => x.onclick = () => { const d = hits[+x.dataset.i]; box.classList.add('hidden'); CLS.zoom(d.children ? d : (d.parent || CLS.root)); CLS.select(d); });
 }
 
-/* ---------- NAICS 2007 → 2012 changes (sankey) ---------- */
-let diffData = null, diffSector = null;
+/* ---------- NAICS changes between two editions (sankey) ---------- */
+let diffData = null, diffSector = null, diffEds = null, diffFive = null;
+async function naicsCrosswalk(ds) { // the five-edition crosswalk when present, else the 2007-2012 one
+  if (diffFive === null) { try { diffFive = await restAll(DSR(ds, 'NAICS_Crosswalk_2002_2022', 'Crosswalk')); } catch (e) { diffFive = false; } }
+  return diffFive;
+}
 async function drawDiff() {
+  if (!diffEds) diffEds = (clsSys.eds || ['2007', '2012']).slice();
   if (!diffData) {
-    const [cw, n07, n12, sec] = await Promise.all([restAll(DSR(clsSys.ds, 'NAICS_Crosswalk', 'crosswalk')), restAll(DSR(clsSys.ds, 'NAICS_2007', 'nationalIndustry')),
-      restAll(DSR(clsSys.ds, 'NAICS_2012', 'nationalIndustry')), restAll(DSR(clsSys.ds, 'NAICS_2012', 'Sector'))]);
+    const [a, b] = diffEds, five = await naicsCrosswalk(clsSys.ds);
+    const cw = five || (a === '2007' && b === '2012' ? await restAll(DSR(clsSys.ds, 'NAICS_Crosswalk', 'crosswalk')) : []);
+    if (!five && !(a === '2007' && b === '2012')) { toast('Only NAICS 2007 → 2012 is available: add the NAICS_Crosswalk_2002_2022 dataset for the other editions', 6000); diffEds = ['2007', '2012']; return drawDiff(); }
+    const [n07, n12, sec] = await Promise.all([restAll(DSR(clsSys.ds, 'NAICS_' + a, 'nationalIndustry')).catch(() => []),
+      restAll(DSR(clsSys.ds, 'NAICS_' + b, 'nationalIndustry')).catch(() => []), restAll(DSR(clsSys.ds, 'NAICS_' + b, 'Sector')).catch(() => [])]);
     const nm07 = {}, nm12 = {}; n07.forEach(r => nm07[v(r, 'nationalIndustryID')] = v(r, 'name')); n12.forEach(r => nm12[v(r, 'nationalIndustryID')] = v(r, 'name'));
     const secOf = {}; sec.forEach(r => { const id = String(v(r, 'sectorID')), m = /^(\d+)-(\d+)$/.exec(id); if (m) for (let i = +m[1]; i <= +m[2]; i++) secOf[i] = { id, name: v(r, 'name') }; else secOf[+id] = { id, name: v(r, 'name') }; });
     const pairs = []; const seen = {};
-    cw.forEach(r => { const a = v(r, 'naics2007'), b = v(r, 'naics2012'); if (!a || !b) return; const k = a + '>' + b; if (seen[k]) return; seen[k] = 1; pairs.push({ a: String(a), b: String(b) }); });
+    cw.forEach(r => { const a = v(r, 'naics' + diffEds[0]), b = v(r, 'naics' + diffEds[1]); if (!a || !b) return; const k = a + '>' + b; if (seen[k]) return; seen[k] = 1; pairs.push({ a: String(a), b: String(b) }); });
     const changed = pairs.filter(p => p.a !== p.b), outA = {}, inB = {};
     pairs.forEach(p => { outA[p.a] = (outA[p.a] || 0) + 1; inB[p.b] = (inB[p.b] || 0) + 1; });
     diffData = { pairs, changed, nm07, nm12, secOf, outA, inB };
@@ -1322,8 +1406,12 @@ async function drawDiff() {
   const bySec = {}; changed.forEach(p => { const s = secOf[+p.b.slice(0, 2)] || { id: '?', name: 'Other' }; (bySec[s.id] = bySec[s.id] || { ...s, list: [] }).list.push(p); });
   const secs = Object.values(bySec).sort((a, b) => b.list.length - a.list.length);
   if (!diffSector || !bySec[diffSector]) diffSector = secs[0] && secs[0].id;
-  $('#sankfilters').innerHTML = secs.map(s => `<span class="chip ${s.id === diffSector ? 'on' : ''}" data-s="${esc(s.id)}">${esc(s.id)} ${esc(s.name)} · ${s.list.length}</span>`).join('');
+  const edSel = (k, val) => `<select class="seg" data-ed="${k}">${NAICS_EDS.filter(y => diffFive || y === '2007' || y === '2012').map(y => `<option ${y === val ? 'selected' : ''}>${y}</option>`).join('')}</select>`;
+  $('#sankfilters').innerHTML = `<span class="mut" style="font-size:12px">Editions</span> ${edSel(0, diffEds[0])} → ${edSel(1, diffEds[1])} <span style="width:12px"></span>` + secs.map(s => `<span class="chip ${s.id === diffSector ? 'on' : ''}" data-s="${esc(s.id)}">${esc(s.id)} ${esc(s.name)} · ${s.list.length}</span>`).join('');
   $('#sankfilters').querySelectorAll('.chip').forEach(c => c.onclick = () => { diffSector = c.dataset.s; drawDiff(); });
+  $('#sankfilters').querySelectorAll('[data-ed]').forEach(el => el.onchange = () => { const e = diffEds.slice(); e[+el.dataset.ed] = el.value;
+    if (e[0] === e[1]) { toast('Choose two different editions'); el.value = diffEds[+el.dataset.ed]; return; }
+    diffEds = +e[0] < +e[1] ? e : [e[1], e[0]]; diffData = null; diffSector = null; drawDiff(); });
   const kept = pairs.filter(p => p.a === p.b).length, merged = Object.keys(inB).filter(b => inB[b] > 1).length, split = Object.keys(outA).filter(a => outA[a] > 1).length;
   const list = (bySec[diffSector] || { list: [] }).list;
   // sankey
@@ -1343,7 +1431,7 @@ async function drawDiff() {
     .style('font', '11px Inter,system-ui,sans-serif').attr('fill', '#1a1a2e')
     .text(d => { const t = d.id.slice(1) + '  ' + (d.name || ''); return t.length > 44 ? t.slice(0, 43) + '…' : t; });
   nd.on('mouseenter', (ev, d) => lk.attr('stroke-opacity', l => l.source === d || l.target === d ? .8 : .08)).on('mouseleave', () => lk.attr('stroke-opacity', .35));
-  $('#clsside').innerHTML = `<p class="lvl">NAICS revision</p><h2>2007 → 2012</h2><p class="native">From the NAICS crosswalk governed in EBX (${fmt(pairs.length)} code pairs)</p>
+  $('#clsside').innerHTML = `<p class="lvl">NAICS revision</p><h2>${esc(diffEds[0])} → ${esc(diffEds[1])}</h2><p class="native">From the NAICS crosswalk governed in EBX (${fmt(pairs.length)} code pairs)</p>
     <div class="counts"><a><b>${fmt(kept)}</b><span>codes kept</span></a><a><b>${fmt(changed.length)}</b><span>links changed</span></a><a><b>${fmt(secs.length)}</b><span>sectors touched</span></a></div>
     <div class="legend" style="padding:0 0 10px"><span class="chip"><i style="background:#0ea5e9"></i>recoded</span><span class="chip"><i style="background:#7F17FF"></i>merged (${merged} codes)</span><span class="chip"><i style="background:#f59e0b"></i>split (${split} codes)</span></div>
     <h4 class="h4">${esc((bySec[diffSector] || {}).name || '')}: ${list.length} changes</h4>
@@ -1455,6 +1543,182 @@ async function mcpCall(server, tool, args) {
   const j = await r.json(); if (j.error) throw new Error(j.error.message); if (j.result.isError) throw new Error((j.result.content || []).map(c => c.text).join(' '));
   return j.result.structuredContent || JSON.parse((j.result.content || []).map(c => c.text).join(''));
 }
+/* ---------- Reference Data Crosswalk: coverage, review queue, resolve and translate, lineage (REST /v1/crosswalk) ---------- */
+const XW = '/ebx-reference-data/rest/v1/crosswalk';
+const XWQ = (extra) => '?' + new URLSearchParams({ ...(DS !== 'ReferenceData' ? { ds: DS } : {}), ...(D !== 'ReferenceDataHub' ? { dataset: D } : {}), ...(extra || {}) });
+async function xwApi(path, opt, extra) {
+  const r = await fetch(XW + path + XWQ(extra), { credentials: 'include', headers: opt && opt.body ? JH : H, ...(opt || {}) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error || ('HTTP ' + r.status)); e.status = r.status; throw e; }
+  return j;
+}
+let xwData = null, xwRefValues = {};
+const xwPct = (n, t) => t ? (100 * n / t) : 0;
+async function drawCrosswalk() {
+  try { xwData = await xwApi(''); }
+  catch (e) {
+    $('#xwdomains').innerHTML = `<div class="mut">${e.status === 404 ? 'This hub has no crosswalk yet: import and publish the module\'s data model (release 1.4), then run Setup › 4.' : esc(e.message)}</div>`;
+    $('#xwqueue').innerHTML = ''; $('#xwkpis').innerHTML = ''; return;
+  }
+  const apps = xwData.domains.flatMap(d => d.applications.map(a => ({ ...a, ref: d })));
+  const proposed = apps.reduce((s, a) => s + a.proposed, 0), unmapped = apps.reduce((s, a) => s + a.unmapped, 0);
+  const appNames = new Set(apps.map(a => a.application));
+  $('#xwkpis').innerHTML = [[xwData.domains.length, 'reference domains'], [appNames.size, 'applications'], [fmt(xwData.applicationValues), 'application codes'],
+    [xwData.coverage == null ? '–' : xwData.coverage + '%', 'mapped'], [fmt(proposed + unmapped), 'waiting for a steward']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  if (!xwData.domains.length) { $('#xwdomains').innerHTML = '<div class="mut">No domain yet: run Setup › 4 · Reference Data Crosswalk demo, or create domains in EBX.</div>'; }
+  else $('#xwdomains').innerHTML = xwData.domains.map(d => `<div class="xwdom"><div class="hd"><b>${esc(d.label)}</b><code class="mut">${esc(d.id)}</code>
+      ${d.standard ? `<span class="tag grey">${esc(d.standard)}</span>` : ''}${d.hubTable ? `<span class="tag">hub table ${esc(d.hubTable)}</span>` : ''}${d.sensitive ? '<span class="sens">sensitive</span>' : ''}
+      <span class="mut" style="margin-left:auto">${fmt(d.values)} values</span>
+      ${d.hubTable ? `<button class="btn small line" data-sync="${esc(d.id)}" title="Synchronise the values from the hub table">↻ Sync</button>` : ''}
+      <button class="btn small line" data-open="${esc(d.id)}">Values ↗</button></div>
+    ${d.applications.length ? d.applications.map(a => `<div class="xwapp"><div class="nm" title="${esc(a.label)}">${esc((a.label || a.id).split(' · ')[0])}<small>${esc(a.applicationDomainName || a.id)} · ${fmt(a.total)} codes</small></div>
+      <div class="bar" title="${a.mapped} mapped · ${a.proposed} proposed · ${a.unmapped} unmapped · ${a.rejected} rejected"><i class="m" style="width:${xwPct(a.mapped, a.total)}%"></i><i class="p" style="width:${xwPct(a.proposed, a.total)}%"></i><i class="u" style="width:${xwPct(a.unmapped, a.total)}%"></i><i class="r" style="width:${xwPct(a.rejected, a.total)}%"></i></div>
+      <b>${a.coverage == null ? '–' : a.coverage + '%'}</b>
+      <span>${a.inboundMapping ? `<button class="btn small line" data-load="${esc(a.id)}" title="Load the codes through the connector (${esc(a.inboundMapping)}) and match them">⇣ Load</button>` : ''}
+        <button class="btn small line" data-q="${esc(a.id)}">Review</button><button class="btn small line" data-pub="${esc(a.id)}" title="The approved crosswalk, as sent back to ${esc(a.application)}">⇡</button></span></div>`).join('')
+      : '<div class="mut" style="font-size:12px">No application mapped to this domain yet.</div>'}</div>`).join('');
+  $('#xwdomains').querySelectorAll('[data-open]').forEach(b => b.onclick = () => openRecord(tableUrl('/root/XwReferenceValue', `./domain='${b.dataset.open}'`), 'Reference values · ' + b.dataset.open));
+  $('#xwdomains').querySelectorAll('[data-sync]').forEach(b => b.onclick = async () => { b.disabled = true;
+    try { const r = await xwApi(`/domains/${b.dataset.sync}/sync`, { method: 'POST' }); toast(`${b.dataset.sync}: ${r.created} new, ${r.updated} updated, ${r.retired} retired from ${r.hubTable}`); drawCrosswalk(); }
+    catch (e) { toast(e.message, 6000); } b.disabled = false; });
+  $('#xwdomains').querySelectorAll('[data-load]').forEach(b => b.onclick = async () => { b.disabled = true; b.innerHTML = '<i class="spin"></i>';
+    try { const r = await xwApi(`/domains/${b.dataset.load}/connector`, { method: 'POST' }); const m = (r.matching || []).reduce((s, x) => [s[0] + x.mappedAutomatically, s[1] + x.proposed, s[2] + x.unmapped], [0, 0, 0]);
+      toast(`${r.application}: ${(r.connector || {}).count ?? '?'} codes read · ${m[0]} mapped automatically, ${m[1]} proposed, ${m[2]} unmapped`, 6000); drawCrosswalk(); }
+    catch (e) { toast(e.message, 7000); b.disabled = false; b.textContent = '⇣ Load'; } });
+  $('#xwdomains').querySelectorAll('[data-q]').forEach(b => b.onclick = () => { $('#xwqdom').value = b.dataset.q; drawQueue(); });
+  $('#xwdomains').querySelectorAll('[data-pub]').forEach(b => b.onclick = async () => {
+    try { const r = await xwApi(`/domains/${b.dataset.pub}/publish`, { method: 'POST' }, { dryRun: true });
+      $('#xwrout').innerHTML = `<b>${esc(r.application)}</b> receives ${fmt(r.rows)} approved codes${r.operation ? ' through ' + esc(r.operation) : ' (no outbound operation configured: export only)'}:
+        <table class="xwq" style="margin-top:6px"><tr><th>Its code</th><th>Reference</th><th>Attributes</th></tr>${(r.document || []).slice(0, 12).map(x => `<tr><td><code>${esc(x.applicationCode)}</code></td><td>${esc(x.referenceCode)} · ${esc(x.referenceLabel)}</td><td class="mut">${esc(Object.entries(x).filter(([k]) => !/^(application|reference)/.test(k)).map(([k, v]) => k + ' ' + (v ?? '–')).join(' · '))}</td></tr>`).join('')}</table>`;
+    } catch (e) { toast(e.message, 6000); } });
+  // pickers
+  const doms = xwData.domains, all = doms.flatMap(d => [d, ...d.applications]);
+  const keep = $('#xwqdom').value;
+  $('#xwqdom').innerHTML = '<option value="">All applications</option>' + apps.map(a => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join(''); $('#xwqdom').value = keep;
+  const opt = d => `<option value="${esc(d.id)}">${esc(d.id)} · ${esc(d.label)}</option>`;
+  if (!$('#xwrdom').options.length) {
+    $('#xwrdom').innerHTML = all.map(opt).join(''); $('#xwrto').innerHTML = '<option value="">(meaning only)</option>' + all.map(opt).join('');
+    $('#xwldom').innerHTML = doms.map(opt).join('');
+    $('#xwqdom').onchange = drawQueue; $('#xwrgo').onclick = xwResolve; $('#xwrcode').onkeydown = e => { if (e.key === 'Enter') xwResolve(); };
+    $('#xwldom').onchange = xwLineageValues; $('#xwlval').onchange = xwLineage;
+    $('#xwreview').onclick = async () => { const dom = $('#xwqdom').value; if (!dom) { toast('Choose an application first'); return; }
+      try { const r = await xwApi(`/domains/${dom}/review`, { method: 'POST', body: JSON.stringify({ reason: 'Review of the crosswalk proposals of ' + dom }) });
+        toast(`Change request started: ${r.title}. Open it from your work items.`, 6000); if (r.url) openRecord(r.url, r.title); }
+      catch (e) { toast(e.message, 6000); } };
+    if (doms.length) { xwLineageValues(); }
+  }
+  drawQueue();
+  if ($('#xwlval').value) xwLineage();
+}
+async function refValues(domain) {
+  if (!xwRefValues[domain]) xwRefValues[domain] = (await xwApi('/domains/' + encodeURIComponent(domain))).values.filter(v => !v.retired);
+  return xwRefValues[domain];
+}
+async function drawQueue() {
+  const dom = $('#xwqdom').value;
+  let q; try { q = await xwApi('/queue', null, { ...(dom ? { domain: dom } : {}), limit: 60 }); } catch (e) { $('#xwqueue').innerHTML = `<div class="mut">${esc(e.message)}</div>`; return; }
+  $('#xwqnote').textContent = q.total ? `${fmt(q.total)} codes waiting` : '';
+  if (!q.items.length) { $('#xwqueue').innerHTML = '<div class="mut">Nothing waiting: every code is mapped or rejected.</div>'; return; }
+  const refOf = {}; xwData.domains.forEach(d => d.applications.forEach(a => { refOf[a.id] = d.id; }));
+  const lists = {}; for (const r of new Set(q.items.map(i => refOf[i.domain]))) if (r) lists[r] = await refValues(r);
+  $('#xwqueue').innerHTML = `<table class="xwq"><tr><th>Application code</th><th>Proposal</th><th>How</th><th>Map to</th><th></th></tr>${q.items.map((i, n) => `<tr>
+    <td><code>${esc(i.code)}</code>${i.label && i.label !== i.code ? ` <span class="mut">${esc(i.label)}</span>` : ''}<br><small class="mut">${esc(i.domain)}</small></td>
+    <td>${i.proposed ? `<b>${esc(i.proposed)}</b> ${esc(i.valueLabel || '')}${i.candidates ? `<br><small class="mut">also ${esc(i.candidates)}</small>` : ''}` : '<span class="mut">no match</span>'}</td>
+    <td>${i.confidence != null ? `<span class="conf"><i style="width:${i.confidence}%"></i></span>${i.confidence}<br><small class="mut">${esc(i.method || '')}</small>` : ''}</td>
+    <td><select data-n="${n}"><option value="">choose…</option>${(lists[refOf[i.domain]] || []).map(v => `<option value="${esc(v.code)}" ${v.code === i.proposed ? 'selected' : ''}>${esc(v.code)} · ${esc(v.label)}</option>`).join('')}</select></td>
+    <td class="acts">${i.proposed ? `<button class="btn small violet" data-a="${n}">Approve</button>` : ''}<button class="btn small line" data-m="${n}">Map</button><button class="btn small line" data-r="${n}" title="Never map this code">✕</button></td></tr>`).join('')}</table>`;
+  const act = async (n, decision) => { const i = q.items[n]; const value = $(`#xwqueue select[data-n="${n}"]`).value;
+    if (decision === 'map' && !value) { toast('Choose the value to map to'); return; }
+    try { await xwApi(`/domains/${i.domain}/decide`, { method: 'POST', body: JSON.stringify({ code: i.code, decision, value }) });
+      toast(`${i.domain} ${i.code}: ${decision === 'reject' ? 'rejected' : 'mapped to ' + (decision === 'approve' ? i.proposed : value)}`); drawCrosswalk(); }
+    catch (e) { toast(e.status === 403 ? 'Only a reference data steward maps codes here: use Request a review to work in a change request.' : e.message, 7000); } };
+  $('#xwqueue').querySelectorAll('[data-a]').forEach(b => b.onclick = () => act(+b.dataset.a, 'approve'));
+  $('#xwqueue').querySelectorAll('[data-m]').forEach(b => b.onclick = () => act(+b.dataset.m, 'map'));
+  $('#xwqueue').querySelectorAll('[data-r]').forEach(b => b.onclick = () => act(+b.dataset.r, 'reject'));
+}
+async function xwResolve() {
+  const dom = $('#xwrdom').value, code = $('#xwrcode').value.trim(), to = $('#xwrto').value; if (!code) return;
+  try {
+    const r = await xwApi(`/resolve/${encodeURIComponent(dom)}/${encodeURIComponent(code)}`);
+    const t = to ? await xwApi('/translate', null, { from: dom, code, to }) : null;
+    const found = !!r.code, pillCls = found ? 'ok' : 'late';
+    const head = found ? ` <b>${esc(r.code)}</b> ${esc(r.label || '')} <span class="mut">in ${esc(r.referenceDomain)}</span>`
+      : ` <span class="mut">${esc(r.message || (r.proposed ? 'proposed ' + r.proposed + ', waiting for a steward' : ''))}</span>`;
+    $('#xwrout').innerHTML = `<div><span class="pill ${pillCls}" style="margin:0">${esc(r.status)}</span>${head}</div>
+      <dl>${r.method ? `<dt>How</dt><dd>${esc(r.method)}${r.confidence != null ? ' · ' + r.confidence : ''}${r.approvedBy ? ' · approved by ' + esc(r.approvedBy) : ''}</dd>` : ''}
+      ${Object.entries(r.attributes || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v ?? '–')}</dd>`).join('')}
+      ${t ? `<dt>In ${esc(to)}</dt><dd>${t.result != null ? `<code>${esc(t.result)}</code>` : `<span class="mut">${esc(t.message || t.status)}</span>`}</dd>` : ''}</dl>`;
+  } catch (e) { $('#xwrout').innerHTML = `<span class="mut">${esc(e.message)}</span>`; }
+}
+async function xwLineageValues() {
+  const vals = await refValues($('#xwldom').value).catch(() => []);
+  $('#xwlval').innerHTML = vals.map(v => `<option value="${esc(v.code)}">${esc(v.code)} · ${esc(v.label)}</option>`).join('');
+  const pick = vals.find(v => v.code === 'US') || vals[0]; if (pick) { $('#xwlval').value = pick.code; xwLineage(); }
+}
+async function xwLineage() {
+  const dom = $('#xwldom').value, code = $('#xwlval').value; if (!code) return;
+  let l; try { l = await xwApi(`/lineage/${encodeURIComponent(dom)}/${encodeURIComponent(code)}`); } catch (e) { $('#xwlin').innerHTML = `<div class="mut">${esc(e.message)}</div>`; return; }
+  const apps = l.applications.filter(a => a.codes.length), W = 640, rowH = 46, H2 = Math.max(150, apps.length * rowH + 40), cy = H2 / 2;
+  const box = (x, y, w, h, cls, t1, t2) => `<rect class="n ${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"></rect><text x="${x + 10}" y="${y + 18}" ${cls === 'ref' ? 'style="fill:#fff;font-weight:700"' : ''}>${esc(t1)}</text>${t2 ? `<text class="lbl" x="${x + 10}" y="${y + 33}" ${cls === 'ref' ? 'style="fill:#c9c8ee"' : ''}>${esc(t2)}</text>` : ''}`;
+  const curve = (x1, y1, x2, y2, cls) => `<path class="${cls || ''}" d="M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}"></path>`;
+  let s = '';
+  if (l.hub) { s += curve(150, cy, 230, cy) + box(10, cy - 24, 140, 48, 'hub', 'Hub · ' + l.hub.table, (l.hub.source ? 'from ' + l.hub.source : 'key ' + (l.hub.key || ''))); }
+  s += box(230, cy - 26, 150, 52, 'ref', `${l.value.code} · ${l.value.label}`.slice(0, 24), `${l.domain}${l.standard ? ' · ' + l.standard : ''}`.slice(0, 28));
+  apps.forEach((a, i) => { const y = 20 + i * rowH + rowH / 2;
+    const codes = a.codes.map(c => c.code + (c.status === 'Mapped' ? '' : ' (' + c.status.toLowerCase() + ')')).join(', ');
+    const proposedOnly = a.codes.every(c => c.status !== 'Mapped');
+    s += curve(380, cy, 430, y, proposedOnly ? 'prop' : '') + box(430, y - 20, 200, 40, '', `${(a.label || a.id).split(' · ')[0]}: ${codes}`.slice(0, 34),
+      (a.inboundMapping ? '⇣ ' + a.inboundMapping.replace('Crosswalk: ', '') : '') + (a.outboundMapping ? ' ⇡ ' + a.outboundMapping : '')); });
+  if (!apps.length) s += `<text class="lbl" x="430" y="${cy + 4}">No application code maps to this value yet</text>`;
+  const attrs = Object.entries(l.attributes || {}).filter(([, v]) => v != null);
+  $('#xwlin').innerHTML = `<svg class="lin" viewBox="0 0 ${W} ${H2}">${s}</svg>` + (attrs.length ? `<div class="mut" style="font-size:12px">Answers with: ${attrs.map(([k, v]) => `<b>${esc(k)}</b> ${esc(v)}`).join(' · ')}</div>` : '') +
+    (apps.length ? `<table class="xwq" style="margin-top:8px"><tr><th>Application</th><th>Code</th><th>Status</th><th>How</th><th>Approved by</th></tr>${apps.flatMap(a => a.codes.map(c => `<tr><td>${esc((a.label || a.id).split(' · ')[0])}</td><td><code>${esc(c.code)}</code> ${esc(c.label && c.label !== c.code ? c.label : '')}</td><td>${esc(c.status)}</td><td>${esc(c.method || '')}${c.confidence != null ? ' · ' + c.confidence : ''}</td><td>${esc(c.approvedBy || '–')}</td></tr>`)).join('')}</table>` : '');
+}
+/* Setup › 4: the crosswalk demo, idempotent (existing rows keep what was changed) */
+async function installCrosswalk() {
+  const log = logTo($('#xwlog')); $('#xwlog').textContent = ''; const b = $('#xwInstall'); b.disabled = true;
+  try {
+    const seed = await seedJson('crosswalk.json');
+    const insertMissing = async (table, rows, key, label) => {
+      let have; try { have = new Set((await restAll(table)).map(r => JSON.stringify(key(r).map(String)))); }
+      catch (e) { throw new Error(`${table} is not in this data model: import and publish the module's model first (UPGRADE.md)`); }
+      const fresh = rows.filter(r => !have.has(JSON.stringify(key({ content: r.content }).map(String))));
+      if (fresh.length) await upsert(REST + table, fresh, log, label); else log(`  ${label}: all present, nothing changed`);
+    };
+    const id = r => [v(r, 'id')];
+    await insertMissing('XwCategory', seed.XwCategory, id, 'Categories');
+    await insertMissing('XwDomain', seed.XwDomainReference, id, 'Reference domains');
+    await insertMissing('XwReferenceValue', seed.XwReferenceValue, r => [v(r, 'domain'), v(r, 'code')], 'Reference values');
+    await insertMissing('XwAttribute', seed.XwAttribute, r => [v(r, 'domain'), v(r, 'name')], 'Response attributes');
+    await insertMissing('XwAttributeValue', seed.XwAttributeValue, r => [v(r, 'domain'), v(r, 'code'), v(r, 'attribute')], 'Attribute values');
+    await insertMissing('XwDomain', seed.XwDomainApplication, id, 'Application domains');
+    for (const d of seed.XwDomainReference.filter(r => v(r, 'hubTable'))) {
+      try { const r = await xwApi(`/domains/${v(d, 'id')}/sync`, { method: 'POST' }); log(`  ${v(d, 'id')} from hub table ${r.hubTable}: ${r.created} new, ${r.updated} updated, ${r.unchanged} unchanged`); }
+      catch (e) { log(`  ${v(d, 'id')}: ${e.message} (seed the hub table first, step 3)`); }
+    }
+    let viaConnector = false;
+    try {
+      const r = await fetch('/ebx-connectors/rest/v1/config', { method: 'POST', headers: JH, credentials: 'include', body: JSON.stringify(seed.connectors) });
+      const rep = await r.json(); if (!r.ok) throw new Error(rep.error || rep.message || ('HTTP ' + r.status));
+      log(`Applications as connectors: ${seed.connectors.connectors.length} sample-file connectors, ${seed.connectors.mappings.length} inbound mappings`);
+      await upsert(DSR('Connectors', 'Connectors', 'Connector'), Object.entries(seed.samples).map(([cid, data]) => ({ content: { id: { content: cid }, sampleData: { content: data } } })), log, 'Application sample files');
+      viaConnector = true;
+    } catch (e) { log('  connector accelerator not used (' + e.message + '): the codes are posted to the crosswalk API instead'); }
+    const done = new Set();
+    for (const d of seed.XwDomainApplication) {
+      const dom = v(d, 'id'), mapping = v(d, 'inboundMapping');
+      if (viaConnector) { if (done.has(mapping)) continue; done.add(mapping);
+        try { const r = await xwApi(`/domains/${dom}/connector`, { method: 'POST' }); const m = (r.matching || []).reduce((s, x) => [s[0] + x.mappedAutomatically, s[1] + x.proposed, s[2] + x.unmapped], [0, 0, 0]);
+          log(`  ${r.application} through "${mapping}": ${(r.connector || {}).count ?? '?'} codes · ${m[0]} mapped automatically, ${m[1]} proposed, ${m[2]} unmapped`); continue; }
+        catch (e) { log(`  ${mapping}: ${e.message}; posting the codes instead`); done.delete(mapping); }
+      }
+      const r = await xwApi(`/domains/${dom}/load`, { method: 'POST', body: JSON.stringify({ values: seed.values[dom] }) });
+      log(`  ${dom}: ${r.received} codes · ${r.matching.mappedAutomatically} mapped automatically, ${r.matching.proposed} proposed, ${r.matching.unmapped} unmapped`);
+    }
+    log('Done: open the Crosswalk tab.'); xwRefValues = {};
+  } catch (e) { log('Failed: ' + e.message); }
+  b.disabled = false;
+}
 let setupReady = false;
 async function drawSetup() {
   if (setupReady) return; setupReady = true;
@@ -1480,6 +1744,7 @@ async function drawSetup() {
   renderSeedList();
   $('#selAll').onclick = () => $('#seedlist').querySelectorAll('input').forEach(c => c.checked = true);
   $('#selNone').onclick = () => $('#seedlist').querySelectorAll('input').forEach(c => c.checked = false);
+  $('#xwInstall').onclick = installCrosswalk;
   $('#seedSim').onclick = () => seedRun(true); $('#seedRun').onclick = () => seedRun(false); $('#gtin').onclick = deriveGtins;
 }
 function renderSeedList() {
@@ -1641,7 +1906,7 @@ async function deriveGtins() {
     countries.forEach(c => { byA2[c.alpha2] = c; if (c.numericCode) byNum[+c.numericCode] = c; });
     renderTiles(); renderKpis();
     await loadStats(); renderTiles(); renderKpis();
-    const HASH = { '#map': 'map', '#currencies': 'cur', '#fx': 'fx', '#languages': 'lang', '#classifications': 'cls', '#substances': 'ls', '#products': 'ls', '#setup': 'setup' };
+    const HASH = { '#map': 'map', '#currencies': 'cur', '#fx': 'fx', '#languages': 'lang', '#classifications': 'cls', '#substances': 'ls', '#products': 'ls', '#crosswalk': 'xw', '#setup': 'setup' };
     if (!sources.length && location.hash !== '#setup') { toast('This hub is empty: start with Setup', 6000); location.hash = '#setup'; }
     if (HASH[location.hash]) { document.querySelector('.kpis').classList.add('hidden'); document.querySelector('header p').classList.add('hidden'); document.querySelector(`[data-tab=${HASH[location.hash]}]`).click(); }
   } catch (e) { $('#tiles').innerHTML = `<p style="color:#b42318">Could not load the hub: ${esc(e.message)}. Are you signed in to EBX?</p>`; }

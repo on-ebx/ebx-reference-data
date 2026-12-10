@@ -418,6 +418,119 @@
     },
     {
       "type": "section",
+      "labelEn": "Reference Data Crosswalk",
+      "labelFr": "Table de correspondance",
+      "children": [
+        {
+          "type": "action",
+          "labelEn": "Crosswalk board",
+          "labelFr": "Tableau des correspondances",
+          "iconCss": "fa-exchange",
+          "serviceKey": "ebx-reference-data@HubCrosswalk",
+          "parameters": [
+            {
+              "name": "branch",
+              "value": "ReferenceData"
+            },
+            {
+              "name": "instance",
+              "value": "ReferenceDataHub"
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-envelope-o",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/XwApplicationValue[./status='Proposed' or ./status='Unmapped']",
+          "labelEn": "Waiting for review",
+          "labelFr": "À revoir"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-database",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/XwDomain",
+          "labelEn": "Domains",
+          "labelFr": "Domaines"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-star",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/XwReferenceValue",
+          "labelEn": "Reference values",
+          "labelFr": "Valeurs de référence"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-random",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/XwApplicationValue",
+          "labelEn": "Application values",
+          "labelFr": "Valeurs des applications"
+        },
+        {
+          "type": "group",
+          "labelEn": "Response attributes",
+          "labelFr": "Attributs de réponse",
+          "iconCss": "fa-list-alt",
+          "children": [
+            {
+              "type": "action",
+              "iconCss": "fa-list-alt",
+              "dataspace": "ReferenceData",
+              "dataset": "ReferenceDataHub",
+              "xpath": "/root/XwAttribute",
+              "labelEn": "Attributes",
+              "labelFr": "Attributs"
+            },
+            {
+              "type": "action",
+              "iconCss": "fa-th-list",
+              "dataspace": "ReferenceData",
+              "dataset": "ReferenceDataHub",
+              "xpath": "/root/XwAttributeValue",
+              "labelEn": "Attribute values",
+              "labelFr": "Valeurs d'attributs"
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-tags",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/XwCategory",
+          "labelEn": "Categories",
+          "labelFr": "Catégories"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-plug",
+          "dataspace": "Connectors",
+          "dataset": "Connectors",
+          "xpath": "/root/Connector[./id='NorthwindCRM' or ./id='TailspinERP' or ./id='ContosoBilling' or ./id='FabrikamHR']",
+          "labelEn": "Applications (connectors)",
+          "labelFr": "Applications (connecteurs)"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-download",
+          "dataspace": "Connectors",
+          "dataset": "Connectors",
+          "xpath": "/root/Mapping[starts-with(./label,'Crosswalk')]",
+          "labelEn": "Application loads (mappings)",
+          "labelFr": "Chargements (mappings)"
+        }
+      ]
+    },
+    {
+      "type": "section",
       "labelEn": "Stewardship",
       "labelFr": "Gouvernance",
       "hasTopSeparator": true,

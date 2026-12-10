@@ -293,4 +293,20 @@ public final class RefDataService
 	{
 		return com.on.ebx.refdata.governance.GovernanceSetup.install(this.repository, this.session);
 	}
+
+	// ---------------------------------------------------------------- crosswalk
+
+	/** The Reference Data Crosswalk of this hub (404 when its model predates release 1.4). */
+	public com.on.ebx.refdata.crosswalk.Crosswalk crosswalk()
+	{
+		return new com.on.ebx.refdata.crosswalk.Crosswalk(this.hub(), this.locale);
+	}
+
+	/** Starts a change request reviewing the pending crosswalk proposals of one application domain. */
+	public Map<String, Object> requestReview(final String pDomain, final String pReason, final String pUiBase)
+	{
+		this.crosswalk();
+		return com.on.ebx.refdata.governance.ChangeRequests.launch(this.session, this.repository, this.locale, this.hub(), "review",
+			com.on.ebx.refdata.crosswalk.XwPaths.APPLICATION_VALUE, pDomain, pReason, pUiBase);
+	}
 }

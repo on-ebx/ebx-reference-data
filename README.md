@@ -9,16 +9,20 @@ governed like any other EBX data, with a REST API and an MCP server so applicati
 | Currencies & FX | Currencies (ISO 4217), daily reference rates vs EUR with history | ECB via Frankfurter |
 | Languages | ISO 639-1 with native names and script direction | Countries GraphQL |
 | Legal entities | Entity legal forms (ISO 20275), registration authorities | GLEIF |
-| Industry classifications | NAICS, GICS and crosswalks (explorer) | — |
+| Industry classifications | NAICS 2002 to 2022, GICS, and the changes between any two NAICS editions (explorer) | US Census Bureau, MSCI |
+| Crosswalk | Each application's code lists (countries, currencies, gender, marital status, document types…) mapped to the reference lists, with matching, steward review and lineage | Your applications, through the connector accelerator |
 | Life sciences | ICD-10-CM (about 75k codes with their hierarchy), FDA dosage forms and routes, UCUM units, substances (PubChem), drug products, ingredients and packages (FDA NDC), a demo internal hierarchy | US National Library of Medicine, openFDA, PubChem |
 | Barcodes (GS1) | GS1 Application Identifiers, symbologies, company prefixes; GTIN-14, UPC-A and DataMatrix for packages | GS1 |
 
 
 - **Hub page** inside EBX: sources and freshness, world map, currencies and exchange rates, languages, ICD-10-CM and
-  industry classification explorers, substances and products with their barcodes, guided Setup.
+  industry classification explorers, substances and products with their barcodes, the crosswalk board, guided Setup.
 - **REST API** (`/ebx-reference-data/rest/v1`, OpenAPI 3): lookups by any code form, validation with check digits,
   search and keyset paging, hierarchies, currency conversion, GS1 parsing, refresh jobs.
-- **MCP server** (`/ebx-reference-data/rest/mcp`, 16 tools) for AI agents; refreshes are dry runs unless confirmed.
+- **Reference Data Crosswalk**: application codes ("USA", "United States", "FRAN") mapped to the governed values
+  (US, FR) by matching and steward review; applications resolve and translate codes through the API. See
+  [CROSSWALK.md](ebx-reference-data/docs/CROSSWALK.md).
+- **MCP server** (`/ebx-reference-data/rest/mcp`, 22 tools) for AI agents; refreshes are dry runs unless confirmed.
 - **Governed**: every change to the master goes through a change request approved by a steward, with the records it
   impacts shown first; a record still in use cannot be deleted, only retired. Every read runs with the caller's EBX
   permissions; history and snapshots are EBX's. See [GOVERNANCE.md](ebx-reference-data/docs/GOVERNANCE.md).

@@ -1859,6 +1859,7 @@
                                         <xs:enumeration value="lang"/>
                                         <xs:enumeration value="cls"/>
                                         <xs:enumeration value="ls"/>
+                                        <xs:enumeration value="xw"/>
                                         <xs:enumeration value="setup"/>
                                     </xs:restriction>
                                 </xs:simpleType>
@@ -2215,6 +2216,905 @@
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Key field</osd:label>
                                         <osd:description>Primary key used to open the record. Empty: the code field.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="XwCategory" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>Crosswalk: categories</osd:label>
+                            <osd:description>Groups the crosswalk domains (Geography, Person, Finance…) for browsing and ownership.</osd:description>
+                        </xs:documentation>
+                        <xs:appinfo>
+                            <osd:table>
+                                <primaryKeys>/id </primaryKeys>
+                                <defaultLabel>${./label}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
+                            </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.crosswalk.CrosswalkTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
+                        </xs:appinfo>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Id</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Label</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="description" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Description</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="owner" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Owner</osd:label>
+                                        <osd:description>Team or steward who answers for the category.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="order" type="xs:int" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Order</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/XwCategory</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="XwDomain" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>Crosswalk: domains</osd:label>
+                            <osd:description>A list of values. Reference: the enterprise list (its values in Crosswalk: reference values, or a hub table). Application: the same list as one application holds it, mapped to its reference domain.</osd:description>
+                        </xs:documentation>
+                        <xs:appinfo>
+                            <osd:table>
+                                <primaryKeys>/id </primaryKeys>
+                                <defaultLabel>${./label} (${./kind})</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
+                            </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.crosswalk.CrosswalkTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
+                        </xs:appinfo>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Id</osd:label>
+                                        <osd:description>Short code, e.g. CNTRY, or NWCRM_CNTRY for an application domain.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Label</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="kind" minOccurs="1" maxOccurs="1" default="Reference">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Kind</osd:label>
+                                        <osd:description>Reference: the golden list. Application: one application's codes, mapped to a reference domain.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="Reference"/>
+                                        <xs:enumeration value="Application"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="category" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Category</osd:label>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/XwCategory</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="description" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Description</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="parentDomain" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Reference domain</osd:label>
+                                        <osd:description>Application domains only: the reference domain its values map to.</osd:description>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/XwDomain</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="application" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Application</osd:label>
+                                        <osd:description>Application domains only: the application, as the id of its connector in the connector catalog.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="applicationDomainName" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Name in the application</osd:label>
+                                        <osd:description>What the application calls the list, e.g. COUNTRY_CD.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="inboundMapping" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Inbound mapping</osd:label>
+                                        <osd:description>Connector mapping that loads the application's values into Crosswalk: application values.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="outboundMapping" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Outbound operation</osd:label>
+                                        <osd:description>Write operation of the application's connector that receives the approved crosswalk (Publish).</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="hubTable" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Hub table</osd:label>
+                                        <osd:description>Reference domains backed by a hub table (e.g. Country): its values are synchronised from it, never typed twice.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="hubCodeField" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Hub code field</osd:label>
+                                        <osd:description>Field of the hub table used as the reference code, e.g. alpha2.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="hubLabelField" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Hub label field</osd:label>
+                                        <osd:description>Field of the hub table used as the label, e.g. name.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="hubAltFields" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Hub alternative fields</osd:label>
+                                        <osd:description>Comma-separated fields whose values also identify a value (other code forms, native or official names), e.g. alpha3,numericCode,nativeName.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="matchPolicy" minOccurs="0" maxOccurs="1" default="Standard">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Match policy</osd:label>
+                                        <osd:description>Strict: exact codes and names only. Standard: also close spelling and abbreviations. Loose: lower thresholds.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="Strict"/>
+                                        <xs:enumeration value="Standard"/>
+                                        <xs:enumeration value="Loose"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="autoApproveAt" type="xs:int" minOccurs="0" maxOccurs="1" default="100">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Approve automatically from</osd:label>
+                                        <osd:description>Confidence (0 to 100) from which a proposal is mapped without review; 101 sends everything to review. Sensitive domains are always reviewed.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="sensitive" type="xs:boolean" minOccurs="0" maxOccurs="1" default="false">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Sensitive</osd:label>
+                                        <osd:description>The values describe people (gender, marital status…): shown only to those allowed to read the domain, never sent to AI agents' answers in full.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="standard" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Standard</osd:label>
+                                        <osd:description>Standard the reference list follows, e.g. ISO 3166-1, ISO/IEC 5218, HL7 v3 MaritalStatus.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="order" type="xs:int" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Order</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/XwDomain</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="XwReferenceValue" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>Crosswalk: reference values</osd:label>
+                            <osd:description>The golden values of a reference domain, with their language and their place in a hierarchy. Hub-backed domains are synchronised from the hub table.</osd:description>
+                        </xs:documentation>
+                        <xs:appinfo>
+                            <osd:table>
+                                <primaryKeys>/domain /code </primaryKeys>
+                                <defaultLabel>${./code} ${./label}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
+                            </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.crosswalk.CrosswalkTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
+                        </xs:appinfo>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="domain" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Domain</osd:label>
+                                        <osd:description>A reference domain.</osd:description>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/XwDomain</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Code</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Label</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="language" type="xs:string" minOccurs="0" maxOccurs="1" default="en">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Language</osd:label>
+                                        <osd:description>Language of the label, ISO 639-1.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="golden" type="xs:boolean" minOccurs="0" maxOccurs="1" default="true">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Golden</osd:label>
+                                        <osd:description>The value applications should use. Clear for an alternative that is kept for history.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="parentCode" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Parent</osd:label>
+                                        <osd:description>Code of the broader value in the same domain (e.g. Common law under Married).</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="synonyms" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Synonyms</osd:label>
+                                        <osd:description>Other names and code forms that mean this value, separated by |. Used by matching.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="hubKey" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Hub record</osd:label>
+                                        <osd:description>Key of the hub record the value comes from (hub-backed domains).</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="order" type="xs:int" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Order</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/XwReferenceValue</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="XwAttribute" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>Crosswalk: response attributes</osd:label>
+                            <osd:description>The attributes a reference value answers with when an application resolves it (Country Code, Status, Province…).</osd:description>
+                        </xs:documentation>
+                        <xs:appinfo>
+                            <osd:table>
+                                <primaryKeys>/domain /name </primaryKeys>
+                                <defaultLabel>${./domain} ${./label}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
+                            </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.crosswalk.CrosswalkTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
+                        </xs:appinfo>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="domain" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Domain</osd:label>
+                                        <osd:description>A reference domain.</osd:description>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/XwDomain</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="name" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Name</osd:label>
+                                        <osd:description>Identifier, e.g. countryCode.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Label</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="type" minOccurs="0" maxOccurs="1" default="Text">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Type</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="Text"/>
+                                        <xs:enumeration value="Number"/>
+                                        <xs:enumeration value="Date"/>
+                                        <xs:enumeration value="Boolean"/>
+                                        <xs:enumeration value="Code"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="required" type="xs:boolean" minOccurs="0" maxOccurs="1" default="false">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Required</osd:label>
+                                        <osd:description>Every golden value must answer it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="hubField" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Hub field</osd:label>
+                                        <osd:description>Hub-backed domains: field of the hub table the value is read from, instead of typing it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="order" type="xs:int" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Order</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="XwAttributeValue" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>Crosswalk: attribute values</osd:label>
+                            <osd:description>The answer of one reference value for one response attribute.</osd:description>
+                        </xs:documentation>
+                        <xs:appinfo>
+                            <osd:table>
+                                <primaryKeys>/domain /code /attribute </primaryKeys>
+                                <defaultLabel>${./domain} ${./code} ${./attribute}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
+                            </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.crosswalk.CrosswalkTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
+                        </xs:appinfo>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="domain" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Domain</osd:label>
+                                        <osd:description>The reference domain.</osd:description>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/XwDomain</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Code</osd:label>
+                                        <osd:description>Code of the reference value.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="attribute" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Attribute</osd:label>
+                                        <osd:description>Name of the response attribute.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="value" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Value</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="XwApplicationValue" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>Crosswalk: application values</osd:label>
+                            <osd:description>Each code an application holds, as loaded from it, and the reference value it maps to: proposed by matching, approved by a steward.</osd:description>
+                        </xs:documentation>
+                        <xs:appinfo>
+                            <osd:table>
+                                <primaryKeys>/domain /sourceCode </primaryKeys>
+                                <defaultLabel>${./domain} ${./sourceCode}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
+                            </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.crosswalk.CrosswalkTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
+                        </xs:appinfo>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="domain" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Domain</osd:label>
+                                        <osd:description>The application domain.</osd:description>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/XwDomain</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="sourceCode" type="xs:string" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Code in the application</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="sourceLabel" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Label in the application</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="status" minOccurs="1" maxOccurs="1" default="Unmapped">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Status</osd:label>
+                                        <osd:description>Unmapped: no proposal yet. Proposed: matching found a value, waiting for review. Mapped: approved. Rejected: not to be mapped.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="Unmapped"/>
+                                        <xs:enumeration value="Proposed"/>
+                                        <xs:enumeration value="Mapped"/>
+                                        <xs:enumeration value="Rejected"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="referenceValue" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Reference value</osd:label>
+                                        <osd:description>The approved value (status Mapped).</osd:description>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/XwReferenceValue</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="proposedValue" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Proposed value</osd:label>
+                                        <osd:description>The value matching found.</osd:description>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/XwReferenceValue</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="method" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Method</osd:label>
+                                        <osd:description>How the value was found: approved elsewhere, exact code, exact name, close spelling, abbreviation, manual.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="confidence" type="xs:int" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Confidence</osd:label>
+                                        <osd:description>0 to 100.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="candidates" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Other candidates</osd:label>
+                                        <osd:description>Other values matching found, best first: code (confidence).</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="approvedBy" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Approved by</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="approvedAt" type="xs:dateTime" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Approved at</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="firstSeen" type="xs:dateTime" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>First seen</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="lastSeen" type="xs:dateTime" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Last seen</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="occurrences" type="xs:int" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Loads</osd:label>
+                                        <osd:description>How many loads carried the code.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="note" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Note</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
                             </xs:element>

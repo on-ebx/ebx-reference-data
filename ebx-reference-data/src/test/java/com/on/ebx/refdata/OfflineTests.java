@@ -27,6 +27,7 @@ public final class OfflineTests
 		com.on.ebx.refdata.core.CoreTestAccess.run();
 		com.on.ebx.refdata.rest.RestTestAccess.run();
 		com.on.ebx.refdata.governance.GovernanceTestAccess.run();
+		com.on.ebx.refdata.crosswalk.CrosswalkTestAccess.run();
 		System.out.println("offline tests: " + OfflineTests.passed + " passed, " + OfflineTests.failed + " failed");
 		System.exit(OfflineTests.failed == 0 ? 0 : 1);
 	}

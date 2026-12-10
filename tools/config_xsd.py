@@ -38,7 +38,7 @@ T.append(table("HubDomain", "Hub configuration: domains", "Domains that group th
     field("id", "Id", req=True), field("label", "Label", req=True),
     field("colour", "Colour", "Accent colour of the domain's tiles, as #RRGGBB."), ORDER, ACTIVE("domain")]))
 T.append(table("HubView", "Hub configuration: views", "The tabs of the hub page: which are shown, in which order and under which name. The charts of each view are part of the module.", "/id", "${./label}", [
-    field("id", "View", req=True, enum=["sources", "map", "cur", "fx", "lang", "cls", "ls", "setup"]),
+    field("id", "View", req=True, enum=["sources", "map", "cur", "fx", "lang", "cls", "ls", "xw", "setup"]),
     field("label", "Label", "Tab name.", req=True), ORDER, ACTIVE("tab (Setup is always shown)")]))
 T.append(table("MapLayer", "Hub configuration: map layers", "Colour options of the world map besides continents: a count per country of any hub table that has a country field.", "/id", "${./label}", [
     field("id", "Id", req=True), field("label", "Label", "Button label, e.g. Legal forms.", req=True),
