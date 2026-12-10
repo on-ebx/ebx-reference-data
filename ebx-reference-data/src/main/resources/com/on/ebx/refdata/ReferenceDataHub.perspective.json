@@ -14,7 +14,6 @@
           "type": "action",
           "labelEn": "Hub home",
           "labelFr": "Accueil",
-          "iconCss": "fa-th-large",
           "serviceKey": "ebx-reference-data@Hub",
           "parameters": [
             {
@@ -26,22 +25,22 @@
               "value": "ReferenceDataHub"
             }
           ],
-          "default": true
+          "default": true,
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/hub.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-plug",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
           "xpath": "/root/ReferenceSource",
           "labelEn": "Sources & freshness",
-          "labelFr": "Sources et fraîcheur"
+          "labelFr": "Sources et fraîcheur",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/source.svg"
         },
         {
           "type": "action",
           "labelEn": "Refresh all sources",
           "labelFr": "Rafraîchir toutes les sources",
-          "iconCss": "fa-refresh",
           "serviceKey": "ebx-root-1.0@workflow",
           "parameters": [
             {
@@ -56,22 +55,22 @@
               "name": "xpath",
               "value": "[starts-with(./name,'RefDataHubRefresh')]"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/refresh.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-history",
           "dataspace": "Connectors",
           "dataset": "Connectors",
           "xpath": "/root/SyncLog[./dataspace='ReferenceData']",
           "labelEn": "Refresh log",
-          "labelFr": "Journal des rafraîchissements"
+          "labelFr": "Journal des rafraîchissements",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/log.svg"
         },
         {
           "type": "action",
           "labelEn": "Refreshes in progress",
           "labelFr": "Rafraîchissements en cours",
-          "iconCss": "fa-spinner",
           "serviceKey": "ebx-root-1.0@workflow",
           "parameters": [
             {
@@ -86,13 +85,13 @@
               "name": "xpath",
               "value": "[osd:contains-case-insensitive(./publication,'|RefDataHubRefresh')]"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/running.svg"
         },
         {
           "type": "action",
           "labelEn": "Completed refreshes",
           "labelFr": "Rafraîchissements terminés",
-          "iconCss": "fa-check-circle-o",
           "serviceKey": "ebx-root-1.0@workflow",
           "parameters": [
             {
@@ -107,7 +106,8 @@
               "name": "xpath",
               "value": "[osd:contains-case-insensitive(./publication,'|RefDataHubRefresh')]"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/done.svg"
         }
       ],
       "iconCss": "fa-home"
@@ -122,7 +122,6 @@
           "type": "action",
           "labelEn": "World map",
           "labelFr": "Carte du monde",
-          "iconCss": "fa-map",
           "serviceKey": "ebx-reference-data@HubMap",
           "parameters": [
             {
@@ -133,28 +132,29 @@
               "name": "instance",
               "value": "ReferenceDataHub"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/worldmap.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-globe",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Continent"
+          "xpath": "/root/Continent",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/continent.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-flag",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Country"
+          "xpath": "/root/Country",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/country.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-map-marker",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Subdivision"
+          "xpath": "/root/Subdivision",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/subdivision.svg"
         }
       ],
       "iconCss": "fa-globe"
@@ -168,7 +168,6 @@
           "type": "action",
           "labelEn": "Currency map",
           "labelFr": "Carte des devises",
-          "iconCss": "fa-globe",
           "serviceKey": "ebx-reference-data@HubCurrencies",
           "parameters": [
             {
@@ -179,13 +178,13 @@
               "name": "instance",
               "value": "ReferenceDataHub"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/currencymap.svg"
         },
         {
           "type": "action",
           "labelEn": "Exchange rate board",
           "labelFr": "Tableau des taux de change",
-          "iconCss": "fa-line-chart",
           "serviceKey": "ebx-reference-data@HubRates",
           "parameters": [
             {
@@ -196,21 +195,22 @@
               "name": "instance",
               "value": "ReferenceDataHub"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/fxboard.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-money",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Currency"
+          "xpath": "/root/Currency",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/currency.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-line-chart",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/ExchangeRate"
+          "xpath": "/root/ExchangeRate",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/exchangerate.svg"
         }
       ],
       "iconCss": "fa-money"
@@ -224,7 +224,6 @@
           "type": "action",
           "labelEn": "Language map",
           "labelFr": "Carte des langues",
-          "iconCss": "fa-language",
           "serviceKey": "ebx-reference-data@HubLanguages",
           "parameters": [
             {
@@ -235,14 +234,15 @@
               "name": "instance",
               "value": "ReferenceDataHub"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/languagemap.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-language",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Language"
+          "xpath": "/root/Language",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/language.svg"
         }
       ],
       "iconCss": "fa-language"
@@ -254,17 +254,17 @@
       "children": [
         {
           "type": "action",
-          "iconCss": "fa-balance-scale",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/LegalForm"
+          "xpath": "/root/LegalForm",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/legalform.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-university",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/RegistrationAuthority"
+          "xpath": "/root/RegistrationAuthority",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/authority.svg"
         }
       ],
       "iconCss": "fa-university"
@@ -278,7 +278,6 @@
           "type": "action",
           "labelEn": "Classification explorer",
           "labelFr": "Explorateur des classifications",
-          "iconCss": "fa-pie-chart",
           "serviceKey": "ebx-reference-data@HubClassifications",
           "parameters": [
             {
@@ -289,325 +288,326 @@
               "name": "instance",
               "value": "ReferenceDataHub"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/explorer.svg"
         },
         {
           "type": "group",
           "labelEn": "NAICS 2022",
           "labelFr": "SCIAN 2022",
-          "iconCss": "fa-calendar-check-o",
           "children": [
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-th-large",
               "labelEn": "Sectors",
               "labelFr": "Secteurs",
               "dataspace": "NAICS",
               "dataset": "NAICS_2022",
-              "xpath": "/root/Sector"
+              "xpath": "/root/Sector",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/sector.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-th",
               "labelEn": "Subsectors",
               "labelFr": "Sous-secteurs",
               "dataspace": "NAICS",
               "dataset": "NAICS_2022",
-              "xpath": "/root/subSector"
+              "xpath": "/root/subSector",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/subsector.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-object-group",
               "labelEn": "Industry groups",
               "labelFr": "Groupes d'industries",
               "dataspace": "NAICS",
               "dataset": "NAICS_2022",
-              "xpath": "/root/industryGroup"
+              "xpath": "/root/industryGroup",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/industrygroup.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-industry",
               "labelEn": "Industries",
               "labelFr": "Industries",
               "dataspace": "NAICS",
               "dataset": "NAICS_2022",
-              "xpath": "/root/industry"
+              "xpath": "/root/industry",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/industry.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-flag-o",
               "labelEn": "National industries",
               "labelFr": "Industries nationales",
               "dataspace": "NAICS",
               "dataset": "NAICS_2022",
-              "xpath": "/root/nationalIndustry"
+              "xpath": "/root/nationalIndustry",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/nationalindustry.svg"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/edition.svg"
         },
         {
           "type": "group",
           "labelEn": "NAICS 2017",
           "labelFr": "SCIAN 2017",
-          "iconCss": "fa-calendar",
           "children": [
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-th-large",
               "labelEn": "Sectors",
               "labelFr": "Secteurs",
               "dataspace": "NAICS",
               "dataset": "NAICS_2017",
-              "xpath": "/root/Sector"
+              "xpath": "/root/Sector",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/sector.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-th",
               "labelEn": "Subsectors",
               "labelFr": "Sous-secteurs",
               "dataspace": "NAICS",
               "dataset": "NAICS_2017",
-              "xpath": "/root/subSector"
+              "xpath": "/root/subSector",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/subsector.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-object-group",
               "labelEn": "Industry groups",
               "labelFr": "Groupes d'industries",
               "dataspace": "NAICS",
               "dataset": "NAICS_2017",
-              "xpath": "/root/industryGroup"
+              "xpath": "/root/industryGroup",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/industrygroup.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-industry",
               "labelEn": "Industries",
               "labelFr": "Industries",
               "dataspace": "NAICS",
               "dataset": "NAICS_2017",
-              "xpath": "/root/industry"
+              "xpath": "/root/industry",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/industry.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-flag-o",
               "labelEn": "National industries",
               "labelFr": "Industries nationales",
               "dataspace": "NAICS",
               "dataset": "NAICS_2017",
-              "xpath": "/root/nationalIndustry"
+              "xpath": "/root/nationalIndustry",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/nationalindustry.svg"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/edition.svg"
         },
         {
           "type": "group",
           "labelEn": "NAICS 2012",
           "labelFr": "SCIAN 2012",
-          "iconCss": "fa-calendar-o",
           "children": [
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-th-large",
               "labelEn": "Sectors",
               "labelFr": "Secteurs",
               "dataspace": "NAICS",
               "dataset": "NAICS_2012",
-              "xpath": "/root/Sector"
+              "xpath": "/root/Sector",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/sector.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-th",
               "labelEn": "Subsectors",
               "labelFr": "Sous-secteurs",
               "dataspace": "NAICS",
               "dataset": "NAICS_2012",
-              "xpath": "/root/subSector"
+              "xpath": "/root/subSector",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/subsector.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-object-group",
               "labelEn": "Industry groups",
               "labelFr": "Groupes d'industries",
               "dataspace": "NAICS",
               "dataset": "NAICS_2012",
-              "xpath": "/root/industryGroup"
+              "xpath": "/root/industryGroup",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/industrygroup.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-industry",
               "labelEn": "Industries",
               "labelFr": "Industries",
               "dataspace": "NAICS",
               "dataset": "NAICS_2012",
-              "xpath": "/root/industry"
+              "xpath": "/root/industry",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/industry.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-flag-o",
               "labelEn": "National industries",
               "labelFr": "Industries nationales",
               "dataspace": "NAICS",
               "dataset": "NAICS_2012",
-              "xpath": "/root/nationalIndustry"
+              "xpath": "/root/nationalIndustry",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/nationalindustry.svg"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/edition.svg"
         },
         {
           "type": "group",
           "labelEn": "NAICS 2007",
           "labelFr": "SCIAN 2007",
-          "iconCss": "fa-calendar-o",
           "children": [
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-th-large",
               "labelEn": "Sectors",
               "labelFr": "Secteurs",
               "dataspace": "NAICS",
               "dataset": "NAICS_2007",
-              "xpath": "/root/Sector"
+              "xpath": "/root/Sector",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/sector.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-th",
               "labelEn": "Subsectors",
               "labelFr": "Sous-secteurs",
               "dataspace": "NAICS",
               "dataset": "NAICS_2007",
-              "xpath": "/root/subSector"
+              "xpath": "/root/subSector",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/subsector.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-object-group",
               "labelEn": "Industry groups",
               "labelFr": "Groupes d'industries",
               "dataspace": "NAICS",
               "dataset": "NAICS_2007",
-              "xpath": "/root/industryGroup"
+              "xpath": "/root/industryGroup",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/industrygroup.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-industry",
               "labelEn": "Industries",
               "labelFr": "Industries",
               "dataspace": "NAICS",
               "dataset": "NAICS_2007",
-              "xpath": "/root/industry"
+              "xpath": "/root/industry",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/industry.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-flag-o",
               "labelEn": "National industries",
               "labelFr": "Industries nationales",
               "dataspace": "NAICS",
               "dataset": "NAICS_2007",
-              "xpath": "/root/nationalIndustry"
+              "xpath": "/root/nationalIndustry",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/nationalindustry.svg"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/edition.svg"
         },
         {
           "type": "group",
           "labelEn": "NAICS 2002",
           "labelFr": "SCIAN 2002",
-          "iconCss": "fa-calendar-o",
           "children": [
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-th-large",
               "labelEn": "Sectors",
               "labelFr": "Secteurs",
               "dataspace": "NAICS",
               "dataset": "NAICS_2002",
-              "xpath": "/root/Sector"
+              "xpath": "/root/Sector",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/sector.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-th",
               "labelEn": "Subsectors",
               "labelFr": "Sous-secteurs",
               "dataspace": "NAICS",
               "dataset": "NAICS_2002",
-              "xpath": "/root/subSector"
+              "xpath": "/root/subSector",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/subsector.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-object-group",
               "labelEn": "Industry groups",
               "labelFr": "Groupes d'industries",
               "dataspace": "NAICS",
               "dataset": "NAICS_2002",
-              "xpath": "/root/industryGroup"
+              "xpath": "/root/industryGroup",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/industrygroup.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-industry",
               "labelEn": "Industries",
               "labelFr": "Industries",
               "dataspace": "NAICS",
               "dataset": "NAICS_2002",
-              "xpath": "/root/industry"
+              "xpath": "/root/industry",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/industry.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-flag-o",
               "labelEn": "National industries",
               "labelFr": "Industries nationales",
               "dataspace": "NAICS",
               "dataset": "NAICS_2002",
-              "xpath": "/root/nationalIndustry"
+              "xpath": "/root/nationalIndustry",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/nationalindustry.svg"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/edition.svg"
         },
         {
           "type": "group",
           "labelEn": "NAICS cross-references",
           "labelFr": "Correspondances SCIAN",
-          "iconCss": "fa-random",
           "children": [
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-exchange",
               "labelEn": "NAICS 2002 → 2022 (five editions)",
               "labelFr": "SCIAN 2002 → 2022 (cinq éditions)",
               "dataspace": "NAICS",
               "dataset": "NAICS_Crosswalk_2002_2022",
-              "xpath": "/root/Crosswalk"
+              "xpath": "/root/Crosswalk",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/crossref.svg"
             },
             {
               "type": "action",
               "optional": true,
-              "iconCss": "fa-random",
               "labelEn": "NAICS 2007 → 2012",
               "labelFr": "SCIAN 2007 → 2012",
               "dataspace": "NAICS",
               "dataset": "NAICS_Crosswalk",
-              "xpath": "/root/crosswalk"
+              "xpath": "/root/crosswalk",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/crossref.svg"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/crossref.svg"
         }
       ],
       "iconCss": "fa-industry"
@@ -619,58 +619,57 @@
       "children": [
         {
           "type": "action",
-          "iconCss": "fa-stethoscope",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Icd10Cm"
+          "xpath": "/root/Icd10Cm",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/icd.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-balance-scale",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/UcumUnit"
+          "xpath": "/root/UcumUnit",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/ucum.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-medkit",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/DosageForm"
+          "xpath": "/root/DosageForm",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/dosage.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-random",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/AdministrationRoute"
+          "xpath": "/root/AdministrationRoute",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/route.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-sitemap",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/TherapeuticArea"
+          "xpath": "/root/TherapeuticArea",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/therapeutic.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-tag",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Brand"
+          "xpath": "/root/Brand",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/brand.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-list-ul",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Indication"
+          "xpath": "/root/Indication",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/indication.svg"
         },
         {
           "type": "action",
           "labelEn": "Substances & products explorer",
           "labelFr": "Explorateur substances et produits",
-          "iconCss": "fa-flask",
           "serviceKey": "ebx-reference-data@HubSubstances",
           "parameters": [
             {
@@ -681,35 +680,36 @@
               "name": "instance",
               "value": "ReferenceDataHub"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/substances.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-flask",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Substance"
+          "xpath": "/root/Substance",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/substance.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-medkit",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Product"
+          "xpath": "/root/Product",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/product.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-eyedropper",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/ProductIngredient"
+          "xpath": "/root/ProductIngredient",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/ingredient.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-archive",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/ProductPackage"
+          "xpath": "/root/ProductPackage",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/package.svg"
         }
       ],
       "iconCss": "fa-heartbeat"
@@ -721,24 +721,24 @@
       "children": [
         {
           "type": "action",
-          "iconCss": "fa-barcode",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Gs1ApplicationIdentifier"
+          "xpath": "/root/Gs1ApplicationIdentifier",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/gs1ai.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-qrcode",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/BarcodeSymbology"
+          "xpath": "/root/BarcodeSymbology",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/symbology.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-hashtag",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/Gs1Prefix"
+          "xpath": "/root/Gs1Prefix",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/gs1prefix.svg"
         }
       ],
       "iconCss": "fa-barcode"
@@ -752,7 +752,6 @@
           "type": "action",
           "labelEn": "Crosswalk board",
           "labelFr": "Tableau des correspondances",
-          "iconCss": "fa-exchange",
           "serviceKey": "ebx-reference-data@HubCrosswalk",
           "parameters": [
             {
@@ -763,105 +762,106 @@
               "name": "instance",
               "value": "ReferenceDataHub"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/crosswalk.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-envelope-o",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
           "xpath": "/root/XwApplicationValue[./status='Proposed' or ./status='Unmapped']",
           "labelEn": "Waiting for review",
-          "labelFr": "À revoir"
+          "labelFr": "À revoir",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/inbox.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-database",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
           "xpath": "/root/XwDomain",
           "labelEn": "Domains",
-          "labelFr": "Domaines"
+          "labelFr": "Domaines",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/domain.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-star",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
           "xpath": "/root/XwReferenceValue",
           "labelEn": "Reference values",
-          "labelFr": "Valeurs de référence"
+          "labelFr": "Valeurs de référence",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/refvalue.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-language",
           "labelEn": "Value labels (languages)",
           "labelFr": "Libellés (langues)",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
-          "xpath": "/root/XwValueLabel"
+          "xpath": "/root/XwValueLabel",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/valuelabel.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-random",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
           "xpath": "/root/XwApplicationValue",
           "labelEn": "Application values",
-          "labelFr": "Valeurs des applications"
+          "labelFr": "Valeurs des applications",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/mapping.svg"
         },
         {
           "type": "group",
           "labelEn": "Response attributes",
           "labelFr": "Attributs de réponse",
-          "iconCss": "fa-list-alt",
           "children": [
             {
               "type": "action",
-              "iconCss": "fa-list-alt",
               "dataspace": "ReferenceData",
               "dataset": "ReferenceDataHub",
               "xpath": "/root/XwAttribute",
               "labelEn": "Attributes",
-              "labelFr": "Attributs"
+              "labelFr": "Attributs",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/attribute.svg"
             },
             {
               "type": "action",
-              "iconCss": "fa-th-list",
               "dataspace": "ReferenceData",
               "dataset": "ReferenceDataHub",
               "xpath": "/root/XwAttributeValue",
               "labelEn": "Attribute values",
-              "labelFr": "Valeurs d'attributs"
+              "labelFr": "Valeurs d'attributs",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/attributevalue.svg"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/attribute.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-tags",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
           "xpath": "/root/XwCategory",
           "labelEn": "Categories",
-          "labelFr": "Catégories"
+          "labelFr": "Catégories",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/category.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-plug",
           "dataspace": "Connectors",
           "dataset": "Connectors",
           "xpath": "/root/Connector[./id='NorthwindCRM' or ./id='TailspinERP' or ./id='ContosoBilling' or ./id='FabrikamHR']",
           "labelEn": "Applications (connectors)",
-          "labelFr": "Applications (connecteurs)"
+          "labelFr": "Applications (connecteurs)",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/connector.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-download",
           "dataspace": "Connectors",
           "dataset": "Connectors",
           "xpath": "/root/Mapping[starts-with(./label,'Crosswalk')]",
           "labelEn": "Application loads (mappings)",
-          "labelFr": "Chargements (mappings)"
+          "labelFr": "Chargements (mappings)",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/load.svg"
         }
       ],
       "iconCss": "fa-exchange"
@@ -874,27 +874,26 @@
       "children": [
         {
           "type": "action",
-          "iconCss": "fa-exclamation-triangle",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
           "xpath": "/root/Country[osd:is-null(./alpha3) or osd:is-null(./primaryCurrency) or osd:is-null(./continent)]",
           "labelEn": "Countries with gaps",
-          "labelFr": "Pays incomplets"
+          "labelFr": "Pays incomplets",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/gaps.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-ban",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
           "xpath": "/root/LegalForm[./Stewardship/status='INACTIVE']",
           "labelEn": "Retired legal forms",
-          "labelFr": "Formes juridiques retirées"
+          "labelFr": "Formes juridiques retirées",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/retired.svg"
         },
         {
           "type": "action",
           "labelEn": "Refresh issues to review",
           "labelFr": "Anomalies de rafraîchissement",
-          "iconCss": "fa-envelope-o",
           "serviceKey": "ebx-root-1.0@workflow",
           "parameters": [
             {
@@ -909,7 +908,8 @@
               "name": "xpath",
               "value": "[osd:contains-case-insensitive(./publication,'|RefDataHubRefresh')]"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/issues.svg"
         }
       ],
       "iconCss": "fa-check-square-o"
@@ -923,7 +923,6 @@
           "type": "action",
           "labelEn": "Seed reference data",
           "labelFr": "Charger les données de référence",
-          "iconCss": "fa-download",
           "serviceKey": "ebx-reference-data@Seed",
           "parameters": [
             {
@@ -934,87 +933,88 @@
               "name": "instance",
               "value": "ReferenceDataHub"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/seed.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-plug",
           "dataspace": "Connectors",
           "dataset": "Connectors",
           "xpath": "/root/Connector[./id='GLEIFReferenceData' or ./id='ECBFrankfurter' or ./id='WikidataSPARQL' or ./id='Countries' or ./id='NLMClinicalTables' or ./id='OpenFDAReference' or ./id='PubChemPUG' or ./id='GS1Reference']",
           "labelEn": "Open-data connectors",
-          "labelFr": "Connecteurs open data"
+          "labelFr": "Connecteurs open data",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/connector.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-random",
           "dataspace": "Connectors",
           "dataset": "Connectors",
           "xpath": "/root/Mapping[starts-with(./label,'RefHub')]",
           "labelEn": "Feeds (mappings)",
-          "labelFr": "Flux (mappings)"
+          "labelFr": "Flux (mappings)",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/feeds.svg"
         },
         {
           "type": "action",
-          "iconCss": "fa-tasks",
           "dataspace": "Connectors",
           "dataset": "Connectors",
           "xpath": "/root/ExecutionRun",
           "labelEn": "Execution runs",
-          "labelFr": "Exécutions"
+          "labelFr": "Exécutions",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/runs.svg"
         },
         {
           "type": "group",
           "labelEn": "Hub configuration",
           "labelFr": "Configuration du hub",
-          "iconCss": "fa-sliders",
           "children": [
             {
               "type": "action",
               "labelEn": "Domains",
               "labelFr": "Domaines",
-              "iconCss": "fa-tags",
               "dataspace": "ReferenceData",
               "dataset": "ReferenceDataHub",
-              "xpath": "/root/HubDomain"
+              "xpath": "/root/HubDomain",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/category.svg"
             },
             {
               "type": "action",
               "labelEn": "Views (tabs)",
               "labelFr": "Vues (onglets)",
-              "iconCss": "fa-columns",
               "dataspace": "ReferenceData",
               "dataset": "ReferenceDataHub",
-              "xpath": "/root/HubView"
+              "xpath": "/root/HubView",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/views.svg"
             },
             {
               "type": "action",
               "labelEn": "Map layers",
               "labelFr": "Couches de la carte",
-              "iconCss": "fa-map-o",
               "dataspace": "ReferenceData",
               "dataset": "ReferenceDataHub",
-              "xpath": "/root/MapLayer"
+              "xpath": "/root/MapLayer",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/maplayers.svg"
             },
             {
               "type": "action",
               "labelEn": "Classification systems",
               "labelFr": "Systèmes de classification",
-              "iconCss": "fa-sitemap",
               "dataspace": "ReferenceData",
               "dataset": "ReferenceDataHub",
-              "xpath": "/root/ClassificationSystem"
+              "xpath": "/root/ClassificationSystem",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/systems.svg"
             },
             {
               "type": "action",
               "labelEn": "Classification levels",
               "labelFr": "Niveaux de classification",
-              "iconCss": "fa-list-ol",
               "dataspace": "ReferenceData",
               "dataset": "ReferenceDataHub",
-              "xpath": "/root/ClassificationLevel"
+              "xpath": "/root/ClassificationLevel",
+              "iconUrl": "/ebx-reference-data/www/refhub/icons/levels.svg"
             }
-          ]
+          ],
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/settings.svg"
         }
       ],
       "iconCss": "fa-cogs"

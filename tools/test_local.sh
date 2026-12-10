@@ -156,19 +156,27 @@ else
 	[[ "$major" == "52" ]] || bad "class files are major $major, not 52 (Java 8)"
 fi
 
-# the packaged perspective: every section, group and action carries a FontAwesome 4 icon (one class, "fa-…")
-python3 -I - "$module_dir/src/main/resources/com/on/ebx/refdata/ReferenceDataHub.perspective.json" <<'PY' || bad "perspective icons"
-import json, re, sys
+# the packaged perspective: sections carry a FontAwesome 4 class ("fa-…"); groups and actions a colour SVG of the module
+# (/ebx-reference-data/www/refhub/icons/<name>.svg, written by tools/menu_icons.py) that exists and is a 16x16 SVG
+python3 -I - "$module_dir/src/main/resources/com/on/ebx/refdata/ReferenceDataHub.perspective.json" "$module_dir/src/main/webapp" <<'PY' || bad "perspective icons"
+import json, os, re, sys
 bad = []
+prefix = "/ebx-reference-data/"
 def walk(items, path):
     for n in items:
         where = path + "/" + (n.get("labelEn") or n.get("xpath") or n.get("serviceKey") or "?")
-        if not re.fullmatch(r"fa-[a-z0-9-]+", n.get("iconCss") or ""):
-            bad.append(where)
+        if n.get("type") == "section":
+            if not re.fullmatch(r"fa-[a-z0-9-]+", n.get("iconCss") or ""):
+                bad.append(where + " (section: fa- class)")
+        else:
+            url = n.get("iconUrl") or ""
+            f = os.path.join(sys.argv[2], url[len(prefix):]) if url.startswith(prefix + "www/refhub/icons/") else None
+            if n.get("iconCss") or not f or not os.path.isfile(f) or 'viewBox="0 0 16 16"' not in open(f).read():
+                bad.append(where + " (" + (url or "no iconUrl") + ")")
         walk(n.get("children", []), where)
 walk(json.load(open(sys.argv[1], encoding="utf-8"))["items"], "")
 if bad:
-    print("perspective items without an icon: " + ", ".join(bad)); sys.exit(1)
+    print("perspective items without their icon: " + ", ".join(bad)); sys.exit(1)
 PY
 
 if [[ "$fail" != "0" ]]; then echo "test_local: FAILED" >&2; exit 1; fi

@@ -40,7 +40,7 @@ GitHub repository); nothing to click:
 |---|---|---|
 | Dataspace | `ReferenceData` (child of Reference) | |
 | Dataset | `ReferenceDataHub` | on the data model packaged in the module (`/WEB-INF/ebx/schemas/ReferenceDataHub.xsd`), so it does not appear in the Data Model Assistant |
-| Perspective | **Reference Data Hub** | the full menu with an icon on every group and item, and its Atlas icon |
+| Perspective | **Reference Data Hub** | the full menu with a colour icon on every group and item (served by the module), and its Atlas icon |
 | Services | hub page views, Seed, Request a new record / change / retirement / deletion, Where used | offered on the hub's tables |
 | APIs | REST `/ebx-reference-data/rest/v1`, MCP server `/ebx-reference-data/rest/mcp` | |
 

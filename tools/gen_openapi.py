@@ -113,7 +113,7 @@ paths = {
 }
 doc = {
   "openapi": "3.0.3",
-  "info": {"title": "EBX Reference Data Hub API", "version": "1.5.1",
+  "info": {"title": "EBX Reference Data Hub API", "version": "1.5.2",
            "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1, "
                           "and the Reference Data Crosswalk that maps every application's code lists to them. "
                           "Every call runs with the caller's EBX permissions.",

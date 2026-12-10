@@ -1,5 +1,13 @@
 # Upgrade
 
+## From 1.5.x to 1.5.2
+
+1. Replace the war and run `tools/smoke.sh`.
+2. For the colour menu icons, as an administrator: `POST /ebx-reference-data/rest/v1/setup/perspective` (replaces the
+   Reference Data Hub perspective; manual menu changes are lost, item numbers change).
+
+No data or data model changes.
+
 ## From 1.5.0 to 1.5.1
 
 1. Replace the war and run `tools/smoke.sh`.

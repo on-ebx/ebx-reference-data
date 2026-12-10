@@ -1,5 +1,15 @@
 # Release notes
 
+## 1.5.2 — 2026-12-10
+
+### Perspective: colour icons
+- Every group and item of the Reference Data Hub menu shows a colour icon: 63 flat 16x16 SVGs in the style and
+  palette of the Data Catalog accelerator's menu, served by this module (`/ebx-reference-data/www/refhub/icons/`), so
+  no other module is needed. `tools/menu_icons.py` writes them; section headers keep a FontAwesome class.
+- The offline tests check that every group and item points to an icon file that exists.
+- To get it on a server installed earlier: `POST /ebx-reference-data/rest/v1/setup/perspective` (administrators;
+  manual menu changes are lost).
+
 ## 1.5.1 — 2026-12-10
 
 ### Perspective
