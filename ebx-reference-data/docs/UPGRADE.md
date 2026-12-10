@@ -1,5 +1,13 @@
 # Upgrade
 
+## From 1.4.x to 1.5.0
+
+1. Replace the war and run `tools/smoke.sh`.
+2. If your dataset uses a data model published from the Data Model Assistant, re-import the model from the module and
+   publish it; then republish the models that point to the hub (e.g. `UMassPeople360`).
+3. Set the languages of your reference domains (`languages`, e.g. `en,fr`) and add the missing labels (Crosswalk tab ›
+   the *missing* badge). Setup › 4 adds the demo's French labels.
+
 ## From 1.4.0 to 1.4.1
 
 1. Replace the war and run `tools/smoke.sh`.

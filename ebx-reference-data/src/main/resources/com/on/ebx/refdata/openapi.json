@@ -2,7 +2,7 @@
  "openapi": "3.0.3",
  "info": {
   "title": "EBX Reference Data Hub API",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1, and the Reference Data Crosswalk that maps every application's code lists to them. Every call runs with the caller's EBX permissions.",
   "license": {
    "name": "Apache-2.0",
@@ -1008,11 +1008,50 @@
   },
   "/v1/crosswalk": {
    "get": {
-    "summary": "Crosswalk overview: categories, reference domains, their applications and mapping coverage",
+    "summary": "Crosswalk overview: totals, categories, and one page of reference domains with their applications, mapping coverage and missing translations",
     "tags": [
      "Crosswalk"
     ],
-    "parameters": [],
+    "parameters": [
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "description": "Only this category",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "description": "Text in the domain id, label or standard",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "First domain",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "1-200",
+      "schema": {
+       "type": "integer",
+       "default": 25
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "OK",
@@ -1566,6 +1605,15 @@
       "schema": {
        "type": "string"
       }
+     },
+     {
+      "name": "lang",
+      "in": "query",
+      "required": false,
+      "description": "Language of the labels (ISO 639-1, e.g. fr, fr-CA); default the main label",
+      "schema": {
+       "type": "string"
+      }
      }
     ],
     "responses": {
@@ -1624,6 +1672,15 @@
       "in": "query",
       "required": true,
       "description": "Target domain",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "lang",
+      "in": "query",
+      "required": false,
+      "description": "Language of the labels",
       "schema": {
        "type": "string"
       }

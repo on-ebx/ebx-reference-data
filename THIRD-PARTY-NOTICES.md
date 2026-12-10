@@ -16,3 +16,7 @@ The war carries no Java library besides its own classes (it runs on a standard E
 
 `data/icd10-hierarchy.json` holds ICD-10-CM chapter and category titles from the CMS ICD-10-CM order files (US government
 work). The `seed/` folder holds configuration and reference data exported from a hub (see README.md for the sources and their terms).
+
+`seed/crosswalk.json` holds the French names of the ISO 3166-1 countries and ISO 4217 currencies from the Debian
+iso-codes project (https://salsa.debian.org/iso-codes-team/iso-codes, read through pycountry), licensed LGPL-2.1-or-later;
+the other crosswalk demo data (fictional applications, gender, marital status and document labels) is this project's.

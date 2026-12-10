@@ -7,7 +7,7 @@ application into Crosswalk: application values. Reference lists: countries and c
 ISO tables), gender (HL7 FHIR AdministrativeGender with the ISO/IEC 5218 codes), marital status (HL7 v3 MaritalStatus),
 identity document types. Run it after changing the demo; Setup › Crosswalk demo installs the file.
 """
-import base64, json, os
+import base64, gettext, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "ebx-reference-data/src/main/webapp/www/refhub/seed/crosswalk.json")
@@ -24,18 +24,18 @@ CATEGORIES = [row(id="GEO", label="Geography", description="Countries and places
 
 REF = [
     row(id="CNTRY", label="Country", kind="Reference", category="GEO", standard="ISO 3166-1", hubTable="Country", hubCodeField="alpha2",
-        hubLabelField="name", hubAltFields="alpha3,numericCode,nativeName", matchPolicy="Standard", autoApproveAt=100, sensitive=False, order=1,
+        hubLabelField="name", hubAltFields="alpha3,numericCode,nativeName", matchPolicy="Standard", autoApproveAt=100, sensitive=False, order=1, languages="en,fr",
         description="The enterprise country list: the hub's ISO 3166-1 table, never typed twice."),
     row(id="CUR", label="Currency", kind="Reference", category="FIN", standard="ISO 4217", hubTable="Currency", hubCodeField="code",
-        hubLabelField="name", hubAltFields="numericCode", matchPolicy="Standard", autoApproveAt=100, sensitive=False, order=2,
+        hubLabelField="name", hubAltFields="numericCode", matchPolicy="Standard", autoApproveAt=100, sensitive=False, order=2, languages="en,fr",
         description="The enterprise currency list: the hub's ISO 4217 table."),
     row(id="GENDER", label="Administrative gender", kind="Reference", category="PERSON", standard="HL7 FHIR AdministrativeGender; ISO/IEC 5218 codes",
-        matchPolicy="Standard", autoApproveAt=101, sensitive=True, order=3,
+        matchPolicy="Standard", autoApproveAt=101, sensitive=True, order=3, languages="en,fr",
         description="Administrative gender for records about people. Every mapping is reviewed by a steward."),
     row(id="MARITAL", label="Marital status", kind="Reference", category="PERSON", standard="HL7 v3 MaritalStatus", matchPolicy="Standard",
-        autoApproveAt=101, sensitive=True, order=4, description="Marital status for records about people. Every mapping is reviewed by a steward."),
+        autoApproveAt=101, sensitive=True, order=4, languages="en,fr", description="Marital status for records about people. Every mapping is reviewed by a steward."),
     row(id="IDDOC", label="Identity document type", kind="Reference", category="IDENT", standard="Enterprise list", matchPolicy="Standard",
-        autoApproveAt=100, sensitive=False, order=5, description="Types of identity documents accepted by the enterprise."),
+        autoApproveAt=100, sensitive=False, order=5, languages="en,fr", description="Types of identity documents accepted by the enterprise."),
 ]
 
 VALUES = {
@@ -51,6 +51,27 @@ VALUES = {
 }
 REF_VALUES = [row(domain=d, code=c, label=l, language="en", golden=True, parentCode=p, synonyms=s, order=i + 1)
               for d, vals in VALUES.items() for i, (c, l, s, p) in enumerate(vals)]
+
+# French labels: hand-written for the typed lists; for countries and currencies the iso-codes translations (pycountry,
+# LGPL-2.1), installed only for the codes the hub holds.
+FR = {
+    "GENDER": [("male", "Masculin", "homme"), ("female", "Féminin", "femme"), ("other", "Autre", None), ("unknown", "Inconnu", "non connu"),
+               ("not-applicable", "Sans objet", "non applicable")],
+    "MARITAL": [("A", "Annulé", None), ("D", "Divorcé", "Divorcée"), ("I", "Interlocutoire", None), ("L", "Séparé légalement", "Séparé|Séparée"),
+                ("M", "Marié", "Mariée"), ("C", "Union libre", "Concubinage"), ("P", "Polygame", None), ("T", "Partenaire domestique", "PACS|Pacsé|Union civile"),
+                ("U", "Non marié", None), ("S", "Célibataire", "Jamais marié"), ("W", "Veuf", "Veuve")],
+    "IDDOC": [("PPT", "Passeport", None), ("NID", "Carte nationale d'identité", "Carte d'identité|CNI"), ("DL", "Permis de conduire", None),
+              ("RP", "Titre de séjour", "Carte de séjour|Permis de séjour"), ("BC", "Acte de naissance", None)],
+}
+VALUE_LABELS = [row(domain=d, code=c, language="fr", label=l, synonyms=syn) for d, vals in FR.items() for c, l, syn in vals]
+try:
+    import pycountry
+    t = gettext.translation("iso3166-1", pycountry.LOCALES_DIR, languages=["fr"])
+    VALUE_LABELS += [row(domain="CNTRY", code=c.alpha_2, language="fr", label=t.gettext(c.name)) for c in pycountry.countries]
+    t = gettext.translation("iso4217", pycountry.LOCALES_DIR, languages=["fr"])
+    VALUE_LABELS += [row(domain="CUR", code=c.alpha_3, language="fr", label=t.gettext(c.name)) for c in pycountry.currencies]
+except ImportError:
+    raise SystemExit("pip install pycountry (French country and currency names)")
 
 ATTRS = [
     row(domain="CNTRY", name="countryCode3", label="Country code (alpha-3)", type="Code", required=True, hubField="alpha3", order=1),
@@ -76,6 +97,7 @@ ATTR_VALUES += [row(domain="IDDOC", code=c, attribute=a, value=v) for c, a, v in
                  ("BC", "travelDocument", "false"), ("BC", "photo", "false")]]
 
 # ------------------------------------------------------------------ fictional applications
+LANG = {"ContosoBilling": "fr"}
 CAT = {"CNTRY": "GEO", "CUR": "FIN", "GENDER": "PERSON", "MARITAL": "PERSON", "IDDOC": "IDENT"}
 APPS = {
     "NorthwindCRM": ("Northwind CRM", "NWCRM", 98, {
@@ -91,10 +113,10 @@ APPS = {
                             ("CA", "Canada"), ("CN", "China"), ("BR", "Brazil"), ("AU", "Australia")]),
         "CUR": ("WAERS_NUM", [("840", "USD"), ("978", "EUR"), ("826", "GBP"), ("392", "JPY"), ("124", "CAD")]),
     }),
-    "ContosoBilling": ("Contoso Billing", "CTB", 100, {
-        "CNTRY": ("CTRY_ID", [("C001", "United States of America"), ("C002", "France"), ("C003", "Deutschland"), ("C004", "United Kingdom"),
-                              ("C005", "Espagne"), ("C006", "Itlay"), ("C007", "Côte d'Ivoire"), ("C008", "Holland")]),
-        "CUR": ("CCY_NAME", [("EUR-1", "Euro"), ("USD-1", "US Dollar"), ("GBP-1", "Pound Sterling"), ("JPY-1", "Yen")]),
+    "ContosoBilling": ("Contoso Billing", "CTB", 100, {  # a French-language application: its labels are in French
+        "CNTRY": ("CTRY_ID", [("C001", "États-Unis d'Amérique"), ("C002", "France"), ("C003", "Allemagne"), ("C004", "Royaume-Uni"),
+                              ("C005", "Espagne"), ("C006", "Itlaie"), ("C007", "Côte d'Ivoire"), ("C008", "Hollande")]),
+        "CUR": ("CCY_NAME", [("EUR-1", "Euro"), ("USD-1", "Dollar américain"), ("GBP-1", "Livre sterling"), ("JPY-1", "Yen")]),
     }),
     "FabrikamHR": ("Fabrikam HR", "FHR", 101, {
         "CNTRY": ("NATIONALITY", [("U.S.A.", None), ("FRAN", None), ("GERM", None), ("U.K.", None), ("MEX", None), ("Holland", None)]),
@@ -112,7 +134,7 @@ for cid, (label, prefix, auto, lists) in APPS.items():
         mapping_label = f"Crosswalk: {label} codes"
         APP_DOMAINS.append(row(id=dom, label=f"{label} · {appname}", kind="Application", parentDomain=ref, application=cid,
                                applicationDomainName=appname, inboundMapping=mapping_label, matchPolicy="Standard",
-                               autoApproveAt=101 if ref in ("GENDER", "MARITAL") else auto, category=CAT[ref],
+                               autoApproveAt=101 if ref in ("GENDER", "MARITAL") else auto, category=CAT[ref], languages=LANG.get(cid, "en"),
                                sensitive=ref in ("GENDER", "MARITAL"), description=f"The {appname} list of {label} (demo application)."))
         VALUES_BY_DOMAIN[dom] = [{"code": c, "label": l} for c, l in codes]
         for c, l in codes:
@@ -138,8 +160,8 @@ for cid, (label, prefix, auto, lists) in APPS.items():
 seed = {"format": "refhub-crosswalk", "version": 1,
         "note": "Demo data only: fictional applications. Installed by Setup › Crosswalk demo (tables, then connectors, then loads).",
         "XwCategory": CATEGORIES, "XwDomainReference": REF, "XwDomainApplication": APP_DOMAINS, "XwReferenceValue": REF_VALUES,
-        "XwAttribute": ATTRS, "XwAttributeValue": ATTR_VALUES,
+        "XwValueLabel": VALUE_LABELS, "XwAttribute": ATTRS, "XwAttributeValue": ATTR_VALUES,
         "connectors": {"format": "ebx-connectors-config", "version": 1, "connectors": CONNECTORS, "mappings": MAPPINGS},
         "samples": SAMPLES, "values": VALUES_BY_DOMAIN}
 json.dump(seed, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(f"{OUT}: {len(REF)} reference domains, {len(APP_DOMAINS)} application domains, {len(REF_VALUES)} typed values, {len(CONNECTORS)} applications")
+print(f"{OUT}: {len(REF)} reference domains, {len(APP_DOMAINS)} application domains, {len(REF_VALUES)} typed values, {len(VALUE_LABELS)} French labels, {len(CONNECTORS)} applications")

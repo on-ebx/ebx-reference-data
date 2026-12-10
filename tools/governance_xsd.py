@@ -22,8 +22,8 @@ EXEMPT = {"ReferenceSource", "HubDomain", "HubView", "MapLayer", "Classification
 TRIGGER = "com.on.ebx.refdata.governance.ReferenceGuardTrigger"
 XW_TRIGGER = "com.on.ebx.refdata.crosswalk.CrosswalkTrigger"
 # crosswalk tables: their own trigger (governance + crosswalk rules); the mapping tables carry a status of their own, no lifecycle
-XW_TABLES = {"XwCategory", "XwDomain", "XwReferenceValue", "XwAttribute", "XwAttributeValue", "XwApplicationValue"}
-NO_LIFECYCLE = {"XwAttribute", "XwAttributeValue", "XwApplicationValue"}
+XW_TABLES = {"XwCategory", "XwDomain", "XwReferenceValue", "XwValueLabel", "XwAttribute", "XwAttributeValue", "XwApplicationValue"}
+NO_LIFECYCLE = {"XwValueLabel", "XwAttribute", "XwAttributeValue", "XwApplicationValue"}
 EXTENSIONS = "com.on.ebx.refdata.governance.Governance"
 MODULE = "ebx-reference-data"
 

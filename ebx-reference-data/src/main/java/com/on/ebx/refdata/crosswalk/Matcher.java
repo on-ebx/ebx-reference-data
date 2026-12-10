@@ -19,8 +19,9 @@ import java.util.Set;
  * <li><b>approved elsewhere</b> (99): another application of the same reference domain already has this code or label
  * mapped by a steward;</li>
  * <li><b>exact code</b> (100): the reference code itself, or (98) one of its other code forms (alpha-3, numeric…);</li>
- * <li><b>exact name</b> (97): the label, a native or official name, a synonym; (85) every word of the label is in the
- * application's label ("United States of America" for United States);</li>
+ * <li><b>exact name</b> (97): the label, its translations, a native or official name, a synonym; (85) every word of one of
+ * those names is in the application's label ("United States of America" for United States, "États-Unis d'Amérique" for
+ * États-Unis);</li>
  * <li><b>close spelling</b> (up to 90, Standard and Loose policies): at most one edit in five letters (a swap of two letters is one edit);</li>
  * <li><b>abbreviation</b> (85 initials "USA", 80 a prefix "FRAN", 75 a single first letter unique in the domain "M", 70 the
  * letters in order), Standard and Loose policies.</li>
@@ -243,12 +244,25 @@ public final class Matcher
 				{
 					continue;
 				}
-				// every word of the label (two at least) in the application's label
-				final List<String> labelWords = new ArrayList<String>(Arrays.asList(Matcher.norm(c.label).split(" ")));
-				labelWords.removeAll(Matcher.STOP);
-				if (labelWords.size() >= 2 && Arrays.asList(words.split(" ")).containsAll(labelWords))
+				// every word of the label, or of a name in another language (two words at least), in the application's label
+				final List<String> names = new ArrayList<String>();
+				names.add(c.label);
+				for (final String syn : c.synonyms)
 				{
-					Matcher.keep(best, new Hit(c.code, 85, "exact name"));
+					if (!Matcher.codeLike(syn))
+					{
+						names.add(syn);
+					}
+				}
+				for (final String name : names)
+				{
+					final List<String> labelWords = new ArrayList<String>(Arrays.asList(Matcher.norm(name).split(" ")));
+					labelWords.removeAll(Matcher.STOP);
+					if (labelWords.size() >= 2 && Arrays.asList(words.split(" ")).containsAll(labelWords))
+					{
+						Matcher.keep(best, new Hit(c.code, 85, "exact name"));
+						break;
+					}
 				}
 				if (!fuzzy)
 				{

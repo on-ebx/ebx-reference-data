@@ -116,6 +116,13 @@
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;z-index:10}
   .toast.on{opacity:1}
   /* crosswalk */
+  .xwbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .xwbar .chips{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
+  .xwbar .chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff;cursor:pointer}
+  .xwbar .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .xwbar input,.xwbar select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+  .tr-miss{font-size:10.5px;font-weight:700;background:#fff4e0;color:#9a5b00;border-radius:6px;padding:2px 6px;cursor:pointer}
+  .tr-ok{font-size:10.5px;font-weight:600;background:#e5f4e4;color:#22663a;border-radius:6px;padding:2px 6px}
   .xwk{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
   .xwk div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .xwk b{display:block;font-size:22px;letter-spacing:-.4px}.xwk span{font-size:12px;color:var(--muted)}
@@ -386,6 +393,10 @@
     </div>
   </section>
   <section id="xwsec" class="hidden">
+    <div class="xwbar" id="xwbar"><div class="chips" id="xwcats"></div>
+      <input id="xwq" type="search" placeholder="Find a domain: id, name or standard" size="28">
+      <span class="mut" id="xwpage"></span><button class="btn small line" id="xwprev">‹</button><button class="btn small line" id="xwnext">›</button>
+      <select id="xwlang" title="Language of the labels"><option value="">Main labels</option><option value="en">English</option><option value="fr">Français</option></select></div>
     <div class="xwk" id="xwkpis"></div>
     <div class="xwgrid">
       <div>
@@ -400,7 +411,7 @@
       </div>
       <div>
         <div class="xwcard"><h3>Resolve and translate <small>what applications call through the API or an AI agent through MCP</small></h3>
-          <div class="xwform"><select id="xwrdom"></select><input id="xwrcode" placeholder="Code or text, e.g. U.S.A." size="16"><span class="mut">→</span><select id="xwrto"><option value="">(meaning only)</option></select><button class="btn small violet" id="xwrgo">Resolve</button></div>
+          <div class="xwform"><input id="xwrdom" list="xwdoms" placeholder="Domain, e.g. CNTRY" size="14"><datalist id="xwdoms"></datalist><input id="xwrcode" placeholder="Code or text, e.g. U.S.A." size="16"><span class="mut">→</span><input id="xwrto" list="xwdoms" placeholder="(meaning only)" size="14"><button class="btn small violet" id="xwrgo">Resolve</button></div>
           <div class="xwout" id="xwrout"><span class="mut">Try FHR_CNTRY · FRAN, CNTRY · Deutschland, or NWCRM_CNTRY · USA → TSERP_CNTRY.</span></div>
         </div>
         <div class="xwcard"><h3>Lineage <small>where a reference value comes from and which application codes it stands for</small></h3>
@@ -1545,29 +1556,41 @@ async function mcpCall(server, tool, args) {
 }
 /* ---------- Reference Data Crosswalk: coverage, review queue, resolve and translate, lineage (REST /v1/crosswalk) ---------- */
 const XW = '/ebx-reference-data/rest/v1/crosswalk';
-const XWQ = (extra) => '?' + new URLSearchParams({ ...(DS !== 'ReferenceData' ? { ds: DS } : {}), ...(D !== 'ReferenceDataHub' ? { dataset: D } : {}), ...(extra || {}) });
+const XWQ = (extra) => '?' + new URLSearchParams({ ...(DS !== 'ReferenceData' ? { ds: DS } : {}), ...(D !== 'ReferenceDataHub' ? { dataset: D } : {}), ...(xwLang ? { lang: xwLang } : {}), ...(extra || {}) });
 async function xwApi(path, opt, extra) {
   const r = await fetch(XW + path + XWQ(extra), { credentials: 'include', headers: opt && opt.body ? JH : H, ...(opt || {}) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(j.error || ('HTTP ' + r.status)); e.status = r.status; throw e; }
   return j;
 }
-let xwData = null, xwRefValues = {};
+let xwData = null, xwRefValues = {}, xwLang = '', xwCat = '', xwText = '', xwOffset = 0;
+const XW_PAGE = 20;
 const xwPct = (n, t) => t ? (100 * n / t) : 0;
 async function drawCrosswalk() {
-  try { xwData = await xwApi(''); }
+  try { xwData = await xwApi('', null, { offset: xwOffset, limit: XW_PAGE, ...(xwCat ? { category: xwCat } : {}), ...(xwText ? { q: xwText } : {}) }); }
   catch (e) {
     $('#xwdomains').innerHTML = `<div class="mut">${e.status === 404 ? 'This hub has no crosswalk yet: import and publish the module\'s data model (release 1.4), then run Setup › 4.' : esc(e.message)}</div>`;
     $('#xwqueue').innerHTML = ''; $('#xwkpis').innerHTML = ''; return;
   }
   const apps = xwData.domains.flatMap(d => d.applications.map(a => ({ ...a, ref: d })));
-  const proposed = apps.reduce((s, a) => s + a.proposed, 0), unmapped = apps.reduce((s, a) => s + a.unmapped, 0);
-  const appNames = new Set(apps.map(a => a.application));
-  $('#xwkpis').innerHTML = [[xwData.domains.length, 'reference domains'], [appNames.size, 'applications'], [fmt(xwData.applicationValues), 'application codes'],
-    [xwData.coverage == null ? '–' : xwData.coverage + '%', 'mapped'], [fmt(proposed + unmapped), 'waiting for a steward']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#xwkpis').innerHTML = [[fmt(xwData.referenceDomains), 'reference domains'], [fmt(xwData.applications), 'applications · ' + fmt(xwData.applicationDomains) + ' lists'], [fmt(xwData.applicationValues), 'application codes'],
+    [xwData.coverage == null ? '–' : xwData.coverage + '%', 'mapped'], [fmt(xwData.waiting), 'waiting for a steward']].map(([b, s]) => `<div><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+  const cats = [{ id: '', label: 'All categories', domains: xwData.referenceDomains }, ...xwData.categories];
+  if (cats.length > 9) { // many categories: a list instead of chips
+    $('#xwcats').innerHTML = `<select id="xwcatsel">${cats.map(c => `<option value="${esc(c.id)}" ${c.id === xwCat ? 'selected' : ''}>${esc(c.label)} · ${fmt(c.domains)}</option>`).join('')}</select>`;
+    $('#xwcatsel').onchange = () => { xwCat = $('#xwcatsel').value; xwOffset = 0; drawCrosswalk(); };
+  } else {
+    $('#xwcats').innerHTML = cats.map(c =>
+      `<span class="chip ${c.id === xwCat ? 'on' : ''}" data-cat="${esc(c.id)}" title="${esc(c.stewardRole ? 'Decided by role ' + c.stewardRole : 'Decided by the hub stewards')}">${esc(c.label)} · ${fmt(c.domains)}</span>`).join('');
+    $('#xwcats').querySelectorAll('[data-cat]').forEach(c => c.onclick = () => { xwCat = c.dataset.cat; xwOffset = 0; drawCrosswalk(); });
+  }
+  $('#xwpage').textContent = xwData.matching ? `${fmt(xwOffset + 1)}–${fmt(Math.min(xwOffset + XW_PAGE, xwData.matching))} of ${fmt(xwData.matching)}` : '';
+  $('#xwprev').disabled = xwOffset === 0; $('#xwnext').disabled = xwOffset + XW_PAGE >= xwData.matching;
   if (!xwData.domains.length) { $('#xwdomains').innerHTML = '<div class="mut">No domain yet: run Setup › 4 · Reference Data Crosswalk demo, or create domains in EBX.</div>'; }
   else $('#xwdomains').innerHTML = xwData.domains.map(d => `<div class="xwdom"><div class="hd"><b>${esc(d.label)}</b><code class="mut">${esc(d.id)}</code>
       ${d.standard ? `<span class="tag grey">${esc(d.standard)}</span>` : ''}${d.hubTable ? `<span class="tag">hub table ${esc(d.hubTable)}</span>` : ''}${d.sensitive ? '<span class="sens">sensitive</span>' : ''}
+      ${(d.languages || []).length ? `<span class="tag grey">${esc(d.languages.join(' · ').toUpperCase())}</span>` : ''}
+      ${Object.entries(d.missingTranslations || {}).map(([l, n]) => n ? `<span class="tr-miss" data-tr="${esc(d.id)}" data-lang="${esc(l)}" title="Values without a ${esc(l)} label">${esc(l.toUpperCase())}: ${fmt(n)} missing</span>` : `<span class="tr-ok">${esc(l.toUpperCase())} ✓</span>`).join('')}
       <span class="mut" style="margin-left:auto">${fmt(d.values)} values</span>
       ${d.hubTable ? `<button class="btn small line" data-sync="${esc(d.id)}" title="Synchronise the values from the hub table">↻ Sync</button>` : ''}
       <button class="btn small line" data-open="${esc(d.id)}">Values ↗</button></div>
@@ -1577,6 +1600,7 @@ async function drawCrosswalk() {
       <span>${a.inboundMapping ? `<button class="btn small line" data-load="${esc(a.id)}" title="Load the codes through the connector (${esc(a.inboundMapping)}) and match them">⇣ Load</button>` : ''}
         <button class="btn small line" data-q="${esc(a.id)}">Review</button><button class="btn small line" data-pub="${esc(a.id)}" title="The approved crosswalk, as sent back to ${esc(a.application)}">⇡</button></span></div>`).join('')
       : '<div class="mut" style="font-size:12px">No application mapped to this domain yet.</div>'}</div>`).join('');
+  $('#xwdomains').querySelectorAll('[data-tr]').forEach(b => b.onclick = () => openRecord(tableUrl('/root/XwValueLabel', `./domain='${b.dataset.tr}' and ./language='${b.dataset.lang}'`), `${b.dataset.lang} labels · ${b.dataset.tr}`));
   $('#xwdomains').querySelectorAll('[data-open]').forEach(b => b.onclick = () => openRecord(tableUrl('/root/XwReferenceValue', `./domain='${b.dataset.open}'`), 'Reference values · ' + b.dataset.open));
   $('#xwdomains').querySelectorAll('[data-sync]').forEach(b => b.onclick = async () => { b.disabled = true;
     try { const r = await xwApi(`/domains/${b.dataset.sync}/sync`, { method: 'POST' }); toast(`${b.dataset.sync}: ${r.created} new, ${r.updated} updated, ${r.retired} retired from ${r.hubTable}`); drawCrosswalk(); }
@@ -1596,22 +1620,27 @@ async function drawCrosswalk() {
   const keep = $('#xwqdom').value;
   $('#xwqdom').innerHTML = '<option value="">All applications</option>' + apps.map(a => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join(''); $('#xwqdom').value = keep;
   const opt = d => `<option value="${esc(d.id)}">${esc(d.id)} · ${esc(d.label)}</option>`;
-  if (!$('#xwrdom').options.length) {
-    $('#xwrdom').innerHTML = all.map(opt).join(''); $('#xwrto').innerHTML = '<option value="">(meaning only)</option>' + all.map(opt).join('');
-    $('#xwldom').innerHTML = doms.map(opt).join('');
+  $('#xwdoms').innerHTML = all.map(d => `<option value="${esc(d.id)}">${esc(d.label)}</option>`).join('');
+  const keepL = $('#xwldom').value; $('#xwldom').innerHTML = doms.map(opt).join(''); if (doms.some(d => d.id === keepL)) $('#xwldom').value = keepL;
+  if (!$('#xwrdom').value && doms.length) $('#xwrdom').value = doms[0].id;
+  if (!xwData.wired) {
+    xwData.wired = true; $('#xwq').onchange = () => { xwText = $('#xwq').value.trim(); xwOffset = 0; drawCrosswalk(); };
+    $('#xwprev').onclick = () => { xwOffset = Math.max(0, xwOffset - XW_PAGE); drawCrosswalk(); };
+    $('#xwnext').onclick = () => { xwOffset += XW_PAGE; drawCrosswalk(); };
+    $('#xwlang').onchange = () => { xwLang = $('#xwlang').value; xwRefValues = {}; drawCrosswalk(); if ($('#xwrcode').value) xwResolve(); };
     $('#xwqdom').onchange = drawQueue; $('#xwrgo').onclick = xwResolve; $('#xwrcode').onkeydown = e => { if (e.key === 'Enter') xwResolve(); };
     $('#xwldom').onchange = xwLineageValues; $('#xwlval').onchange = xwLineage;
     $('#xwreview').onclick = async () => { const dom = $('#xwqdom').value; if (!dom) { toast('Choose an application first'); return; }
       try { const r = await xwApi(`/domains/${dom}/review`, { method: 'POST', body: JSON.stringify({ reason: 'Review of the crosswalk proposals of ' + dom }) });
         toast(`Change request started: ${r.title}. Open it from your work items.`, 6000); if (r.url) openRecord(r.url, r.title); }
       catch (e) { toast(e.message, 6000); } };
-    if (doms.length) { xwLineageValues(); }
   }
+  if (doms.length && !$('#xwlval').options.length) xwLineageValues();
   drawQueue();
   if ($('#xwlval').value) xwLineage();
 }
 async function refValues(domain) {
-  if (!xwRefValues[domain]) xwRefValues[domain] = (await xwApi('/domains/' + encodeURIComponent(domain))).values.filter(v => !v.retired);
+  if (!xwRefValues[domain] && xwRefValues[domain + '?'] === undefined) xwRefValues[domain] = (await xwApi('/domains/' + encodeURIComponent(domain))).values.filter(v => !v.retired);
   return xwRefValues[domain];
 }
 async function drawQueue() {
@@ -1695,6 +1724,12 @@ async function installCrosswalk() {
     for (const d of seed.XwDomainReference.filter(r => v(r, 'hubTable'))) {
       try { const r = await xwApi(`/domains/${v(d, 'id')}/sync`, { method: 'POST' }); log(`  ${v(d, 'id')} from hub table ${r.hubTable}: ${r.created} new, ${r.updated} updated, ${r.unchanged} unchanged`); }
       catch (e) { log(`  ${v(d, 'id')}: ${e.message} (seed the hub table first, step 3)`); }
+    }
+    // labels in the other languages, for the values this hub holds (a hub table may not carry every ISO code)
+    if (seed.XwValueLabel) {
+      const known = new Set((await restAll('XwReferenceValue')).map(r => v(r, 'domain') + '|' + v(r, 'code')));
+      await insertMissing('XwValueLabel', seed.XwValueLabel.filter(r => known.has(r.content.domain.content + '|' + r.content.code.content)),
+        r => [v(r, 'domain'), v(r, 'code'), v(r, 'language')], 'Labels in other languages');
     }
     let viaConnector = false;
     try {

@@ -48,6 +48,15 @@ public final class CrosswalkTestAccess
 		approved.put("merica", "US");
 		OfflineTests.eq("approved elsewhere", "US/99/approved elsewhere", CrosswalkTestAccess.top("MERICA", null, countries, approved, null));
 		OfflineTests.eq("swapped letters", "IT/72/close spelling", CrosswalkTestAccess.top("C006", "Itlay", Arrays.asList(new Matcher.Candidate("IT", "Italy", "ITA|380")), null, null));
+		final List<Matcher.Candidate> bilingual = Arrays.asList(new Matcher.Candidate("DE", "Germany", "DEU|276|Allemagne"),
+			new Matcher.Candidate("ES", "Spain", "ESP|724|Espagne|España"));
+		OfflineTests.eq("French label", "ES/97/exact name", CrosswalkTestAccess.top("C005", "Espagne", bilingual, null, null));
+		OfflineTests.eq("French label, no accent", "DE/97/exact name", CrosswalkTestAccess.top("ALLEMAGNE", null, bilingual, null, null));
+		OfflineTests.eq("French words contained", "US/85/exact name", CrosswalkTestAccess.top("C001", "États-Unis d'Amérique",
+			Arrays.asList(new Matcher.Candidate("US", "United States", "USA|840|États-Unis")), null, null));
+		OfflineTests.eq("French typo", "IT/75/close spelling", CrosswalkTestAccess.top("C006", "Itlaie", Arrays.asList(new Matcher.Candidate("IT", "Italy", "ITA|380|Italie")), null, null));
+		OfflineTests.eq("languages", "[en, fr, fr-CA]", String.valueOf(Crosswalk.languages("en, fr,fr-CA,fr")));
+		OfflineTests.ok("language pattern", "fr-CA".matches(CrosswalkTrigger.LANGUAGE) && !"French".matches(CrosswalkTrigger.LANGUAGE));
 		OfflineTests.eq("nothing", null, CrosswalkTestAccess.top("ZZZZZZZ", null, countries, null, null));
 		final List<Matcher.Candidate> gender = Arrays.asList(new Matcher.Candidate("male", "Male", "1|man"), new Matcher.Candidate("female", "Female", "2|woman"),
 			new Matcher.Candidate("other", "Other", null), new Matcher.Candidate("unknown", "Unknown", "0|not known"),

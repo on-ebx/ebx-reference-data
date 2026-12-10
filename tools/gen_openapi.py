@@ -65,7 +65,9 @@ paths = {
   "/v1/governance/expire": {"post": op("Retire the records whose end of validity has passed (stewards)",
       [p("dryRun", "query", "true: only list them", schema={"type": "boolean", "default": True})], tag="Governance")},
   "/v1/setup/naics-editions": {"post": op("Add the NAICS 2017 and 2022 editions and the 2002-2022 crosswalk datasets when missing (administrators)", tag="Module")},
-  "/v1/crosswalk": {"get": op("Crosswalk overview: categories, reference domains, their applications and mapping coverage", tag="Crosswalk")},
+  "/v1/crosswalk": {"get": op("Crosswalk overview: totals, categories, and one page of reference domains with their applications, mapping coverage and missing translations",
+      [p("category", "query", "Only this category"), p("q", "query", "Text in the domain id, label or standard"),
+       p("offset", "query", "First domain", schema={"type": "integer", "default": 0}), p("limit", "query", "1-200", schema={"type": "integer", "default": 25})], tag="Crosswalk")},
   "/v1/crosswalk/queue": {"get": op("Application codes waiting for a steward: proposals first, then codes without a match",
       [p("domain", "query", "Application domain (default: all)"), p("limit", "query", "1-500", schema={"type": "integer", "default": 100})], tag="Crosswalk")},
   "/v1/crosswalk/domains/{domain}": {"get": op("Values of a domain: reference values with their attributes, or application values with their mapping",
@@ -95,9 +97,10 @@ paths = {
   "/v1/crosswalk/domains/{domain}/publish": {"post": op("The approved crosswalk sent back to the application through its connector",
       [p("domain", "path", "Application domain id"), p("dryRun", "query", "Only build the document", schema={"type": "boolean", "default": True})], tag="Crosswalk")},
   "/v1/crosswalk/resolve/{domain}/{code}": {"get": op("What a code means: the approved value for an application code, or the matched value for any text in a reference domain, with its response attributes",
-      [p("domain", "path", "Domain id"), p("code", "path", "Code or text")], tag="Crosswalk")},
+      [p("domain", "path", "Domain id"), p("code", "path", "Code or text"), p("lang", "query", "Language of the labels (ISO 639-1, e.g. fr, fr-CA); default the main label")], tag="Crosswalk")},
   "/v1/crosswalk/translate": {"get": op("One application's code in another application's terms, through the approved crosswalk",
-      [p("from", "query", "Domain of the code", True), p("code", "query", "The code", True), p("to", "query", "Target domain", True)], tag="Crosswalk")},
+      [p("from", "query", "Domain of the code", True), p("code", "query", "The code", True), p("to", "query", "Target domain", True),
+       p("lang", "query", "Language of the labels")], tag="Crosswalk")},
   "/v1/crosswalk/lineage/{domain}/{code}": {"get": op("Where a reference value comes from and which application codes stand for it",
       [p("domain", "path", "Reference domain id"), p("code", "path", "Reference code")], tag="Crosswalk")},
   "/v1/crosswalk/export/{domain}": {"get": op("The approved crosswalk of one application, with the response attributes", [p("domain", "path", "Application domain id")], tag="Crosswalk")},
@@ -109,7 +112,7 @@ paths = {
 }
 doc = {
   "openapi": "3.0.3",
-  "info": {"title": "EBX Reference Data Hub API", "version": "1.4.1",
+  "info": {"title": "EBX Reference Data Hub API", "version": "1.5.0",
            "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1, "
                           "and the Reference Data Crosswalk that maps every application's code lists to them. "
                           "Every call runs with the caller's EBX permissions.",

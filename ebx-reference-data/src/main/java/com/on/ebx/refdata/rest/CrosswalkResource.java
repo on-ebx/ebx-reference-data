@@ -68,26 +68,29 @@ public final class CrosswalkResource
 		}
 	}
 
+	/** Totals, categories and one page of reference domains (filter by category and text). */
 	@GET
-	public Response overview(@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	public Response overview(@QueryParam("category") final String pCategory, @QueryParam("q") final String pText,
+		@QueryParam("offset") @DefaultValue("0") final int pOffset, @QueryParam("limit") @DefaultValue("25") final int pLimit,
+		@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
 	{
-		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).overview());
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).overview(pCategory, pText, pOffset, pLimit));
 	}
 
 	@GET
 	@Path("/queue")
 	public Response queue(@QueryParam("domain") final String pDomain, @QueryParam("limit") @DefaultValue("100") final int pLimit,
-		@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+		@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset, @QueryParam("lang") final String pLang)
 	{
-		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).queue(pDomain, pLimit));
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).language(pLang).queue(pDomain, pLimit));
 	}
 
 	@GET
 	@Path("/domains/{domain}")
 	public Response values(@PathParam("domain") final String pDomain, @QueryParam("status") final String pStatus, @QueryParam("ds") final String pDs,
-		@QueryParam("dataset") final String pDataset)
+		@QueryParam("dataset") final String pDataset, @QueryParam("lang") final String pLang)
 	{
-		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).values(pDomain, pStatus));
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).language(pLang).values(pDomain, pStatus));
 	}
 
 	/** Synchronises a hub-backed reference domain from its hub table. */
@@ -160,32 +163,32 @@ public final class CrosswalkResource
 	@GET
 	@Path("/resolve/{domain}/{code}")
 	public Response resolve(@PathParam("domain") final String pDomain, @PathParam("code") final String pCode, @QueryParam("ds") final String pDs,
-		@QueryParam("dataset") final String pDataset)
+		@QueryParam("dataset") final String pDataset, @QueryParam("lang") final String pLang)
 	{
-		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).resolve(pDomain, pCode));
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).language(pLang).resolve(pDomain, pCode));
 	}
 
 	@GET
 	@Path("/translate")
 	public Response translate(@QueryParam("from") final String pFrom, @QueryParam("code") final String pCode, @QueryParam("to") final String pTo,
-		@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+		@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset, @QueryParam("lang") final String pLang)
 	{
-		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).translate(pFrom, pCode, pTo));
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).language(pLang).translate(pFrom, pCode, pTo));
 	}
 
 	@GET
 	@Path("/lineage/{domain}/{code}")
 	public Response lineage(@PathParam("domain") final String pDomain, @PathParam("code") final String pCode, @QueryParam("ds") final String pDs,
-		@QueryParam("dataset") final String pDataset)
+		@QueryParam("dataset") final String pDataset, @QueryParam("lang") final String pLang)
 	{
-		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).lineage(pDomain, pCode));
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).language(pLang).lineage(pDomain, pCode));
 	}
 
 	@GET
 	@Path("/export/{domain}")
-	public Response export(@PathParam("domain") final String pDomain, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	public Response export(@PathParam("domain") final String pDomain, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset, @QueryParam("lang") final String pLang)
 	{
-		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).export(pDomain));
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).language(pLang).export(pDomain));
 	}
 
 	/** Sends the approved crosswalk to the application through its connector; dryRun (default true) only builds the document. */

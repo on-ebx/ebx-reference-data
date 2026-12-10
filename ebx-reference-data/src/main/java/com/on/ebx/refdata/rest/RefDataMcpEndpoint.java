@@ -114,14 +114,18 @@ public final class RefDataMcpEndpoint
 		new Tool("refdata_governance", true,
 			"How the hub is governed here: whether the master dataspace is locked to stewards, the steward and requester roles, whether the change request workflow is published, and the caller's own rights."),
 		new Tool("crosswalk_coverage", true,
-			"The Reference Data Crosswalk: the reference domains (country, currency, gender, marital status…), the applications mapped to each, and how much of each application's codes is mapped, proposed, unmapped or rejected."),
+			"The Reference Data Crosswalk: totals, categories, and a page of reference domains (country, currency, gender, marital status…) with the applications mapped to each, how much of each application's codes is mapped, proposed, unmapped or rejected, and missing translations.",
+			new String[] { "category", "string", "Only this category", "false" }, new String[] { "q", "string", "Text in the domain id, label or standard", "false" },
+			new String[] { "offset", "integer", "First domain (default 0)", "false" }, new String[] { "limit", "integer", "1-200 (default 25)", "false" }),
 		new Tool("crosswalk_resolve", true,
 			"What a code means. With an application domain (e.g. NWCRM_CNTRY): the approved reference value of that application's code, or why there is none yet. With a reference domain (e.g. CNTRY): the value any text stands for (code form, name, spelling, abbreviation), with a confidence. Returns the reference value's response attributes.",
-			new String[] { "domain", "string", "Crosswalk domain id", "true" }, new String[] { "code", "string", "The code or text to resolve", "true" }),
+			new String[] { "domain", "string", "Crosswalk domain id", "true" }, new String[] { "code", "string", "The code or text to resolve", "true" },
+			new String[] { "lang", "string", "Language of the labels in the answer (ISO 639-1, e.g. fr); default the main label", "false" }),
 		new Tool("crosswalk_translate", true,
 			"Translates one application's code into another application's code (or into the reference code), through the approved crosswalk.",
 			new String[] { "from", "string", "Application (or reference) domain of the code", "true" }, new String[] { "code", "string", "The code", "true" },
-			new String[] { "to", "string", "Target application or reference domain", "true" }),
+			new String[] { "to", "string", "Target application or reference domain", "true" },
+			new String[] { "lang", "string", "Language of the labels in the answer (ISO 639-1)", "false" }),
 		new Tool("crosswalk_lineage", true,
 			"Lineage of one reference value: the hub record it comes from, every application code mapped (or proposed) to it with who approved it, and the connector mappings that load and publish it. Refused on sensitive domains.",
 			new String[] { "domain", "string", "Reference domain id, e.g. CNTRY", "true" }, new String[] { "code", "string", "Reference code, e.g. US", "true" }),
@@ -362,11 +366,17 @@ public final class RefDataMcpEndpoint
 		case "refdata_governance":
 			return pService.governance();
 		case "crosswalk_coverage":
-			return pService.crosswalk().overview();
+		{
+			final Integer offset = RefDataMcpEndpoint.integer(pArgs.get("offset"));
+			final Integer limit = RefDataMcpEndpoint.integer(pArgs.get("limit"));
+			return pService.crosswalk().overview(MiniJson.text(pArgs, "category"), MiniJson.text(pArgs, "q"), offset == null ? 0 : offset.intValue(),
+				limit == null ? 25 : limit.intValue());
+		}
 		case "crosswalk_resolve":
-			return pService.crosswalk().resolve(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "code"));
+			return pService.crosswalk().language(MiniJson.text(pArgs, "lang")).resolve(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "code"));
 		case "crosswalk_translate":
-			return pService.crosswalk().translate(MiniJson.text(pArgs, "from"), MiniJson.text(pArgs, "code"), MiniJson.text(pArgs, "to"));
+			return pService.crosswalk().language(MiniJson.text(pArgs, "lang")).translate(MiniJson.text(pArgs, "from"), MiniJson.text(pArgs, "code"),
+				MiniJson.text(pArgs, "to"));
 		case "crosswalk_lineage":
 		{
 			final com.on.ebx.refdata.crosswalk.Crosswalk xw = pService.crosswalk();

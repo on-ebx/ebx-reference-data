@@ -51,6 +51,10 @@ public final class Crosswalk
 	private final Adaptation dataset;
 	private final Session session;
 	private final Locale locale;
+	/** The language answers are given in (ISO 639-1, optionally with a region); null: each value's main label. */
+	private String language;
+	/** domain → code → language → label, read once per call. */
+	private final Map<String, Map<String, Map<String, String>>> labelCache = new HashMap<String, Map<String, Map<String, String>>>();
 
 	public Crosswalk(final HubData pHub, final Locale pLocale)
 	{
@@ -62,6 +66,73 @@ public final class Crosswalk
 		{
 			throw new HubData.Refused(404, "This hub's data model has no crosswalk: import the module's model (release 1.4 or later)");
 		}
+	}
+
+	/** Answers in this language (labels from Crosswalk: value labels, the main label when there is none); null resets. */
+	public Crosswalk language(final String pLanguage)
+	{
+		if (pLanguage != null && !pLanguage.isEmpty() && !pLanguage.matches(CrosswalkTrigger.LANGUAGE))
+		{
+			throw new HubData.Refused(400, "lang: an ISO 639-1 code, optionally with a region (fr, fr-CA)");
+		}
+		this.language = pLanguage == null || pLanguage.isEmpty() ? null : pLanguage;
+		return this;
+	}
+
+	/** The labels of a reference domain's values in every language: code → language → label (the main label included). */
+	private Map<String, Map<String, String>> labels(final String pReference)
+	{
+		return this.labelCache.computeIfAbsent(pReference, k -> {
+			final Map<String, Map<String, String>> out = new HashMap<String, Map<String, String>>();
+			for (final Adaptation l : this.rows(XwPaths.VALUE_LABEL, "./domain='" + k + "'"))
+			{
+				out.computeIfAbsent(l.getString(XwPaths.CODE), c -> new LinkedHashMap<String, String>()).put(l.getString(XwPaths.LANGUAGE), l.getString(XwPaths.LABEL));
+			}
+			return out;
+		});
+	}
+
+	/** Synonyms given with the translations: code → names separated by |. */
+	private Map<String, String> translationSynonyms(final String pReference)
+	{
+		final Map<String, String> out = new HashMap<String, String>();
+		for (final Adaptation l : this.rows(XwPaths.VALUE_LABEL, "./domain='" + pReference + "' and osd:is-not-null(./synonyms)"))
+		{
+			out.merge(l.getString(XwPaths.CODE), l.getString(XwPaths.SYNONYMS), (a, b) -> a + "|" + b);
+		}
+		return out;
+	}
+
+	/** Every label of one value: its main label in its language, then the translations. */
+	private Map<String, String> labelsOf(final String pReference, final Adaptation pValue)
+	{
+		final Map<String, String> out = new LinkedHashMap<String, String>();
+		out.put(pValue.getString(XwPaths.LANGUAGE) == null ? "en" : pValue.getString(XwPaths.LANGUAGE), pValue.getString(XwPaths.LABEL));
+		final Map<String, String> more = this.labels(pReference).get(pValue.getString(XwPaths.CODE));
+		if (more != null)
+		{
+			for (final Map.Entry<String, String> e : more.entrySet())
+			{
+				out.putIfAbsent(e.getKey(), e.getValue());
+			}
+		}
+		return out;
+	}
+
+	/** The label in the requested language: exact (fr-CA), then the language alone (fr), then the main label. */
+	private String labelOf(final String pReference, final Adaptation pValue)
+	{
+		if (this.language == null)
+		{
+			return pValue.getString(XwPaths.LABEL);
+		}
+		final Map<String, String> all = this.labelsOf(pReference, pValue);
+		String l = all.get(this.language);
+		if (l == null && this.language.contains("-"))
+		{
+			l = all.get(this.language.substring(0, this.language.indexOf('-')));
+		}
+		return l == null ? pValue.getString(XwPaths.LABEL) : l;
 	}
 
 	// ---------------------------------------------------------------- reading helpers
@@ -143,7 +214,22 @@ public final class Crosswalk
 		{
 			if (!Crosswalk.retired(v))
 			{
-				out.add(new Matcher.Candidate(v.getString(XwPaths.CODE), v.getString(XwPaths.LABEL), v.getString(XwPaths.SYNONYMS)));
+				// names in every language count: "Allemagne" finds DE as surely as "Germany"
+				final StringBuilder names = new StringBuilder(v.getString(XwPaths.SYNONYMS) == null ? "" : v.getString(XwPaths.SYNONYMS));
+				final Map<String, String> translations = this.labels(pReference).get(v.getString(XwPaths.CODE));
+				final String more = this.translationSynonyms(pReference).get(v.getString(XwPaths.CODE));
+				if (more != null)
+				{
+					names.append('|').append(more);
+				}
+				if (translations != null)
+				{
+					for (final String t : translations.values())
+					{
+						names.append('|').append(t);
+					}
+				}
+				out.add(new Matcher.Candidate(v.getString(XwPaths.CODE), v.getString(XwPaths.LABEL), names.toString()));
 			}
 		}
 		return out;
@@ -216,87 +302,234 @@ public final class Crosswalk
 
 	// ---------------------------------------------------------------- overview
 
-	/** Categories, domains and coverage: per reference domain its values and its applications, with their mapping status. */
-	public Map<String, Object> overview()
+	/** One SQL aggregate over the hub dataset (EBX SQL), with the caller's permissions: rows as arrays. */
+	private List<Object[]> sql(final String pSql)
 	{
-		final Map<String, Map<String, Integer>> statuses = new HashMap<String, Map<String, Integer>>();
-		for (final Adaptation a : this.rows(XwPaths.APPLICATION_VALUE, null))
+		final com.orchestranetworks.query.Query<com.orchestranetworks.query.Tuple> query = this.dataset.createQuery(pSql);
+		query.setSession(this.session);
+		final List<Object[]> out = new ArrayList<Object[]>();
+		try (com.orchestranetworks.query.QueryResult<com.orchestranetworks.query.Tuple> result = query.getResult())
 		{
-			statuses.computeIfAbsent(a.getString(XwPaths.DOMAIN_FIELD), k -> new LinkedHashMap<String, Integer>()).merge(a.getString(XwPaths.STATUS), 1,
-				Integer::sum);
+			for (final com.orchestranetworks.query.Tuple t : result)
+			{
+				out.add(t.toArray());
+			}
+		}
+		return out;
+	}
+
+	private static int number(final Object pValue)
+	{
+		return pValue instanceof Number ? ((Number) pValue).intValue() : 0;
+	}
+
+	/** The languages a domain asks for (its Languages field), the main label's language first. */
+	static List<String> languages(final String pLanguages)
+	{
+		final List<String> out = new ArrayList<String>();
+		if (pLanguages != null)
+		{
+			for (final String l : pLanguages.split(","))
+			{
+				if (!l.trim().isEmpty() && !out.contains(l.trim()))
+				{
+					out.add(l.trim());
+				}
+			}
+		}
+		return out;
+	}
+
+	/**
+	 * Categories, domains and coverage, a page at a time: totals over the whole crosswalk, the categories with their
+	 * number of domains, and one page of reference domains (filtered by category and text) with their applications,
+	 * mapping status and missing translations. Counts come from SQL aggregates, so the page costs the same with
+	 * 10 domains or 10,000.
+	 */
+	public Map<String, Object> overview(final String pCategory, final String pText, final int pOffset, final int pLimit)
+	{
+		final int limit = pLimit <= 0 || pLimit > 200 ? 25 : pLimit;
+		final int offset = Math.max(0, pOffset);
+		if (pCategory != null && !pCategory.isEmpty())
+		{
+			Crosswalk.id(pCategory, "category");
+		}
+		if (pText != null && (pText.length() > 100 || pText.contains("'") || pText.contains("\"")))
+		{
+			throw new HubData.Refused(400, "q: up to 100 characters, without quotes");
+		}
+		// counts, whole crosswalk
+		final Map<String, Map<String, Integer>> statuses = new HashMap<String, Map<String, Integer>>();
+		for (final Object[] r : this.sql("SELECT FK_AS_STRING(t.domain), t.status, COUNT(*) FROM XwApplicationValue t GROUP BY FK_AS_STRING(t.domain), t.status"))
+		{
+			statuses.computeIfAbsent(String.valueOf(r[0]), k -> new LinkedHashMap<String, Integer>()).put(String.valueOf(r[1]), Crosswalk.number(r[2]));
 		}
 		final Map<String, Integer> values = new HashMap<String, Integer>();
-		for (final Adaptation v : this.rows(XwPaths.REFERENCE_VALUE, null))
+		for (final Object[] r : this.sql("SELECT FK_AS_STRING(t.domain), COUNT(*) FROM XwReferenceValue t GROUP BY FK_AS_STRING(t.domain)"))
 		{
-			values.merge(v.getString(XwPaths.DOMAIN_FIELD), 1, Integer::sum);
+			values.put(String.valueOf(r[0]), Crosswalk.number(r[1]));
 		}
-		final Map<String, Map<String, Object>> refs = new LinkedHashMap<String, Map<String, Object>>();
-		final List<Adaptation> domains = this.rows(XwPaths.DOMAIN, null);
-		domains.sort((a, b) -> {
-			final Integer oa = (Integer) a.get(XwPaths.ORDER);
-			final Integer ob = (Integer) b.get(XwPaths.ORDER);
-			final int c = Integer.compare(oa == null ? 9999 : oa.intValue(), ob == null ? 9999 : ob.intValue());
-			return c != 0 ? c : a.getString(XwPaths.ID).compareTo(b.getString(XwPaths.ID));
-		});
-		for (final Adaptation d : domains)
+		final Map<String, Map<String, Integer>> translated = new HashMap<String, Map<String, Integer>>();
+		for (final Object[] r : this.sql("SELECT FK_AS_STRING(t.domain), t.\"language\", COUNT(*) FROM XwValueLabel t GROUP BY FK_AS_STRING(t.domain), t.\"language\""))
 		{
-			if ("Reference".equals(d.getString(XwPaths.KIND)))
+			translated.computeIfAbsent(String.valueOf(r[0]), k -> new HashMap<String, Integer>()).put(String.valueOf(r[1]), Crosswalk.number(r[2]));
+		}
+		final Map<String, Integer> perCategory = new HashMap<String, Integer>();
+		int referenceDomains = 0;
+		int applicationDomains = 0;
+		for (final Object[] r : this.sql("SELECT t.kind, FK_AS_STRING(t.category), COUNT(*) FROM XwDomain t GROUP BY t.kind, FK_AS_STRING(t.category)"))
+		{
+			if ("Reference".equals(r[0]))
 			{
-				final Map<String, Object> r = this.domainJson(d);
-				r.put("values", values.getOrDefault(d.getString(XwPaths.ID), 0));
-				r.put("applications", new ArrayList<Object>());
-				refs.put(d.getString(XwPaths.ID), r);
+				referenceDomains += Crosswalk.number(r[2]);
+				perCategory.merge(r[1] == null ? "" : String.valueOf(r[1]), Crosswalk.number(r[2]), Integer::sum);
+			}
+			else
+			{
+				applicationDomains += Crosswalk.number(r[2]);
 			}
 		}
 		int total = 0;
 		int mapped = 0;
-		for (final Adaptation d : domains)
+		int waiting = 0;
+		for (final Map<String, Integer> st : statuses.values())
 		{
-			if (!"Application".equals(d.getString(XwPaths.KIND)))
+			for (final Map.Entry<String, Integer> e : st.entrySet())
 			{
-				continue;
+				total += e.getValue().intValue();
+				if ("Mapped".equals(e.getKey()))
+				{
+					mapped += e.getValue().intValue();
+				}
+				else if (!"Rejected".equals(e.getKey()))
+				{
+					waiting += e.getValue().intValue();
+				}
 			}
-			final Map<String, Object> a = this.domainJson(d);
-			final Map<String, Integer> st = statuses.getOrDefault(d.getString(XwPaths.ID), new LinkedHashMap<String, Integer>());
-			int n = 0;
-			for (final Integer i : st.values())
+		}
+		// one page of reference domains
+		final StringBuilder filter = new StringBuilder("./kind='Reference'");
+		if (pCategory != null && !pCategory.isEmpty())
+		{
+			filter.append(" and ./category='").append(pCategory).append("'");
+		}
+		if (pText != null && !pText.trim().isEmpty())
+		{
+			final String t = pText.trim();
+			filter.append(" and (osd:contains-case-insensitive(./id,'").append(t).append("') or osd:contains-case-insensitive(./label,'").append(t)
+				.append("') or osd:contains-case-insensitive(./standard,'").append(t).append("'))");
+		}
+		final Request request = this.table(XwPaths.DOMAIN).createRequest();
+		request.setSession(this.session);
+		request.setXPathFilter(filter.toString());
+		request.setSortCriteria(new com.onwbp.adaptation.RequestSortCriteria().add(XwPaths.ORDER).add(XwPaths.ID));
+		final List<Adaptation> page = new ArrayList<Adaptation>();
+		final int matching;
+		final RequestResult result = request.execute();
+		try
+		{
+			matching = result.getSize();
+			int i = 0;
+			for (Adaptation r = result.nextAdaptation(); r != null && page.size() < limit; r = result.nextAdaptation())
 			{
-				n += i.intValue();
+				if (i++ >= offset)
+				{
+					page.add(r);
+				}
 			}
-			final int m = st.getOrDefault("Mapped", 0);
-			a.put("total", n);
-			for (final String k : new String[] { "Mapped", "Proposed", "Unmapped", "Rejected" })
+		}
+		finally
+		{
+			result.close();
+		}
+		final List<Map<String, Object>> refs = new ArrayList<Map<String, Object>>();
+		final StringBuilder parents = new StringBuilder();
+		for (final Adaptation d : page)
+		{
+			final String id = d.getString(XwPaths.ID);
+			final Map<String, Object> r = this.domainJson(d);
+			r.put("values", values.getOrDefault(id, 0));
+			final List<String> langs = Crosswalk.languages(d.getString(XwPaths.LANGUAGES));
+			r.put("languages", langs);
+			final Map<String, Integer> missing = new LinkedHashMap<String, Integer>();
+			for (int k = 1; k < langs.size(); k++)
 			{
-				a.put(k.toLowerCase(Locale.ROOT), st.getOrDefault(k, 0));
+				final int have = translated.getOrDefault(id, new HashMap<String, Integer>()).getOrDefault(langs.get(k), 0);
+				missing.put(langs.get(k), Math.max(0, values.getOrDefault(id, 0) - have));
 			}
-			a.put("coverage", n == 0 ? null : Integer.valueOf((int) Math.floor(100.0 * m / n)));
-			total += n;
-			mapped += m;
-			final Map<String, Object> ref = refs.get(d.getString(XwPaths.PARENT_DOMAIN));
-			if (ref != null)
+			r.put("missingTranslations", missing);
+			r.put("applications", new ArrayList<Object>());
+			refs.add(r);
+			parents.append(parents.length() == 0 ? "" : " or ").append("./parentDomain='").append(id).append("'");
+		}
+		if (parents.length() > 0)
+		{
+			for (final Adaptation d : this.rows(XwPaths.DOMAIN, parents.toString()))
 			{
-				@SuppressWarnings("unchecked")
-				final List<Object> apps = (List<Object>) ref.get("applications");
-				apps.add(a);
+				final Map<String, Object> a = this.domainJson(d);
+				final Map<String, Integer> st = statuses.getOrDefault(d.getString(XwPaths.ID), new LinkedHashMap<String, Integer>());
+				int n = 0;
+				for (final Integer i : st.values())
+				{
+					n += i.intValue();
+				}
+				a.put("total", n);
+				for (final String k : new String[] { "Mapped", "Proposed", "Unmapped", "Rejected" })
+				{
+					a.put(k.toLowerCase(Locale.ROOT), st.getOrDefault(k, 0));
+				}
+				a.put("coverage", n == 0 ? null : Integer.valueOf((int) Math.floor(100.0 * st.getOrDefault("Mapped", 0) / n)));
+				a.put("language", d.getString(XwPaths.LANGUAGES));
+				for (final Map<String, Object> r : refs)
+				{
+					if (r.get("id").equals(d.getString(XwPaths.PARENT_DOMAIN)))
+					{
+						@SuppressWarnings("unchecked")
+						final List<Object> apps = (List<Object>) r.get("applications");
+						apps.add(a);
+					}
+				}
 			}
 		}
 		final List<Map<String, Object>> categories = new ArrayList<Map<String, Object>>();
-		for (final Adaptation c : this.rows(XwPaths.CATEGORY, null))
+		final List<Adaptation> cats = this.rows(XwPaths.CATEGORY, null);
+		cats.sort((x, y) -> {
+			final Integer ox = (Integer) x.get(XwPaths.ORDER);
+			final Integer oy = (Integer) y.get(XwPaths.ORDER);
+			final int c = Integer.compare(ox == null ? 9999 : ox.intValue(), oy == null ? 9999 : oy.intValue());
+			return c != 0 ? c : x.getString(XwPaths.ID).compareTo(y.getString(XwPaths.ID));
+		});
+		for (final Adaptation c : cats)
 		{
 			final Map<String, Object> m = new LinkedHashMap<String, Object>();
 			m.put("id", c.getString(XwPaths.ID));
 			m.put("label", c.getString(XwPaths.LABEL));
 			m.put("owner", c.getString(Path.parse("./owner")));
+			m.put("stewardRole", c.getString(XwPaths.STEWARD_ROLE));
+			m.put("domains", perCategory.getOrDefault(c.getString(XwPaths.ID), 0));
 			categories.add(m);
 		}
 		final Map<String, Object> out = new LinkedHashMap<String, Object>();
 		out.put("categories", categories);
-		out.put("domains", new ArrayList<Object>(refs.values()));
+		out.put("referenceDomains", referenceDomains);
+		out.put("applicationDomains", applicationDomains);
+		out.put("applications", this.sql("SELECT COUNT(DISTINCT t.application) FROM XwDomain t WHERE t.kind = 'Application'").get(0)[0]);
 		out.put("applicationValues", total);
 		out.put("mapped", mapped);
+		out.put("waiting", waiting);
 		out.put("coverage", total == 0 ? null : Integer.valueOf((int) Math.floor(100.0 * mapped / total)));
 		out.put("connectors", Boolean.valueOf(ConnectorsBridge.available()));
+		out.put("matching", matching);
+		out.put("offset", offset);
+		out.put("limit", limit);
+		out.put("domains", refs);
 		return out;
+	}
+
+	/** The whole overview's first page (MCP and older callers). */
+	public Map<String, Object> overview()
+	{
+		return this.overview(null, null, 0, 25);
 	}
 
 	/** The values of a domain: reference values with their attributes, or application values with their mapping. */
@@ -331,10 +564,12 @@ public final class Crosswalk
 
 	private Map<String, Object> valueJson(final Adaptation pValue)
 	{
+		final String domain = pValue.getString(XwPaths.DOMAIN_FIELD);
 		final Map<String, Object> m = new LinkedHashMap<String, Object>();
 		m.put("code", pValue.getString(XwPaths.CODE));
-		m.put("label", pValue.getString(XwPaths.LABEL));
+		m.put("label", this.labelOf(domain, pValue));
 		m.put("language", pValue.getString(XwPaths.LANGUAGE));
+		m.put("labels", this.labelsOf(domain, pValue));
 		m.put("golden", pValue.get(XwPaths.GOLDEN));
 		m.put("parent", pValue.getString(XwPaths.PARENT_CODE));
 		m.put("synonyms", pValue.getString(XwPaths.SYNONYMS));
@@ -355,7 +590,7 @@ public final class Crosswalk
 		if (shown != null)
 		{
 			final Adaptation ref = this.table(XwPaths.REFERENCE_VALUE).lookupAdaptationByPrimaryKey(PrimaryKey.parseString(shown));
-			m.put("valueLabel", ref == null ? null : ref.getString(XwPaths.LABEL));
+			m.put("valueLabel", ref == null ? null : this.labelOf(ref.getString(XwPaths.DOMAIN_FIELD), ref));
 		}
 		m.put("method", pValue.getString(XwPaths.METHOD));
 		m.put("confidence", pValue.get(XwPaths.CONFIDENCE));
@@ -490,7 +725,7 @@ public final class Crosswalk
 		{
 			final OperationException ex = done.getException();
 			final String message = ex == null ? "The change failed" : ex.getMessage();
-			throw new HubData.Refused(message != null && message.contains("change request") ? 403 : 409, message);
+			throw new HubData.Refused(message != null && (message.contains("change request") || message.contains("request a review")) ? 403 : 409, message);
 		}
 	}
 
@@ -1053,7 +1288,8 @@ public final class Crosswalk
 			out.put("code", code);
 			if (v != null)
 			{
-				out.put("label", v.getString(XwPaths.LABEL));
+				out.put("label", this.labelOf(reference, v));
+				out.put("labels", this.labelsOf(reference, v));
 				out.put("golden", v.get(XwPaths.GOLDEN));
 				out.put("retired", Boolean.valueOf(Crosswalk.retired(v)));
 				out.put("attributes", this.attributes(reference, v));
@@ -1186,9 +1422,10 @@ public final class Crosswalk
 			m.put("applicationCode", a.getString(XwPaths.SOURCE_CODE));
 			m.put("applicationLabel", a.getString(XwPaths.SOURCE_LABEL));
 			m.put("referenceCode", code);
-			m.put("referenceLabel", v == null ? null : v.getString(XwPaths.LABEL));
+			m.put("referenceLabel", v == null ? null : this.labelOf(reference, v));
 			if (v != null)
 			{
+				m.put("referenceLabels", this.labelsOf(reference, v));
 				m.putAll(this.attributes(reference, v));
 			}
 			rows.add(m);
@@ -1247,36 +1484,37 @@ public final class Crosswalk
 		return out;
 	}
 
-	/** The review queue: proposals waiting for a steward, then the codes matching found nothing for. */
+	/** The review queue: proposals waiting for a steward (most confident first), then the codes matching found nothing for. */
 	public Map<String, Object> queue(final String pDomain, final int pLimit)
 	{
 		final int limit = pLimit <= 0 || pLimit > 500 ? 100 : pLimit;
+		final String scope = pDomain == null || pDomain.isEmpty() ? "" : "./domain='" + Crosswalk.id(pDomain, "domain") + "' and ";
 		final List<Map<String, Object>> items = new ArrayList<Map<String, Object>>();
-		final String filter = (pDomain == null ? "" : "./domain='" + Crosswalk.id(pDomain, "domain") + "' and ") + "(./status='Proposed' or ./status='Unmapped')";
-		final List<Adaptation> rows = this.rows(XwPaths.APPLICATION_VALUE, filter);
-		rows.sort((a, b) -> {
-			final int sa = "Proposed".equals(a.getString(XwPaths.STATUS)) ? 0 : 1;
-			final int sb = "Proposed".equals(b.getString(XwPaths.STATUS)) ? 0 : 1;
-			if (sa != sb)
-			{
-				return sa - sb;
-			}
-			final Integer ca = (Integer) a.get(XwPaths.CONFIDENCE);
-			final Integer cb = (Integer) b.get(XwPaths.CONFIDENCE);
-			return Integer.compare(cb == null ? 0 : cb.intValue(), ca == null ? 0 : ca.intValue());
-		});
-		for (final Adaptation a : rows)
+		int total = 0;
+		for (final String status : new String[] { "Proposed", "Unmapped" })
 		{
-			if (items.size() >= limit)
+			final Request request = this.table(XwPaths.APPLICATION_VALUE).createRequest();
+			request.setSession(this.session);
+			request.setXPathFilter(scope + "./status='" + status + "'");
+			request.setSortCriteria(new com.onwbp.adaptation.RequestSortCriteria().add(XwPaths.CONFIDENCE, false).add(XwPaths.DOMAIN_FIELD).add(XwPaths.SOURCE_CODE));
+			final RequestResult result = request.execute();
+			try
 			{
-				break;
+				total += result.getSize();
+				for (Adaptation a = result.nextAdaptation(); a != null && items.size() < limit; a = result.nextAdaptation())
+				{
+					final Map<String, Object> m = this.appValueJson(a);
+					m.put("domain", a.getString(XwPaths.DOMAIN_FIELD));
+					items.add(m);
+				}
 			}
-			final Map<String, Object> m = this.appValueJson(a);
-			m.put("domain", a.getString(XwPaths.DOMAIN_FIELD));
-			items.add(m);
+			finally
+			{
+				result.close();
+			}
 		}
 		final Map<String, Object> out = new LinkedHashMap<String, Object>();
-		out.put("total", rows.size());
+		out.put("total", total);
 		out.put("items", items);
 		return out;
 	}

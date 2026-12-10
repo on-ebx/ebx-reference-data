@@ -1,5 +1,23 @@
 # Release notes
 
+## 1.5.0 — 2026-12-10
+
+### New: the crosswalk in several languages
+- **Value labels** (`XwValueLabel`): a reference value's label in every other language (French and English at least),
+  with a description and synonyms. Domains list the languages they require (`languages`, e.g. `en,fr`); the overview
+  counts the values still missing a label, and the Crosswalk tab shows it per domain.
+- Answers in the caller's language: `lang` on resolve, translate, values, queue, export and lineage, and on the MCP
+  tools `crosswalk_resolve` and `crosswalk_translate`; `fr-CA` falls back to `fr`, then to the main label. Every answer
+  also carries all the labels.
+- Matching uses the labels and synonyms of every language ("Allemagne" finds DE).
+- Demo: French labels for every domain; Contoso Billing is a French-language application.
+
+### New: built for 8,000 domains
+- The overview is paged and filtered (`category`, `q`, `offset`, `limit`) and counts with SQL aggregates; the review
+  queue is sorted by EBX. The Crosswalk tab gets category chips (a list beyond nine), a search box, paging and a
+  language selector. Measured with 8,000 domains and 144,000 values: see docs/CROSSWALK.md › Scale.
+- One steward group by default; a category may name its own steward role (`stewardRole`) for later.
+
 ## 1.4.1 — 2026-12-09
 
 ### Fix: models that point to the hub compile again

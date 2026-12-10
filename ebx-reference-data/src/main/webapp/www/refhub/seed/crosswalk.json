@@ -122,6 +122,9 @@
     "order": {
      "content": 1
     },
+    "languages": {
+     "content": "en,fr"
+    },
     "description": {
      "content": "The enterprise country list: the hub's ISO 3166-1 table, never typed twice."
     }
@@ -168,6 +171,9 @@
     "order": {
      "content": 2
     },
+    "languages": {
+     "content": "en,fr"
+    },
     "description": {
      "content": "The enterprise currency list: the hub's ISO 4217 table."
     }
@@ -201,6 +207,9 @@
     },
     "order": {
      "content": 3
+    },
+    "languages": {
+     "content": "en,fr"
     },
     "description": {
      "content": "Administrative gender for records about people. Every mapping is reviewed by a steward."
@@ -236,6 +245,9 @@
     "order": {
      "content": 4
     },
+    "languages": {
+     "content": "en,fr"
+    },
     "description": {
      "content": "Marital status for records about people. Every mapping is reviewed by a steward."
     }
@@ -269,6 +281,9 @@
     },
     "order": {
      "content": 5
+    },
+    "languages": {
+     "content": "en,fr"
     },
     "description": {
      "content": "Types of identity documents accepted by the enterprise."
@@ -308,6 +323,9 @@
     },
     "category": {
      "content": "GEO"
+    },
+    "languages": {
+     "content": "en"
     },
     "sensitive": {
      "content": false
@@ -349,6 +367,9 @@
     "category": {
      "content": "FIN"
     },
+    "languages": {
+     "content": "en"
+    },
     "sensitive": {
      "content": false
     },
@@ -388,6 +409,9 @@
     },
     "category": {
      "content": "PERSON"
+    },
+    "languages": {
+     "content": "en"
     },
     "sensitive": {
      "content": true
@@ -429,6 +453,9 @@
     "category": {
      "content": "PERSON"
     },
+    "languages": {
+     "content": "en"
+    },
     "sensitive": {
      "content": true
     },
@@ -468,6 +495,9 @@
     },
     "category": {
      "content": "IDENT"
+    },
+    "languages": {
+     "content": "en"
     },
     "sensitive": {
      "content": false
@@ -509,6 +539,9 @@
     "category": {
      "content": "GEO"
     },
+    "languages": {
+     "content": "en"
+    },
     "sensitive": {
      "content": false
     },
@@ -548,6 +581,9 @@
     },
     "category": {
      "content": "FIN"
+    },
+    "languages": {
+     "content": "en"
     },
     "sensitive": {
      "content": false
@@ -589,6 +625,9 @@
     "category": {
      "content": "GEO"
     },
+    "languages": {
+     "content": "fr"
+    },
     "sensitive": {
      "content": false
     },
@@ -628,6 +667,9 @@
     },
     "category": {
      "content": "FIN"
+    },
+    "languages": {
+     "content": "fr"
     },
     "sensitive": {
      "content": false
@@ -669,6 +711,9 @@
     "category": {
      "content": "GEO"
     },
+    "languages": {
+     "content": "en"
+    },
     "sensitive": {
      "content": false
     },
@@ -708,6 +753,9 @@
     },
     "category": {
      "content": "PERSON"
+    },
+    "languages": {
+     "content": "en"
     },
     "sensitive": {
      "content": true
@@ -749,6 +797,9 @@
     "category": {
      "content": "PERSON"
     },
+    "languages": {
+     "content": "en"
+    },
     "sensitive": {
      "content": true
     },
@@ -788,6 +839,9 @@
     },
     "category": {
      "content": "IDENT"
+    },
+    "languages": {
+     "content": "en"
     },
     "sensitive": {
      "content": false
@@ -1303,6 +1357,7215 @@
     },
     "order": {
      "content": 5
+    }
+   }
+  }
+ ],
+ "XwValueLabel": [
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "male"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Masculin"
+    },
+    "synonyms": {
+     "content": "homme"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "female"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Féminin"
+    },
+    "synonyms": {
+     "content": "femme"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "other"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Autre"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "unknown"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Inconnu"
+    },
+    "synonyms": {
+     "content": "non connu"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "GENDER"
+    },
+    "code": {
+     "content": "not-applicable"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sans objet"
+    },
+    "synonyms": {
+     "content": "non applicable"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "A"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Annulé"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "D"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Divorcé"
+    },
+    "synonyms": {
+     "content": "Divorcée"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "I"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Interlocutoire"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "L"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Séparé légalement"
+    },
+    "synonyms": {
+     "content": "Séparé|Séparée"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "M"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Marié"
+    },
+    "synonyms": {
+     "content": "Mariée"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "C"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Union libre"
+    },
+    "synonyms": {
+     "content": "Concubinage"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "P"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Polygame"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "T"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Partenaire domestique"
+    },
+    "synonyms": {
+     "content": "PACS|Pacsé|Union civile"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "U"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Non marié"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "S"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Célibataire"
+    },
+    "synonyms": {
+     "content": "Jamais marié"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "MARITAL"
+    },
+    "code": {
+     "content": "W"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Veuf"
+    },
+    "synonyms": {
+     "content": "Veuve"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "PPT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Passeport"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "NID"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Carte nationale d'identité"
+    },
+    "synonyms": {
+     "content": "Carte d'identité|CNI"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "DL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Permis de conduire"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "RP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Titre de séjour"
+    },
+    "synonyms": {
+     "content": "Carte de séjour|Permis de séjour"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "IDDOC"
+    },
+    "code": {
+     "content": "BC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Acte de naissance"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Aruba"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Afghanistan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Angola"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Anguilla"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AX"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Åland, Îles"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Albanie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Andorre"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Émirats arabes unis"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Argentine"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Arménie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Samoa américaines"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AQ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Antarctique"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Terres australes françaises"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Antigua-et-Barbuda"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Australie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Autriche"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "AZ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Azerbaïdjan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Burundi"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Belgique"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BJ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bénin"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BQ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bonaire, Saint-Eustache et Saba"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Burkina Faso"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bangladesh"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bulgarie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BH"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bahreïn"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bahamas"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bosnie-Herzégovine"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Saint-Barthélemy"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bélarus"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BZ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Belize"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bermudes"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bolivie, état plurinational de"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Brésil"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BB"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Barbade"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Brunéi Darussalam"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bhoutan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BV"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Île Bouvet"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "BW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Botswana"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "République centrafricaine"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Canada"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Cocos (Keeling), Îles"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CH"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Suisse"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Chili"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Chine"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Côte d'Ivoire"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Cameroun"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "République démocratique du Congo"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "République du Congo"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles Cook"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Colombie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Comores"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CV"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Cap-Vert"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Costa Rica"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Cuba"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Curaçao"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CX"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Christmas, Île"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles Caïmans"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Chypre"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "CZ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tchéquie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "DE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Allemagne"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "DJ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Djibouti"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "DM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dominique"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "DK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Danemark"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "DO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "République dominicaine"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "DZ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Algérie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "EC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Équateur"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "EG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Égypte"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "ER"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Érythrée"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "EH"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sahara occidental"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "ES"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Espagne"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "EE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Estonie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "ET"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Éthiopie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "FI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Finlande"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "FJ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Fidji"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "FK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Malouines, Îles (Falkland)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "FR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "France"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "FO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles Féroé"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "FM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Micronésie, États fédérés de"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Gabon"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GB"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Royaume-Uni"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Géorgie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Guernesey"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GH"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Ghana"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Gibraltar"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Guinée"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Guadeloupe"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Gambie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Guinée-Bissau"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GQ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Guinée Équatoriale"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Grèce"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Grenade"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Groënland"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Guatemala"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Guyane française"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Guam"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Guyana"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "HK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Hong Kong"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "HM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles Heard-et-MacDonald"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "HN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Honduras"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "HR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Croatie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "HT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Haïti"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "HU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Hongrie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "ID"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Indonésie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "IM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Île de Man"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "IN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Inde"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "IO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Territoire britannique de l'océan Indien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "IE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Irlande"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "IR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Iran, République islamique d'"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "IQ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Irak"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "IS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Islande"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "IL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Israël"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "IT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Italie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "JM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Jamaïque"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "JE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Jersey"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "JO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Jordanie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "JP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Japon"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KZ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Kazakhstan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Kenya"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Kirghizistan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KH"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Cambodge"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Kiribati"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Saint-Christophe-et-Niévès"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Corée, République de"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Koweït"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Lao, République démocratique populaire"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LB"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Liban"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Libéria"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Libye"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sainte-Lucie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Liechtenstein"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sri Lanka"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Lesotho"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Lituanie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Luxembourg"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "LV"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Lettonie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Macau"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Saint-Martin (partie française)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Maroc"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Monaco"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Moldova, République de"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Madagascar"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MV"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Maldives"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MX"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Mexique"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MH"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles Marshall"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Macédoine du Nord"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "ML"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Mali"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Malte"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Birmanie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "ME"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Monténégro"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Mongolie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles Mariannes du Nord"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MZ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Mozambique"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Mauritanie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Montserrat"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MQ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Martinique"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Maurice"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Malawi"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "MY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Malaisie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "YT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Mayotte"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Namibie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Nouvelle-Calédonie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Niger"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Île Norfolk"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Nigeria"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Nicaragua"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Nioue"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Pays-Bas"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Norvège"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Népal"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Nauru"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "NZ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Nouvelle-Zélande"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "OM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Oman"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Pakistan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Panama"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles Pitcairn"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Pérou"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PH"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Philippines"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Palaos"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Papouasie-Nouvelle-Guinée"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Pologne"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Porto Rico"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "KP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Corée, République populaire démocratique de"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Portugal"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Paraguay"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Palestine, État de"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Polynésie française"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "QA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Qatar"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "RE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Réunion, Île de la"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "RO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Roumanie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "RU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Russie, Fédération de"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "RW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Rwanda"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Arabie saoudite"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Soudan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sénégal"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Singapour"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "GS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Géorgie du Sud et les îles Sandwich du Sud"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SH"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sainte-Hélène, Ascension et Tristan da Cunha"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SJ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Svalbard et île Jan Mayen"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SB"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Salomon, Îles"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sierra Leone"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SV"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Salvador"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Saint-Marin"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Somalie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "PM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Saint-Pierre-et-Miquelon"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "RS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Serbie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Soudan du Sud"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "ST"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sao Tomé-et-Principe"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Surinam"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Slovaquie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Slovénie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Suède"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SZ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Eswatini"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SX"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Saint-Martin (partie néerlandaise)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Seychelles"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "SY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Syrienne, République arabe"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles Turques-et-Caïques"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tchad"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Togo"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TH"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Thaïlande"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TJ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tadjikistan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tokelau"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Turkménistan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Timor oriental"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tonga"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Trinité-et-Tobago"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tunisie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Turquie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TV"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tuvalu"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Taïwan, province de Chine"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "TZ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tanzanie, République unie de"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "UG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Ouganda"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "UA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Ukraine"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "UM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles mineures éloignées des États-Unis"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "UY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Uruguay"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "US"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "États-Unis"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "UZ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Ouzbékistan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "VA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Saint-Siège (état de la cité du Vatican)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "VC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Saint-Vincent-et-les-Grenadines"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "VE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Vénézuela, république bolivarienne du"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "VG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles Vierges britanniques"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "VI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Îles Vierges, États-Unis"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "VN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Viêt Nam"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "VU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Vanuatu"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "WF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Wallis et Futuna"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "WS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Samoa"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "YE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Yémen"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "ZA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Afrique du Sud"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "ZM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Zambie"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CNTRY"
+    },
+    "code": {
+     "content": "ZW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Zimbabwe"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "AED"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dirham des Émirats arabes unis"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "AFN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Afghani (nouvel)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "ALL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Lek"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "AMD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dram arménien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "AOA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Kwanza (ajusté)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "ARS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Peso argentin"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "AUD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar australien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "AWG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Florin d'Aruba"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "AZN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Manat azerbaïdjanais"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BAM"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Mark convertible"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BBD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar de la Barbade"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BDT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Taka"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BHD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dinar bahreïni"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BIF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc burundais"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BMD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar des Bermudes"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BND"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar de Brunei"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BOB"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Boliviano bolivien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BOV"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Mvdol"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BRL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Real brésilien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BSD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar bahaméen"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BTN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Ngultrum"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BWP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Pula"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BYN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Rouble biélorusse"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "BZD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar de Belize"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CAD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar canadien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CDF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc congolais"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CHE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Euro WIR"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CHF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc suisse"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CHW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc WIR"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CLF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Unité d'investissement"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CLP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Peso chilien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CNY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Yuan renmimbi"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "COP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Peso colombien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "COU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Unité de valeur réelle"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CRC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Colón costaricain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CUP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Peso cubain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CVE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Escudo cap-verdien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "CZK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Koruna tchèque"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "DJF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc djiboutien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "DKK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Couronne danoise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "DOP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Peso dominicain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "DZD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dinar algérien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "EGP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Livre égyptienne"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "ERN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Nafka"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "ETB"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Birr éthiopien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "EUR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Euro"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "FJD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar fidjien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "FKP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Livre des Îles Malouines"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "GBP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Livre sterling"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "GEL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Lari"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "GHS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Cedi du Ghana"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "GIP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Livre de Gibraltar"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "GMD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dalasi"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "GNF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc guinéen"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "GTQ"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Quetzal"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "GYD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar de Guyana"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "HKD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar de Hong-Kong"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "HNL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Lempira"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "HTG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Gourde"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "HUF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Forint"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "IDR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Roupie indonésienne"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "ILS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Nouveau sheqel israëlien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "INR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Roupie indienne"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "IQD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dinar irakien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "IRR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Rial iranien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "ISK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Couronne islandaise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "JMD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar jamaïcain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "JOD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dinar jordanien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "JPY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Yen"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "KES"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Shilling kényan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "KGS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Som"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "KHR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Riel"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "KMF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc comorien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "KPW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Won nord-coréen"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "KRW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Won"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "KWD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dinar koweïtien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "KYD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar des îles Caïman"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "KZT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tenge"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "LAK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Kip"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "LBP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Livre libanaise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "LKR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Roupie sri-lankaise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "LRD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar liberien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "LSL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Loti"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "LYD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dinar libyen"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MAD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dirham marocain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MDL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Leu moldave"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MGA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Ariary malgache"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MKD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dinar macédonien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MMK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Kyat"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MNT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tugrik"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MOP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Pataca"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MRU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Ouguiya"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MUR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Roupie mauricienne"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MVR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Roupie maldive"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MWK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Kwacha malawien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MXN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Peso mexicain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MXV"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Unité de conversion (UDI)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MYR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Ringgit malaisien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "MZN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Metical mozambicain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "NAD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar namibien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "NGN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Naira"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "NIO"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Cordoba d'or"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "NOK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Couronne norvégienne"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "NPR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Roupie népalaise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "NZD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar néo-zélandais"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "OMR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Rial omanais"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "PAB"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Balboa"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "PEN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sol (nouveau)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "PGK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Kina"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "PHP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Peso philippin"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "PKR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Roupie pakistanaise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "PLN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Zloty (nouveau)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "PYG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Guarani"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "QAR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Riyal qatarien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "RON"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Leu roumain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "RSD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dinar serbe"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "RUB"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Rouble russe"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "RWF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc rwandais"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SAR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Riyal saoudien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SBD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar des îles Salomon"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SCR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Roupie seychelloise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SDG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Livre soudanaise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SEK"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Couronne suédoise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SGD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar singapourien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SHP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Livre de Sainte-Hélène"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SLE"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Leone"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SOS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Shilling somalien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SRD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar surinamien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SSP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Livre sud-soudanaise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "STN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dobra"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SVC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Colón salvadorien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SYP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Livre syrienne"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "SZL"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Lilangeni"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "THB"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Baht"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "TJS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Somoni"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "TMT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Manat nouveau turkmène"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "TND"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dinar tunisien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "TOP"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Pa’anga"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "TRY"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Livre turque"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "TTD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar de Trinité-et-Tobago"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "TWD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Nouveau Dollar taïwainais"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "TZS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Shilling tanzanien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "UAH"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Hryvnia"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "UGX"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Shilling ougandais"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "USD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar américain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "USN"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar américain (lendemain)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "UYI"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Peso (unité de comptes)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "UYU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Peso uruguayen"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "UYW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Unité prévisionnelle"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "UZS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sum d'Ouzbékistan"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "VED"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bolivar souverain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "VES"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Bolivar souverain"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "VND"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dong"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "VUV"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Vatu"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "WST"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Tala"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XAD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Arab Accounting Dinar"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XAF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc CFA (BEAC)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XAG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Argent"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XAU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Or"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XBA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Unité des marchés obligataires Unité européenne composée (EURCO)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XBB"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Unité des marchés obligataires Unité monétaire européenne (U.M.E.-6 monnaie)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XBC"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Unité des marchés obligataires Unité de compte européenne 9 (U.E.C.-9 monnaie)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XBD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Unité des marchés obligataires Unité de compte européenne 17 (U.E.C.-17 monnaie)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XCD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Dollar des Caraïbes orientales"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XCG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Caribbean Guilder"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XDR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Droit de tirage spécial (D.T.S.)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XOF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc CFA (BCEAO)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XPD"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Palladium"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XPF"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Franc pacifique"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XPT"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Platine"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XSU"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Sucre"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XTS"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Codes réservés à des fins de test"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XUA"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Unité de compte de la BAD (Banque africaine de développement)"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "XXX"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Les codes attribués pour les transactions sans devise"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "YER"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Riyal yéménite"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "ZAR"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Rand"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "ZMW"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Kwacha zambien"
+    }
+   }
+  },
+  {
+   "content": {
+    "domain": {
+     "content": "CUR"
+    },
+    "code": {
+     "content": "ZWG"
+    },
+    "language": {
+     "content": "fr"
+    },
+    "label": {
+     "content": "Zimbabwe Gold"
     }
    }
   }
@@ -2324,7 +9587,7 @@
  "samples": {
   "NorthwindCRM": "data:text/csv;name=Northwind_CRM_codes.csv;base64,ZG9tYWluO2NvZGU7bGFiZWwNCk5XQ1JNX0NOVFJZO1VTQTtVbml0ZWQgU3RhdGVzDQpOV0NSTV9DTlRSWTtGUkE7RnJhbmNlDQpOV0NSTV9DTlRSWTtERVU7R2VybWFueQ0KTldDUk1fQ05UUlk7R0JSO1VuaXRlZCBLaW5nZG9tDQpOV0NSTV9DTlRSWTtFU1A7U3BhaW4NCk5XQ1JNX0NOVFJZO0lUQTtJdGFseQ0KTldDUk1fQ05UUlk7Q0FOO0NhbmFkYQ0KTldDUk1fQ05UUlk7TUVYO01leGljbw0KTldDUk1fQ05UUlk7SlBOO0phcGFuDQpOV0NSTV9DTlRSWTtJTkQ7SW5kaWENCk5XQ1JNX0NVUjtVU0Q7VVMgRG9sbGFyDQpOV0NSTV9DVVI7RVVSTztFdXJvDQpOV0NSTV9DVVI7R0JQO1BvdW5kDQpOV0NSTV9DVVI7SlBZO1llbg0KTldDUk1fQ1VSO0NBRDtDYW5hZGlhbiBEb2xsYXINCk5XQ1JNX0dFTkRFUjtNYWxlOw0KTldDUk1fR0VOREVSO0ZlbWFsZTsNCk5XQ1JNX0dFTkRFUjtVbmtub3duOw0KTldDUk1fR0VOREVSO1ByZWZlciBub3QgdG8gc2F5Ow0KTldDUk1fTUFSSVRBTDtTaW5nbGU7DQpOV0NSTV9NQVJJVEFMO01hcnJpZWQ7DQpOV0NSTV9NQVJJVEFMO0Rpdm9yY2VkOw0KTldDUk1fTUFSSVRBTDtXaWRvd2VkOw0KTldDUk1fTUFSSVRBTDtTZXBhcmF0ZWQ7DQpOV0NSTV9JRERPQztQYXNzcG9ydDsNCk5XQ1JNX0lERE9DO05hdGlvbmFsIElEOw0KTldDUk1fSURET0M7RHJpdmVyJ3MgTGljZW5zZTsNCg==",
   "TailspinERP": "data:text/csv;name=Tailspin_ERP_codes.csv;base64,ZG9tYWluO2NvZGU7bGFiZWwNClRTRVJQX0NOVFJZO1VTO1VuaXRlZCBTdGF0ZXMNClRTRVJQX0NOVFJZO0ZSO0ZyYW5jZQ0KVFNFUlBfQ05UUlk7REU7R2VybWFueQ0KVFNFUlBfQ05UUlk7R0I7R3JlYXQgQnJpdGFpbg0KVFNFUlBfQ05UUlk7RVM7U3BhaW4NClRTRVJQX0NOVFJZO0lUO0l0YWx5DQpUU0VSUF9DTlRSWTtDQTtDYW5hZGENClRTRVJQX0NOVFJZO0NOO0NoaW5hDQpUU0VSUF9DTlRSWTtCUjtCcmF6aWwNClRTRVJQX0NOVFJZO0FVO0F1c3RyYWxpYQ0KVFNFUlBfQ1VSOzg0MDtVU0QNClRTRVJQX0NVUjs5Nzg7RVVSDQpUU0VSUF9DVVI7ODI2O0dCUA0KVFNFUlBfQ1VSOzM5MjtKUFkNClRTRVJQX0NVUjsxMjQ7Q0FEDQo=",
-  "ContosoBilling": "data:text/csv;name=Contoso_Billing_codes.csv;base64,ZG9tYWluO2NvZGU7bGFiZWwNCkNUQl9DTlRSWTtDMDAxO1VuaXRlZCBTdGF0ZXMgb2YgQW1lcmljYQ0KQ1RCX0NOVFJZO0MwMDI7RnJhbmNlDQpDVEJfQ05UUlk7QzAwMztEZXV0c2NobGFuZA0KQ1RCX0NOVFJZO0MwMDQ7VW5pdGVkIEtpbmdkb20NCkNUQl9DTlRSWTtDMDA1O0VzcGFnbmUNCkNUQl9DTlRSWTtDMDA2O0l0bGF5DQpDVEJfQ05UUlk7QzAwNztDw7R0ZSBkJ0l2b2lyZQ0KQ1RCX0NOVFJZO0MwMDg7SG9sbGFuZA0KQ1RCX0NVUjtFVVItMTtFdXJvDQpDVEJfQ1VSO1VTRC0xO1VTIERvbGxhcg0KQ1RCX0NVUjtHQlAtMTtQb3VuZCBTdGVybGluZw0KQ1RCX0NVUjtKUFktMTtZZW4NCg==",
+  "ContosoBilling": "data:text/csv;name=Contoso_Billing_codes.csv;base64,ZG9tYWluO2NvZGU7bGFiZWwNCkNUQl9DTlRSWTtDMDAxO8OJdGF0cy1VbmlzIGQnQW3DqXJpcXVlDQpDVEJfQ05UUlk7QzAwMjtGcmFuY2UNCkNUQl9DTlRSWTtDMDAzO0FsbGVtYWduZQ0KQ1RCX0NOVFJZO0MwMDQ7Um95YXVtZS1VbmkNCkNUQl9DTlRSWTtDMDA1O0VzcGFnbmUNCkNUQl9DTlRSWTtDMDA2O0l0bGFpZQ0KQ1RCX0NOVFJZO0MwMDc7Q8O0dGUgZCdJdm9pcmUNCkNUQl9DTlRSWTtDMDA4O0hvbGxhbmRlDQpDVEJfQ1VSO0VVUi0xO0V1cm8NCkNUQl9DVVI7VVNELTE7RG9sbGFyIGFtw6lyaWNhaW4NCkNUQl9DVVI7R0JQLTE7TGl2cmUgc3RlcmxpbmcNCkNUQl9DVVI7SlBZLTE7WWVuDQo=",
   "FabrikamHR": "data:text/csv;name=Fabrikam_HR_codes.csv;base64,ZG9tYWluO2NvZGU7bGFiZWwNCkZIUl9DTlRSWTtVLlMuQS47DQpGSFJfQ05UUlk7RlJBTjsNCkZIUl9DTlRSWTtHRVJNOw0KRkhSX0NOVFJZO1UuSy47DQpGSFJfQ05UUlk7TUVYOw0KRkhSX0NOVFJZO0hvbGxhbmQ7DQpGSFJfR0VOREVSO007TWFsZQ0KRkhSX0dFTkRFUjtGO0ZlbWFsZQ0KRkhSX0dFTkRFUjtYO05vbi1iaW5hcnkNCkZIUl9HRU5ERVI7VTtVbmRpc2Nsb3NlZA0KRkhSX01BUklUQUw7UztTaW5nbGUNCkZIUl9NQVJJVEFMO007TWFycmllZA0KRkhSX01BUklUQUw7RDtEaXZvcmNlZA0KRkhSX01BUklUQUw7VztXaWRvd2VkDQpGSFJfTUFSSVRBTDtQO1BhcnRuZXINCkZIUl9JRERPQztQQVNTO1Bhc3Nwb3J0DQpGSFJfSURET0M7SUQ7SWRlbnRpdHkgY2FyZA0KRkhSX0lERE9DO0RSVjtEcml2aW5nIHBlcm1pdA0KRkhSX0lERE9DO1JFUztSZXNpZGVuY2UgY2FyZA0K"
  },
  "values": {
@@ -2513,7 +9776,7 @@
   "CTB_CNTRY": [
    {
     "code": "C001",
-    "label": "United States of America"
+    "label": "États-Unis d'Amérique"
    },
    {
     "code": "C002",
@@ -2521,11 +9784,11 @@
    },
    {
     "code": "C003",
-    "label": "Deutschland"
+    "label": "Allemagne"
    },
    {
     "code": "C004",
-    "label": "United Kingdom"
+    "label": "Royaume-Uni"
    },
    {
     "code": "C005",
@@ -2533,7 +9796,7 @@
    },
    {
     "code": "C006",
-    "label": "Itlay"
+    "label": "Itlaie"
    },
    {
     "code": "C007",
@@ -2541,7 +9804,7 @@
    },
    {
     "code": "C008",
-    "label": "Holland"
+    "label": "Hollande"
    }
   ],
   "CTB_CUR": [
@@ -2551,11 +9814,11 @@
    },
    {
     "code": "USD-1",
-    "label": "US Dollar"
+    "label": "Dollar américain"
    },
    {
     "code": "GBP-1",
-    "label": "Pound Sterling"
+    "label": "Livre sterling"
    },
    {
     "code": "JPY-1",

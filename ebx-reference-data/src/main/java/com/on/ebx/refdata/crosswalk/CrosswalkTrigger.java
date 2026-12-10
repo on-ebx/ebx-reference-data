@@ -49,6 +49,40 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 		}
 	}
 
+	/** ISO 639-1 (or -2), optionally with a region. */
+	static final String LANGUAGE = "[a-z]{2,3}(-[A-Z]{2})?";
+
+	/**
+	 * In a governed master dataspace, a category with its own steward role restricts who decides the mappings of its
+	 * domains (administrators always may). Without one, the hub's steward role decides everywhere: one steward group.
+	 */
+	static void categorySteward(final Adaptation pDataset, final Adaptation pDomain, final Session pSession) throws OperationException
+	{
+		if (pSession == null || pSession.isUserInRole(com.orchestranetworks.service.Profile.ADMINISTRATOR)
+			|| !com.on.ebx.refdata.governance.Governance.enforced()
+			|| !com.on.ebx.refdata.governance.Governance.masterDataspaces().contains(pDataset.getHome().getKey().getName()))
+		{
+			return;
+		}
+		String category = pDomain.getString(XwPaths.CATEGORY_FIELD);
+		if (category == null)
+		{
+			final Adaptation reference = XwPaths.domain(pDataset, pDomain.getString(XwPaths.PARENT_DOMAIN));
+			category = reference == null ? null : reference.getString(XwPaths.CATEGORY_FIELD);
+		}
+		if (category == null)
+		{
+			return;
+		}
+		final AdaptationTable categories = pDataset.getTable(XwPaths.table(XwPaths.CATEGORY));
+		final Adaptation c = categories.lookupAdaptationByPrimaryKey(categories.computePrimaryKey(new Object[] { category }));
+		final String role = c == null ? null : c.getString(XwPaths.STEWARD_ROLE);
+		if (role != null && !role.trim().isEmpty() && !pSession.isUserInRole(com.orchestranetworks.service.Role.forSpecificRole(role.trim())))
+		{
+			throw CrosswalkTrigger.refuse("The mappings of category " + category + " are decided by role " + role.trim() + ": request a review instead.");
+		}
+	}
+
 	static OperationException refuse(final String pMessage)
 	{
 		return OperationException.createError(UserMessage.createError(pMessage));
@@ -108,6 +142,11 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 					throw CrosswalkTrigger.refuse("Reference domain " + id + ": name the field of " + hub + " that holds the code.");
 				}
 			}
+			final String languages = CrosswalkTrigger.text(pValues, XwPaths.LANGUAGES);
+			if (languages != null && !languages.replace(" ", "").matches(CrosswalkTrigger.LANGUAGE + "(," + CrosswalkTrigger.LANGUAGE + ")*"))
+			{
+				throw CrosswalkTrigger.refuse("Languages: ISO 639-1 codes separated by commas, e.g. en,fr.");
+			}
 			final Object auto = pValues.getValue(XwPaths.AUTO_APPROVE);
 			if (auto instanceof Integer && (((Integer) auto).intValue() < 0 || ((Integer) auto).intValue() > 101))
 			{
@@ -116,6 +155,7 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 			return;
 		}
 		case XwPaths.REFERENCE_VALUE:
+		case XwPaths.VALUE_LABEL:
 		case XwPaths.ATTRIBUTE:
 		case XwPaths.ATTRIBUTE_VALUE:
 		{
@@ -132,6 +172,19 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 				if (parent != null && (parent.equals(code) || XwPaths.value(dataset, id, parent) == null))
 				{
 					throw CrosswalkTrigger.refuse("Parent " + parent + ": not another value of " + id + ".");
+				}
+			}
+			if (XwPaths.VALUE_LABEL.equals(table))
+			{
+				final String code = CrosswalkTrigger.text(pValues, XwPaths.CODE);
+				final String language = CrosswalkTrigger.text(pValues, XwPaths.LANGUAGE);
+				if (XwPaths.value(dataset, id, code) == null)
+				{
+					throw CrosswalkTrigger.refuse(id + " has no value " + code + ".");
+				}
+				if (language == null || !language.matches(CrosswalkTrigger.LANGUAGE))
+				{
+					throw CrosswalkTrigger.refuse("Language: an ISO 639-1 code, optionally with a region (fr, fr-CA).");
 				}
 			}
 			if (XwPaths.ATTRIBUTE_VALUE.equals(table))
@@ -181,6 +234,14 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 				}
 			}
 			final String status = CrosswalkTrigger.text(pValues, XwPaths.STATUS);
+			final boolean decided = ("Mapped".equals(status) || "Rejected".equals(status))
+				&& (pBefore == null || !status.equals(pBefore.getString(XwPaths.STATUS))
+					|| !String.valueOf(pValues.getValue(XwPaths.REFERENCE_VALUE_FIELD)).equals(String.valueOf(pBefore.get(XwPaths.REFERENCE_VALUE_FIELD))));
+			final String by = CrosswalkTrigger.text(pValues, XwPaths.APPROVED_BY);
+			if (decided && (by == null || !by.startsWith("matching")))
+			{
+				CrosswalkTrigger.categorySteward(dataset, d, pSession);
+			}
 			if ("Mapped".equals(status))
 			{
 				if (CrosswalkTrigger.text(pValues, XwPaths.REFERENCE_VALUE_FIELD) == null)
@@ -191,7 +252,6 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 					|| !String.valueOf(pValues.getValue(XwPaths.REFERENCE_VALUE_FIELD)).equals(String.valueOf(pBefore.get(XwPaths.REFERENCE_VALUE_FIELD)));
 				if (newlyMapped)
 				{
-					final String by = CrosswalkTrigger.text(pValues, XwPaths.APPROVED_BY);
 					if (by == null || pBefore != null && by.equals(pBefore.getString(XwPaths.APPROVED_BY)))
 					{
 						pValues.setValue(pSession == null ? "system" : pSession.getUserReference().getUserId(), XwPaths.APPROVED_BY);

@@ -14,18 +14,37 @@ used, delete guard) applies to every crosswalk table.
 
 | Table | Key | What it holds |
 |---|---|---|
-| Crosswalk: categories (`XwCategory`) | id | Groups of domains (Geography, Finance, Person…) and who owns them. |
+| Crosswalk: categories (`XwCategory`) | id | Groups of domains (Geography, Finance, Person…), who owns them, and optionally the EBX role that decides their mappings (`stewardRole`; empty = the hub's steward role, one steward group for everything). A domain belongs to exactly one category. |
 | Crosswalk: domains (`XwDomain`) | id | A list of values. **Reference**: the enterprise list. **Application**: one application's list, mapped to a reference domain (`parentDomain`), loaded from the application's connector (`application` = connector id, `inboundMapping` = mapping label or id). |
-| Crosswalk: reference values (`XwReferenceValue`) | domain, code | The golden values: label, language, golden flag, parent (hierarchies such as Common law under Married), synonyms (other code forms and names, separated by `|`). Hub-backed domains are synchronised from their hub table. |
+| Crosswalk: reference values (`XwReferenceValue`) | domain, code | The golden values: main label and its language, golden flag, parent (hierarchies such as Common law under Married), synonyms (other code forms and names, separated by `|`). Hub-backed domains are synchronised from their hub table. |
+| Crosswalk: value labels (`XwValueLabel`) | domain, code, language | The label of a value in another language (fr, fr-CA…), with a description and its own synonyms. |
 | Crosswalk: response attributes (`XwAttribute`) | domain, name | What a value answers with (country code alpha-3, status, capital…). `hubField` reads it from the hub record (a group path such as `lifecycle/status` is allowed). |
 | Crosswalk: attribute values (`XwAttributeValue`) | domain, code, attribute | Typed-in answers for domains that are not hub-backed. |
 | Crosswalk: application values (`XwApplicationValue`) | domain, sourceCode | Each code an application sent: its label, status (Unmapped, Proposed, Mapped, Rejected), proposed and approved reference value, method, confidence, other candidates, who approved it and when, first and last seen, loads. |
+
+## Languages
+
+Every reference value has a main label (its language in `language`) and one label per other language in Crosswalk:
+value labels. A reference domain lists the languages each golden value must have (`languages`, e.g. `en,fr`; the first
+is the main label's); the Crosswalk tab and the overview API count the values still missing a label in each language,
+and the badge opens the labels to complete. An application domain's `languages` says which language its labels are in
+(Contoso Billing: `fr`).
+
+- **Answers in the caller's language**: `lang=fr` on resolve, translate, values, queue, export and lineage (MCP:
+  `lang` on `crosswalk_resolve` and `crosswalk_translate`) returns the French label, falls back from `fr-CA` to `fr`, then
+  to the main label. Every answer also carries `labels` (all languages) so an application can store them.
+- **Matching in every language**: labels and synonyms of every language are names for matching. "Allemagne", "Espagne",
+  "États-Unis d'Amérique" or the misspelt "Itlaie" find DE, ES, US and IT as surely as the English names.
+- The demo installs French labels for gender, marital status and identity documents (written for it) and for the
+  countries and currencies the hub holds (from the iso-codes translations, LGPL-2.1, via `tools/crosswalk_seed.py`).
 
 Rules enforced by the crosswalk trigger, on every channel (form, import, connector feed, REST, workflow):
 a reference domain has no reference domain above it; an application domain has one, of kind Reference, and names its
 application; only a reference domain is backed by a hub table; reference values and attributes belong to a reference
 domain; an attribute value answers a declared attribute, for an existing value, in the attribute's type; an application
-value maps only to values of its own reference domain; *Mapped* needs a value and records who approved it and when.
+value maps only to values of its own reference domain; *Mapped* needs a value and records who approved it and when;
+a value label is for an existing value, in an ISO 639-1 language; in the master dataspace, a category with a steward
+role lets only that role (or an administrator) decide its domains' mappings.
 The hub's governance applies too: in the master dataspace only stewards and administrators write directly.
 
 ## Matching
@@ -63,7 +82,7 @@ REST, under `/ebx-reference-data/rest/v1/crosswalk` (contract in `openapi.json`)
 | `GET /lineage/{domain}/{code}` | Hub record, every application code mapped or proposed, who approved it, the connector mappings. |
 | `GET /export/{domain}`, `POST /domains/{domain}/publish` | The approved crosswalk of one application; publish sends it through the connector's write operation (`dryRun` by default). |
 | `POST /domains/{domain}/load`, `/connector`, `/propose`, `/decide`, `/sync` | Load codes, load through the connector, match, decide, synchronise a hub-backed domain. |
-| `GET /`, `/queue`, `/domains/{domain}` | Overview and coverage, review queue, values. |
+| `GET /?category=&q=&offset=&limit=`, `/queue`, `/domains/{domain}` | Overview (one page of domains, totals, categories, missing translations), review queue, values. |
 
 MCP tools on `/ebx-reference-data/rest/mcp`: `crosswalk_coverage`, `crosswalk_resolve`, `crosswalk_translate`,
 `crosswalk_lineage` (refused on sensitive domains), `crosswalk_review_queue` (read-only) and `crosswalk_request_review`
@@ -71,9 +90,26 @@ MCP tools on `/ebx-reference-data/rest/mcp`: `crosswalk_coverage`, `crosswalk_re
 
 ## Scale
 
+Sized for about 8,000 reference domains, each with its own applications and values, in every language required.
 Codes are looked up by primary key, never through an XPath built from them; loads are batched in one transaction per
-call (10,000 codes at most); matching compares an application code with the values of one reference domain only.
-Tens of thousands of domains are supported the same way: each domain is a row, each value a row.
+call (10,000 codes at most); matching compares an application code with the values of one reference domain only; the
+overview counts with SQL aggregates and returns one page of domains (filter by category and text); the review queue is
+sorted by EBX and read only as far as the page.
+
+Measured on the 8100 environment (in a change request's dataspace, removed afterwards): 8,000 reference domains in 20
+categories, 8,000 application lists, 80,000 reference values, 40,000 French labels, 64,000 application codes.
+
+| Operation | Time |
+|---|---|
+| Load 8,000 domains / 80,000 values / 64,000 codes (REST, batches of 1,000 to 5,000) | 0.5 s / 3.8 s / 4.1 s |
+| Overview, first page / page 200 of 8,000 domains (totals included) | 89 ms / 56 ms |
+| Overview filtered by category and text | 64 ms |
+| Review queue, first 100 of 64,000 | 15 ms |
+| Match one application list (8 codes) / 50 lists (400 codes) | 14 ms / 0.44 s |
+| Resolve, translate, lineage | 4 to 6 ms |
+
+All 8,000 lists match in about 70 seconds, one call per list. With more than nine categories the tab shows them as a
+list instead of chips.
 
 ## Demo
 

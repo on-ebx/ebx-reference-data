@@ -6,7 +6,7 @@ import re, sys
 X = sys.argv[1]
 s = open(X, encoding="utf-8").read()
 I = " " * 16
-TABLES = ["XwCategory", "XwDomain", "XwReferenceValue", "XwAttribute", "XwAttributeValue", "XwApplicationValue"]
+TABLES = ["XwCategory", "XwDomain", "XwReferenceValue", "XwValueLabel", "XwAttribute", "XwAttributeValue", "XwApplicationValue"]
 
 def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -37,7 +37,9 @@ DOMAIN = lambda desc: field("domain", "Domain", desc, req=True, fk="/root/XwDoma
 T = []
 T.append(table("XwCategory", "Crosswalk: categories", "Groups the crosswalk domains (Geography, Person, Finance…) for browsing and ownership.", "/id", "${./label}", [
     field("id", "Id", req=True), field("label", "Label", req=True), field("description", "Description"),
-    field("owner", "Owner", "Team or steward who answers for the category."), field("order", "Order", typ="xs:int")]))
+    field("owner", "Owner", "Team or steward who answers for the category."),
+    field("stewardRole", "Steward role", "EBX role whose members decide the mappings of this category's domains in the master dataspace. Empty: the hub's steward role decides for every category (the default: one steward group)."),
+    field("order", "Order", typ="xs:int")]))
 T.append(table("XwDomain", "Crosswalk: domains", "A list of values. Reference: the enterprise list (its values in Crosswalk: reference values, or a hub table). Application: the same list as one application holds it, mapped to its reference domain.", "/id", "${./label} (${./kind})", [
     field("id", "Id", "Short code, e.g. CNTRY, or NWCRM_CNTRY for an application domain.", req=True), field("label", "Label", req=True),
     field("kind", "Kind", "Reference: the golden list. Application: one application's codes, mapped to a reference domain.", req=True, default="Reference", enum=["Reference", "Application"]),
@@ -56,6 +58,7 @@ T.append(table("XwDomain", "Crosswalk: domains", "A list of values. Reference: t
     field("autoApproveAt", "Approve automatically from", "Confidence (0 to 100) from which a proposal is mapped without review; 101 sends everything to review. Sensitive domains are always reviewed.", "xs:int", default="100"),
     field("sensitive", "Sensitive", "The values describe people (gender, marital status…): shown only to those allowed to read the domain, never sent to AI agents' answers in full.", "xs:boolean", default="false"),
     field("standard", "Standard", "Standard the reference list follows, e.g. ISO 3166-1, ISO/IEC 5218, HL7 v3 MaritalStatus."),
+    field("languages", "Languages", "Reference domain: the languages every golden value must have a label in, ISO 639-1 separated by commas (e.g. en,fr); the first is the language of the main label. Application domain: the language of the application's labels."),
     field("order", "Order", typ="xs:int")]))
 T.append(table("XwReferenceValue", "Crosswalk: reference values", "The golden values of a reference domain, with their language and their place in a hierarchy. Hub-backed domains are synchronised from the hub table.", "/domain /code", "${./code} ${./label}", [
     DOMAIN("A reference domain."), field("code", "Code", req=True), field("label", "Label", req=True),
@@ -65,6 +68,11 @@ T.append(table("XwReferenceValue", "Crosswalk: reference values", "The golden va
     field("synonyms", "Synonyms", "Other names and code forms that mean this value, separated by |. Used by matching."),
     field("hubKey", "Hub record", "Key of the hub record the value comes from (hub-backed domains)."),
     field("order", "Order", typ="xs:int")]))
+T.append(table("XwValueLabel", "Crosswalk: value labels", "The label of a reference value in another language (the main label is on the value), with its own synonyms. Used to answer in the caller's language and by matching.", "/domain /code /language", "${./code} ${./language} ${./label}", [
+    DOMAIN("The reference domain."), field("code", "Code", "Code of the reference value.", req=True),
+    field("language", "Language", "ISO 639-1, optionally with a region: fr, fr-CA.", req=True),
+    field("label", "Label", req=True), field("description", "Description"),
+    field("synonyms", "Synonyms", "Other names in this language, separated by |. Used by matching.")]))
 T.append(table("XwAttribute", "Crosswalk: response attributes", "The attributes a reference value answers with when an application resolves it (Country Code, Status, Province…).", "/domain /name", "${./domain} ${./label}", [
     DOMAIN("A reference domain."), field("name", "Name", "Identifier, e.g. countryCode.", req=True), field("label", "Label", req=True),
     field("type", "Type", default="Text", enum=["Text", "Number", "Date", "Boolean", "Code"]),
