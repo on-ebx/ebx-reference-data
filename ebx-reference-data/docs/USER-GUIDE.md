@@ -12,7 +12,7 @@ Open the **Reference Data Hub** perspective (or the dataset's Actions menu in `R
 | Languages | ISO 639-1 by country, native names, script direction |
 | Classifications | one explorer for every configured classification: geography, ICD-10-CM, GICS, NAICS 2002 to 2022 and the changes between any two editions, GS1 GPC, NUCC, therapeutic areas, and your own |
 | Substances & products | PubChem substances with structures, FDA products, ingredients and packages with their GTIN, UPC-A and DataMatrix |
-| Crosswalk | each application's code lists mapped to the reference values, in several languages: coverage, the review queue, resolve and translate, lineage ([CROSSWALK.md](CROSSWALK.md)) |
+| Crosswalk | each application's code lists mapped to the reference values, in several languages: coverage, the review queue, resolve and translate, lineage (below) |
 | Setup | first installation on a server: configuration, static data, seeding, the crosswalk demo (below) |
 
 Every record opens in EBX (the drawer on the right), where the usual governance applies: history, permissions, workflow.
@@ -28,6 +28,86 @@ Each opens a page with the record and every record that refers to it, anywhere i
 EBX opens the change in your own draft dataspace, checks it, and a reference data steward approves it before it reaches
 the master. A record that is still used cannot be deleted: retire it instead (it stays valid for the data that uses
 it, and you can name its replacement). Details: [GOVERNANCE.md](GOVERNANCE.md).
+
+## For data stewards: the Reference Data Crosswalk
+
+The Crosswalk tab of the hub maps each application's codes (USA, U.S.A., C001, "États-Unis d'Amérique") to one governed
+reference value (US · United States), in every language your domains require. Full reference: [CROSSWALK.md](CROSSWALK.md).
+
+### The board
+
+![The Crosswalk board: category chips, search, paging, language selector, and the totals](img/crosswalk/board.jpg)
+
+- **Category chips** filter the domains (a list replaces the chips beyond nine categories); the search box finds a domain
+  by id, name or standard; ‹ › page through them, 20 at a time.
+- **The totals**: reference domains, applications and their lists, application codes, the share mapped, and the codes
+  waiting for a steward.
+- **Coverage by reference domain**: each application's list as a bar (green mapped, orange proposed, grey unmapped,
+  red rejected). *Load* runs the application's inbound mapping, *Review* filters the queue, *⇡* sends the mapped codes
+  back through its outbound operation. A badge counts the values still missing a label in a required language; click it
+  to open them in EBX.
+- **Language selector**: *Main labels*, *English*, *Français* (the languages your domains declare). Labels everywhere on
+  the tab follow it.
+
+### Matching
+
+![Contoso Billing's codes in EBX, each mapped to a reference country, including the typo Itlaie](img/crosswalk/matching.jpg)
+
+When an application's codes arrive, EBX proposes a reference value for each one and records how:
+
+| Method | Confidence |
+|---|---|
+| Exact code | 100 |
+| Approved by a steward for another application | 99 |
+| Another code form (alpha-3, numeric, a code-like synonym) | 98 |
+| The name, or a synonym, in any language | 97 |
+| All the words of a name | 85 |
+| A close spelling (typos) | up to 90 |
+| An abbreviation | 70 to 85 |
+
+A match tied between two values is never approved automatically. Each application domain sets *Approve automatically
+at* (a confidence); a domain marked **sensitive** (gender, marital status) never approves automatically.
+
+### Reviewing proposals
+
+![The review queue with its Approve, Map and reject buttons](img/crosswalk/queue.jpg)
+
+The queue lists the proposals, then the codes with no match, by confidence. **Approve** accepts the proposal, **Map**
+takes the value chosen in the list, **✕** rejects the code. *Request a review (change request)* sends the codes of the
+selected application to a draft dataspace for approval in EBX's compare view. In the governed master dataspace only
+stewards (role `ReferenceDataSteward`, or the role a category names) and administrators decide.
+
+![The same queue with French labels](img/crosswalk/queue-fr.jpg)
+
+### Labels in several languages
+
+Each reference value has a main label and, per language its domain lists (`languages`, e.g. `en,fr`), a **value label**
+with a description and synonyms (Crosswalk › *Value labels (languages)* in the menu). Matching uses every language, so a
+French application's "Allemagne" finds Germany. Answers come in the caller's language; `fr-CA` falls back to `fr`, then
+to the main label.
+
+### Resolve, translate and lineage
+
+![Resolve: Fabrikam HR's FRAN is France](img/crosswalk/resolve.jpg)
+
+Type a domain and a code, then **Resolve**: the reference value, how it was matched and approved, and its attributes.
+Add a target domain to **translate** between applications:
+
+![Translate: Northwind CRM's USA is Tailspin ERP's US](img/crosswalk/translate.jpg)
+
+**Lineage** shows where a reference value comes from and every application code that stands for it, with the method and
+who approved it:
+
+![Lineage of United States](img/crosswalk/lineage.jpg)
+
+The same answers come from the REST API (`/v1/crosswalk/resolve`, `/translate`, `/lineage`) and from the MCP tools
+`crosswalk_resolve` and `crosswalk_translate`.
+
+### Trying it
+
+Setup › 4 · *Install the crosswalk demo*: categories, five reference domains with French labels, four fictional
+applications (Northwind CRM, Tailspin ERP, Contoso Billing in French, Fabrikam HR) as sample-file connectors, their first
+load and matching. Demo data only.
 
 ## Installation: what gets created
 
