@@ -156,5 +156,20 @@ else
 	[[ "$major" == "52" ]] || bad "class files are major $major, not 52 (Java 8)"
 fi
 
+# the packaged perspective: every section, group and action carries a FontAwesome 4 icon (one class, "fa-…")
+python3 -I - "$module_dir/src/main/resources/com/on/ebx/refdata/ReferenceDataHub.perspective.json" <<'PY' || bad "perspective icons"
+import json, re, sys
+bad = []
+def walk(items, path):
+    for n in items:
+        where = path + "/" + (n.get("labelEn") or n.get("xpath") or n.get("serviceKey") or "?")
+        if not re.fullmatch(r"fa-[a-z0-9-]+", n.get("iconCss") or ""):
+            bad.append(where)
+        walk(n.get("children", []), where)
+walk(json.load(open(sys.argv[1], encoding="utf-8"))["items"], "")
+if bad:
+    print("perspective items without an icon: " + ", ".join(bad)); sys.exit(1)
+PY
+
 if [[ "$fail" != "0" ]]; then echo "test_local: FAILED" >&2; exit 1; fi
 echo "test_local: all checks passed"

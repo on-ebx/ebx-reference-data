@@ -53,6 +53,7 @@ public final class PerspectiveInstaller
 	private static final AdaptationName EBX_MANAGER_ROOT = AdaptationName.forName("ebx-manager");
 	private static final Path MENU_ITEM_TABLE = Path.parse("/domain/menuItem");
 	private static final Path PROPERTIES_ACTIVATED = Path.parse("/domain/properties/activated");
+	private static final Path ATLAS_ICON = Path.parse("/domain/customCSS/customCSS_atlasIconUrl");
 	private static final Path PROPERTIES_DEFAULT_SELECTION = Path.parse("/domain/properties/defaultSelection");
 	private static final Path MI_ID = Path.parse("id");
 	private static final Path MI_TYPE = Path.parse("type");
@@ -67,6 +68,8 @@ public final class PerspectiveInstaller
 	private static final Path MI_LABEL_DOCS = Path.parse("label/localizedDocumentations");
 
 	private static final int ATTEMPTS = 10;
+	/** The repository of the installation in progress: optional items are kept only when their dataset exists. */
+	private static final ThreadLocal<Repository> REPOSITORY = new ThreadLocal<Repository>();
 	private static final long RETRY_SECONDS = 30L;
 
 	private PerspectiveInstaller()
@@ -170,12 +173,28 @@ public final class PerspectiveInstaller
 						Profile.ADMINISTRATOR);
 					pContext.setInstanceLabel(child, UserMessage.createInfo(MiniJson.text(pDefinition, "labelEn") != null ? MiniJson.text(pDefinition, "labelEn") : key));
 					final AdaptationTable menuItems = child.getTable(PerspectiveInstaller.MENU_ITEM_TABLE);
-					count[0] = PerspectiveInstaller.createNodes(pContext, menuItems, MiniJson.array(pDefinition.get("items")), null, defaultId);
+					PerspectiveInstaller.REPOSITORY.set(pRepository);
+					try
+					{
+						count[0] = PerspectiveInstaller.createNodes(pContext, menuItems, MiniJson.array(pDefinition.get("items")), null, defaultId);
+					}
+					finally
+					{
+						PerspectiveInstaller.REPOSITORY.remove();
+					}
 					final ValueContextForUpdate properties = pContext.getContext(child.getAdaptationName());
 					properties.setValue(Boolean.valueOf(MiniJson.bool(pDefinition, "activated", true)), PerspectiveInstaller.PROPERTIES_ACTIVATED);
 					if (defaultId[0] != null)
 					{
 						properties.setValue(defaultId[0], PerspectiveInstaller.PROPERTIES_DEFAULT_SELECTION);
+					}
+					// the perspective's icon in Atlas (EBX 6.3 and later: the node is absent before)
+					final String atlas = MiniJson.text(pDefinition, "atlasIconUrl");
+					final SchemaNode atlasNode = atlas == null ? null : child.getSchemaNode().getNode(PerspectiveInstaller.ATLAS_ICON);
+					if (atlasNode != null)
+					{
+						// the node is not a plain string (a URL/resource type): parse it with its own type
+						properties.setValue(atlasNode.parseXsString(atlas), PerspectiveInstaller.ATLAS_ICON);
 					}
 					pContext.doModifyContent(child, properties);
 				}
@@ -206,6 +225,10 @@ public final class PerspectiveInstaller
 		for (final Object item : pNodes)
 		{
 			final Map<String, Object> node = MiniJson.object(item);
+			if (!PerspectiveInstaller.available(node))
+			{
+				continue;
+			}
 			final int id = PerspectiveInstaller.createNode(pContext, pMenuItems, node, pParentId, order);
 			if (MiniJson.bool(node, "default", false))
 			{
@@ -215,6 +238,86 @@ public final class PerspectiveInstaller
 			order += 1000;
 		}
 		return count;
+	}
+
+	/**
+	 * An item marked "optional" is kept only when its dataspace and dataset exist (NAICS editions, for example); a group
+	 * or section is kept only when one of its items is.
+	 */
+	static boolean available(final Map<String, Object> pNode)
+	{
+		final List<Object> children = MiniJson.array(pNode.get("children"));
+		if (!children.isEmpty())
+		{
+			for (final Object c : children)
+			{
+				if (PerspectiveInstaller.available(MiniJson.object(c)))
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+		if (!MiniJson.bool(pNode, "optional", false))
+		{
+			return true;
+		}
+		final Repository repository = PerspectiveInstaller.REPOSITORY.get();
+		final String dataspace = PerspectiveInstaller.text(pNode, "dataspace");
+		final String dataset = PerspectiveInstaller.text(pNode, "dataset");
+		if (repository == null || dataspace == null || dataset == null)
+		{
+			return repository == null;
+		}
+		final AdaptationHome home = repository.lookupHome(HomeKey.forBranchName(dataspace));
+		return home != null && home.findAdaptationOrNull(AdaptationName.forName(dataset)) != null;
+	}
+
+	/**
+	 * Recreates the perspective from the packaged definition (administrators): the current one is deleted, with every
+	 * change made to it in EBX, then the packaged menu is installed with its icons.
+	 */
+	public static Map<String, Object> recreate(final Repository pRepository, final Session pSession, final LoggingCategory pLog)
+	{
+		if (!pSession.isUserInRole(Profile.ADMINISTRATOR))
+		{
+			throw new com.on.ebx.refdata.core.HubData.Refused(403, "Only an administrator recreates the perspective");
+		}
+		final Map<String, Object> definition;
+		try
+		{
+			definition = PerspectiveInstaller.definition();
+		}
+		catch (final java.io.IOException ex)
+		{
+			throw new com.on.ebx.refdata.core.HubData.Refused(500, "Packaged perspective unreadable: " + ex.getMessage());
+		}
+		final String key = MiniJson.text(definition, "key");
+		final AdaptationHome home = pRepository.lookupHome(PerspectiveInstaller.EBX_MANAGER_HOME);
+		final Adaptation existing = home == null ? null : home.findAdaptationOrNull(AdaptationName.forName(key));
+		final Map<String, Object> out = new java.util.LinkedHashMap<String, Object>();
+		out.put("perspective", key);
+		out.put("replaced", Boolean.valueOf(existing != null));
+		if (existing != null)
+		{
+			final ProcedureResult deleted = ProgrammaticService.createForSession(pSession, home).execute(pContext -> {
+				pContext.setAllPrivileges(true);
+				pContext.doDelete(existing.getAdaptationName(), false);
+			});
+			if (deleted.hasFailed())
+			{
+				throw new com.on.ebx.refdata.core.HubData.Refused(500, "The perspective could not be removed: " + deleted.getExceptionFullMessage(Locale.ENGLISH));
+			}
+		}
+		PerspectiveInstaller.attempt(pRepository, pSession, pLog, definition, true);
+		final Adaptation created = home == null ? null : home.findAdaptationOrNull(AdaptationName.forName(key));
+		if (created == null)
+		{
+			throw new com.on.ebx.refdata.core.HubData.Refused(500, "The perspective was not recreated: see the EBX log");
+		}
+		final Adaptation items = created;
+		out.put("menuItems", Integer.valueOf(items.getTable(PerspectiveInstaller.MENU_ITEM_TABLE).createRequest().execute().getSize()));
+		return out;
 	}
 
 	private static int createNode(final ProcedureContext pContext, final AdaptationTable pMenuItems, final Map<String, Object> pNode, final String pParentId,

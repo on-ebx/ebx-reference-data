@@ -3,6 +3,7 @@
   "labelEn": "Reference Data Hub",
   "labelFr": "Référentiel de données",
   "activated": true,
+  "atlasIconUrl": "/ebx-reference-data/www/refhub/atlas.svg",
   "items": [
     {
       "type": "section",
@@ -108,7 +109,8 @@
             }
           ]
         }
-      ]
+      ],
+      "iconCss": "fa-home"
     },
     {
       "type": "section",
@@ -154,7 +156,8 @@
           "dataset": "ReferenceDataHub",
           "xpath": "/root/Subdivision"
         }
-      ]
+      ],
+      "iconCss": "fa-globe"
     },
     {
       "type": "section",
@@ -209,7 +212,8 @@
           "dataset": "ReferenceDataHub",
           "xpath": "/root/ExchangeRate"
         }
-      ]
+      ],
+      "iconCss": "fa-money"
     },
     {
       "type": "section",
@@ -240,7 +244,8 @@
           "dataset": "ReferenceDataHub",
           "xpath": "/root/Language"
         }
-      ]
+      ],
+      "iconCss": "fa-language"
     },
     {
       "type": "section",
@@ -261,7 +266,8 @@
           "dataset": "ReferenceDataHub",
           "xpath": "/root/RegistrationAuthority"
         }
-      ]
+      ],
+      "iconCss": "fa-university"
     },
     {
       "type": "section",
@@ -284,8 +290,327 @@
               "value": "ReferenceDataHub"
             }
           ]
+        },
+        {
+          "type": "group",
+          "labelEn": "NAICS 2022",
+          "labelFr": "SCIAN 2022",
+          "iconCss": "fa-calendar-check-o",
+          "children": [
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-th-large",
+              "labelEn": "Sectors",
+              "labelFr": "Secteurs",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2022",
+              "xpath": "/root/Sector"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-th",
+              "labelEn": "Subsectors",
+              "labelFr": "Sous-secteurs",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2022",
+              "xpath": "/root/subSector"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-object-group",
+              "labelEn": "Industry groups",
+              "labelFr": "Groupes d'industries",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2022",
+              "xpath": "/root/industryGroup"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-industry",
+              "labelEn": "Industries",
+              "labelFr": "Industries",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2022",
+              "xpath": "/root/industry"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-flag-o",
+              "labelEn": "National industries",
+              "labelFr": "Industries nationales",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2022",
+              "xpath": "/root/nationalIndustry"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "labelEn": "NAICS 2017",
+          "labelFr": "SCIAN 2017",
+          "iconCss": "fa-calendar",
+          "children": [
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-th-large",
+              "labelEn": "Sectors",
+              "labelFr": "Secteurs",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2017",
+              "xpath": "/root/Sector"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-th",
+              "labelEn": "Subsectors",
+              "labelFr": "Sous-secteurs",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2017",
+              "xpath": "/root/subSector"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-object-group",
+              "labelEn": "Industry groups",
+              "labelFr": "Groupes d'industries",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2017",
+              "xpath": "/root/industryGroup"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-industry",
+              "labelEn": "Industries",
+              "labelFr": "Industries",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2017",
+              "xpath": "/root/industry"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-flag-o",
+              "labelEn": "National industries",
+              "labelFr": "Industries nationales",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2017",
+              "xpath": "/root/nationalIndustry"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "labelEn": "NAICS 2012",
+          "labelFr": "SCIAN 2012",
+          "iconCss": "fa-calendar-o",
+          "children": [
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-th-large",
+              "labelEn": "Sectors",
+              "labelFr": "Secteurs",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2012",
+              "xpath": "/root/Sector"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-th",
+              "labelEn": "Subsectors",
+              "labelFr": "Sous-secteurs",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2012",
+              "xpath": "/root/subSector"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-object-group",
+              "labelEn": "Industry groups",
+              "labelFr": "Groupes d'industries",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2012",
+              "xpath": "/root/industryGroup"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-industry",
+              "labelEn": "Industries",
+              "labelFr": "Industries",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2012",
+              "xpath": "/root/industry"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-flag-o",
+              "labelEn": "National industries",
+              "labelFr": "Industries nationales",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2012",
+              "xpath": "/root/nationalIndustry"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "labelEn": "NAICS 2007",
+          "labelFr": "SCIAN 2007",
+          "iconCss": "fa-calendar-o",
+          "children": [
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-th-large",
+              "labelEn": "Sectors",
+              "labelFr": "Secteurs",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2007",
+              "xpath": "/root/Sector"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-th",
+              "labelEn": "Subsectors",
+              "labelFr": "Sous-secteurs",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2007",
+              "xpath": "/root/subSector"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-object-group",
+              "labelEn": "Industry groups",
+              "labelFr": "Groupes d'industries",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2007",
+              "xpath": "/root/industryGroup"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-industry",
+              "labelEn": "Industries",
+              "labelFr": "Industries",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2007",
+              "xpath": "/root/industry"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-flag-o",
+              "labelEn": "National industries",
+              "labelFr": "Industries nationales",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2007",
+              "xpath": "/root/nationalIndustry"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "labelEn": "NAICS 2002",
+          "labelFr": "SCIAN 2002",
+          "iconCss": "fa-calendar-o",
+          "children": [
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-th-large",
+              "labelEn": "Sectors",
+              "labelFr": "Secteurs",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2002",
+              "xpath": "/root/Sector"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-th",
+              "labelEn": "Subsectors",
+              "labelFr": "Sous-secteurs",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2002",
+              "xpath": "/root/subSector"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-object-group",
+              "labelEn": "Industry groups",
+              "labelFr": "Groupes d'industries",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2002",
+              "xpath": "/root/industryGroup"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-industry",
+              "labelEn": "Industries",
+              "labelFr": "Industries",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2002",
+              "xpath": "/root/industry"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-flag-o",
+              "labelEn": "National industries",
+              "labelFr": "Industries nationales",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_2002",
+              "xpath": "/root/nationalIndustry"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "labelEn": "NAICS cross-references",
+          "labelFr": "Correspondances SCIAN",
+          "iconCss": "fa-random",
+          "children": [
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-exchange",
+              "labelEn": "NAICS 2002 → 2022 (five editions)",
+              "labelFr": "SCIAN 2002 → 2022 (cinq éditions)",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_Crosswalk_2002_2022",
+              "xpath": "/root/Crosswalk"
+            },
+            {
+              "type": "action",
+              "optional": true,
+              "iconCss": "fa-random",
+              "labelEn": "NAICS 2007 → 2012",
+              "labelFr": "SCIAN 2007 → 2012",
+              "dataspace": "NAICS",
+              "dataset": "NAICS_Crosswalk",
+              "xpath": "/root/crosswalk"
+            }
+          ]
         }
-      ]
+      ],
+      "iconCss": "fa-industry"
     },
     {
       "type": "section",
@@ -386,7 +711,8 @@
           "dataset": "ReferenceDataHub",
           "xpath": "/root/ProductPackage"
         }
-      ]
+      ],
+      "iconCss": "fa-heartbeat"
     },
     {
       "type": "section",
@@ -414,7 +740,8 @@
           "dataset": "ReferenceDataHub",
           "xpath": "/root/Gs1Prefix"
         }
-      ]
+      ],
+      "iconCss": "fa-barcode"
     },
     {
       "type": "section",
@@ -464,6 +791,15 @@
           "xpath": "/root/XwReferenceValue",
           "labelEn": "Reference values",
           "labelFr": "Valeurs de référence"
+        },
+        {
+          "type": "action",
+          "iconCss": "fa-language",
+          "labelEn": "Value labels (languages)",
+          "labelFr": "Libellés (langues)",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/XwValueLabel"
         },
         {
           "type": "action",
@@ -527,7 +863,8 @@
           "labelEn": "Application loads (mappings)",
           "labelFr": "Chargements (mappings)"
         }
-      ]
+      ],
+      "iconCss": "fa-exchange"
     },
     {
       "type": "section",
@@ -574,7 +911,8 @@
             }
           ]
         }
-      ]
+      ],
+      "iconCss": "fa-check-square-o"
     },
     {
       "type": "section",
@@ -678,7 +1016,8 @@
             }
           ]
         }
-      ]
+      ],
+      "iconCss": "fa-cogs"
     }
   ]
 }

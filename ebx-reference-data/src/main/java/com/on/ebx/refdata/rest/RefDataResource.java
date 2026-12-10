@@ -201,6 +201,15 @@ public final class RefDataResource
 		return RefDataResource.answer(() -> com.on.ebx.refdata.NaicsEditions.install(this.sessionContext.getRepository(), this.sessionContext.getSession()));
 	}
 
+	/** Recreates the hub's perspective from the packaged definition, with every icon (administrators; replaces changes made in EBX). */
+	@POST
+	@Path("/setup/perspective")
+	public Response recreatePerspective()
+	{
+		return RefDataResource.answer(() -> com.on.ebx.refdata.PerspectiveInstaller.recreate(this.sessionContext.getRepository(), this.sessionContext.getSession(),
+			com.orchestranetworks.service.LoggingCategory.getKernel()));
+	}
+
 	@GET
 	@Path("/jobs")
 	public Response jobs()
