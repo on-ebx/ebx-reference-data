@@ -7,6 +7,7 @@ On every reference table (all tables of /root except the hub's own catalogue and
   - the governance toolbars (RefHubTableTop, RefHubRow, RefHubRecordTop), defined in ReferenceDataHub_toolbars.xml.
 On the model: the schema extension that locks the master dataspace to stewards (com.on.ebx.refdata.governance.Governance).
 
+Also gives the primary keys other models refer to their maxLength (KEY_LENGTHS).
 Usage: python3 tools/governance_xsd.py [--check]      --check exits 1 when the model lacks something (used by test_local.sh)
 """
 import os
@@ -72,14 +73,83 @@ def trigger_of(name):
     return XW_TRIGGER if name in XW_TABLES else TRIGGER
 
 
+# Every primary key of the hub carries a maxLength: EBX cannot store a foreign key to an unlimited-length string, so a
+# data model that points to a hub table (Higher Ed People 360 and others) fails to compile ("Unlimited-length strings are
+# not supported") each time this model is rebuilt or republished without them. Lengths follow the standard of each code,
+# with room where the standard allows growth; a key of a new table must be added here (--check refuses a key without one).
+KEY_LENGTHS = {
+    # geography, currencies, languages, legal entities
+    ("Continent", "code"): 2, ("Country", "alpha2"): 2, ("Subdivision", "code"): 16, ("Currency", "code"): 8, ("ExchangeRate", "id"): 32,
+    ("Language", "code"): 8, ("LegalForm", "code"): 8, ("RegistrationAuthority", "code"): 16,
+    # hub configuration (ids follow the page's identifier rule: 128 characters at most)
+    ("ReferenceSource", "id"): 64, ("HubDomain", "id"): 128, ("HubView", "id"): 128, ("MapLayer", "id"): 128,
+    ("ClassificationSystem", "id"): 128, ("ClassificationLevel", "system"): 128,
+    # life sciences, GS1
+    ("Icd10Cm", "code"): 8, ("DosageForm", "name"): 128, ("AdministrationRoute", "name"): 128, ("UcumUnit", "code"): 64,
+    ("TherapeuticArea", "code"): 16, ("Brand", "code"): 16, ("Indication", "id"): 32, ("Substance", "name"): 255,
+    ("Product", "productNdc"): 12, ("ProductPackage", "packageNdc"): 16, ("Gs1ApplicationIdentifier", "ai"): 4,
+    ("BarcodeSymbology", "code"): 32, ("Gs1Prefix", "rangeStart"): 12,
+    # crosswalk (domain ids: 64, as the API's identifier rule; application codes: 200, as its load rule)
+    ("XwCategory", "id"): 64, ("XwDomain", "id"): 64, ("XwReferenceValue", "domain"): 64, ("XwReferenceValue", "code"): 128,
+    ("XwValueLabel", "domain"): 64, ("XwValueLabel", "code"): 128, ("XwValueLabel", "language"): 16,
+    ("XwAttribute", "domain"): 64, ("XwAttribute", "name"): 64,
+    ("XwAttributeValue", "domain"): 64, ("XwAttributeValue", "code"): 128, ("XwAttributeValue", "attribute"): 64,
+    ("XwApplicationValue", "domain"): 64, ("XwApplicationValue", "sourceCode"): 200,
+}
+# the keys other models are known to point to: their absence is an error, not only a missing table
+REQUIRED_KEYS = {("Country", "alpha2"), ("Subdivision", "code"), ("Currency", "code"), ("Language", "code")}
+FIELD_OPEN = re.compile(r'(?ms)^( {28})<xs:element name="(\w+)"([^\n]*)>\n(.*?)^ {28}</xs:element>\n')
+
+
+def primary_keys(body):
+    m = re.search(r"<primaryKeys>(.*?)</primaryKeys>", body)
+    return [k.strip("/") for k in m.group(1).split()] if m else []
+
+
+def key_lengths(name, body):
+    """Gives every string primary key of table <name> its maxLength (idempotent)."""
+    keys = primary_keys(body)
+
+    def one(m):
+        ind, field, attrs, inner = m.group(1), m.group(2), m.group(3), m.group(4)
+        n = KEY_LENGTHS.get((name, field))
+        if field not in keys or n is None or "<xs:maxLength" in inner:
+            return m.group(0)
+        if 'type="xs:string"' in attrs:
+            attrs = attrs.replace(' type="xs:string"', "")
+            return (f'{ind}<xs:element name="{field}"{attrs}>\n{inner}{ind}    <xs:simpleType>\n{ind}        <xs:restriction base="xs:string">\n'
+                    f'{ind}            <xs:maxLength value="{n}"/>\n{ind}        </xs:restriction>\n{ind}    </xs:simpleType>\n{ind}</xs:element>\n')
+        if '<xs:restriction base="xs:string">' in inner:  # an inline simple type (an enumeration): add the facet to it
+            inner = re.sub(r'(<xs:restriction base="xs:string">\n)( *)', lambda r: f'{r.group(1)}{r.group(2)}<xs:maxLength value="{n}"/>\n{r.group(2)}', inner, count=1)
+            return f'{ind}<xs:element name="{field}"{attrs}>\n{inner}{ind}</xs:element>\n'
+        return m.group(0)
+
+    return FIELD_OPEN.sub(one, body)
+
+
+def key_length_missing(name, body):
+    out = []
+    keys = primary_keys(body)
+    for m in FIELD_OPEN.finditer(body):
+        field, attrs, inner = m.group(2), m.group(3), m.group(4)
+        if field not in keys or 'type="xs:int"' in attrs or 'type="xs:' in attrs and 'type="xs:string"' not in attrs:
+            continue
+        if (name, field) not in KEY_LENGTHS:
+            out.append(f"{name}/{field}: a primary key without a length in KEY_LENGTHS")
+        elif f'<xs:maxLength value="{KEY_LENGTHS[(name, field)]}"/>' not in inner:
+            out.append(f"{name}/{field}: maxLength {KEY_LENGTHS[(name, field)]}")
+    return out
+
+
 def transform(xsd):
     if EXTENSIONS not in xsd:
         xsd = xsd.replace("            <osd:validation/>\n", f'            <osd:validation/>\n            <osd:extensions class="{EXTENSIONS}"/>\n', 1)
 
     def one(m):
         ind, name, body = m.group(1), m.group(2), m.group(3)
+        body = key_lengths(name, body)
         if name in EXEMPT:
-            return m.group(0)
+            return f'{ind}<xs:element name="{name}" minOccurs="0" maxOccurs="unbounded">\n{body}{ind}</xs:element>\n'
         if "<tabularViewTop>RefHubTableTop" not in body:
             if "<defaultView>" in body:
                 toolbars = TOOLBAR_VIEW.split("<defaultView>\n", 1)[1].split("                                </defaultView>")[0]
@@ -112,8 +182,11 @@ def check(xsd):
             missing.append("toolbar location " + loc + " is not one EBX knows")
     if EXTENSIONS not in xsd:
         missing.append("schema extension " + EXTENSIONS)
+    seen = set()
     for m in TABLE_RE.finditer(xsd):
         name, body = m.group(2), m.group(3)
+        seen.add(name)
+        missing += key_length_missing(name, body)
         if name in EXEMPT:
             continue
         for what, needle in (("trigger", trigger_of(name)), ("toolbars", "RefHubTableTop"), ("lifecycle", '<xs:element name="lifecycle"')):
@@ -121,6 +194,9 @@ def check(xsd):
                 continue
             if needle not in body:
                 missing.append(f"{name}: {what}")
+    for table, field in REQUIRED_KEYS:
+        if table not in seen:
+            missing.append(f"table {table} (key {field})")
     return missing
 
 

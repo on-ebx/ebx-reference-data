@@ -37,12 +37,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="2"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="name" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -204,12 +209,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="alpha2" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="alpha2" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Alpha-2</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="2"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="alpha3" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -490,12 +500,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="16"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="country" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -664,12 +679,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="8"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="numericCode" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -880,12 +900,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="id" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Id</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="32"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="base" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -1068,12 +1093,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="8"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="name" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -1235,12 +1265,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>ELF code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="8"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="country" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -1458,12 +1493,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>RA code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="16"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="name" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -1643,12 +1683,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="id" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Id</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="64"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="label" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -1788,12 +1833,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="id" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Id</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="128"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
@@ -1852,6 +1902,7 @@
                                 </xs:annotation>
                                 <xs:simpleType>
                                     <xs:restriction base="xs:string">
+                                        <xs:maxLength value="128"/>
                                         <xs:enumeration value="sources"/>
                                         <xs:enumeration value="map"/>
                                         <xs:enumeration value="cur"/>
@@ -1906,12 +1957,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="id" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Id</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="128"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
@@ -1979,12 +2035,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="id" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Id</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="128"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
@@ -2144,7 +2205,7 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="system" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="system" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>System</osd:label>
@@ -2157,6 +2218,11 @@
                                         </osd:otherFacets>
                                     </xs:appinfo>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="128"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="position" type="xs:int" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
@@ -2247,12 +2313,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="id" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Id</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="64"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
@@ -2376,13 +2447,18 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="id" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Id</osd:label>
                                         <osd:description>Short code, e.g. CNTRY, or NWCRM_CNTRY for an application domain.</osd:description>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="64"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
@@ -2644,7 +2720,7 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="domain" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="domain" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Domain</osd:label>
@@ -2658,13 +2734,23 @@
                                         </osd:otherFacets>
                                     </xs:appinfo>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="64"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="128"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
@@ -2813,7 +2899,7 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="domain" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="domain" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Domain</osd:label>
@@ -2827,14 +2913,24 @@
                                         </osd:otherFacets>
                                     </xs:appinfo>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="64"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
-                            <xs:element name="name" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="name" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Name</osd:label>
                                         <osd:description>Identifier, e.g. countryCode.</osd:description>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="64"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="label" type="xs:string" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
@@ -2910,7 +3006,7 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="domain" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="domain" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Domain</osd:label>
@@ -2924,22 +3020,37 @@
                                         </osd:otherFacets>
                                     </xs:appinfo>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="64"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code</osd:label>
                                         <osd:description>Code of the reference value.</osd:description>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="128"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
-                            <xs:element name="attribute" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="attribute" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Attribute</osd:label>
                                         <osd:description>Name of the response attribute.</osd:description>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="64"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="value" type="xs:string" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
@@ -2976,7 +3087,7 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="domain" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="domain" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Domain</osd:label>
@@ -2990,13 +3101,23 @@
                                         </osd:otherFacets>
                                     </xs:appinfo>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="64"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
-                            <xs:element name="sourceCode" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="sourceCode" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code in the application</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="200"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="sourceLabel" type="xs:string" minOccurs="0" maxOccurs="1">
                                 <xs:annotation>
@@ -3145,12 +3266,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="8"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="name" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -3375,12 +3501,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="name" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="name" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Dosage form</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="128"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="ndcListings" type="xs:int" minOccurs="0">
                                 <xs:annotation>
@@ -3527,12 +3658,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="name" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="name" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Route</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="128"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="ndcListings" type="xs:int" minOccurs="0">
                                 <xs:annotation>
@@ -3679,12 +3815,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>UCUM code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="64"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="name" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -3859,12 +4000,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="16"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="name" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -4032,12 +4178,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="16"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="name" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -4189,12 +4340,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="id" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Id</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="32"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="brand" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -4376,12 +4532,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="name" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="name" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Substance (FDA name)</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="255"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="title" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -4598,12 +4759,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="productNdc" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="productNdc" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Product NDC</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="12"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="brandName" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -5059,12 +5225,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="packageNdc" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="packageNdc" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Package NDC</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="16"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="product" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -5281,12 +5452,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="ai" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="ai" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>AI</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="4"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="title" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -5489,12 +5665,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="code" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>Code</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="32"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="name" type="xs:string" minOccurs="0">
                                 <xs:annotation>
@@ -5683,12 +5864,17 @@
                     </xs:annotation>
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="rangeStart" type="xs:string" minOccurs="1" maxOccurs="1">
+                            <xs:element name="rangeStart" minOccurs="1" maxOccurs="1">
                                 <xs:annotation>
                                     <xs:documentation xml:lang="en-US">
                                         <osd:label>From</osd:label>
                                     </xs:documentation>
                                 </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="12"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
                             </xs:element>
                             <xs:element name="rangeEnd" type="xs:string" minOccurs="0">
                                 <xs:annotation>

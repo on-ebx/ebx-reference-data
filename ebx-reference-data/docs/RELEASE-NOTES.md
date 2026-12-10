@@ -1,5 +1,18 @@
 # Release notes
 
+## 1.4.1 — 2026-12-09
+
+### Fix: models that point to the hub compile again
+- Every primary key of the hub now has a maximum length. EBX cannot store a foreign key to an unlimited-length string,
+  so a data model with a foreign key to a hub table (for example Higher Ed People 360, which points to countries,
+  subdivisions, currencies and languages) failed to compile, with "Unlimited-length strings are not supported" in the
+  kernel log, each time the hub model was rebuilt or republished.
+- Lengths: country alpha-2 2, subdivision 16, currency 8, language 8, continent 2, ICD-10-CM 8, legal form 8,
+  registration authority 16, GS1 AI 4, GS1 prefix 12, product NDC 12, package NDC 16, crosswalk domain ids 64, reference
+  codes 128, application codes 200, configuration ids 128; see `KEY_LENGTHS` in `tools/governance_xsd.py`.
+- `tools/governance_xsd.py` writes them (it runs after every model generator) and `--check` (run by `tools/test_local.sh`)
+  refuses a primary key without a length, so a new table cannot bring the problem back.
+
 ## 1.4.0 — 2026-12-09
 
 ### New: the Reference Data Crosswalk

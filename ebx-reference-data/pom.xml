@@ -9,7 +9,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.on.ebx</groupId>
 	<artifactId>ebx-reference-data</artifactId>
-	<version>1.4.0</version>
+	<version>1.4.1</version>
 	<packaging>war</packaging>
 	<name>EBX Reference Data Hub</name>
 	<description>ISO, financial, industry, life-sciences and GS1 reference data for EBX, loaded from the official sources through the connector accelerator.</description>

@@ -1,5 +1,15 @@
 # Upgrade
 
+## From 1.4.0 to 1.4.1
+
+1. Replace the war and run `tools/smoke.sh`.
+2. If your dataset uses a data model published from the Data Model Assistant, re-import the model from the module and
+   publish it (`import_data_model_from_module`, then `publish_data_model`).
+3. Republish every data model that has a foreign key to a hub table (e.g. `UMassPeople360`), so its datasets compile
+   again. The kernel log no longer reports "Unlimited-length strings are not supported".
+
+No data changes: every stored key is shorter than its new limit.
+
 ## From 1.3.x to 1.4.0
 
 1. Back up, or snapshot the `ReferenceData` dataspace.
