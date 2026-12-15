@@ -181,7 +181,7 @@ public final class CatalogLinks
 			}
 		}
 		final List<Adaptation> domains = CatalogLinks.referenceDomains(hub);
-		final int[] counts = new int[4]; // assets created, updated, terms created, updated
+		final int[] counts = new int[7]; // assets created, updated, terms created, updated, columns, rules created, rules kept
 		if (!pDryRun)
 		{
 			CatalogLinks.write(pSession, catalog, pContext -> {
@@ -189,6 +189,12 @@ public final class CatalogLinks
 				for (final SchemaNode t : tables)
 				{
 					counts[CatalogLinks.asset(pContext, catalog, source, hub, t, pBaseUrl) ? 0 : 1]++;
+					final String key = CatalogLinks.assetKey(source, hub, t.getPathInSchema().getLastStep().format());
+					counts[4] += CatalogLinks.columns(pContext, catalog, key, t);
+					for (final String[] rule : CatalogLinks.rules(t))
+					{
+						counts[CatalogLinks.rule(pContext, catalog, key, rule) ? 5 : 6]++;
+					}
 				}
 				for (final Adaptation d : domains)
 				{
@@ -208,6 +214,12 @@ public final class CatalogLinks
 			out.put("assetsUpdated", Integer.valueOf(counts[1]));
 			out.put("termsCreated", Integer.valueOf(counts[2]));
 			out.put("termsUpdated", Integer.valueOf(counts[3]));
+			out.put("columns", Integer.valueOf(counts[4]));
+			out.put("qualityRulesCreated", Integer.valueOf(counts[5]));
+			out.put("qualityRulesKept", Integer.valueOf(counts[6]));
+			out.put("next", "The catalog runs the quality rules on its schedule (or Run quality rules in the catalog); the gate of each asset ("
+				+ CatalogLinks.setting("gateMode", "WARN") + ", minimum score " + CatalogLinks.setting("gateMinScore", "95")
+				+ ") is then answered by GET /ebx-data-catalog/rest/v1/gate?asset=<asset key> and by GET /ebx-reference-data/rest/v1/catalog/gate/<table>");
 		}
 		return out;
 	}
@@ -302,6 +314,23 @@ public final class CatalogLinks
 				v.setValue(domain, Path.parse("./domain"));
 			}
 			v.setValue("PUBLIC", Path.parse("./sensitivity"));
+			final String mode = CatalogLinks.setting("gateMode", "WARN");
+			if (Arrays.asList("OFF", "WARN", "BLOCK").contains(mode))
+			{
+				v.setValue(mode, Path.parse("./gateMode"));
+			}
+			try
+			{
+				v.setValue(new java.math.BigDecimal(CatalogLinks.setting("gateMinScore", "95")), Path.parse("./gateMinScore"));
+			}
+			catch (final NumberFormatException ex)
+			{
+				// no minimum score: the gate still answers on failing critical rules
+			}
+			if ("ExchangeRate".equals(name))
+			{
+				v.setValue(java.math.BigDecimal.valueOf(72), Path.parse("./obsExpectedRefreshHours")); // daily ECB rates, a long weekend allowed
+			}
 		}
 		v.setValue(CatalogLinks.cut(pTable.getLabel(Locale.ENGLISH), 200), Path.parse("./businessName"));
 		final String description = pTable.getDescription(Locale.ENGLISH);
@@ -414,6 +443,261 @@ public final class CatalogLinks
 		{
 			throw new HubData.Refused(409, "Linking the domains to their terms failed: " + done[0].getExceptionFullMessage(Locale.ENGLISH));
 		}
+	}
+
+	// ------------------------------------------------------------------ columns, quality rules, gate
+
+	/** Code formats of the standards the hub carries: table → field → regular expression (the whole value). */
+	static final String[][] FORMATS = { { "Country", "alpha2", "[A-Z]{2}", "ISO 3166-1 alpha-2" }, { "Country", "alpha3", "[A-Z]{3}", "ISO 3166-1 alpha-3" },
+		{ "Country", "numericCode", "[0-9]{3}", "ISO 3166-1 numeric" }, { "Subdivision", "code", "[A-Z]{2}-[A-Z0-9]{1,3}", "ISO 3166-2" },
+		{ "Currency", "code", "[A-Z]{3}", "ISO 4217" }, { "Language", "code", "[a-z]{2}", "ISO 639-1" }, { "LegalForm", "code", "[A-Z0-9]{4}", "ISO 20275 ELF" },
+		{ "RegistrationAuthority", "code", "RA[0-9]{6}", "GLEIF RA list" }, { "Icd10Cm", "code", "[A-Z][0-9][0-9A-Z](\\.?[0-9A-Z]{1,4})?", "ICD-10-CM" },
+		{ "Gs1ApplicationIdentifier", "ai", "[0-9]{2,4}", "GS1 AI" }, { "Gs1Prefix", "rangeStart", "[0-9]{3,12}", "GS1 prefix" },
+		{ "UcumUnit", "code", "[^\\s]{1,64}", "UCUM" } };
+
+	/** The rules of one hub table: {column, name, dimension, ruleType, expression, criticality, target, acceptable}. */
+	static List<String[]> rules(final SchemaNode pTable)
+	{
+		final String table = pTable.getPathInSchema().getLastStep().format();
+		final SchemaNode root = pTable.getTableOccurrenceRootNode();
+		final List<String[]> out = new ArrayList<String[]>();
+		for (final String[] f : CatalogLinks.FORMATS)
+		{
+			if (f[0].equals(table) && root.getNode(Path.parse("./" + f[1])) != null)
+			{
+				out.add(new String[] { f[1], "A " + f[1] + " is a valid " + f[3] + " code", "CONFORMITY", "FORMAT_REGEX", f[2], "HIGH", "100", "99" });
+				if (!CatalogLinks.isKey(pTable, f[1]))
+				{
+					out.add(new String[] { f[1], "Every record has its " + f[3] + " code", "COMPLETENESS", "NOT_NULL", null, "MEDIUM", "100", "95" });
+				}
+			}
+		}
+		if (root.getNode(Path.parse("./lifecycle/status")) != null)
+		{
+			out.add(new String[] { "lifecycle/status", "A retired code says when it stopped (valid to)", "VALIDITY", "XPATH_PREDICATE",
+				"./lifecycle/status != 'Retired' or osd:is-not-null(./lifecycle/validTo)", "MEDIUM", "100", "98" });
+			out.add(new String[] { "lifecycle/status", "A retired code names what replaces it, when something does", "VALIDITY", "XPATH_PREDICATE",
+				"./lifecycle/status != 'Retired' or osd:is-not-null(./lifecycle/replacedBy) or osd:is-not-null(./lifecycle/changeNote)", "LOW", "95", "80" });
+		}
+		if (XwPaths.REFERENCE_VALUE.equals(table))
+		{
+			out.add(new String[] { "label", "Every reference value has a label", "COMPLETENESS", "NOT_NULL", null, "HIGH", "100", "99" });
+			out.add(new String[] { "origin", "A value of a hub-backed domain comes from the hub record it names", "CONSISTENCY", "XPATH_PREDICATE",
+				"./origin != 'Global' or osd:is-not-null(./hubKey)", "HIGH", "100", "99" });
+		}
+		return out;
+	}
+
+	static boolean isKey(final SchemaNode pTable, final String pField)
+	{
+		for (final Path k : CatalogLinks.keys(pTable))
+		{
+			if (k.format().equals("./" + pField))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	static Path[] keys(final SchemaNode pTable)
+	{
+		final SchemaNode[] nodes = pTable.getTableOccurrenceRootNode().getTableNode().getTablePrimaryKeyNodes();
+		final Path[] out = new Path[nodes.length];
+		for (int i = 0; i < nodes.length; i++)
+		{
+			out[i] = Path.SELF.add(nodes[i].getPathInAdaptation().format().replaceFirst("^/", ""));
+		}
+		return out;
+	}
+
+	/** One catalog column per terminal field of the table (groups flattened as group/field); the catalog keeps its profiling. */
+	static int columns(final ProcedureContext pContext, final Adaptation pCatalog, final String pAssetKey, final SchemaNode pTable) throws Exception
+	{
+		final AdaptationTable t = pCatalog.getTable(Path.parse("/root/Column"));
+		final List<SchemaNode> leaves = new ArrayList<SchemaNode>();
+		CatalogLinks.leaves(pTable.getTableOccurrenceRootNode(), leaves);
+		final Set<String> keys = new LinkedHashSet<String>();
+		for (final SchemaNode k : pTable.getTableOccurrenceRootNode().getTableNode().getTablePrimaryKeyNodes())
+		{
+			keys.add(k.getPathInAdaptation().format().replaceFirst("^/", ""));
+		}
+		int position = 0;
+		for (final SchemaNode n : leaves)
+		{
+			final String name = n.getPathInAdaptation().format().replaceFirst("^/", "");
+			final String key = pAssetKey + "." + name;
+			final Adaptation existing = t.lookupAdaptationByPrimaryKey(t.computePrimaryKey(new Object[] { key }));
+			final ValueContextForUpdate v = existing == null ? pContext.getContextForNewOccurrence(t) : pContext.getContext(existing.getAdaptationName());
+			if (existing == null)
+			{
+				v.setValue(key, Path.parse("./columnKey"));
+				v.setValue(pAssetKey, Path.parse("./asset"));
+				v.setValue(name, Path.parse("./name"));
+				v.setValue(new Date(), Path.parse("./firstSeen"));
+			}
+			v.setValue(Integer.valueOf(++position), Path.parse("./position"));
+			v.setValue(CatalogLinks.dataType(n), Path.parse("./dataType"));
+			v.setValue(CatalogLinks.cut((n.getFacetOnTableReference() != null ? "foreignKey -> " + n.getFacetOnTableReference().getTablePath().format() : n.getXsTypeName() == null ? "string" : n.getXsTypeName().getNameWithoutPrefix()), 255),
+				Path.parse("./nativeType"));
+			v.setValue(Boolean.valueOf(n.getMinOccurs() == 0), Path.parse("./nullable"));
+			v.setValue(Boolean.valueOf(keys.contains(name)), Path.parse("./primaryKey"));
+			v.setValue(CatalogLinks.cut(n.getLabel(Locale.ENGLISH), 255), Path.parse("./businessName"));
+			if (n.getDescription(Locale.ENGLISH) != null)
+			{
+				v.setValue(CatalogLinks.cut(n.getDescription(Locale.ENGLISH), 4000), Path.parse("./description"));
+			}
+			v.setValue("ACTIVE", Path.parse("./status"));
+			v.setValue(new Date(), Path.parse("./lastSeen"));
+			if (existing == null)
+			{
+				pContext.doCreateOccurrence(v, t);
+			}
+			else
+			{
+				pContext.doModifyContent(existing, v);
+			}
+		}
+		return leaves.size();
+	}
+
+	static void leaves(final SchemaNode pNode, final List<SchemaNode> pOut)
+	{
+		for (final SchemaNode c : pNode.getNodeChildren())
+		{
+			if (c.isAssociationNode() || c.isSelectNode())
+			{
+				continue;
+			}
+			if (c.isTerminalValue())
+			{
+				pOut.add(c);
+			}
+			else if (c.getMaxOccurs() == 1)
+			{
+				CatalogLinks.leaves(c, pOut);
+			}
+		}
+	}
+
+	static String dataType(final SchemaNode pNode)
+	{
+		final String t = pNode.getXsTypeName() == null ? "string" : pNode.getXsTypeName().getNameWithoutPrefix();
+		switch (t)
+		{
+		case "int":
+		case "integer":
+		case "long":
+			return "INTEGER";
+		case "decimal":
+			return "DECIMAL";
+		case "date":
+			return "DATE";
+		case "dateTime":
+			return "TIMESTAMP";
+		case "boolean":
+			return "BOOLEAN";
+		default:
+			return pNode.getMaxOccurs() > 1 ? "ARRAY" : "STRING";
+		}
+	}
+
+	/** Creates the rule when the asset has none of that name; a rule that exists keeps the catalog's settings and scores. True when created. */
+	static boolean rule(final ProcedureContext pContext, final Adaptation pCatalog, final String pAssetKey, final String[] pRule) throws Exception
+	{
+		final AdaptationTable t = pCatalog.getTable(Path.parse("/root/DQRuleOccurrence"));
+		final Request r = t.createRequest();
+		r.setXPathFilter("./asset='" + pAssetKey.replace("'", "''") + "' and ./name='" + pRule[1].replace("'", "''") + "'");
+		final RequestResult res = r.execute();
+		try
+		{
+			if (res.nextAdaptation() != null)
+			{
+				return false;
+			}
+		}
+		finally
+		{
+			res.close();
+		}
+		final AdaptationTable dims = pCatalog.getTable(Path.parse("/root/DQDimension"));
+		final String dimension = dims.lookupAdaptationByPrimaryKey(dims.computePrimaryKey(new Object[] { pRule[2] })) != null ? pRule[2] : "VALIDITY";
+		final ValueContextForUpdate v = pContext.getContextForNewOccurrence(t);
+		v.setValue(pRule[1], Path.parse("./name"));
+		v.setValue(pAssetKey + "." + pRule[0], Path.parse("./column"));
+		v.setValue(pAssetKey, Path.parse("./asset"));
+		v.setValue(dimension, Path.parse("./dimension"));
+		v.setValue(pRule[3], Path.parse("./ruleType"));
+		v.setValue(pRule[4], Path.parse("./expression"));
+		v.setValue(pRule[5], Path.parse("./criticality"));
+		v.setValue(Integer.valueOf(pRule[6]), Path.parse("./target"));
+		v.setValue(Integer.valueOf(pRule[7]), Path.parse("./acceptable"));
+		v.setValue("DAILY", Path.parse("./frequency"));
+		v.setValue("EBX_EXACT", Path.parse("./method"));
+		v.setValue("IMPORT", Path.parse("./origin"));
+		v.setValue(Boolean.TRUE, Path.parse("./enabled"));
+		pContext.doCreateOccurrence(v, t);
+		return true;
+	}
+
+	/**
+	 * The catalog's pipeline gate for one hub table, read with the caller's session, with the checks of the catalog's own
+	 * gate (GET /ebx-data-catalog/rest/v1/gate): the asset's gate mode, its quality score against its minimum, failing high
+	 * or critical rules, an anomaly in volume or freshness, an open P1 quality ticket. PASS, WARN or BLOCK; NONE when the
+	 * catalog or the asset is missing. Read-only: the catalog's own endpoint records the check.
+	 */
+	public static Map<String, Object> gate(final Repository pRepository, final HubData pHub, final String pTable)
+	{
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		final Adaptation catalog = CatalogLinks.catalog(pRepository);
+		final String key = CatalogLinks.assetKey(CatalogLinks.setting("source", "EBX_REFHUB"), pHub.dataset(), pTable);
+		out.put("asset", key);
+		final AdaptationTable assets = catalog == null ? null : catalog.getTable(Path.parse("/root/Asset"));
+		final Adaptation asset = assets == null ? null : assets.lookupAdaptationByPrimaryKey(assets.computePrimaryKey(new Object[] { key }));
+		if (asset == null)
+		{
+			out.put("verdict", "NONE");
+			out.put("reasons", java.util.Collections.singletonList(catalog == null ? "The Data Catalog is not installed" : "Not in the catalog yet: run POST /v1/catalog/sync"));
+			return out;
+		}
+		final String mode = asset.getString(Path.parse("./gateMode")) == null ? "OFF" : asset.getString(Path.parse("./gateMode"));
+		final List<String> reasons = new ArrayList<String>();
+		final Object score = asset.get(Path.parse("./dqScore"));
+		final Object min = asset.get(Path.parse("./gateMinScore"));
+		if (score instanceof java.math.BigDecimal && min instanceof java.math.BigDecimal && ((java.math.BigDecimal) score).compareTo((java.math.BigDecimal) min) < 0)
+		{
+			reasons.add("Quality score " + ((java.math.BigDecimal) score).stripTrailingZeros().toPlainString() + "% is below the minimum "
+				+ ((java.math.BigDecimal) min).stripTrailingZeros().toPlainString() + "%");
+		}
+		final Request bad = catalog.getTable(Path.parse("/root/DQRuleOccurrence")).createRequest();
+		bad.setXPathFilter("./asset='" + key.replace("'", "''") + "' and ./status='BAD' and (./criticality='HIGH' or ./criticality='CRITICAL')");
+		final RequestResult res = bad.execute();
+		try
+		{
+			for (Adaptation r = res.nextAdaptation(); r != null; r = res.nextAdaptation())
+			{
+				reasons.add(r.getString(Path.parse("./criticality")).toLowerCase(Locale.ROOT) + " rule failing: " + r.getString(Path.parse("./name")));
+			}
+		}
+		finally
+		{
+			res.close();
+		}
+		if ("ANOMALY".equals(asset.getString(Path.parse("./obsStatus"))))
+		{
+			reasons.add("Volume or freshness anomaly" + (asset.getString(Path.parse("./obsMessage")) == null ? "" : ": " + asset.getString(Path.parse("./obsMessage"))));
+		}
+		if (catalog.getSchemaNode().getNode(Path.parse("/root/DQIssue")) != null
+			&& CatalogLinks.count(catalog, "/root/DQIssue", "./asset='" + key.replace("'", "''") + "' and ./priority='P1' and (./status='OPEN' or ./status='IN_PROGRESS')") > 0)
+		{
+			reasons.add("An open P1 data quality ticket");
+		}
+		out.put("mode", mode);
+		out.put("verdict", "OFF".equals(mode) || reasons.isEmpty() ? "PASS" : "BLOCK".equals(mode) ? "BLOCK" : "WARN");
+		out.put("reasons", reasons);
+		out.put("dqScore", score);
+		out.put("catalogGate", "/ebx-data-catalog/rest/v1/gate?asset=" + key);
+		return out;
 	}
 
 	static String cut(final String pValue, final int pMax)

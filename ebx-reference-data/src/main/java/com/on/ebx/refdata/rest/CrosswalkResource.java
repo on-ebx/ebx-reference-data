@@ -101,6 +101,26 @@ public final class CrosswalkResource
 		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).syncHub(pDomain));
 	}
 
+	/** A reference list as it is distributed: values with labels, synonyms, origin, status and response attributes. */
+	@GET
+	@Path("/domains/{domain}/list")
+	public Response listing(@PathParam("domain") final String pDomain, @QueryParam("retired") @DefaultValue("false") final boolean pRetired,
+		@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset, @QueryParam("lang") final String pLang)
+	{
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).language(pLang).listing(pDomain, pRetired));
+	}
+
+	/** Sends a reference list to any target: a write operation of any connector. Checked by the catalog's quality gate; dryRun only builds it. */
+	@POST
+	@Path("/domains/{domain}/distribute")
+	public Response distribute(@PathParam("domain") final String pDomain, @QueryParam("connector") final String pConnector,
+		@QueryParam("operation") final String pOperation, @QueryParam("retired") @DefaultValue("false") final boolean pRetired,
+		@QueryParam("dryRun") @DefaultValue("true") final boolean pDryRun, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset,
+		@QueryParam("lang") final String pLang)
+	{
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).language(pLang).distribute(pDomain, pConnector, pOperation, pRetired, pDryRun));
+	}
+
 	/** Loads an application's codes. Body: {"values": [{"code": "USA", "label": "United States"}…], "propose": true}. */
 	@POST
 	@Path("/domains/{domain}/load")

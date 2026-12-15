@@ -469,6 +469,12 @@
           Records that already exist keep what you changed. Demo data only.</p>
         <div class="tb"><button class="btn violet" id="xwInstall">Install the crosswalk demo</button></div>
         <pre class="log" id="xwlog"></pre></div>
+      <div class="scard wide"><h3>5 · Publish to the Data Catalog <small class="mut">optional, needs ebx-data-catalog</small></h3>
+        <p class="mut">Each reference table becomes a catalog asset (source EBX_REFHUB, domain Reference data) with its columns and data quality rules
+          (code formats of the standards, retired codes with an end date), and a quality gate that the Crosswalk checks before sending a list anywhere.
+          Each reference domain becomes an approved business glossary term. Stewards only; the catalog keeps its owners, tags, scores and certifications.</p>
+        <div class="tb"><button class="btn line" id="catCheck">Check</button><button class="btn violet" id="catSync">Publish to the catalog</button></div>
+        <pre class="log" id="catlog"></pre></div>
       <div class="scard wide"><h3>Hub configuration</h3>
         <p class="mut">What this page shows is data in EBX, governed like the rest of the hub: domains and their colours, which tabs
           appear and in which order, the map's colour options, and the classification systems of the explorer with their levels.
@@ -1845,7 +1851,7 @@ async function drawSetup() {
     out.push(`<div class="${ok ? 'ok' : 'ko'}">${ok ? '✓' : '✗'} ${esc(label)}${ok ? '' : (url && url.includes('dama') ? ' · optional: structure and barcode images are not stored' : url ? ' · required' : ' · optional: import the workflow by hand')}</div>`);
   }
   $('#prereq').innerHTML = out.join('');
-  $('#installCfg').onclick = () => installConfig(false); $('#installDry').onclick = () => installConfig(true);
+  $('#installCfg').onclick = () => installConfig(false); $('#installDry').onclick = () => installConfig(true); $('#catCheck').onclick = () => catalogStep(false); $('#catSync').onclick = () => catalogStep(true);
   drawCfgState();
   // static tables
   let man = {}; try { man = await seedJson('manifest.json'); } catch (e) { }
@@ -1954,6 +1960,21 @@ async function installConfig(dry) {
     await reloadSources(); renderSeedList(); log('Done.'); toast('Configuration installed');
   } catch (e) { log('Failed: ' + e.message); }
   finally { b.disabled = false; }
+}
+async function catalogStep(write) {
+  const log = m => { $('#catlog').textContent += m + '\n'; };
+  $('#catlog').textContent = '';
+  try {
+    const url = '/ebx-reference-data/rest/v1/catalog' + (write ? '/sync' : '') + XWQ();
+    const r = await fetch(url, { method: write ? 'POST' : 'GET', credentials: 'include', headers: H });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    if (!write) { log(j.catalogInstalled ? `Catalog: ${j.assets} assets and ${j.terms} glossary terms from source ${j.source}` + (j.domainsWithoutTerm && j.domainsWithoutTerm.length ? ` · without a term: ${j.domainsWithoutTerm.join(', ')}` : '') : j.note); return; }
+    log(`${j.tables} tables: ${j.assetsCreated} assets created, ${j.assetsUpdated} updated, ${j.columns} columns · ${j.qualityRulesCreated} quality rules created, ${j.qualityRulesKept} kept`);
+    log(`${j.domains} reference domains: ${j.termsCreated} glossary terms created, ${j.termsUpdated} updated`);
+    if (j.next) log(j.next);
+    toast('Published to the Data Catalog');
+  } catch (e) { log('Failed: ' + e.message); }
 }
 async function loadStatics() {
   const log = logTo($('#staticlog')); $('#staticlog').textContent = ''; const over = $('#overwrite').checked;

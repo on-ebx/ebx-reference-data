@@ -96,6 +96,14 @@ public final class RegistrationResource
 		return RefDataResource.answer(() -> this.service(pDs, pDataset).catalogStatus());
 	}
 
+	/** The catalog's pipeline gate for one hub table (PASS, WARN, BLOCK, NONE), read with the caller's permissions. */
+	@GET
+	@Path("/catalog/gate/{table}")
+	public Response gate(@PathParam("table") final String pTable, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> this.service(pDs, pDataset).catalogGate(pTable));
+	}
+
 	/** Publishes the hub to the Data Catalog (stewards): assets and glossary terms. dryRun=true counts only. */
 	@POST
 	@Path("/catalog/sync")

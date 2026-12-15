@@ -1614,6 +1614,155 @@
     }
    }
   },
+  "/v1/crosswalk/domains/{domain}/list": {
+   "get": {
+    "summary": "A reference list as it is distributed: values with labels, synonyms, origin (Global or Local), status and response attributes",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Reference domain id",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "retired",
+      "in": "query",
+      "required": false,
+      "description": "Include retired values",
+      "schema": {
+       "type": "boolean",
+       "default": false
+      }
+     },
+     {
+      "name": "lang",
+      "in": "query",
+      "required": false,
+      "description": "Language of the main labels",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/crosswalk/domains/{domain}/distribute": {
+   "post": {
+    "summary": "Send a reference list to any target: a write operation of any connector; the catalog's quality gate is checked first (BLOCK refuses)",
+    "tags": [
+     "Crosswalk"
+    ],
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "description": "Reference domain id",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "connector",
+      "in": "query",
+      "required": true,
+      "description": "Target connector id",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "operation",
+      "in": "query",
+      "required": true,
+      "description": "Write operation of that connector",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "retired",
+      "in": "query",
+      "required": false,
+      "description": "Include retired values",
+      "schema": {
+       "type": "boolean",
+       "default": false
+      }
+     },
+     {
+      "name": "dryRun",
+      "in": "query",
+      "required": false,
+      "description": "Build the document only",
+      "schema": {
+       "type": "boolean",
+       "default": true
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/v1/crosswalk/resolve/{domain}/{code}": {
    "get": {
     "summary": "What a code means: the approved value for an application code, or the matched value for any text in a reference domain, with its response attributes",
@@ -2137,6 +2286,49 @@
      "Governance"
     ],
     "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/catalog/gate/{table}": {
+   "get": {
+    "summary": "The Data Catalog's quality gate for one hub table: PASS, WARN, BLOCK or NONE, with the reasons",
+    "tags": [
+     "Governance"
+    ],
+    "parameters": [
+     {
+      "name": "table",
+      "in": "path",
+      "required": true,
+      "description": "Hub table, e.g. Country",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "OK",

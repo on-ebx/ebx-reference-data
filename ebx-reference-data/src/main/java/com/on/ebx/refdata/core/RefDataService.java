@@ -345,6 +345,12 @@ public final class RefDataService
 		return com.on.ebx.refdata.crosswalk.CatalogLinks.status(this.repository, this.hub());
 	}
 
+	public Map<String, Object> catalogGate(final String pTable)
+	{
+		this.hub().table(pTable); // 404 / 403 as for any table
+		return com.on.ebx.refdata.crosswalk.CatalogLinks.gate(this.repository, this.hub(), pTable);
+	}
+
 	public Map<String, Object> catalogSync(final boolean pDryRun, final String pBaseUrl)
 	{
 		this.crosswalk();

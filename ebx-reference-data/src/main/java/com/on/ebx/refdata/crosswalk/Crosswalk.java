@@ -1423,6 +1423,118 @@ public final class Crosswalk
 		return out;
 	}
 
+	/**
+	 * The catalog's pipeline gate before reference data leaves the hub: the gate of the hub table the reference domain is
+	 * synchronised from (or of the crosswalk's reference values for a domain of its own). BLOCK refuses (409); WARN goes on
+	 * with the reasons in the answer; no catalog, no gate.
+	 */
+	private void gate(final String pReference, final Map<String, Object> pOut)
+	{
+		final Adaptation d = pReference == null ? null : XwPaths.domain(this.dataset, pReference);
+		final String table = d == null || d.getString(XwPaths.HUB_TABLE) == null ? XwPaths.REFERENCE_VALUE : d.getString(XwPaths.HUB_TABLE);
+		final Map<String, Object> gate = CatalogLinks.gate(this.dataset.getHome().getRepository(), this.hub, table);
+		pOut.put("gate", gate);
+		if ("BLOCK".equals(gate.get("verdict")))
+		{
+			throw new HubData.Refused(409, "The data quality gate of " + table + " blocks it: " + String.join("; ", com.on.ebx.refdata.core.MiniJson.array(gate.get("reasons")).stream().map(String::valueOf).toArray(String[]::new)));
+		}
+	}
+
+	/** The values of a reference domain as they are distributed: golden first, with labels, synonyms, origin, status and attributes. */
+	public Map<String, Object> listing(final String pReference, final boolean pIncludeRetired)
+	{
+		final Adaptation d = this.domain(pReference);
+		if (!"Reference".equals(d.getString(XwPaths.KIND)))
+		{
+			throw new HubData.Refused(400, pReference + " is an application domain: distribute its reference domain " + d.getString(XwPaths.PARENT_DOMAIN)
+				+ ", or publish this application's crosswalk");
+		}
+		if (this.sensitive(pReference))
+		{
+			throw new HubData.Refused(403, pReference + " describes people: it is distributed from EBX by its stewards only");
+		}
+		final List<Map<String, Object>> rows = new ArrayList<Map<String, Object>>();
+		for (final Adaptation v : this.rows(XwPaths.REFERENCE_VALUE, "./domain='" + pReference + "'"))
+		{
+			final boolean retired = Crosswalk.retired(v);
+			if (retired && !pIncludeRetired)
+			{
+				continue;
+			}
+			final Map<String, Object> m = new LinkedHashMap<String, Object>();
+			m.put("code", v.getString(XwPaths.CODE));
+			m.put("label", this.labelOf(pReference, v));
+			m.put("labels", this.labelsOf(pReference, v));
+			m.put("parent", v.getString(XwPaths.PARENT_CODE));
+			m.put("synonyms", v.getString(XwPaths.SYNONYMS));
+			m.put("origin", v.getString(XwPaths.ORIGIN) == null ? (v.getString(XwPaths.HUB_KEY) == null ? "Local" : "Global") : v.getString(XwPaths.ORIGIN));
+			m.put("golden", Boolean.valueOf(!Boolean.FALSE.equals(v.get(XwPaths.GOLDEN))));
+			m.put("status", retired ? "Retired" : "Active");
+			m.putAll(this.attributes(pReference, v));
+			rows.add(m);
+		}
+		rows.sort((a, b) -> Boolean.compare(Boolean.TRUE.equals(b.get("golden")), Boolean.TRUE.equals(a.get("golden"))));
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		out.put("domain", pReference);
+		out.put("label", d.getString(XwPaths.LABEL));
+		out.put("scope", CrosswalkTrigger.effectiveScope(d));
+		out.put("standard", d.getString(XwPaths.STANDARD));
+		out.put("publisher", d.getString(XwPaths.PUBLISHER));
+		out.put("count", rows.size());
+		out.put("rows", rows);
+		return out;
+	}
+
+	/**
+	 * Distributes a reference list to any target: any connector of the connector accelerator and one of its write
+	 * operations (a database table, a file drop, a SaaS API, another EBX), with the caller's permissions. Checked by the
+	 * catalog's quality gate first; {@code pDryRun} only builds the document.
+	 */
+	public Map<String, Object> distribute(final String pReference, final String pConnector, final String pOperation, final boolean pIncludeRetired,
+		final boolean pDryRun)
+	{
+		final Pattern id = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_.\\-]{0,127}");
+		if (pConnector == null || !id.matcher(pConnector).matches() || pOperation == null || !id.matcher(pOperation).matches())
+		{
+			throw new HubData.Refused(400, "Name the target: connector and operation (a write operation of that connector)");
+		}
+		final Map<String, Object> document = this.listing(pReference, pIncludeRetired);
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		out.put("domain", pReference);
+		out.put("connector", pConnector);
+		out.put("operation", pOperation);
+		out.put("rows", document.get("count"));
+		out.put("dryRun", Boolean.valueOf(pDryRun));
+		this.gate(pReference, out);
+		if (pDryRun)
+		{
+			out.put("document", document.get("rows"));
+			return out;
+		}
+		if (!ConnectorsBridge.available())
+		{
+			throw new HubData.Refused(503, "The connector accelerator is not started on this server");
+		}
+		final Map<String, Object> args = new LinkedHashMap<String, Object>();
+		args.put("connector", pConnector);
+		args.put("operation", pOperation);
+		args.put("allowWrite", Boolean.TRUE);
+		final Map<String, Object> body = new LinkedHashMap<String, Object>();
+		body.put("domain", pReference);
+		body.put("scope", document.get("scope"));
+		body.put("rows", document.get("rows"));
+		args.put("document", com.on.ebx.refdata.core.JsonOut.write(body));
+		try
+		{
+			out.put("result", ConnectorsBridge.call(this.session, "connectors_call", args));
+		}
+		catch (final java.io.IOException ex)
+		{
+			throw new HubData.Refused(502, pConnector + " refused the list: " + ex.getMessage());
+		}
+		return out;
+	}
+
 	/** The approved crosswalk of one application: what it sends, what it means, with the response attributes. */
 	public Map<String, Object> export(final String pDomain)
 	{
@@ -1481,6 +1593,7 @@ public final class Crosswalk
 		{
 			throw new HubData.Refused(503, "The connector accelerator is not started on this server");
 		}
+		this.gate(d.getString(XwPaths.PARENT_DOMAIN), out);
 		final Map<String, Object> args = new LinkedHashMap<String, Object>();
 		args.put("connector", d.getString(XwPaths.APPLICATION));
 		args.put("operation", d.getString(XwPaths.OUTBOUND));

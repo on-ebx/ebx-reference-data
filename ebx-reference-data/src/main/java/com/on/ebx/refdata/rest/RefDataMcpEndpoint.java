@@ -159,10 +159,16 @@ public final class RefDataMcpEndpoint
 			new String[] { "id", "string", "Registration id (REG-…)", "true" }, new String[] { "decision", "string", "approve or reject", "true" },
 			new String[] { "note", "string", "Why (required to reject)", "false" }),
 		new Tool("refdata_catalog_status", true,
-			"Whether the hub is published to the Data Catalog: its source, how many hub tables are catalog assets, how many reference domains are glossary terms, and the domains still without a term."),
+			"Whether the hub is published to the Data Catalog: its source, how many hub tables are catalog assets, how many reference domains are glossary terms, and the domains still without a term. With table: that table's data quality gate (PASS, WARN, BLOCK) and why.",
+			new String[] { "table", "string", "A hub table, e.g. Country: answer its quality gate", "false" }),
 		new Tool("refdata_catalog_sync", false,
 			"Publishes the hub to the Data Catalog (stewards): one asset per reference table, one approved glossary term per reference domain, linked back from the domain. Dry run unless dryRun=false AND confirm=true.",
 			new String[] { "dryRun", "boolean", "Count only (default true)", "false" }, new String[] { "confirm", "boolean", "Must be true to write", "false" }),
+		new Tool("crosswalk_distribute", false,
+			"Sends a reference list (a reference domain's values with labels, synonyms, origin and attributes) to any target: a write operation of any connector of the connector accelerator (database, file, SaaS, another EBX). The catalog's data quality gate is checked first (BLOCK refuses). Dry run unless dryRun=false AND confirm=true.",
+			new String[] { "domain", "string", "Reference domain id, e.g. CNTRY", "true" }, new String[] { "connector", "string", "Target connector id", "true" },
+			new String[] { "operation", "string", "Write operation of that connector", "true" }, new String[] { "retired", "boolean", "Include retired values (default false)", "false" },
+			new String[] { "dryRun", "boolean", "Build the document only (default true)", "false" }, new String[] { "confirm", "boolean", "Must be true to send", "false" }),
 		new Tool("crosswalk_request_review", false,
 			"Starts a governed change request to review an application domain's pending crosswalk proposals. Nothing is mapped until a steward approves.",
 			new String[] { "domain", "string", "Application domain id", "true" }, new String[] { "reason", "string", "Why the review is needed", "true" }));
@@ -436,7 +442,13 @@ public final class RefDataMcpEndpoint
 		case "refdata_decide_registration":
 			return pService.decideRegistration(MiniJson.text(pArgs, "id"), MiniJson.text(pArgs, "decision"), MiniJson.text(pArgs, "note"));
 		case "refdata_catalog_status":
-			return pService.catalogStatus();
+			return MiniJson.text(pArgs, "table") == null ? pService.catalogStatus() : pService.catalogGate(MiniJson.text(pArgs, "table"));
+		case "crosswalk_distribute":
+		{
+			final boolean send = !MiniJson.bool(pArgs, "dryRun", true) && MiniJson.bool(pArgs, "confirm", false);
+			return pService.crosswalk().distribute(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "connector"), MiniJson.text(pArgs, "operation"),
+				MiniJson.bool(pArgs, "retired", false), !send);
+		}
 		case "refdata_catalog_sync":
 		{
 			final boolean write = !MiniJson.bool(pArgs, "dryRun", true) && MiniJson.bool(pArgs, "confirm", false);
