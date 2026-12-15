@@ -88,6 +88,23 @@ MCP tools on `/ebx-reference-data/rest/mcp`: `crosswalk_coverage`, `crosswalk_re
 `crosswalk_lineage` (refused on sensitive domains), `crosswalk_review_queue` (read-only) and `crosswalk_request_review`
 (starts a change request; agents never map a code themselves).
 
+## Registering a new list
+
+New reference domains (Global, Hybrid or Local) are registered through the governed workflow `RefDataRegistration`,
+by people and by AI agents alike: see [GOVERNANCE.md › Registering new reference data](GOVERNANCE.md). Each value has an
+**origin**: Global (from the publisher, through a hub table) or Local (added by your organisation).
+
+## Distributing a list to any target
+
+`POST /v1/crosswalk/domains/{domain}/distribute?connector=<id>&operation=<write operation>&dryRun=false` (MCP
+`crosswalk_distribute`, which needs `dryRun: false` and `confirm: true`) sends a reference domain's values, with their
+labels in every language, synonyms, origin, status, parent and response attributes, to any write operation of any
+connector of the connector accelerator: a database table, a file drop, a SaaS API, another EBX. It runs with the
+caller's permissions on the connector; `GET /v1/crosswalk/domains/{domain}/list` shows the same document. The Data
+Catalog's quality gate of the domain's hub table (or of the crosswalk's values) is checked first: BLOCK refuses, WARN
+reports. Domains that describe people are distributed from EBX only. *Publish* (an application's approved crosswalk back
+to that application) checks the same gate.
+
 ## Scale
 
 Sized for about 8,000 reference domains, each with its own applications and values, in every language required.

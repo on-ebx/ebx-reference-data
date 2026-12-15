@@ -22,10 +22,15 @@ governed like any other EBX data, with a REST API and an MCP server so applicati
 - **Reference Data Crosswalk**: application codes ("USA", "United States", "FRAN") mapped to the governed values
   (US, FR) by matching and steward review; applications resolve and translate codes through the API. See
   [CROSSWALK.md](ebx-reference-data/docs/CROSSWALK.md).
-- **MCP server** (`/ebx-reference-data/rest/mcp`, 22 tools) for AI agents; refreshes are dry runs unless confirmed.
+- **MCP server** (`/ebx-reference-data/rest/mcp`, 28 tools) for AI agents; refreshes are dry runs unless confirmed.
 - **Governed**: every change to the master goes through a change request approved by a steward, with the records it
   impacts shown first; a record still in use cannot be deleted, only retired. Every read runs with the caller's EBX
   permissions; history and snapshots are EBX's. See [GOVERNANCE.md](ebx-reference-data/docs/GOVERNANCE.md).
+- **New reference data is registered, not typed in**: Global (the publisher's list), Hybrid (a global list plus your own
+  values) or Local (your own list), through one governed workflow that people and AI agents (MCP) both start and that a
+  second steward approves.
+- **Data Catalog and distribution** (optional): the hub's tables become catalog assets with quality rules and a pipeline
+  gate, its domains glossary terms; any reference list can be sent to any connector target once the gate lets it through.
 
 ## Requirements
 

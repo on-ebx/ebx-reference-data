@@ -13,7 +13,7 @@ matching, steward review, languages and lineage), a hub page inside EBX, a REST 
 - Dataspace `ReferenceData`, dataset `ReferenceDataHub` (model: `WEB-INF/ebx/schemas/ReferenceDataHub.xsd`, packaged in
   the module, not edited in the DMA), perspective `ReferenceDataHub`.
 - REST: `/ebx-reference-data/rest/v1/...` · OpenAPI: `/ebx-reference-data/rest/v1/openapi.json` ·
-  MCP (JSON-RPC, 22 tools): `/ebx-reference-data/rest/mcp` · Hub page: `/ebx-reference-data/www/refhub/index.html`.
+  MCP (JSON-RPC, 28 tools): `/ebx-reference-data/rest/mcp` · Hub page: `/ebx-reference-data/www/refhub/index.html`.
 - Every feed runs through the **connector accelerator** (`ebx-connectors` ≥ 1.1 in the same Tomcat). Last verified with
   ebx-connectors 1.5.0-77-g19b7dd7 and ebx-data-catalog 1.8.1 (11 Dec 2026). The Data Catalog is **not** required.
 
@@ -55,8 +55,11 @@ EBX_AUTH=admin:<password> bash tools/smoke.sh http://localhost:<port>
    200 currencies, 114 languages, 3,599 legal forms, 1,138 registration authorities, about 91,000 records in all.
 4. `tools/smoke.sh` all green; in the hub page, Sources › *Simulate* on any card shows a dry-run line with 0 errors;
    Crosswalk tab › Resolve `CNTRY` + `Deutschland` → `DE Germany`.
-5. MCP check: `POST /ebx-reference-data/rest/mcp` with `{"jsonrpc":"2.0","id":1,"method":"tools/list"}` (same-origin
-   session or Basic auth, header `X-Requested-With` on POSTs) lists 22 tools.
+5. Registration check (1.6): Crosswalk tab › *Register reference data* (Local, e.g. `DEMO_SEGMENT` with two values) as
+   one user, then approve it as another steward (the requester's own *Approve* is refused: four eyes); the domain then
+   appears in the coverage list. Agents: `refdata_register_domain` / `refdata_decide_registration`.
+6. MCP check: `POST /ebx-reference-data/rest/mcp` with `{"jsonrpc":"2.0","id":1,"method":"tools/list"}` (same-origin
+   session or Basic auth, header `X-Requested-With` on POSTs) lists 28 tools.
 
 ## Where things are generated (do not hand-edit the outputs)
 
@@ -78,6 +81,8 @@ EBX_AUTH=admin:<password> bash tools/smoke.sh http://localhost:<port>
 - Governance: master changes go through a change request and a steward; codes in use are **retired**, never deleted.
 - Demo data only. No customer names, brands or people in code, seeds, docs, tests or screenshots; fictional apps only.
 - Product name is **EBX** ("ON EBX" is the company / logo only).
+- New reference lists are **registered** (workflow `RefDataRegistration`, Global / Hybrid / Local), never created by hand in
+  `XwDomain`; registrations are written by the module only.
 - Test destructive operations in a **child dataspace** you create for the purpose, never in `ReferenceData` itself.
 
 ## Gotchas we hit (save yourself the hour)

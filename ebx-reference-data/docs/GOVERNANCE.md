@@ -62,6 +62,40 @@ requests. `open` turns the lock off (the delete guard and the buttons stay).
 | `ebx.refdata.deleteGuard` | `true` | `false` lets an administrator run a bulk clean-up without the where-used check |
 | `ebx.refdata.fourEyes` | `true` | `false` lets a requester approve their own change request |
 
+## Registering new reference data (RefDataRegistration)
+
+A new reference list is registered, never created by hand: the same governed workflow for a person (hub page, EBX inbox)
+and for an AI agent (REST, MCP), with the same rules.
+
+| Scope | What it is | Required | Values |
+|---|---|---|---|
+| **Global** | The list as an external authority publishes it (ISO, GS1, a regulator) | `publisher`, and `hubTable` + `hubCodeField` when the hub loads it | only from the publisher (origin Global); nobody types them in |
+| **Hybrid** | A global list plus your organisation's own values (ISO countries plus internal territories) | `hubTable` + `hubCodeField` | global values synchronised from the hub table, plus your additions (origin Local) |
+| **Local** | Your organisation's own list (customer segments, internal cost categories) | nothing more | entered with the request (`initialValues`) and kept by stewards |
+
+The crosswalk trigger keeps the scopes true whatever the channel: a Local domain cannot name a hub table, a Hybrid one
+must, a Global one accepts only values of origin Global (a value synchronised from a hub record always is). Domains
+created before 1.6 have no scope: read as Hybrid when a hub table backs them (their hand-added values stay valid),
+Local otherwise.
+
+1. **Submit** (anyone who may read the hub): hub page › Crosswalk › *Register reference data*, `POST /v1/registrations`
+   or the MCP tool `refdata_register_domain`. The proposal is checked (id free and not already waiting, scope rules,
+   hub table and fields exist, category, languages, value codes) and recorded in **Crosswalk: registrations**
+   (`XwRegistration`, status Submitted, with the requester and the channel: Hub page, REST API or MCP).
+2. **Build the domain** (script): checks it again, then builds the domain, its initial values and, for Global or Hybrid,
+   its global values synchronised from the hub table, in a dataspace of its own (`RefDataReg-<process>`).
+3. **Approve the registration** (role `ReferenceDataSteward` or an administrator): EBX's comparison of that dataspace
+   with the master. Four eyes: the requester cannot approve, administrators included; the requester may reject it to
+   withdraw it. Rejecting needs a reason. Decided in the inbox, in the hub page, with
+   `POST /v1/registrations/{id}/decision` or with the MCP tool `refdata_decide_registration`: the decision completes the
+   same work item with the steward's own session, and who decided and why is recorded either way.
+4. **Publish**: merges the domain into the master, marks the registration Registered and, when the Data Catalog is
+   installed, creates the domain's approved glossary term `RD_<domain>` and links it from the domain. A rejection or a
+   blocked request closes the dataspace; the master is untouched and the registration says why.
+
+`XwRegistration` is the audit trail: only the module writes it (forms, imports and scripts are refused, stewards
+included); an administrator may delete a registration that is no longer waiting.
+
 ## Setting it up
 
 The hub's Setup › *Install configuration* creates the steward role and imports and publishes the workflow. By hand:
@@ -69,6 +103,7 @@ The hub's Setup › *Install configuration* creates the steward role and imports
 ```
 POST /ebx-reference-data/rest/v1/governance/setup    (administrator; creates the role)
 import seed/workflow-RefDataChangeRequest.json with the workflow modeling tools, publish as RefDataChangeRequest
+import seed/workflow-RefDataRegistration.json, publish as RefDataRegistration
 ```
 
 Then add the approvers to the role `ReferenceDataSteward` in the EBX directory.
@@ -81,6 +116,35 @@ Then add the approvers to the role `ReferenceDataSteward` in the EBX directory.
 | `GET /v1/whereused/{table}/{key}` | `refdata_where_used` | referring records, grouped, with `deletable` |
 | `POST /v1/changes` `{action, table, key?, reason}` | `refdata_request_change` | launches a request; answers the work item URL (409 for a delete of a used record) |
 | `GET /v1/governance` | `refdata_governance` | |
+| `POST /v1/registrations` `{domainId, label, scope, …, initialValues, reason}` | `refdata_register_domain` | 201: the registration, status Submitted (or Blocked with the reason) |
+| `GET /v1/registrations[?status=]`, `GET /v1/registrations/{id}` | `refdata_list_registrations` | with `youMayDecide` / `youMayWithdraw` |
+| `POST /v1/registrations/{id}/decision` `{decision: approve\|reject, note}` | `refdata_decide_registration` | 403 for a self-approval or a non-steward |
+| `GET /v1/catalog`, `GET /v1/catalog/gate/{table}` | `refdata_catalog_status` | the hub in the Data Catalog; one table's quality gate |
+| `POST /v1/catalog/sync[?dryRun=true]` | `refdata_catalog_sync` | stewards: assets, columns, quality rules, glossary terms |
+
+## The Data Catalog (optional)
+
+With the Data Catalog accelerator (`ebx-data-catalog`) on the same server, Setup › 5 (or `POST /v1/catalog/sync`,
+stewards) publishes the hub to it:
+
+- **Assets**: one per reference table, source `EBX_REFHUB`, business domain `REFERENCE`, key
+  `EBX_REFHUB:ReferenceData/ReferenceDataHub/root/<Table>`, with its columns, row count and link.
+- **Data quality rules** (origin IMPORT, run by the catalog daily): the code format of each standard (ISO 3166-1/-2,
+  ISO 4217, ISO 639-1, ISO 20275, GLEIF RA, ICD-10-CM, GS1), completeness of codes that are not keys, retired codes
+  with an end date and a successor or a note, and on the crosswalk's values: a label, and Global values tied to their hub
+  record. Rules that already exist keep the catalog's settings and scores.
+- **Pipeline gate**: each new asset gets gate mode `WARN` and a minimum score of 95 (`ExchangeRate` also an expected
+  refresh every 72 hours). `GET /v1/catalog/gate/{table}` answers PASS, WARN, BLOCK or NONE with the reasons, with the
+  catalog's own checks (score below the minimum, failing high or critical rule, volume or freshness anomaly, open P1
+  ticket); the catalog's `GET /ebx-data-catalog/rest/v1/gate?asset=<key>` answers the same and records the check.
+  The Crosswalk checks it before any list leaves the hub (publish, distribute): BLOCK refuses, WARN goes on with the
+  reasons in the answer. Set an asset to `BLOCK` in the catalog to stop distribution while its quality is bad.
+- **Glossary**: one approved term `RD_<domain>` per reference domain (definition from the description, scope, standard
+  and publisher), linked from the domain's *Glossary term*.
+
+Owners, stewards, tags, trust, certification and scores stay the catalog's: a new sync updates names, descriptions,
+row counts and status only. JVM properties: `ebx.refdata.catalog.dataspace` / `.dataset` (DataCatalog),
+`.source` (EBX_REFHUB), `.domain` (REFERENCE), `.gateMode` (WARN), `.gateMinScore` (95).
 
 ## Data model maintenance
 

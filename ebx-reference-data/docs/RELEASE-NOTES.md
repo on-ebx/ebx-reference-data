@@ -1,5 +1,33 @@
 # Release notes
 
+## 1.6.0 — 2026-12-15
+
+### Registering new reference data: Global, Hybrid, Local
+- A governed workflow, `RefDataRegistration`, registers a new reference list for people and AI agents alike: submit
+  from the hub page (Crosswalk › *Register reference data*), `POST /v1/registrations` or the MCP tool
+  `refdata_register_domain`; a steward other than the requester approves or rejects in the inbox, the hub page,
+  `POST /v1/registrations/{id}/decision` or the MCP tool `refdata_decide_registration` (same work item, the steward's own
+  session, four eyes, a reason for every rejection).
+- Scopes on reference domains (Global: the publisher's list only; Hybrid: a global list plus local values; Local: your
+  own list) and an origin on every value (Global or Local), enforced by the crosswalk trigger on every channel.
+- New table *Crosswalk: registrations* (`XwRegistration`): the audit trail of who asked, through which channel, who
+  decided and why; written by the module only. Two menu items: *Registrations waiting for a steward*, *Registrations*.
+
+### The hub in the Data Catalog
+- `POST /v1/catalog/sync` (stewards; Setup › 5): every reference table becomes a catalog asset with its columns,
+  data quality rules (code formats of the standards, lifecycle consistency) and a pipeline gate (WARN, minimum 95); every
+  reference domain an approved glossary term `RD_<domain>`, linked from the domain. Registration links new domains.
+- `GET /v1/catalog/gate/{table}`: the gate verdict and its reasons, with the catalog's checks.
+
+### Distributing reference lists anywhere
+- `POST /v1/crosswalk/domains/{domain}/distribute` and MCP `crosswalk_distribute`: a reference list, with labels,
+  synonyms, origin and attributes, sent to any write operation of any connector; `GET …/list` shows the document.
+  The quality gate is checked before any list leaves the hub (distribute and publish): BLOCK refuses.
+
+### API and tests
+- REST: registrations, catalog and distribution endpoints (OpenAPI 45 paths). MCP: 28 tools.
+- Offline tests: registration parsing and checks, catalog term codes; the gate checks both governance workflows.
+
 ## 1.5.2 — 2026-12-10
 
 ### Perspective: colour icons

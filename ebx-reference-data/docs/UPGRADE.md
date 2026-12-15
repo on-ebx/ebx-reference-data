@@ -1,5 +1,17 @@
 # Upgrade
 
+## From 1.5.x to 1.6.0
+
+1. Deploy the war and **restart Tomcat** (the model gains `XwRegistration` and fields on `XwDomain` and
+   `XwReferenceValue`; a hot redeploy keeps stale triggers). Republish models that map to hub tables if EBX asks.
+2. Setup › *Install configuration* imports and publishes the new workflow `RefDataRegistration` (or import
+   `seed/workflow-RefDataRegistration.json` by hand).
+3. Optional: `POST /v1/setup/perspective` (administrators) for the two new *Registrations* menu items.
+4. Optional, with the Data Catalog: Setup › 5 *Publish to the catalog*.
+
+Existing domains keep working: without a scope they read as Hybrid when hub-backed, Local otherwise; set their scope
+when convenient. MCP now lists 28 tools.
+
 ## From 1.5.x to 1.5.2
 
 1. Replace the war and run `tools/smoke.sh`.
