@@ -11,6 +11,7 @@ public final class XwPaths
 	public static final String CATEGORY = "XwCategory";
 	public static final String DOMAIN = "XwDomain";
 	public static final String REFERENCE_VALUE = "XwReferenceValue";
+	public static final String REGISTRATION = "XwRegistration";
 	public static final String VALUE_LABEL = "XwValueLabel";
 	public static final String ATTRIBUTE = "XwAttribute";
 	public static final String ATTRIBUTE_VALUE = "XwAttributeValue";
@@ -38,6 +39,13 @@ public final class XwPaths
 	static final Path STEWARD_ROLE = Path.parse("./stewardRole");
 	static final Path DESCRIPTION_FIELD = Path.parse("./description");
 	static final Path ORDER = Path.parse("./order");
+	static final Path SCOPE = Path.parse("./scope");
+	static final Path PUBLISHER = Path.parse("./publisher");
+	static final Path SOURCE_URL = Path.parse("./sourceUrl");
+	static final Path OWNER = Path.parse("./owner");
+	static final Path GLOSSARY_TERM = Path.parse("./glossaryTerm");
+	static final Path REGISTRATION_FIELD = Path.parse("./registration");
+	static final Path ORIGIN = Path.parse("./origin");
 
 	static final Path DOMAIN_FIELD = Path.parse("./domain");
 	static final Path CODE = Path.parse("./code");

@@ -718,9 +718,24 @@ public final class Crosswalk
 		void run(com.orchestranetworks.service.ProcedureContext pContext) throws Exception;
 	}
 
+	/** Writes with all privileges: set only by module code that already checked the request (a registration's prepare step, in its own dataspace). */
+	private boolean privileged;
+
+	Crosswalk privileged()
+	{
+		this.privileged = true;
+		return this;
+	}
+
 	private void write(final Work pWork)
 	{
-		final ProcedureResult done = ProgrammaticService.createForSession(this.session, this.dataset.getHome()).execute(pWork::run);
+		final ProcedureResult done = ProgrammaticService.createForSession(this.session, this.dataset.getHome()).execute(pContext -> {
+			if (this.privileged)
+			{
+				pContext.setAllPrivileges(true);
+			}
+			pWork.run(pContext);
+		});
 		if (done.hasFailed())
 		{
 			final OperationException ex = done.getException();

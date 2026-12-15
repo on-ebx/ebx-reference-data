@@ -105,6 +105,31 @@ paths = {
   "/v1/crosswalk/lineage/{domain}/{code}": {"get": op("Where a reference value comes from and which application codes stand for it",
       [p("domain", "path", "Reference domain id"), p("code", "path", "Reference code")], tag="Crosswalk")},
   "/v1/crosswalk/export/{domain}": {"get": op("The approved crosswalk of one application, with the response attributes", [p("domain", "path", "Application domain id")], tag="Crosswalk")},
+  "/v1/registrations": {
+    "post": {"summary": "Ask to register a new reference domain: Global (the publisher's list), Hybrid (a global list plus your own values) or Local (your own list); a steward other than you approves it", "tags": ["Governance"],
+      "requestBody": {"required": True, "content": {"application/json": {"schema": {"type": "object", "required": ["domainId", "label", "scope"], "properties": {
+          "domainId": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.\\-]{1,63}$"}, "label": {"type": "string", "maxLength": 200},
+          "scope": {"type": "string", "enum": ["Global", "Hybrid", "Local"]}, "description": {"type": "string", "maxLength": 4000}, "category": {"type": "string"},
+          "standard": {"type": "string"}, "publisher": {"type": "string"}, "sourceUrl": {"type": "string", "format": "uri"},
+          "hubTable": {"type": "string"}, "hubCodeField": {"type": "string"}, "hubLabelField": {"type": "string"}, "hubAltFields": {"type": "string"},
+          "languages": {"type": "string", "example": "en,fr"}, "owner": {"type": "string"}, "sensitive": {"type": "boolean"},
+          "initialValues": {"oneOf": [{"type": "string", "description": "code|label|synonyms per line"}, {"type": "array", "items": {"type": "object", "properties": {
+              "code": {"type": "string"}, "label": {"type": "string"}, "synonyms": {"type": "string"}}}}]},
+          "reason": {"type": "string", "maxLength": 4000}, "channel": {"type": "string", "enum": ["Hub page", "REST API"]}}}}}},
+      "responses": {"201": {"description": "Submitted: the registration, its status and what happens next"}, "400": {"$ref": "#/components/responses/Error"},
+                    "403": {"$ref": "#/components/responses/Error"}, "409": {"$ref": "#/components/responses/Error"}, "503": {"$ref": "#/components/responses/Error"}}},
+    "get": op("Registrations, most recent first, with whether you may decide or withdraw each",
+      [p("status", "query", "Submitted, Registered, Rejected or Blocked"), p("limit", "query", "1-200", schema={"type": "integer", "default": 50})], tag="Governance")},
+  "/v1/registrations/{id}": {"get": op("One registration", [p("id", "path", "Registration id (REG-…)")], tag="Governance")},
+  "/v1/registrations/{id}/decision": {"post": {"summary": "A steward's decision on a submitted registration (four eyes: not the requester; the requester may reject to withdraw)", "tags": ["Governance"],
+      "parameters": [p("id", "path", "Registration id (REG-…)")],
+      "requestBody": {"required": True, "content": {"application/json": {"schema": {"type": "object", "required": ["decision"], "properties": {
+          "decision": {"type": "string", "enum": ["approve", "reject"]}, "note": {"type": "string", "maxLength": 2000, "description": "Required to reject"}}}}}},
+      "responses": {"200": {"description": "The registration after the decision"}, "400": {"$ref": "#/components/responses/Error"},
+                    "403": {"$ref": "#/components/responses/Error"}, "404": {"$ref": "#/components/responses/Error"}, "409": {"$ref": "#/components/responses/Error"}}}},
+  "/v1/catalog": {"get": op("The hub in the Data Catalog: source, assets, glossary terms, domains without a term", tag="Governance")},
+  "/v1/catalog/sync": {"post": op("Publish the hub to the Data Catalog (stewards): an asset per reference table, an approved glossary term per reference domain",
+      [p("dryRun", "query", "Count only", schema={"type": "boolean", "default": False})], tag="Governance", extra={"403": {"$ref": "#/components/responses/Error"}, "404": {"$ref": "#/components/responses/Error"}})},
   "/v1/openapi.json": {"get": op("This document", tag="Module")},
   "/mcp": {"post": {"summary": "MCP server (JSON-RPC 2.0 over streamable HTTP, protocol 2025-06-18)", "tags": ["MCP"],
       "requestBody": {"required": True, "content": {"application/json": {"schema": {"type": "object"}}}},
@@ -113,7 +138,7 @@ paths = {
 }
 doc = {
   "openapi": "3.0.3",
-  "info": {"title": "EBX Reference Data Hub API", "version": "1.5.2",
+  "info": {"title": "EBX Reference Data Hub API", "version": "1.6.0",
            "description": "Governed reference data in EBX: ISO 3166/4217/639, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA, PubChem, GS1, "
                           "and the Reference Data Crosswalk that maps every application's code lists to them. "
                           "Every call runs with the caller's EBX permissions.",

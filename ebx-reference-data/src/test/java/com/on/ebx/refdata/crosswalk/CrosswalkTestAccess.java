@@ -22,6 +22,7 @@ public final class CrosswalkTestAccess
 
 	public static void run()
 	{
+		CrosswalkTestAccess.registrations();
 		OfflineTests.eq("norm accents", "cote divoire", Matcher.norm("Côte d'Ivoire"));
 		OfflineTests.eq("norm dots", "usa", Matcher.norm("U.S.A."));
 		OfflineTests.eq("norm ampersand", "bosnia and herzegovina", Matcher.norm("Bosnia & Herzegovina"));
@@ -67,5 +68,37 @@ public final class CrosswalkTestAccess
 		OfflineTests.eq("no X", null, CrosswalkTestAccess.top("X", null, gender, null, null));
 		OfflineTests.ok("typed number", Crosswalk.typed("Number", "12.5") && !Crosswalk.typed("Number", "x"));
 		OfflineTests.ok("typed date", Crosswalk.typed("Date", "2026-12-09") && !Crosswalk.typed("Date", "09/12/2026"));
+	}
+
+	/** Registration of new reference data: the parts that need no EBX server. */
+	static void registrations()
+	{
+		final List<String[]> v = Registrations.values("EXW|Ex Works|ex-works,EXW 2020\n\n FCA | Free Carrier \nDAP");
+		OfflineTests.eq("reg values count", Integer.valueOf(3), Integer.valueOf(v.size()));
+		OfflineTests.eq("reg value trimmed", "FCA/Free Carrier/", v.get(1)[0] + "/" + v.get(1)[1] + "/" + v.get(1)[2]);
+		OfflineTests.eq("reg value label defaults to code", "DAP", v.get(2)[1]);
+		OfflineTests.eq("reg value synonyms", "ex-works,EXW 2020", v.get(0)[2]);
+		OfflineTests.ok("reg id ok", Registrations.ID.matcher("INCOTERMS").matches());
+		OfflineTests.ok("reg id with dot", Registrations.ID.matcher("CUST.SEGMENT").matches());
+		OfflineTests.ok("reg id refuses quote", !Registrations.ID.matcher("A'B").matches());
+		OfflineTests.ok("reg id refuses one char", !Registrations.ID.matcher("A").matches());
+		OfflineTests.ok("reg value code refuses pipe", !Registrations.VALUE_CODE.matcher("A|B").matches());
+		OfflineTests.ok("reg hub field path", Registrations.FIELD.matcher("names/en").matches());
+		OfflineTests.ok("reg hub field refuses xpath", !Registrations.FIELD.matcher("../x").matches());
+		final Map<String, Object> body = new HashMap<String, Object>();
+		body.put("domainId", " INCOTERMS ");
+		body.put("scope", "Local");
+		body.put("label", "Incoterms");
+		final Map<String, Object> one = new HashMap<String, Object>();
+		one.put("code", "EXW");
+		one.put("label", "Ex Works");
+		body.put("initialValues", Arrays.asList(one, "FCA|Free Carrier"));
+		final Map<String, String> p = Registrations.proposal(body);
+		OfflineTests.eq("reg proposal trims id", "INCOTERMS", p.get("domainId"));
+		OfflineTests.eq("reg proposal array values", "EXW|Ex Works|\nFCA|Free Carrier", p.get("initialValues"));
+		OfflineTests.eq("reg proposal sensitive default", "false", p.get("sensitive"));
+		OfflineTests.eq("reg scopes", Arrays.asList("Global", "Hybrid", "Local"), Registrations.SCOPES);
+		OfflineTests.eq("catalog term code", "RD_CUST_SEGMENT", CatalogLinks.termCode("cust.segment"));
+		OfflineTests.eq("catalog term code length", Integer.valueOf(60), Integer.valueOf(CatalogLinks.termCode("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX").length()));
 	}
 }

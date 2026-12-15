@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMAS = os.path.join(ROOT, "ebx-reference-data/src/main/webapp/WEB-INF/ebx/schemas")
 XSD = os.path.join(SCHEMAS, "ReferenceDataHub.xsd")
 TOOLBARS = os.path.join(SCHEMAS, "ReferenceDataHub_toolbars.xml")
-EXEMPT = {"ReferenceSource", "HubDomain", "HubView", "MapLayer", "ClassificationSystem", "ClassificationLevel"}
+EXEMPT = {"XwRegistration", "ReferenceSource", "HubDomain", "HubView", "MapLayer", "ClassificationSystem", "ClassificationLevel"}
 TRIGGER = "com.on.ebx.refdata.governance.ReferenceGuardTrigger"
 XW_TRIGGER = "com.on.ebx.refdata.crosswalk.CrosswalkTrigger"
 # crosswalk tables: their own trigger (governance + crosswalk rules); the mapping tables carry a status of their own, no lifecycle
@@ -95,6 +95,7 @@ KEY_LENGTHS = {
     ("XwAttribute", "domain"): 64, ("XwAttribute", "name"): 64,
     ("XwAttributeValue", "domain"): 64, ("XwAttributeValue", "code"): 128, ("XwAttributeValue", "attribute"): 64,
     ("XwApplicationValue", "domain"): 64, ("XwApplicationValue", "sourceCode"): 200,
+    ("XwRegistration", "id"): 64,
 }
 # the keys other models are known to point to: their absence is an error, not only a missing table
 REQUIRED_KEYS = {("Country", "alpha2"), ("Subdivision", "code"), ("Currency", "code"), ("Language", "code")}

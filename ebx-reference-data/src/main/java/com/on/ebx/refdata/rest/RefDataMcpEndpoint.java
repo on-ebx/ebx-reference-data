@@ -132,6 +132,37 @@ public final class RefDataMcpEndpoint
 		new Tool("crosswalk_review_queue", true,
 			"Application codes waiting for a steward: proposals (with the proposed value, method and confidence) first, then codes matching found nothing for. Agents may read it and request a review; only a steward decides.",
 			new String[] { "domain", "string", "Application domain (default: all)", "false" }, new String[] { "limit", "integer", "1-500 (default 50)", "false" }),
+		new Tool("refdata_register_domain", false,
+			"Asks to register a NEW reference data list (a crosswalk reference domain) for a steward's approval. scope: Global = the list as an external authority publishes it (ISO, GS1, a regulator), values only from the publisher through a hub table, needs publisher (and hubTable + hubCodeField when the hub loads it); Hybrid = a global list plus your organisation's own values, needs hubTable + hubCodeField, initialValues are the additions; Local = your organisation's own list, no hub table, initialValues are the list. Nothing exists until a steward other than you approves (refdata_decide_registration). Check crosswalk_coverage first: do not register a list that already exists.",
+			new String[] { "domainId", "string", "Id of the new domain, e.g. INCOTERMS (letters, digits, _ . -)", "true" },
+			new String[] { "label", "string", "Business name, e.g. Incoterms", "true" },
+			new String[] { "scope", "string", "Global, Hybrid or Local", "true" },
+			new String[] { "description", "string", "What the list is for (becomes its glossary definition)", "false" },
+			new String[] { "category", "string", "Crosswalk category id, e.g. GEOGRAPHY", "false" },
+			new String[] { "standard", "string", "The standard it follows, e.g. Incoterms 2020", "false" },
+			new String[] { "publisher", "string", "Global/Hybrid: who publishes it, e.g. ICC", "false" },
+			new String[] { "sourceUrl", "string", "Global/Hybrid: https address of the publisher's list", "false" },
+			new String[] { "hubTable", "string", "Global/Hybrid: hub table of the global values, e.g. Country", "false" },
+			new String[] { "hubCodeField", "string", "Field of hubTable holding the code, e.g. alpha2", "false" },
+			new String[] { "hubLabelField", "string", "Field of hubTable holding the label, e.g. name", "false" },
+			new String[] { "languages", "string", "ISO 639-1 codes, comma-separated; the first is the main label's (default en)", "false" },
+			new String[] { "owner", "string", "Team or person who answers for the list", "false" },
+			new String[] { "sensitive", "boolean", "The values describe people", "false" },
+			new String[] { "initialValues", "string", "Local/Hybrid: one value per line, code|label|synonyms (synonyms comma-separated), at most 2,000", "false" },
+			new String[] { "reason", "string", "Why the list is needed", "true" }),
+		new Tool("refdata_list_registrations", true,
+			"Registrations of new reference data: who asked, the scope, the status (Submitted, Registered, Rejected, Blocked), who decided and why, and whether the caller may decide or withdraw each. With id: that one registration.",
+			new String[] { "id", "string", "A registration id (REG-…)", "false" }, new String[] { "status", "string", "Submitted, Registered, Rejected or Blocked", "false" },
+			new String[] { "limit", "integer", "1-200 (default 50)", "false" }),
+		new Tool("refdata_decide_registration", false,
+			"A reference data steward's decision on a submitted registration, with the caller's own rights: approve (the domain is created in the master and linked to the glossary) or reject (needs a note, read by the requester). The requester cannot approve their own registration (four eyes) but may reject it to withdraw it. Only decide when a human steward asked you to.",
+			new String[] { "id", "string", "Registration id (REG-…)", "true" }, new String[] { "decision", "string", "approve or reject", "true" },
+			new String[] { "note", "string", "Why (required to reject)", "false" }),
+		new Tool("refdata_catalog_status", true,
+			"Whether the hub is published to the Data Catalog: its source, how many hub tables are catalog assets, how many reference domains are glossary terms, and the domains still without a term."),
+		new Tool("refdata_catalog_sync", false,
+			"Publishes the hub to the Data Catalog (stewards): one asset per reference table, one approved glossary term per reference domain, linked back from the domain. Dry run unless dryRun=false AND confirm=true.",
+			new String[] { "dryRun", "boolean", "Count only (default true)", "false" }, new String[] { "confirm", "boolean", "Must be true to write", "false" }),
 		new Tool("crosswalk_request_review", false,
 			"Starts a governed change request to review an application domain's pending crosswalk proposals. Nothing is mapped until a steward approves.",
 			new String[] { "domain", "string", "Application domain id", "true" }, new String[] { "reason", "string", "Why the review is needed", "true" }));
@@ -255,7 +286,7 @@ public final class RefDataMcpEndpoint
 			info.put("version", RefDataVersion.VERSION);
 			result.put("serverInfo", info);
 			result.put("instructions",
-				"Reference data governed in EBX: ISO countries, currencies and languages, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA dosage forms and products, PubChem substances, GS1. Start with refdata_list_sources or refdata_lookup. Refreshes are dry runs unless confirmed. Changes to reference records go through refdata_request_change (approved by a steward); check refdata_where_used before proposing a deletion.");
+				"Reference data governed in EBX: ISO countries, currencies and languages, ECB rates, GLEIF legal forms, ICD-10-CM, UCUM, FDA dosage forms and products, PubChem substances, GS1. Start with refdata_list_sources or refdata_lookup. Refreshes are dry runs unless confirmed. Changes to reference records go through refdata_request_change (approved by a steward); check refdata_where_used before proposing a deletion. A new reference list (Global, Hybrid or Local) is registered with refdata_register_domain and approved by a steward with refdata_decide_registration.");
 			return RefDataMcpEndpoint.rpcResult(id, result);
 		}
 		case "ping":
@@ -390,6 +421,26 @@ public final class RefDataMcpEndpoint
 		{
 			final Integer limit = RefDataMcpEndpoint.integer(pArgs.get("limit"));
 			return pService.crosswalk().queue(MiniJson.text(pArgs, "domain"), limit == null ? 50 : limit.intValue());
+		}
+		case "refdata_register_domain":
+			return pService.registerDomain(pArgs, "MCP");
+		case "refdata_list_registrations":
+		{
+			if (MiniJson.text(pArgs, "id") != null)
+			{
+				return pService.registration(MiniJson.text(pArgs, "id"));
+			}
+			final Integer limit = RefDataMcpEndpoint.integer(pArgs.get("limit"));
+			return pService.registrations(MiniJson.text(pArgs, "status"), limit == null ? 50 : limit.intValue());
+		}
+		case "refdata_decide_registration":
+			return pService.decideRegistration(MiniJson.text(pArgs, "id"), MiniJson.text(pArgs, "decision"), MiniJson.text(pArgs, "note"));
+		case "refdata_catalog_status":
+			return pService.catalogStatus();
+		case "refdata_catalog_sync":
+		{
+			final boolean write = !MiniJson.bool(pArgs, "dryRun", true) && MiniJson.bool(pArgs, "confirm", false);
+			return pService.catalogSync(!write, null);
 		}
 		case "crosswalk_request_review":
 			return pService.requestReview(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "reason"), null);

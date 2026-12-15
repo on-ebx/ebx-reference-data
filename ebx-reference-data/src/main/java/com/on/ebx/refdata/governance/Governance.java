@@ -142,6 +142,28 @@ public final class Governance implements SchemaExtensions
 			&& !Boolean.TRUE.equals(Governance.MERGING.get());
 	}
 
+	/** Work the module does on a steward's decision (a registration's catalog link): never refused by the master lock. */
+	public static void asModule(final Runnable pWork)
+	{
+		final Boolean before = Governance.MERGING.get();
+		Governance.MERGING.set(Boolean.TRUE);
+		try
+		{
+			pWork.run();
+		}
+		finally
+		{
+			if (before == null)
+			{
+				Governance.MERGING.remove();
+			}
+			else
+			{
+				Governance.MERGING.set(before);
+			}
+		}
+	}
+
 	static final AccessRule RECORD_RULE = new AccessRule()
 	{
 		@Override

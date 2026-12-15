@@ -309,4 +309,45 @@ public final class RefDataService
 		return com.on.ebx.refdata.governance.ChangeRequests.launch(this.session, this.repository, this.locale, this.hub(), "review",
 			com.on.ebx.refdata.crosswalk.XwPaths.APPLICATION_VALUE, pDomain, pReason, pUiBase);
 	}
+
+	// ---------------------------------------------------------------- registration of new reference data
+
+	/** Submits a new reference domain (Global, Hybrid or Local) for a steward's approval. */
+	public Map<String, Object> registerDomain(final Map<String, Object> pBody, final String pChannel)
+	{
+		this.crosswalk();
+		return com.on.ebx.refdata.crosswalk.Registrations.submit(this.session, this.repository, this.locale, this.hub(), pBody, pChannel, null);
+	}
+
+	public Map<String, Object> registrations(final String pStatus, final int pLimit)
+	{
+		this.crosswalk();
+		return com.on.ebx.refdata.crosswalk.Registrations.list(this.hub(), this.repository, pStatus, pLimit, this.locale);
+	}
+
+	public Map<String, Object> registration(final String pId)
+	{
+		this.crosswalk();
+		return com.on.ebx.refdata.crosswalk.Registrations.get(this.hub(), pId, this.locale);
+	}
+
+	/** A steward's decision (approve or reject, with a note), with the steward's own session. */
+	public Map<String, Object> decideRegistration(final String pId, final String pDecision, final String pNote)
+	{
+		this.crosswalk();
+		return com.on.ebx.refdata.crosswalk.Registrations.decide(this.session, this.repository, this.hub(), pId, pDecision, pNote, this.locale);
+	}
+
+	// ---------------------------------------------------------------- Data Catalog
+
+	public Map<String, Object> catalogStatus()
+	{
+		return com.on.ebx.refdata.crosswalk.CatalogLinks.status(this.repository, this.hub());
+	}
+
+	public Map<String, Object> catalogSync(final boolean pDryRun, final String pBaseUrl)
+	{
+		this.crosswalk();
+		return com.on.ebx.refdata.crosswalk.CatalogLinks.sync(this.repository, this.session, this.hub(), pDryRun, pBaseUrl);
+	}
 }

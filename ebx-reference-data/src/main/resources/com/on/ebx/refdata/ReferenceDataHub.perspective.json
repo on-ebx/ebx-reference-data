@@ -769,6 +769,24 @@
           "type": "action",
           "dataspace": "ReferenceData",
           "dataset": "ReferenceDataHub",
+          "xpath": "/root/XwRegistration[./status='Submitted']",
+          "labelEn": "Registrations waiting for a steward",
+          "labelFr": "Enregistrements à approuver",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/registrationwait.svg"
+        },
+        {
+          "type": "action",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
+          "xpath": "/root/XwRegistration",
+          "labelEn": "Registrations (new reference data)",
+          "labelFr": "Enregistrements (nouvelles données de référence)",
+          "iconUrl": "/ebx-reference-data/www/refhub/icons/registration.svg"
+        },
+        {
+          "type": "action",
+          "dataspace": "ReferenceData",
+          "dataset": "ReferenceDataHub",
           "xpath": "/root/XwApplicationValue[./status='Proposed' or ./status='Unmapped']",
           "labelEn": "Waiting for review",
           "labelFr": "À revoir",

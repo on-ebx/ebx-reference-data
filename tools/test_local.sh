@@ -34,9 +34,20 @@ cmp -s "$openapi" "${TMPDIR:-/tmp}/refdata-openapi.before" || { cp "${TMPDIR:-/t
 step "data model governed (lifecycle, triggers, toolbars, master lock)"
 python3 -I "$tools_dir/governance_xsd.py" --check || bad "the data model lacks its governance layer: run python3 tools/governance_xsd.py"
 
-step "change request workflow: every \${variable} it uses is declared"
-python3 -I - "$webapp/www/refhub/seed/workflow-RefDataChangeRequest.json" <<'PY' || fail=1
+step "governance workflows: every \${variable} they use is declared, every node is linked"
+python3 -I - "$webapp/www/refhub/seed/workflow-RefDataChangeRequest.json" "$webapp/www/refhub/seed/workflow-RefDataRegistration.json" <<'PY' || fail=1
 import json, re, sys
+for f in sys.argv[2:]:
+    w = json.load(open(f, encoding="utf-8"))
+    d = {v["name"] for v in w["dataContext"]["variables"]}
+    u = set(re.findall(r"\$\{(\w+)\}", json.dumps(w)))
+    if u - d:
+        print("FAIL: " + f + ": undeclared workflow variables: " + ", ".join(sorted(u - d)), file=sys.stderr); sys.exit(1)
+    ids = {n["nodeId"] for n in w["nodes"]}
+    linked = {l["toNodeId"] for l in w["links"]} | {w["model"]["startNodeId"]}
+    bad = [l for l in w["links"] if l["fromNodeId"] not in ids or l["toNodeId"] not in ids]
+    if bad or ids - linked:
+        print("FAIL: " + f + ": links to unknown nodes or unreachable nodes " + str(sorted(ids - linked)), file=sys.stderr); sys.exit(1)
 m = json.load(open(sys.argv[1], encoding="utf-8"))
 declared = {v["name"] for v in m["dataContext"]["variables"]}
 used = set(re.findall(r"\$\{(\w+)\}", json.dumps(m)))

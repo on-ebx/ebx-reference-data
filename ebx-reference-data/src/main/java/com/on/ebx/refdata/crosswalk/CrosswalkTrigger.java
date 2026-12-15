@@ -83,6 +83,58 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 		}
 	}
 
+	/** The scope of a reference domain: declared, or for a domain created before scopes existed, Hybrid when a hub table backs it (its hand-added values stay valid), else Local. */
+	static String effectiveScope(final Adaptation pDomain)
+	{
+		final String scope = pDomain.getString(XwPaths.SCOPE);
+		if (scope != null && !scope.isEmpty())
+		{
+			return scope;
+		}
+		return pDomain.getString(XwPaths.HUB_TABLE) == null ? "Local" : "Hybrid"; // before 1.6: hub values plus any added by hand
+	}
+
+	/**
+	 * Global: the publisher's list (a hub table it is synchronised from, or at least the publisher named). Hybrid: a global
+	 * list synchronised from a hub table, plus local additions. Local: the organisation's own list, never backed by a hub table.
+	 */
+	static void scope(final String pId, final String pScope, final String pHub, final String pPublisher) throws OperationException
+	{
+		if (pScope == null)
+		{
+			return; // created before scopes: read as Hybrid when hub-backed, else Local
+		}
+		if ("Local".equals(pScope) && pHub != null)
+		{
+			throw CrosswalkTrigger.refuse("Reference domain " + pId + " is Local, your own list: it cannot be synchronised from hub table " + pHub
+				+ ". Make it Hybrid to add your values to a global list, or Global to follow the publisher only.");
+		}
+		if ("Hybrid".equals(pScope) && pHub == null)
+		{
+			throw CrosswalkTrigger.refuse("Reference domain " + pId + " is Hybrid: name the hub table its global values come from (your own values are added as origin Local).");
+		}
+		if ("Global".equals(pScope) && pHub == null && pPublisher == null)
+		{
+			throw CrosswalkTrigger.refuse("Reference domain " + pId + " is Global: name its publisher, and the hub table it is synchronised from when there is one.");
+		}
+	}
+
+	/** A value from a hub record is of origin Global; a Global domain holds only Global values. */
+	static void origin(final Adaptation pDomain, final ValueContextForUpdate pValues) throws OperationException
+	{
+		if (CrosswalkTrigger.text(pValues, XwPaths.HUB_KEY) != null)
+		{
+			pValues.setValue("Global", XwPaths.ORIGIN);
+		}
+		final String origin = CrosswalkTrigger.text(pValues, XwPaths.ORIGIN);
+		if ("Global".equals(CrosswalkTrigger.effectiveScope(pDomain)) && !"Global".equals(origin))
+		{
+			final String publisher = pDomain.getString(XwPaths.PUBLISHER);
+			throw CrosswalkTrigger.refuse(pDomain.getString(XwPaths.ID) + " is a Global domain: its values come only from "
+				+ (publisher == null ? "its publisher" : publisher) + ". To add your own values, register a Hybrid domain on the same list.");
+		}
+	}
+
 	static OperationException refuse(final String pMessage)
 	{
 		return OperationException.createError(UserMessage.createError(pMessage));
@@ -141,6 +193,7 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 				{
 					throw CrosswalkTrigger.refuse("Reference domain " + id + ": name the field of " + hub + " that holds the code.");
 				}
+				CrosswalkTrigger.scope(id, CrosswalkTrigger.text(pValues, XwPaths.SCOPE), hub, CrosswalkTrigger.text(pValues, XwPaths.PUBLISHER));
 			}
 			final String languages = CrosswalkTrigger.text(pValues, XwPaths.LANGUAGES);
 			if (languages != null && !languages.replace(" ", "").matches(CrosswalkTrigger.LANGUAGE + "(," + CrosswalkTrigger.LANGUAGE + ")*"))
@@ -167,6 +220,7 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 			}
 			if (XwPaths.REFERENCE_VALUE.equals(table))
 			{
+				CrosswalkTrigger.origin(d, pValues);
 				final String parent = CrosswalkTrigger.text(pValues, XwPaths.PARENT_CODE);
 				final String code = CrosswalkTrigger.text(pValues, XwPaths.CODE);
 				if (parent != null && (parent.equals(code) || XwPaths.value(dataset, id, parent) == null))

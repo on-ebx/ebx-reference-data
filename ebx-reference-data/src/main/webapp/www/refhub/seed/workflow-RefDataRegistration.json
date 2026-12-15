@@ -1,0 +1,523 @@
+{
+ "model": {
+  "name": "RefDataRegistration",
+  "startNodeId": 1,
+  "label": {
+   "en_US": "[Reference Data Hub] Register reference data",
+   "fr_FR": "[Référentiel] Enregistrer une donnée de référence"
+  },
+  "description": {
+   "en_US": "Governed registration of a new reference domain, Global (the publisher's list), Hybrid (a global list plus your own values) or Local (your own list). The domain and its first values are built in a separate dataspace, a reference data steward other than the requester compares and approves it, then it is merged into the master and linked to the business glossary. Started from the hub page (Crosswalk › Register reference data), its REST API (POST /rest/v1/registrations) or the MCP tool refdata_register_domain; decided in the inbox, the hub page, the REST API or the MCP tool refdata_decide_registration."
+  },
+  "owner": "Badministrator",
+  "moduleName": "ebx-reference-data",
+  "launching": {
+   "quick": false,
+   "synchronous": true
+  },
+  "modelOrientation": 0,
+  "permissionsOnInstances": {
+   "create": "Beveryone",
+   "administrate": "Badministrator",
+   "view": "RReferenceDataSteward",
+   "agentAccessForAdmin": "Badministrator",
+   "agentAccessForInbox": "Badministrator",
+   "creatorIsViewer": true
+  },
+  "viewsCustomization": {
+   "workItems": {
+    "slot01": "${domainId}",
+    "slot02": "${scope}",
+    "slot03": "${requester}"
+   }
+  }
+ },
+ "dataContext": {
+  "variables": [
+   {
+    "name": "registrationId",
+    "direction": "in"
+   },
+   {
+    "name": "dataspace",
+    "direction": "in"
+   },
+   {
+    "name": "dataset",
+    "direction": "in"
+   },
+   {
+    "name": "domainId",
+    "direction": "in"
+   },
+   {
+    "name": "domainLabel",
+    "direction": "in"
+   },
+   {
+    "name": "scope",
+    "direction": "in"
+   },
+   {
+    "name": "reason",
+    "direction": "in"
+   },
+   {
+    "name": "requester",
+    "direction": "in"
+   },
+   {
+    "name": "channel",
+    "direction": "in"
+   },
+   {
+    "name": "childDataspace",
+    "direction": "out"
+   },
+   {
+    "name": "blocked",
+    "direction": "out"
+   },
+   {
+    "name": "outcome",
+    "direction": "out"
+   },
+   {
+    "name": "decidedBy",
+    "direction": "out"
+   },
+   {
+    "name": "decisionNote",
+    "direction": "out"
+   },
+   {
+    "name": "finishOutcome",
+    "direction": "out"
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "nodeId": 1,
+   "kind": "scriptTask",
+   "label": "Build the domain",
+   "description": "Checks the proposal again, then builds the domain, its first values and its synchronised global values in the registration's dataspace.",
+   "firstInProcess": true,
+   "scriptClass": "ebx-reference-data@com.on.ebx.refdata.crosswalk.RegistrationPrepareBean",
+   "scriptMode": "specific",
+   "executionModeOfNextStep": "synchronous",
+   "beanParams": [
+    {
+     "name": "registrationId",
+     "value": "${registrationId}"
+    },
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "requester",
+     "value": "${requester}"
+    }
+   ],
+   "outputMappingParams": [
+    {
+     "name": "childDataspace",
+     "value": "childDataspace"
+    },
+    {
+     "name": "blocked",
+     "value": "blocked"
+    },
+    {
+     "name": "outcome",
+     "value": "outcome"
+    }
+   ]
+  },
+  {
+   "nodeId": 2,
+   "kind": "condition",
+   "label": "Blocked?",
+   "description": "",
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsValueEqualsTo",
+   "beanParams": [
+    {
+     "name": "value1",
+     "value": "${blocked}"
+    },
+    {
+     "name": "value2",
+     "value": "true"
+    }
+   ],
+   "conditionLibrary": true,
+   "executionModeOfNextStep": "synchronous"
+  },
+  {
+   "nodeId": 3,
+   "kind": "userTask",
+   "label": "Approve the registration",
+   "description": "${requester} asks to register ${scope} reference data ${domainId} (${domainLabel}) via ${channel}. Reason: ${reason}. Prepared: ${outcome}. Compare it with the master below; approve to publish it to everybody, or reject it with a comment. You cannot approve a registration you asked for yourself.",
+   "userTaskVersion": 2,
+   "serviceDeclarationKey": "ebx-root-1.0@compare",
+   "offeredToProfiles": [
+    "RReferenceDataSteward",
+    "Badministrator"
+   ],
+   "profiles": [
+    "RReferenceDataSteward",
+    "Badministrator"
+   ],
+   "input": {
+    "parameters": [
+     {
+      "name": "branch",
+      "value": "${childDataspace}"
+     },
+     {
+      "name": "instance",
+      "value": "${dataset}"
+     },
+     {
+      "name": "compare.branch",
+      "value": "${dataspace}"
+     },
+     {
+      "name": "compare.instance",
+      "value": "${dataset}"
+     }
+    ]
+   },
+   "enableReject": true,
+   "enableComment": true,
+   "commentStrategyCode": "requiredIfRejected",
+   "customizedAcceptLabel": {
+    "en_US": "Approve and register"
+   },
+   "customizedRejectLabel": {
+    "en_US": "Reject"
+   },
+   "termination": {
+    "completionStrategy": "allWorkItemsAcceptedOrAnyRejected",
+    "rejectionThreshold": 0
+   },
+   "agentAccess": "allowed",
+   "agentGuidance": "askHuman",
+   "agentInstruction": "Check the proposal against the hub: the scope fits (Global: publisher's list only; Hybrid: hub table plus local values; Local: own list), no existing domain covers the same list, the values are sensible. Approve only when a human steward asked you to decide; otherwise comment with your findings.",
+   "userTaskBean": {
+    "osdClass": "com.on.ebx.refdata.governance.RegistrationApprovalTask",
+    "params": []
+   }
+  },
+  {
+   "nodeId": 4,
+   "kind": "condition",
+   "label": "Approved?",
+   "description": "",
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsLastUserTaskAccepted",
+   "conditionLibrary": true,
+   "executionModeOfNextStep": "synchronous"
+  },
+  {
+   "nodeId": 5,
+   "kind": "scriptTask",
+   "label": "Publish (merge)",
+   "scriptClass": "ebx-reference-data@com.on.ebx.refdata.governance.ChangeRequestFinishBean",
+   "scriptMode": "specific",
+   "beanParams": [
+    {
+     "name": "mode",
+     "value": "merge"
+    },
+    {
+     "name": "childDataspace",
+     "value": "${childDataspace}"
+    }
+   ],
+   "outputMappingParams": [
+    {
+     "name": "outcome",
+     "value": "finishOutcome"
+    }
+   ]
+  },
+  {
+   "nodeId": 6,
+   "kind": "scriptTask",
+   "label": "Record: registered",
+   "scriptClass": "ebx-reference-data@com.on.ebx.refdata.crosswalk.RegistrationFinishBean",
+   "scriptMode": "specific",
+   "beanParams": [
+    {
+     "name": "registrationId",
+     "value": "${registrationId}"
+    },
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "status",
+     "value": "Registered"
+    },
+    {
+     "name": "decidedBy",
+     "value": "${decidedBy}"
+    },
+    {
+     "name": "decisionNote",
+     "value": "${decisionNote}"
+    },
+    {
+     "name": "outcome",
+     "value": "${outcome}"
+    }
+   ]
+  },
+  {
+   "nodeId": 7,
+   "kind": "scriptTask",
+   "label": "Record: registered",
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ScriptTaskUpdateWorkflowLabel",
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "beanParams": [
+    {
+     "name": "label",
+     "value": "Registered: ${scope} ${domainId} (requested by ${requester}, approved by ${decidedBy})"
+    },
+    {
+     "name": "locale",
+     "value": "en_US"
+    }
+   ]
+  },
+  {
+   "nodeId": 8,
+   "kind": "scriptTask",
+   "label": "Close (rejected)",
+   "scriptClass": "ebx-reference-data@com.on.ebx.refdata.governance.ChangeRequestFinishBean",
+   "scriptMode": "specific",
+   "beanParams": [
+    {
+     "name": "mode",
+     "value": "close"
+    },
+    {
+     "name": "childDataspace",
+     "value": "${childDataspace}"
+    }
+   ],
+   "outputMappingParams": [
+    {
+     "name": "outcome",
+     "value": "finishOutcome"
+    }
+   ]
+  },
+  {
+   "nodeId": 9,
+   "kind": "scriptTask",
+   "label": "Record: rejected",
+   "scriptClass": "ebx-reference-data@com.on.ebx.refdata.crosswalk.RegistrationFinishBean",
+   "scriptMode": "specific",
+   "beanParams": [
+    {
+     "name": "registrationId",
+     "value": "${registrationId}"
+    },
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "status",
+     "value": "Rejected"
+    },
+    {
+     "name": "decidedBy",
+     "value": "${decidedBy}"
+    },
+    {
+     "name": "decisionNote",
+     "value": "${decisionNote}"
+    },
+    {
+     "name": "outcome",
+     "value": "${outcome}"
+    }
+   ]
+  },
+  {
+   "nodeId": 10,
+   "kind": "scriptTask",
+   "label": "Record: rejected",
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ScriptTaskUpdateWorkflowLabel",
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "beanParams": [
+    {
+     "name": "label",
+     "value": "Rejected: ${scope} ${domainId} (requested by ${requester})"
+    },
+    {
+     "name": "locale",
+     "value": "en_US"
+    }
+   ]
+  },
+  {
+   "nodeId": 11,
+   "kind": "scriptTask",
+   "label": "Close (blocked)",
+   "scriptClass": "ebx-reference-data@com.on.ebx.refdata.governance.ChangeRequestFinishBean",
+   "scriptMode": "specific",
+   "beanParams": [
+    {
+     "name": "mode",
+     "value": "close"
+    },
+    {
+     "name": "childDataspace",
+     "value": "${childDataspace}"
+    }
+   ],
+   "outputMappingParams": [
+    {
+     "name": "outcome",
+     "value": "finishOutcome"
+    }
+   ]
+  },
+  {
+   "nodeId": 12,
+   "kind": "scriptTask",
+   "label": "Record: blocked",
+   "scriptClass": "ebx-reference-data@com.on.ebx.refdata.crosswalk.RegistrationFinishBean",
+   "scriptMode": "specific",
+   "beanParams": [
+    {
+     "name": "registrationId",
+     "value": "${registrationId}"
+    },
+    {
+     "name": "dataspace",
+     "value": "${dataspace}"
+    },
+    {
+     "name": "dataset",
+     "value": "${dataset}"
+    },
+    {
+     "name": "status",
+     "value": "Blocked"
+    },
+    {
+     "name": "decidedBy",
+     "value": "${decidedBy}"
+    },
+    {
+     "name": "decisionNote",
+     "value": "${decisionNote}"
+    },
+    {
+     "name": "outcome",
+     "value": "${outcome}"
+    }
+   ]
+  },
+  {
+   "nodeId": 13,
+   "kind": "scriptTask",
+   "label": "Record: blocked",
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ScriptTaskUpdateWorkflowLabel",
+   "scriptMode": "library",
+   "scriptLibrary": true,
+   "beanParams": [
+    {
+     "name": "label",
+     "value": "Blocked: ${scope} ${domainId}: ${outcome}"
+    },
+    {
+     "name": "locale",
+     "value": "en_US"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "fromNodeId": 1,
+   "toNodeId": 2,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 2,
+   "toNodeId": 11,
+   "role": "ifTrue"
+  },
+  {
+   "fromNodeId": 2,
+   "toNodeId": 3,
+   "role": "ifFalse"
+  },
+  {
+   "fromNodeId": 3,
+   "toNodeId": 4,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 4,
+   "toNodeId": 5,
+   "role": "ifTrue"
+  },
+  {
+   "fromNodeId": 4,
+   "toNodeId": 8,
+   "role": "ifFalse"
+  },
+  {
+   "fromNodeId": 5,
+   "toNodeId": 6,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 6,
+   "toNodeId": 7,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 8,
+   "toNodeId": 9,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 9,
+   "toNodeId": 10,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 11,
+   "toNodeId": 12,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 12,
+   "toNodeId": 13,
+   "role": "default"
+  }
+ ]
+}

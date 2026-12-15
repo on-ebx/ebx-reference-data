@@ -6,7 +6,7 @@ import re, sys
 X = sys.argv[1]
 s = open(X, encoding="utf-8").read()
 I = " " * 16
-TABLES = ["XwCategory", "XwDomain", "XwReferenceValue", "XwValueLabel", "XwAttribute", "XwAttributeValue", "XwApplicationValue"]
+TABLES = ["XwCategory", "XwDomain", "XwReferenceValue", "XwValueLabel", "XwAttribute", "XwAttributeValue", "XwApplicationValue", "XwRegistration"]
 
 def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -26,10 +26,10 @@ def field(name, label, desc=None, typ="xs:string", req=False, default=None, enum
         out += f'{i}        </xs:restriction>\n{i}    </xs:simpleType>\n'
     return out + f'{i}</xs:element>\n'
 
-def table(name, label, desc, pk, deflabel, fields):
+def table(name, label, desc, pk, deflabel, fields, trigger=None):
     out = f'{I}<xs:element name="{name}" minOccurs="0" maxOccurs="unbounded">\n{I}    <xs:annotation>\n{I}        <xs:documentation xml:lang="en-US">\n'
     out += f'{I}            <osd:label>{esc(label)}</osd:label>\n{I}            <osd:description>{esc(desc)}</osd:description>\n{I}        </xs:documentation>\n'
-    out += f'{I}        <xs:appinfo>\n{I}            <osd:table>\n{I}                <primaryKeys>{pk} </primaryKeys>\n{I}                <defaultLabel>{esc(deflabel)}</defaultLabel>\n{I}            </osd:table>\n{I}        </xs:appinfo>\n{I}    </xs:annotation>\n'
+    out += f'{I}        <xs:appinfo>\n{I}            <osd:table>\n{I}                <primaryKeys>{pk} </primaryKeys>\n{I}                <defaultLabel>{esc(deflabel)}</defaultLabel>\n{I}            </osd:table>\n' + (f'{I}            <osd:trigger class="{trigger}">\n{I}                <enabled>true</enabled>\n{I}            </osd:trigger>\n' if trigger else '') + f'{I}        </xs:appinfo>\n{I}    </xs:annotation>\n'
     out += f'{I}    <xs:complexType>\n{I}        <xs:sequence>\n' + "".join(fields) + f'{I}        </xs:sequence>\n{I}    </xs:complexType>\n{I}</xs:element>\n'
     return out
 
@@ -59,6 +59,12 @@ T.append(table("XwDomain", "Crosswalk: domains", "A list of values. Reference: t
     field("sensitive", "Sensitive", "The values describe people (gender, marital status…): shown only to those allowed to read the domain, never sent to AI agents' answers in full.", "xs:boolean", default="false"),
     field("standard", "Standard", "Standard the reference list follows, e.g. ISO 3166-1, ISO/IEC 5218, HL7 v3 MaritalStatus."),
     field("languages", "Languages", "Reference domain: the languages every golden value must have a label in, ISO 639-1 separated by commas (e.g. en,fr); the first is the language of the main label. Application domain: the language of the application's labels."),
+    field("scope", "Scope", "Reference domains. Global: the list as an external authority publishes it (ISO, GS1, a regulator); its values come only from that publisher, never typed in. Hybrid: a global list plus your own additions (values of origin Local). Local: your organisation's own list, maintained by its stewards.", default="Local", enum=["Global", "Hybrid", "Local"]),
+    field("publisher", "Publisher", "Global and Hybrid domains: who publishes the list, e.g. ISO, GLEIF, the European Central Bank."),
+    field("sourceUrl", "Source", "Global and Hybrid domains: where the publisher's list is read from."),
+    field("owner", "Owner", "Team or person who answers for the list."),
+    field("glossaryTerm", "Glossary term", "The business glossary term of the Data Catalog that defines this domain (set on registration when the catalog is installed)."),
+    field("registration", "Registration", "The registration request the domain was created by.", fk="/root/XwRegistration"),
     field("order", "Order", typ="xs:int")]))
 T.append(table("XwReferenceValue", "Crosswalk: reference values", "The golden values of a reference domain, with their language and their place in a hierarchy. Hub-backed domains are synchronised from the hub table.", "/domain /code", "${./code} ${./label}", [
     DOMAIN("A reference domain."), field("code", "Code", req=True), field("label", "Label", req=True),
@@ -67,6 +73,7 @@ T.append(table("XwReferenceValue", "Crosswalk: reference values", "The golden va
     field("parentCode", "Parent", "Code of the broader value in the same domain (e.g. Common law under Married)."),
     field("synonyms", "Synonyms", "Other names and code forms that mean this value, separated by |. Used by matching."),
     field("hubKey", "Hub record", "Key of the hub record the value comes from (hub-backed domains)."),
+    field("origin", "Origin", "Global: from the publisher of the list (synchronised from the hub table or loaded from the publisher). Local: added by your organisation. A Global domain holds only Global values; a Local domain only Local ones.", default="Local", enum=["Global", "Local"]),
     field("order", "Order", typ="xs:int")]))
 T.append(table("XwValueLabel", "Crosswalk: value labels", "The label of a reference value in another language (the main label is on the value), with its own synonyms. Used to answer in the caller's language and by matching.", "/domain /code /language", "${./code} ${./language} ${./label}", [
     DOMAIN("The reference domain."), field("code", "Code", "Code of the reference value.", req=True),
@@ -95,6 +102,28 @@ T.append(table("XwApplicationValue", "Crosswalk: application values", "Each code
     field("firstSeen", "First seen", typ="xs:dateTime"), field("lastSeen", "Last seen", typ="xs:dateTime"),
     field("occurrences", "Loads", "How many loads carried the code.", "xs:int"),
     field("note", "Note")]))
+T.append(table("XwRegistration", "Crosswalk: registrations", "Requests to register a new reference domain (Global, Hybrid or Local), from the hub page, the REST API or an AI agent through MCP. A reference data steward other than the requester approves or rejects each one in the workflow RefDataRegistration; approval creates the domain. Written by the module only: this table is the audit trail.", "/id", "${./id} ${./domainId}", [
+    field("id", "Request", "REG- followed by the date, time and a sequence number.", req=True),
+    field("domainId", "Domain id", "Id of the domain to create, e.g. INCOTERMS.", req=True),
+    field("label", "Label", req=True),
+    field("scope", "Scope", "Global, Hybrid or Local (see Crosswalk: domains).", req=True, enum=["Global", "Hybrid", "Local"]),
+    field("category", "Category", fk="/root/XwCategory"),
+    field("description", "Description", "What the list is for, in business words (becomes the glossary definition)."),
+    field("standard", "Standard", "The standard the list follows, e.g. Incoterms 2020."),
+    field("publisher", "Publisher"), field("sourceUrl", "Source"),
+    field("hubTable", "Hub table", "Global or Hybrid: the hub table the global values are synchronised from."),
+    field("hubCodeField", "Hub code field"), field("hubLabelField", "Hub label field"), field("hubAltFields", "Hub alternative fields"),
+    field("languages", "Languages", "ISO 639-1, separated by commas; the first is the language of the main label.", default="en"),
+    field("owner", "Owner"),
+    field("sensitive", "Sensitive", "The values describe people.", "xs:boolean", default="false"),
+    field("initialValues", "Initial values", "Local or Hybrid: values to create with the domain, one per line: code|label|synonyms (synonyms separated by commas)."),
+    field("reason", "Reason", "Why the list is needed."),
+    field("status", "Status", "Submitted: waiting for a steward. Registered: approved and created. Rejected: refused or withdrawn by the requester. Blocked: could not be created (the reason is in Outcome).", req=True, default="Submitted", enum=["Submitted", "Registered", "Rejected", "Blocked"]),
+    field("requester", "Requested by"), field("channel", "Channel", "Hub page, REST API or MCP (AI agent).", enum=["Hub page", "REST API", "MCP"]),
+    field("submittedAt", "Submitted at", typ="xs:dateTime"),
+    field("decidedBy", "Decided by"), field("decidedAt", "Decided at", typ="xs:dateTime"), field("decisionNote", "Decision note"),
+    field("processInstance", "Workflow", "Id of the RefDataRegistration process instance."),
+    field("outcome", "Outcome", "What approval created, or why the request was blocked.")], trigger="com.on.ebx.refdata.crosswalk.RegistrationTrigger"))
 block = "".join(T)
 for n in TABLES:
     s = re.sub(r'(?ms)^ {16}<xs:element name="%s" minOccurs="0" maxOccurs="unbounded">\n.*?^ {16}</xs:element>\n' % n, "", s)

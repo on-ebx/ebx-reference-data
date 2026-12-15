@@ -1,0 +1,423 @@
+package com.on.ebx.refdata.crosswalk;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+import com.on.ebx.refdata.RefDataPaths;
+import com.on.ebx.refdata.core.HubData;
+import com.on.ebx.refdata.governance.Governance;
+import com.onwbp.adaptation.Adaptation;
+import com.onwbp.adaptation.AdaptationHome;
+import com.onwbp.adaptation.AdaptationName;
+import com.onwbp.adaptation.AdaptationTable;
+import com.onwbp.adaptation.Request;
+import com.onwbp.adaptation.RequestResult;
+import com.orchestranetworks.instance.HomeKey;
+import com.orchestranetworks.instance.Repository;
+import com.orchestranetworks.schema.Path;
+import com.orchestranetworks.schema.SchemaNode;
+import com.orchestranetworks.service.ProcedureContext;
+import com.orchestranetworks.service.ProcedureResult;
+import com.orchestranetworks.service.ProgrammaticService;
+import com.orchestranetworks.service.Session;
+import com.orchestranetworks.service.ValueContextForUpdate;
+
+/**
+ * The hub in the Data Catalog (module ebx-data-catalog, optional): every reference table of the hub becomes a catalog
+ * asset of source {@code EBX_REFHUB} in business domain {@code REFERENCE}, and every reference domain of the crosswalk a
+ * business glossary term ({@code RD_<domain>}, status Approved: its stewards approved it), linked back from the domain's
+ * Glossary term field. Run by a steward ({@link #sync}) or by the registration workflow for the domain it just created
+ * ({@link #linkDomain}); does nothing when the catalog is not installed.
+ * <p>
+ * Only the fields the hub knows are written: names, description, row count, status. Owner, steward, tags, trust,
+ * certification and quality stay the catalog's. JVM properties: {@code ebx.refdata.catalog.dataspace} and
+ * {@code .dataset} (default DataCatalog), {@code .source} (EBX_REFHUB), {@code .domain} (REFERENCE).
+ */
+public final class CatalogLinks
+{
+	static final String TERM_PREFIX = "RD_";
+	static final Set<String> NOT_ASSETS = new LinkedHashSet<String>(Arrays.asList("ReferenceSource", "XwCategory", "XwDomain", "XwValueLabel",
+		"XwAttribute", "XwAttributeValue", "XwApplicationValue", "XwRegistration"));
+
+	private CatalogLinks()
+	{
+	}
+
+	static String setting(final String pName, final String pDefault)
+	{
+		final String v = System.getProperty("ebx.refdata.catalog." + pName);
+		return v == null || v.trim().isEmpty() ? pDefault : v.trim();
+	}
+
+	/** The catalog dataset, or null when the Data Catalog is not installed on this server. */
+	static Adaptation catalog(final Repository pRepository)
+	{
+		final AdaptationHome home = pRepository.lookupHome(HomeKey.forBranchName(CatalogLinks.setting("dataspace", "DataCatalog")));
+		final Adaptation ds = home == null || !home.isOpen() ? null : home.findAdaptationOrNull(AdaptationName.forName(CatalogLinks.setting("dataset", "DataCatalog")));
+		return ds == null || ds.getSchemaNode().getNode(Path.parse("/root/GlossaryTerm")) == null || ds.getSchemaNode().getNode(Path.parse("/root/Asset")) == null
+			? null
+			: ds;
+	}
+
+	public static String termCode(final String pDomain)
+	{
+		final String code = CatalogLinks.TERM_PREFIX + pDomain.toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9_]", "_");
+		return code.length() > 60 ? code.substring(0, 60) : code;
+	}
+
+	static String assetKey(final String pSource, final Adaptation pHub, final String pTable)
+	{
+		return pSource + ":" + CatalogLinks.qualified(pHub, pTable);
+	}
+
+	static String qualified(final Adaptation pHub, final String pTable)
+	{
+		return pHub.getHome().getKey().getName() + "/" + pHub.getAdaptationName().getStringName() + "/root/" + pTable;
+	}
+
+	// ------------------------------------------------------------------ status
+
+	public static Map<String, Object> status(final Repository pRepository, final HubData pHub)
+	{
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		final Adaptation catalog = CatalogLinks.catalog(pRepository);
+		out.put("catalogInstalled", Boolean.valueOf(catalog != null));
+		if (catalog == null)
+		{
+			out.put("note", "The Data Catalog (ebx-data-catalog) is not installed on this server: the hub works without it");
+			return out;
+		}
+		final String source = CatalogLinks.setting("source", "EBX_REFHUB");
+		out.put("source", source);
+		out.put("assets", Integer.valueOf(CatalogLinks.count(catalog, "/root/Asset", "./source='" + source + "'")));
+		out.put("terms", Integer.valueOf(CatalogLinks.count(catalog, "/root/GlossaryTerm", "starts-with(./code,'" + CatalogLinks.TERM_PREFIX + "')")));
+		final List<String> unlinked = new ArrayList<String>();
+		for (final Adaptation d : CatalogLinks.referenceDomains(pHub.dataset()))
+		{
+			if (d.getString(XwPaths.GLOSSARY_TERM) == null)
+			{
+				unlinked.add(d.getString(XwPaths.ID));
+			}
+		}
+		out.put("domainsWithoutTerm", unlinked);
+		return out;
+	}
+
+	static int count(final Adaptation pDataset, final String pTable, final String pFilter)
+	{
+		final Request r = pDataset.getTable(Path.parse(pTable)).createRequest();
+		r.setXPathFilter(pFilter);
+		final RequestResult res = r.execute();
+		try
+		{
+			return res.getSize();
+		}
+		finally
+		{
+			res.close();
+		}
+	}
+
+	static List<Adaptation> referenceDomains(final Adaptation pHub)
+	{
+		final List<Adaptation> out = new ArrayList<Adaptation>();
+		if (pHub.getSchemaNode().getNode(XwPaths.table(XwPaths.DOMAIN)) == null)
+		{
+			return out;
+		}
+		final Request r = pHub.getTable(XwPaths.table(XwPaths.DOMAIN)).createRequest();
+		r.setXPathFilter("./kind='Reference' and (osd:is-null(./lifecycle/status) or ./lifecycle/status!='Retired')");
+		final RequestResult res = r.execute();
+		try
+		{
+			for (Adaptation a = res.nextAdaptation(); a != null; a = res.nextAdaptation())
+			{
+				out.add(a);
+			}
+		}
+		finally
+		{
+			res.close();
+		}
+		return out;
+	}
+
+	// ------------------------------------------------------------------ sync
+
+	/**
+	 * Publishes the hub to the catalog (stewards and administrators): the source, one asset per reference table, one
+	 * approved glossary term per reference domain, and the link from each domain to its term.
+	 *
+	 * @param pBaseUrl e.g. http://host:8100, for the assets' links; null leaves them relative
+	 */
+	public static Map<String, Object> sync(final Repository pRepository, final Session pSession, final HubData pHub, final boolean pDryRun,
+		final String pBaseUrl)
+	{
+		if (!Governance.isSteward(pSession))
+		{
+			throw new HubData.Refused(403, "Only a reference data steward or an administrator publishes the hub to the catalog");
+		}
+		final Adaptation catalog = CatalogLinks.catalog(pRepository);
+		if (catalog == null)
+		{
+			throw new HubData.Refused(404, "The Data Catalog (ebx-data-catalog) is not installed on this server");
+		}
+		final Adaptation hub = pHub.dataset();
+		final String source = CatalogLinks.setting("source", "EBX_REFHUB");
+		final List<SchemaNode> tables = new ArrayList<SchemaNode>();
+		for (final SchemaNode n : hub.getSchemaNode().getNode(Path.parse("/root")).getNodeChildren())
+		{
+			final String name = n.getPathInSchema().getLastStep().format();
+			if (n.isTableNode() && !RefDataPaths.CONFIG_TABLES.contains(name) && !CatalogLinks.NOT_ASSETS.contains(name))
+			{
+				tables.add(n);
+			}
+		}
+		final List<Adaptation> domains = CatalogLinks.referenceDomains(hub);
+		final int[] counts = new int[4]; // assets created, updated, terms created, updated
+		if (!pDryRun)
+		{
+			CatalogLinks.write(pSession, catalog, pContext -> {
+				CatalogLinks.source(pContext, catalog, source, hub);
+				for (final SchemaNode t : tables)
+				{
+					counts[CatalogLinks.asset(pContext, catalog, source, hub, t, pBaseUrl) ? 0 : 1]++;
+				}
+				for (final Adaptation d : domains)
+				{
+					counts[CatalogLinks.term(pContext, catalog, d) ? 2 : 3]++;
+				}
+			});
+			CatalogLinks.linkBack(pSession, hub, domains);
+		}
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		out.put("dryRun", Boolean.valueOf(pDryRun));
+		out.put("source", source);
+		out.put("tables", Integer.valueOf(tables.size()));
+		out.put("domains", Integer.valueOf(domains.size()));
+		if (!pDryRun)
+		{
+			out.put("assetsCreated", Integer.valueOf(counts[0]));
+			out.put("assetsUpdated", Integer.valueOf(counts[1]));
+			out.put("termsCreated", Integer.valueOf(counts[2]));
+			out.put("termsUpdated", Integer.valueOf(counts[3]));
+		}
+		return out;
+	}
+
+	/** The glossary term of one new domain (the registration workflow, after a steward approved it). Null: no catalog. */
+	static String linkDomain(final Repository pRepository, final Session pSession, final Adaptation pHub, final String pDomain)
+	{
+		final Adaptation catalog = CatalogLinks.catalog(pRepository);
+		final Adaptation d = XwPaths.domain(pHub, pDomain);
+		if (catalog == null || d == null)
+		{
+			return null;
+		}
+		try
+		{
+			CatalogLinks.write(pSession, catalog, pContext -> CatalogLinks.term(pContext, catalog, d));
+			CatalogLinks.linkBack(pSession, pHub, java.util.Collections.singletonList(d));
+			return "glossary term " + CatalogLinks.termCode(pDomain);
+		}
+		catch (final RuntimeException ex)
+		{
+			return "no glossary term (" + ex.getMessage() + ")";
+		}
+	}
+
+	interface Work
+	{
+		void run(ProcedureContext pContext) throws Exception;
+	}
+
+	static void write(final Session pSession, final Adaptation pDataset, final Work pWork)
+	{
+		final ProcedureResult done = ProgrammaticService.createForSession(pSession, pDataset.getHome()).execute(pContext -> {
+			pContext.setAllPrivileges(true);
+			pWork.run(pContext);
+		});
+		if (done.hasFailed())
+		{
+			throw new HubData.Refused(409, "The catalog refused the change: " + done.getExceptionFullMessage(Locale.ENGLISH));
+		}
+	}
+
+	static void source(final ProcedureContext pContext, final Adaptation pCatalog, final String pId, final Adaptation pHub) throws Exception
+	{
+		final AdaptationTable t = pCatalog.getTable(Path.parse("/root/Source"));
+		if (t.lookupAdaptationByPrimaryKey(t.computePrimaryKey(new Object[] { pId })) != null)
+		{
+			return;
+		}
+		final ValueContextForUpdate v = pContext.getContextForNewOccurrence(t);
+		v.setValue(pId, Path.parse("./id"));
+		v.setValue("EBX Reference Data Hub", Path.parse("./label"));
+		v.setValue("The governed reference data of this EBX server (dataspace " + pHub.getHome().getKey().getName() + ", dataset "
+			+ pHub.getAdaptationName().getStringName() + "): public and industry code lists and the crosswalk. Published by the module ebx-reference-data.",
+			Path.parse("./description"));
+		v.setValue("EBX", Path.parse("./platform"));
+		v.setValue("PROD", Path.parse("./environment"));
+		pContext.doCreateOccurrence(v, t);
+	}
+
+	/** True when created. */
+	static boolean asset(final ProcedureContext pContext, final Adaptation pCatalog, final String pSource, final Adaptation pHub, final SchemaNode pTable,
+		final String pBaseUrl) throws Exception
+	{
+		final String name = pTable.getPathInSchema().getLastStep().format();
+		final String key = CatalogLinks.assetKey(pSource, pHub, name);
+		final AdaptationTable t = pCatalog.getTable(Path.parse("/root/Asset"));
+		final Adaptation existing = t.lookupAdaptationByPrimaryKey(t.computePrimaryKey(new Object[] { key }));
+		final ValueContextForUpdate v = existing == null ? pContext.getContextForNewOccurrence(t) : pContext.getContext(existing.getAdaptationName());
+		final RequestResult all = pHub.getTable(pTable.getPathInSchema()).createRequest().execute();
+		final int rows;
+		try
+		{
+			rows = all.getSize();
+		}
+		finally
+		{
+			all.close();
+		}
+		if (existing == null)
+		{
+			v.setValue(key, Path.parse("./assetKey"));
+			v.setValue(pSource, Path.parse("./source"));
+			v.setValue("TABLE", Path.parse("./kind"));
+			v.setValue(pHub.getHome().getKey().getName() + "/" + pHub.getAdaptationName().getStringName(), Path.parse("./schemaName"));
+			v.setValue("/root/" + name, Path.parse("./physicalName"));
+			v.setValue(CatalogLinks.qualified(pHub, name), Path.parse("./qualifiedName"));
+			final AdaptationTable doms = pCatalog.getTable(Path.parse("/root/Domain"));
+			final String domain = CatalogLinks.setting("domain", "REFERENCE");
+			if (doms.lookupAdaptationByPrimaryKey(doms.computePrimaryKey(new Object[] { domain })) != null)
+			{
+				v.setValue(domain, Path.parse("./domain"));
+			}
+			v.setValue("PUBLIC", Path.parse("./sensitivity"));
+		}
+		v.setValue(CatalogLinks.cut(pTable.getLabel(Locale.ENGLISH), 200), Path.parse("./businessName"));
+		final String description = pTable.getDescription(Locale.ENGLISH);
+		if (description != null)
+		{
+			v.setValue(CatalogLinks.cut(description, 4000), Path.parse("./description"));
+		}
+		v.setValue(java.math.BigDecimal.valueOf(rows), Path.parse("./rowCount"));
+		v.setValue("ACTIVE", Path.parse("./status"));
+		v.setValue((pBaseUrl == null ? "" : pBaseUrl) + "/ebx-dataservices/rest/data/v1/B" + pHub.getHome().getKey().getName() + "/"
+			+ pHub.getAdaptationName().getStringName() + "/root/" + name, Path.parse("./url"));
+		v.setValue(new Date(), Path.parse("./lastSeen"));
+		if (existing == null)
+		{
+			v.setValue(new Date(), Path.parse("./firstSeen"));
+			pContext.doCreateOccurrence(v, t);
+			return true;
+		}
+		pContext.doModifyContent(existing, v);
+		return false;
+	}
+
+	/** True when created. The definition says what the list is, its scope and who publishes it. */
+	static boolean term(final ProcedureContext pContext, final Adaptation pCatalog, final Adaptation pDomain) throws Exception
+	{
+		final String id = pDomain.getString(XwPaths.ID);
+		final String code = CatalogLinks.termCode(id);
+		final AdaptationTable t = pCatalog.getTable(Path.parse("/root/GlossaryTerm"));
+		final Adaptation existing = t.lookupAdaptationByPrimaryKey(t.computePrimaryKey(new Object[] { code }));
+		final ValueContextForUpdate v = existing == null ? pContext.getContextForNewOccurrence(t) : pContext.getContext(existing.getAdaptationName());
+		final String scope = CatalogLinks.scope(pDomain);
+		final StringBuilder def = new StringBuilder();
+		if (pDomain.getString(XwPaths.DESCRIPTION) != null)
+		{
+			def.append(pDomain.getString(XwPaths.DESCRIPTION).trim()).append(' ');
+		}
+		def.append("Reference data, scope ").append(scope).append(" (")
+			.append("Global".equals(scope) ? "the publisher's list, never typed in" : "Hybrid".equals(scope) ? "a global list plus local values" : "maintained by its stewards")
+			.append(").");
+		if (pDomain.getString(XwPaths.STANDARD) != null)
+		{
+			def.append(" Standard: ").append(pDomain.getString(XwPaths.STANDARD)).append('.');
+		}
+		if (pDomain.getString(XwPaths.PUBLISHER) != null)
+		{
+			def.append(" Published by ").append(pDomain.getString(XwPaths.PUBLISHER)).append('.');
+		}
+		def.append(" Governed in the EBX Reference Data Hub, crosswalk domain ").append(id).append('.');
+		if (existing == null)
+		{
+			v.setValue(code, Path.parse("./code"));
+			final AdaptationTable doms = pCatalog.getTable(Path.parse("/root/Domain"));
+			final String domain = CatalogLinks.setting("domain", "REFERENCE");
+			if (doms.lookupAdaptationByPrimaryKey(doms.computePrimaryKey(new Object[] { domain })) != null)
+			{
+				v.setValue(domain, Path.parse("./domain"));
+			}
+		}
+		v.setValue(CatalogLinks.cut(pDomain.getString(XwPaths.LABEL), 120), Path.parse("./label"));
+		v.setValue(CatalogLinks.cut(def.toString(), 4000), Path.parse("./definition"));
+		final List<String> synonyms = new ArrayList<String>();
+		synonyms.add(CatalogLinks.cut(id, 120));
+		if (pDomain.getString(XwPaths.STANDARD) != null)
+		{
+			synonyms.add(CatalogLinks.cut(pDomain.getString(XwPaths.STANDARD), 120));
+		}
+		v.setValue(synonyms, Path.parse("./synonyms"));
+		v.setValue("APPROVED", Path.parse("./status"));
+		if (existing == null)
+		{
+			pContext.doCreateOccurrence(v, t);
+			return true;
+		}
+		pContext.doModifyContent(existing, v);
+		return false;
+	}
+
+	static String scope(final Adaptation pDomain)
+	{
+		return CrosswalkTrigger.effectiveScope(pDomain);
+	}
+
+	/** Sets the Glossary term field of the domains, as the module (a steward ran the sync or approved the registration). */
+	static void linkBack(final Session pSession, final Adaptation pHub, final List<Adaptation> pDomains)
+	{
+		final List<Adaptation> todo = new ArrayList<Adaptation>();
+		for (final Adaptation d : pDomains)
+		{
+			if (!CatalogLinks.termCode(d.getString(XwPaths.ID)).equals(d.getString(XwPaths.GLOSSARY_TERM)))
+			{
+				todo.add(d);
+			}
+		}
+		if (todo.isEmpty())
+		{
+			return;
+		}
+		final ProcedureResult[] done = new ProcedureResult[1];
+		Governance.asModule(() -> done[0] = ProgrammaticService.createForSession(pSession, pHub.getHome()).execute(pContext -> {
+			pContext.setAllPrivileges(true);
+			for (final Adaptation d : todo)
+			{
+				final Adaptation now = XwPaths.domain(pHub, d.getString(XwPaths.ID));
+				final ValueContextForUpdate v = pContext.getContext(now.getAdaptationName());
+				v.setValue(CatalogLinks.termCode(d.getString(XwPaths.ID)), XwPaths.GLOSSARY_TERM);
+				pContext.doModifyContent(now, v);
+			}
+		}));
+		if (done[0].hasFailed())
+		{
+			throw new HubData.Refused(409, "Linking the domains to their terms failed: " + done[0].getExceptionFullMessage(Locale.ENGLISH));
+		}
+	}
+
+	static String cut(final String pValue, final int pMax)
+	{
+		return pValue == null || pValue.length() <= pMax ? pValue : pValue.substring(0, pMax - 1) + "…";
+	}
+}

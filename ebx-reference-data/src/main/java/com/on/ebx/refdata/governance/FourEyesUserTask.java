@@ -12,13 +12,13 @@ import com.orchestranetworks.workflow.UserTaskBeforeWorkItemCompletionContext;
  */
 public final class FourEyesUserTask extends UserTask
 {
-	static boolean enforced()
+	public static boolean enforced()
 	{
 		return !"false".equalsIgnoreCase(System.getProperty("ebx.refdata.fourEyes", "true").trim());
 	}
 
 	/** True when this user may not approve the request of that requester. */
-	static boolean selfApproval(final String pRequester, final String pUser)
+	public static boolean selfApproval(final String pRequester, final String pUser)
 	{
 		return FourEyesUserTask.enforced() && pRequester != null && !pRequester.isEmpty() && pRequester.equals(pUser);
 	}
