@@ -400,6 +400,10 @@ public final class Registrations
 			throw new HubData.Refused(500, "The registration workflow could not start: " + ex.getMessage());
 		}
 		final String process = result.getProcessInstanceKey() == null ? null : result.getProcessInstanceKey().format();
+		if (result.getProcessInstanceKey() != null)
+		{
+			Registrations.release(engine, result.getProcessInstanceKey(), user);
+		}
 		if (process != null)
 		{
 			Registrations.writeRegistration(pSession, dataset, id, pContext -> {
@@ -444,6 +448,10 @@ public final class Registrations
 		{
 			done = ProgrammaticService.createForSession(pSession, pDataset.getHome()).execute(pContext -> {
 				pContext.setAllPrivileges(true);
+				// the module's own write: the registration trigger guards every other channel. Its ThreadLocal is not
+				// enough on its own (a published model may load the trigger in another class loader), so triggers are off
+				// for this procedure, which writes the registration table only
+				pContext.setTriggerActivation(false);
 				pWrite.run(pContext);
 			});
 		}
@@ -658,15 +666,27 @@ public final class Registrations
 		{
 			throw new HubData.Refused(409, pId + ": workflow " + process + " not found");
 		}
+		// the approval step of this registration, whoever holds it: a synchronous launch starts it for the requester when the
+		// requester may take it (a steward), so a steward who decides takes it over
 		UserTask.WorkItem item = null;
-		final List<UserTask.WorkItem> mine = new ArrayList<UserTask.WorkItem>(engine.getWorkItemsAllocatedToUser(pSession.getUserReference()));
-		mine.addAll(engine.getWorkItemsOfferedToSession(pSession));
-		for (final UserTask.WorkItem w : mine)
+		final com.orchestranetworks.workflow.ProcessInstance instance = engine.getProcessInstance(key);
+		for (final UserTask.WorkItem w : instance == null ? java.util.Collections.<UserTask.WorkItem> emptyList() : instance.getWorkItems())
 		{
-			if (key.equals(w.getProcessInstanceKey()) && w.getState() != null && !w.getState().isCompleted() && !w.getState().isError())
+			if (w.getState() != null && !w.getState().isCompleted() && !w.getState().isError())
 			{
 				item = w;
 				break;
+			}
+		}
+		if (item != null && item.getUserReference() != null && !user.equals(item.getUserReference().getUserId()))
+		{
+			try
+			{
+				engine.deallocateWorkItem(item.getWorkItemKey());
+			}
+			catch (final RuntimeException ex)
+			{
+				throw new HubData.Refused(409, "The approval of " + pId + " is held by " + item.getUserReference().getUserId() + ": they release it, or an administrator does");
 			}
 		}
 		if (item == null)
@@ -719,6 +739,26 @@ public final class Registrations
 			out.put("next", "Decision recorded; the workflow is finishing the registration (read it again in a moment)");
 		}
 		return out;
+	}
+
+	/** A synchronous launch starts the next user task for the launcher when the launcher may take it: give the approval back to the stewards. */
+	static void release(final WorkflowEngine pEngine, final ProcessInstanceKey pKey, final String pRequester)
+	{
+		try
+		{
+			final com.orchestranetworks.workflow.ProcessInstance instance = pEngine.getProcessInstance(pKey);
+			for (final UserTask.WorkItem w : instance == null ? java.util.Collections.<UserTask.WorkItem> emptyList() : instance.getWorkItems())
+			{
+				if (w.getUserReference() != null && pRequester.equals(w.getUserReference().getUserId()) && w.getState() != null && !w.getState().isCompleted())
+				{
+					pEngine.deallocateWorkItem(w.getWorkItemKey());
+				}
+			}
+		}
+		catch (final RuntimeException ex)
+		{
+			// left with the requester: an administrator reallocates it from the inbox; a decision by another steward takes it over
+		}
 	}
 
 	// ------------------------------------------------------------------ helpers
