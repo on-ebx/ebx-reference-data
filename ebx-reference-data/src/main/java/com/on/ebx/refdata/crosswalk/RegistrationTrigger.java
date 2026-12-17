@@ -19,6 +19,12 @@ public class RegistrationTrigger extends TableTrigger
 	static final String REFUSED = "Registrations are recorded by the registration workflow only: use Register reference data in the hub page, "
 		+ "POST /ebx-reference-data/rest/v1/registrations or the MCP tool refdata_register_domain.";
 
+	/** Accepted for symmetry with the hub's other triggers; the registration table is always guarded. */
+	public void setEnabled(final boolean pEnabled)
+	{
+		// always on
+	}
+
 	@Override
 	public void setup(final TriggerSetupContext pContext)
 	{

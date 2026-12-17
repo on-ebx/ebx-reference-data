@@ -33,6 +33,10 @@ public final class RegistrationFinishBean extends ScriptTaskBean
 			return;
 		}
 		String result = this.outcome == null ? "" : this.outcome;
+		if ("Rejected".equals(this.status) && !result.isEmpty())
+		{
+			result = "Not created (the workflow had prepared: " + result + ")";
+		}
 		if ("Registered".equals(this.status))
 		{
 			final Adaptation reg = Registrations.record(hub, this.registrationId);

@@ -29,7 +29,7 @@ def field(name, label, desc=None, typ="xs:string", req=False, default=None, enum
 def table(name, label, desc, pk, deflabel, fields, trigger=None):
     out = f'{I}<xs:element name="{name}" minOccurs="0" maxOccurs="unbounded">\n{I}    <xs:annotation>\n{I}        <xs:documentation xml:lang="en-US">\n'
     out += f'{I}            <osd:label>{esc(label)}</osd:label>\n{I}            <osd:description>{esc(desc)}</osd:description>\n{I}        </xs:documentation>\n'
-    out += f'{I}        <xs:appinfo>\n{I}            <osd:table>\n{I}                <primaryKeys>{pk} </primaryKeys>\n{I}                <defaultLabel>{esc(deflabel)}</defaultLabel>\n{I}            </osd:table>\n' + (f'{I}            <osd:trigger class="{trigger}">\n{I}                <enabled>true</enabled>\n{I}            </osd:trigger>\n' if trigger else '') + f'{I}        </xs:appinfo>\n{I}    </xs:annotation>\n'
+    out += f'{I}        <xs:appinfo>\n{I}            <osd:table>\n{I}                <primaryKeys>{pk} </primaryKeys>\n{I}                <defaultLabel>{esc(deflabel)}</defaultLabel>\n{I}            </osd:table>\n' + (f'{I}            <osd:trigger class="{trigger}"/>\n' if trigger else '') + f'{I}        </xs:appinfo>\n{I}    </xs:annotation>\n'
     out += f'{I}    <xs:complexType>\n{I}        <xs:sequence>\n' + "".join(fields) + f'{I}        </xs:sequence>\n{I}    </xs:complexType>\n{I}</xs:element>\n'
     return out
 

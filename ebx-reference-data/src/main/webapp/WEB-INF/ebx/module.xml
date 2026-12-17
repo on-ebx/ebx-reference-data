@@ -37,5 +37,35 @@
 				<property name="outcome" output="true"><documentation xml:lang="en-US"><label>merged or closed</label></documentation></property>
 			</properties>
 		</bean>
+		<bean className="com.on.ebx.refdata.crosswalk.RegistrationPrepareBean">
+			<documentation xml:lang="en-US">
+				<label>Reference data: build a registered domain</label>
+				<description>Checks a registration again and builds the new domain, its initial values and its synchronised global values in a dataspace of its own. Outputs childDataspace, blocked, outcome.</description>
+			</documentation>
+			<properties>
+				<property name="registrationId" input="true"><documentation xml:lang="en-US"><label>Registration id</label></documentation></property>
+				<property name="dataspace" input="true"><documentation xml:lang="en-US"><label>Master dataspace</label></documentation></property>
+				<property name="dataset" input="true"><documentation xml:lang="en-US"><label>Dataset</label></documentation></property>
+				<property name="requester" input="true"><documentation xml:lang="en-US"><label>Requester (user id)</label></documentation></property>
+				<property name="childDataspace" output="true"><documentation xml:lang="en-US"><label>Registration dataspace</label></documentation></property>
+				<property name="blocked" output="true"><documentation xml:lang="en-US"><label>true when it cannot be registered</label></documentation></property>
+				<property name="outcome" output="true"><documentation xml:lang="en-US"><label>What was prepared, or why it is blocked</label></documentation></property>
+			</properties>
+		</bean>
+		<bean className="com.on.ebx.refdata.crosswalk.RegistrationFinishBean">
+			<documentation xml:lang="en-US">
+				<label>Reference data: record a registration's end</label>
+				<description>Records Registered, Rejected or Blocked with who decided, when and why; on Registered, links the domain to the Data Catalog's glossary.</description>
+			</documentation>
+			<properties>
+				<property name="registrationId" input="true"><documentation xml:lang="en-US"><label>Registration id</label></documentation></property>
+				<property name="dataspace" input="true"><documentation xml:lang="en-US"><label>Master dataspace</label></documentation></property>
+				<property name="dataset" input="true"><documentation xml:lang="en-US"><label>Dataset</label></documentation></property>
+				<property name="status" input="true"><documentation xml:lang="en-US"><label>Registered, Rejected or Blocked</label></documentation></property>
+				<property name="decidedBy" input="true"><documentation xml:lang="en-US"><label>Decided by</label></documentation></property>
+				<property name="decisionNote" input="true"><documentation xml:lang="en-US"><label>Decision note</label></documentation></property>
+				<property name="outcome" input="true"><documentation xml:lang="en-US"><label>Outcome</label></documentation></property>
+			</properties>
+		</bean>
 	</beans>
 </module>

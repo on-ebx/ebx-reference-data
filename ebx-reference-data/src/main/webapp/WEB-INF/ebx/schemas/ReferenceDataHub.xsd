@@ -3441,9 +3441,7 @@
                                 <primaryKeys>/id </primaryKeys>
                                 <defaultLabel>${./id} ${./domainId}</defaultLabel>
                             </osd:table>
-                            <osd:trigger class="com.on.ebx.refdata.crosswalk.RegistrationTrigger">
-                                <enabled>true</enabled>
-                            </osd:trigger>
+                            <osd:trigger class="com.on.ebx.refdata.crosswalk.RegistrationTrigger"/>
                         </xs:appinfo>
                     </xs:annotation>
                     <xs:complexType>
