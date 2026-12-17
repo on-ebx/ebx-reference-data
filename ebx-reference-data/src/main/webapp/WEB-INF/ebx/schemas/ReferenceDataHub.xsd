@@ -6471,6 +6471,518 @@
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
+                <xs:element name="MarketIdentifier" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>Markets (ISO 10383 MIC)</osd:label>
+                            <osd:description>Exchanges, MTFs, OTFs, SIs and other trading venues with their operating MIC and LEI (source: ISO 10383 MIC list, SWIFT as registration authority).</osd:description>
+                        </xs:documentation>
+                        <xs:appinfo>
+                            <osd:table>
+                                <primaryKeys>/mic </primaryKeys>
+                                <defaultLabel>${./mic} ${./marketName}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
+                            </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
+                        </xs:appinfo>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="mic" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>MIC</osd:label>
+                                        <osd:description>Four-character market identifier code.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="4"/>
+                                        <xs:pattern value="[A-Z0-9]{4}"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="operatingMic" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Operating MIC</osd:label>
+                                        <osd:description>The operating MIC this market segment belongs to (equal to the MIC for an operating MIC).</osd:description>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/MarketIdentifier</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="operationType" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Operation type</osd:label>
+                                        <osd:description>OPRT: operating MIC; SGMT: market segment MIC.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="OPRT"/>
+                                        <xs:enumeration value="SGMT"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="marketName" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Market name</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="legalEntityName" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Legal entity name</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="lei" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>LEI</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:pattern value="[0-9A-Z]{18}[0-9]{2}"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="marketCategory" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Market category</osd:label>
+                                        <osd:description>ISO 10383 market category code (RMKT, MLTF, OTFS, SINT, APPA, ATSS, DCMS, IDQS, NSPD, OTHR...).</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="acronym" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Acronym</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="country" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Country</osd:label>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/Country</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="city" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>City</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="websiteUrl" type="xs:anyURI" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Website</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="status" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Status</osd:label>
+                                        <osd:description>ACTIVE, UPDATED or EXPIRED in the ISO list.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="ACTIVE"/>
+                                        <xs:enumeration value="UPDATED"/>
+                                        <xs:enumeration value="EXPIRED"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="creationDate" type="xs:date" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Created in ISO list</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="lastUpdateDate" type="xs:date" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Last updated in ISO list</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="expiryDate" type="xs:date" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Expiry date</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="Stewardship" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Stewardship &amp; lineage</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="source" type="xs:string" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation xml:lang="en-US">
+                                                    <osd:label>Source</osd:label>
+                                                </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="refreshedAt" type="xs:dateTime" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation xml:lang="en-US">
+                                                    <osd:label>Last refreshed</osd:label>
+                                                </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="runId" type="xs:string" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation xml:lang="en-US">
+                                                    <osd:label>Refresh run</osd:label>
+                                                </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="status" type="xs:string" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation xml:lang="en-US">
+                                                    <osd:label>Status</osd:label>
+                                                </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="stewardNote" type="osd:text" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation xml:lang="en-US">
+                                                    <osd:label>Steward note</osd:label>
+                                                </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/MarketIdentifier</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="CfiCode" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">
+                            <osd:label>Instrument classifications (ISO 10962 CFI)</osd:label>
+                            <osd:description>CFI categories, groups and the six-letter codes in use, with their attributes (source: ISO 10962; codes in use from the instrument feeds).</osd:description>
+                        </xs:documentation>
+                        <xs:appinfo>
+                            <osd:table>
+                                <primaryKeys>/code </primaryKeys>
+                                <defaultLabel>${./code} ${./name}</defaultLabel>
+                                <defaultView>
+                                    <toolbars>
+                                        <tabularViewTop>RefHubTableTop</tabularViewTop>
+                                        <tabularViewRow>RefHubRow</tabularViewRow>
+                                        <recordTop>RefHubRecordTop</recordTop>
+                                    </toolbars>
+                                </defaultView>
+                            </osd:table>
+                            <osd:trigger class="com.on.ebx.refdata.governance.ReferenceGuardTrigger">
+                                <enabled>true</enabled>
+                            </osd:trigger>
+                        </xs:appinfo>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="code" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>CFI code</osd:label>
+                                        <osd:description>One letter (category), two letters (group) or the full six-letter code.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="6"/>
+                                        <xs:pattern value="[A-Z]{1,2}|[A-Z]{6}"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="name" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Name</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="level" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Level</osd:label>
+                                        <osd:description>CATEGORY, GROUP or CODE.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="CATEGORY"/>
+                                        <xs:enumeration value="GROUP"/>
+                                        <xs:enumeration value="CODE"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="categoryLetter" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Category</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="groupLetter" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Group</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="attributes" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Attributes (letters 3-6)</osd:label>
+                                        <osd:description>Meaning of attribute letters 3 to 6.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="parentCode" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Parent</osd:label>
+                                    </xs:documentation>
+                                    <xs:appinfo>
+                                        <osd:otherFacets>
+                                            <osd:tableRef>
+                                                <tablePath>/root/CfiCode</tablePath>
+                                            </osd:tableRef>
+                                        </osd:otherFacets>
+                                    </xs:appinfo>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="assetClass" type="xs:string" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Asset class (indicative)</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="description" type="osd:text" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Description</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="Stewardship" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Stewardship &amp; lineage</osd:label>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="source" type="xs:string" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation xml:lang="en-US">
+                                                    <osd:label>Source</osd:label>
+                                                </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="refreshedAt" type="xs:dateTime" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation xml:lang="en-US">
+                                                    <osd:label>Last refreshed</osd:label>
+                                                </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="runId" type="xs:string" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation xml:lang="en-US">
+                                                    <osd:label>Refresh run</osd:label>
+                                                </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="status" type="xs:string" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation xml:lang="en-US">
+                                                    <osd:label>Status</osd:label>
+                                                </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="stewardNote" type="osd:text" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation xml:lang="en-US">
+                                                    <osd:label>Steward note</osd:label>
+                                                </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="lifecycle" minOccurs="0" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation xml:lang="en-US">
+                                        <osd:label>Lifecycle</osd:label>
+                                        <osd:description>Governance of the record: whether it is still in use, since and until when, and what replaces it.</osd:description>
+                                    </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                    <xs:element name="status" minOccurs="0" default="Active">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Status</osd:label>
+                                                <osd:description>Active: in use. Retired: kept for the records that already use it, not to be used for new ones.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Active"/>
+                                                <xs:enumeration value="Retired"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:element>
+                                    <xs:element name="validFrom" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid from</osd:label>
+                                                <osd:description>First day the code may be used.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="validTo" type="xs:date" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Valid to</osd:label>
+                                                <osd:description>Last day the code may be used (set when it is retired).</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="replacedBy" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Replaced by</osd:label>
+                                                <osd:description>The record to use instead, once this one is retired.</osd:description>
+                                            </xs:documentation>
+                                            <xs:appinfo>
+                                                <osd:otherFacets>
+                                                    <osd:tableRef>
+                                                        <tablePath>/root/CfiCode</tablePath>
+                                                    </osd:tableRef>
+                                                </osd:otherFacets>
+                                            </xs:appinfo>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="changeNote" type="xs:string" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation xml:lang="en-US">
+                                                <osd:label>Change note</osd:label>
+                                                <osd:description>Why the record was last changed, retired or replaced.</osd:description>
+                                            </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

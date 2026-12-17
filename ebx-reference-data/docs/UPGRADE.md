@@ -2,8 +2,13 @@
 
 ## From 1.5.x to 1.6.0
 
-1. Deploy the war and **restart Tomcat** (the model gains `XwRegistration` and fields on `XwDomain` and
-   `XwReferenceValue`; a hot redeploy keeps stale triggers). Republish models that map to hub tables if EBX asks.
+1. Deploy the war and **restart Tomcat** (the model gains `XwRegistration`, fields on `XwDomain` and
+   `XwReferenceValue`, and the *Financial markets* tables `MarketIdentifier` (ISO 10383 MIC) and `CfiCode`
+   (ISO 10962 CFI), until now added on the server by the Financial Services accelerator; a hot redeploy keeps stale
+   triggers). If the dataset uses a data model published from the Data Model Assistant, re-import the model from the
+   module and publish it (`import_data_model_from_module`, then `publish_data_model`); then republish the models that
+   point to hub tables. **Check first** (`list_tables` on the dataset) that the published model holds no table the
+   module does not declare: a re-import replaces the model with the module's.
 2. Setup › *Install configuration* imports and publishes the new workflow `RefDataRegistration` (or import
    `seed/workflow-RefDataRegistration.json` by hand).
 3. Optional: `POST /v1/setup/perspective` (administrators) for the two new *Registrations* menu items.

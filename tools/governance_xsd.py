@@ -96,6 +96,7 @@ KEY_LENGTHS = {
     ("XwAttributeValue", "domain"): 64, ("XwAttributeValue", "code"): 128, ("XwAttributeValue", "attribute"): 64,
     ("XwApplicationValue", "domain"): 64, ("XwApplicationValue", "sourceCode"): 200,
     ("XwRegistration", "id"): 64,
+    ("MarketIdentifier", "mic"): 4, ("CfiCode", "code"): 6,
 }
 # the keys other models are known to point to: their absence is an error, not only a missing table
 REQUIRED_KEYS = {("Country", "alpha2"), ("Subdivision", "code"), ("Currency", "code"), ("Language", "code")}

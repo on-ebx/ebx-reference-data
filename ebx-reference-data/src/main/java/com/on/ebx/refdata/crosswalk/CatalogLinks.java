@@ -453,7 +453,8 @@ public final class CatalogLinks
 		{ "Currency", "code", "[A-Z]{3}", "ISO 4217" }, { "Language", "code", "[a-z]{2}", "ISO 639-1" }, { "LegalForm", "code", "[A-Z0-9]{4}", "ISO 20275 ELF" },
 		{ "RegistrationAuthority", "code", "RA[0-9]{6}", "GLEIF RA list" }, { "Icd10Cm", "code", "[A-Z][0-9][0-9A-Z](\\.?[0-9A-Z]{1,4})?", "ICD-10-CM" },
 		{ "Gs1ApplicationIdentifier", "ai", "[0-9]{2,4}", "GS1 AI" }, { "Gs1Prefix", "rangeStart", "[0-9]{3,12}", "GS1 prefix" },
-		{ "UcumUnit", "code", "[^\\s]{1,64}", "UCUM" } };
+		{ "UcumUnit", "code", "[^\\s]{1,64}", "UCUM" }, { "MarketIdentifier", "mic", "[A-Z0-9]{4}", "ISO 10383 MIC" },
+		{ "MarketIdentifier", "lei", "[0-9A-Z]{18}[0-9]{2}", "LEI" }, { "CfiCode", "code", "[A-Z]{1,2}|[A-Z]{6}", "ISO 10962 CFI" } };
 
 	/** The rules of one hub table: {column, name, dimension, ruleType, expression, criticality, target, acceptable}. */
 	static List<String[]> rules(final SchemaNode pTable)

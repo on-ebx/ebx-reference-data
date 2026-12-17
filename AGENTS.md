@@ -65,7 +65,7 @@ EBX_AUTH=admin:<password> bash tools/smoke.sh http://localhost:<port>
 
 | Output | Generator | Notes |
 |---|---|---|
-| `ReferenceDataHub.xsd` config / crosswalk tables | `tools/config_xsd.py`, `tools/crosswalk_xsd.py` | idempotent; then run `tools/governance_xsd.py` |
+| `ReferenceDataHub.xsd` config / crosswalk / financial-markets tables | `tools/config_xsd.py`, `tools/crosswalk_xsd.py`, `tools/markets_xsd.py` | idempotent; then run `tools/governance_xsd.py` |
 | Lifecycle group, delete guard, toolbars, key lengths | `tools/governance_xsd.py` | `KEY_LENGTHS`: every primary key needs a `maxLength` (`--check` refuses one without) |
 | `openapi.json` | `tools/gen_openapi.py` | the gate fails when it drifts from the code |
 | `www/refhub/seed/crosswalk.json` (demo) | `tools/crosswalk_seed.py` | demo data only |
