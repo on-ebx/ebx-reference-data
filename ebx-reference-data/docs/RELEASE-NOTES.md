@@ -1,6 +1,6 @@
 # Release notes
 
-## 1.6.0 — 2026-12-15
+## 1.6.0 — 2026-12-17
 
 ### Registering new reference data: Global, Hybrid, Local
 - A governed workflow, `RefDataRegistration`, registers a new reference list for people and AI agents alike: submit
