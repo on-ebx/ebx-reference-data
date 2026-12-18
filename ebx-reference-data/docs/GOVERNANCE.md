@@ -93,6 +93,11 @@ Local otherwise.
    installed, creates the domain's approved glossary term `RD_<domain>` and links it from the domain. A rejection or a
    blocked request closes the dataspace; the master is untouched and the registration says why.
 
+Give the role `ReferenceDataSteward` read-write on the hub dataset when the server restricts dataset access by profile
+(on our 8100 server the role had none: stewards got "You may not read this dataset"). A synchronous launch makes EBX
+start the approval step for the requester when the requester may take it (a steward); the module gives it back to the
+steward queue right after the submission, and a steward who decides takes it over.
+
 `XwRegistration` is the audit trail: only the module writes it (forms, imports and scripts are refused, stewards
 included); an administrator may delete a registration that is no longer waiting.
 

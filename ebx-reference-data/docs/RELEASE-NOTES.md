@@ -24,6 +24,11 @@
   synonyms, origin and attributes, sent to any write operation of any connector; `GET …/list` shows the document.
   The quality gate is checked before any list leaves the hub (distribute and publish): BLOCK refuses.
 
+### Verified on a 6.3 server (17 Dec 2026)
+- A steward's registration over MCP approved by an administrator (Local, 4 values, glossary term created); an
+  administrator's Hybrid registration over MCP approved by a steward (250 global + 2 local values); self-approval
+  refused; withdrawal recorded; direct edits of the registrations table refused.
+
 ### API and tests
 - REST: registrations, catalog and distribution endpoints (OpenAPI 45 paths). MCP: 28 tools.
 - Offline tests: registration parsing and checks, catalog term codes; the gate checks both governance workflows.
