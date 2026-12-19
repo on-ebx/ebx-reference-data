@@ -1,5 +1,19 @@
 # Upgrade
 
+## From 1.6.x to 1.7.0
+
+1. Deploy the war and **restart Tomcat**. At start the module creates the usage dataspace `RefDataUsage` and dataset
+   `RefHubUsage` (its own model, `RefHubUsage.xsd`) and, with the Insight add-on, registers the function *[RefHub] Calls*.
+2. The hub model gains fields on `XwDomain` and `XwRegistration` (source, feed, licence, code pattern, last indexing)
+   and two tables, `XwHierarchy` and `XwHierarchyNode`. If the dataset uses a model published from the Data Model
+   Assistant, re-import it from the module and publish it (`import_data_model_from_module`, then `publish_data_model`),
+   checking first that the published model holds no table the module does not declare.
+3. Optional: Setup › 6 installs the Insight usage dashboard; Setup › 5 publishes the catalog again (popularity and the
+   data quality dictionaries).
+
+MCP now lists 33 tools. Existing domains keep working: without a source they read as Hub when a hub table backs them,
+Typed otherwise.
+
 ## From 1.5.x to 1.6.0
 
 1. Deploy the war and **restart Tomcat** (the model gains `XwRegistration`, fields on `XwDomain` and

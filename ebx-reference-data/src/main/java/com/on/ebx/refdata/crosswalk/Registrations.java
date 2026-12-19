@@ -81,7 +81,8 @@ public final class Registrations
 
 	/** The fields of a proposal, in the order they are shown and copied to the domain. */
 	static final String[] TEXT_FIELDS = { "label", "category", "description", "standard", "publisher", "sourceUrl", "hubTable", "hubCodeField",
-		"hubLabelField", "hubAltFields", "languages", "owner" };
+		"hubLabelField", "hubAltFields", "languages", "owner", "source", "sourceDataspace", "sourceDataset", "feed", "cadence", "licenceTerms",
+		"redistribution", "entitledApplications", "costOwner", "codePattern" };
 
 	/** Set around this module's own writes to the registration table: any other write is refused. */
 	private static final ThreadLocal<Boolean> WRITING = new ThreadLocal<Boolean>();
@@ -108,7 +109,12 @@ public final class Registrations
 		{
 			p.put(f, Registrations.trim(MiniJson.text(pBody, f)));
 		}
+		if (p.get("hubTable") != null && p.get("hubTable").startsWith("/root/"))
+		{
+			p.put("hubTable", p.get("hubTable").substring("/root/".length()));
+		}
 		p.put("sensitive", String.valueOf(MiniJson.bool(pBody, "sensitive", false)));
+		p.put("licenceRenewal", Registrations.trim(MiniJson.text(pBody, "licenceRenewal")));
 		p.put("reason", Registrations.trim(MiniJson.text(pBody, "reason")));
 		final Object values = pBody.get("initialValues");
 		if (values instanceof List)
@@ -133,6 +139,17 @@ public final class Registrations
 	/** code|label|synonyms per line; blank lines skipped. */
 	static List<String[]> values(final String pLines)
 	{
+		return Registrations.values(pLines, null);
+	}
+
+	/**
+	 * The initial values; with a code pattern (e.g. CH-{000}) a line without "|" is a label alone and gets the next
+	 * generated code (CH-001, CH-002…), while "code|label" lines keep their code.
+	 */
+	static List<String[]> values(final String pLines, final String pCodePattern)
+	{
+		final boolean generate = pCodePattern != null && CodePattern.valid(pCodePattern);
+		long next = 1L;
 		final List<String[]> out = new ArrayList<String[]>();
 		if (pLines == null)
 		{
@@ -143,6 +160,11 @@ public final class Registrations
 			final String line = raw.trim();
 			if (line.isEmpty())
 			{
+				continue;
+			}
+			if (generate && line.indexOf('|') < 0)
+			{
+				out.add(new String[] { CodePattern.format(pCodePattern, next++), line, "" });
 				continue;
 			}
 			final String[] parts = line.split("\\|", 3);
@@ -231,9 +253,65 @@ public final class Registrations
 		{
 			out.add("languages: ISO 639-1 codes separated by commas, e.g. en,fr");
 		}
-		if ("Local".equals(scope) && hub != null)
+		final String source = p.get("source") == null ? (hub == null ? "Typed" : "Hub") : p.get("source");
+		final boolean elsewhere = p.get("sourceDataset") != null && !p.get("sourceDataset").equals(pDataset.getAdaptationName().getStringName());
+		if (!Arrays.asList("Hub", "Subscription", "Linked", "Typed").contains(source))
 		{
-			out.add("A Local list is your own: it has no hub table (choose Hybrid to extend a hub table with your own values)");
+			out.add("source: Hub (a hub table), Subscription (a provider, loaded by a connector feed), Linked (a table of another dataset) or Typed");
+		}
+		if ("Linked".equals(source) && (!elsewhere || hub == null || p.get("hubCodeField") == null))
+		{
+			out.add("A Linked list stays in its own dataset: name sourceDataset (and sourceDataspace when it is not the hub's), the table (hubTable) and its code field (hubCodeField)");
+		}
+		if ("Subscription".equals(source))
+		{
+			if (!"Global".equals(scope) && !"Hybrid".equals(scope))
+			{
+				out.add("A subscription is a provider's list: scope Global, or Hybrid to add your own values to it");
+			}
+			if (p.get("feed") == null)
+			{
+				out.add("feed: the connector accelerator feed (RefHub:...) that loads the provider's list; its key or password stays in the connector");
+			}
+			if (p.get("publisher") == null)
+			{
+				out.add("publisher: the provider of the subscription");
+			}
+			if (p.get("redistribution") == null || !Subscriptions.REDISTRIBUTION.contains(p.get("redistribution")))
+			{
+				out.add("redistribution: what the licence allows: Allowed (any application), Entitled (the applications named) or Internal (EBX only)");
+			}
+			if ("Entitled".equals(p.get("redistribution")) && p.get("entitledApplications") == null)
+			{
+				out.add("entitledApplications: the applications the licence covers, separated by commas");
+			}
+		}
+		if (p.get("cadence") != null && !Subscriptions.CADENCES.contains(p.get("cadence")))
+		{
+			out.add("cadence: DAILY, WEEKLY, MONTHLY, QUARTERLY or ON_DEMAND");
+		}
+		if (p.get("codePattern") != null && !CodePattern.valid(p.get("codePattern")))
+		{
+			out.add("codePattern: letters, digits, - _ . and one {0}, {00}, {000}... for the number, e.g. SEG-{0000}");
+		}
+		if (p.get("codePattern") != null && "Global".equals(scope))
+		{
+			out.add("codePattern: a Global list takes its codes from the publisher");
+		}
+		for (final String f : new String[] { "licenceTerms", "entitledApplications", "costOwner", "feed" })
+		{
+			if (p.get(f) != null && p.get(f).length() > 2000)
+			{
+				out.add(f + ": 2,000 characters at most");
+			}
+		}
+		if (p.get("licenceRenewal") != null && !p.get("licenceRenewal").matches("\\d{4}-\\d{2}-\\d{2}"))
+		{
+			out.add("licenceRenewal: a date, YYYY-MM-DD");
+		}
+		if ("Local".equals(scope) && hub != null && !elsewhere)
+		{
+			out.add("A Local list is your own: it has no hub table (choose Hybrid to extend a hub table with your own values, or Linked to index a table of your own module)");
 		}
 		if ("Hybrid".equals(scope) && hub == null)
 		{
@@ -247,7 +325,25 @@ public final class Registrations
 		{
 			out.add("A Global list takes its values from the publisher only: leave initialValues empty (or choose Hybrid to add your own)");
 		}
-		if (hub != null)
+		if (hub != null && elsewhere)
+		{
+			final SchemaNode table = Checks2.linkedTable(pDataset, p.get("sourceDataspace"), p.get("sourceDataset"), hub);
+			if (table == null)
+			{
+				out.add("No table " + hub + " in dataset " + p.get("sourceDataset") + (p.get("sourceDataspace") == null ? "" : " of dataspace " + p.get("sourceDataspace")));
+			}
+			else
+			{
+				for (final String f : new String[] { p.get("hubCodeField"), p.get("hubLabelField") })
+				{
+					if (f != null && (!Registrations.FIELD.matcher(f).matches() || table.getNode(Path.parse("./" + f)) == null))
+					{
+						out.add(hub + " has no field " + f);
+					}
+				}
+			}
+		}
+		else if (hub != null)
 		{
 			final SchemaNode table = Checks2.table(pDataset, hub);
 			if (table == null || Registrations.NOT_A_LIST.contains(hub) || RefDataPaths.CONFIG_TABLES.contains(hub))
@@ -276,7 +372,7 @@ public final class Registrations
 				}
 			}
 		}
-		final List<String[]> values = Registrations.values(p.get("initialValues"));
+		final List<String[]> values = Registrations.values(p.get("initialValues"), p.get("codePattern"));
 		if (values.size() > Registrations.MAX_VALUES)
 		{
 			out.add("initialValues: " + Registrations.MAX_VALUES + " values at most; load more after registration");
@@ -306,6 +402,21 @@ public final class Registrations
 	/** Small helpers on the schema, kept apart so the checks read simply. */
 	static final class Checks2
 	{
+		/** A table of another dataset (Linked, or a subscription's own dataset); the caller's read rights are checked when the values are indexed. */
+		static SchemaNode linkedTable(final Adaptation pHub, final String pDataspace, final String pDataset, final String pTable)
+		{
+			if (pDataset == null || !pDataset.matches("[A-Za-z0-9_.\\-]{1,64}") || pDataspace != null && !pDataspace.matches("[A-Za-z0-9_.\\-]{1,64}")
+				|| pTable == null || !pTable.matches("[A-Za-z_][A-Za-z0-9_]*(/[A-Za-z_][A-Za-z0-9_]*){0,3}"))
+			{
+				return null;
+			}
+			final com.onwbp.adaptation.AdaptationHome home = pDataspace == null ? pHub.getHome()
+				: pHub.getHome().getRepository().lookupHome(com.orchestranetworks.instance.HomeKey.forBranchName(pDataspace));
+			final Adaptation ds = home == null || !home.isOpen() ? null : home.findAdaptationOrNull(com.onwbp.adaptation.AdaptationName.forName(pDataset));
+			final SchemaNode n = ds == null ? null : ds.getSchemaNode().getNode(Path.parse("/root/" + pTable));
+			return n == null || !n.isTableNode() ? null : n.getTableOccurrenceRootNode();
+		}
+
 		static SchemaNode table(final Adaptation pDataset, final String pTable)
 		{
 			if (pTable == null || !com.on.ebx.refdata.core.Checks.matches(com.on.ebx.refdata.core.Checks.TABLE, pTable))
@@ -340,6 +451,18 @@ public final class Registrations
 		{
 			throw new HubData.Refused(problems.get(0).contains("already") ? 409 : 400, String.join("; ", problems));
 		}
+		String simulation = null;
+		if ("Subscription".equals(p.get("source")))
+		{
+			// the provider is read first (nothing written): a feed that fails or reports errors is not submitted
+			final Map<String, Object> dry = Subscriptions.run(pSession, p.get("feed"), true);
+			simulation = Subscriptions.summary(dry);
+			if (Subscriptions.errors(dry) > 0 || "FAILED".equals(String.valueOf(dry.get("status"))))
+			{
+				throw new HubData.Refused(400, "The dry run of " + p.get("feed") + " must show 0 errors before the request is submitted: " + simulation);
+			}
+		}
+		final String simulated = simulation;
 		final WorkflowEngine engine = WorkflowEngine.getFromRepository(pRepository, pSession);
 		final PublishedProcessKey published = PublishedProcessKey.forName(Registrations.WORKFLOW);
 		final ProcessLauncher launcher;
@@ -369,6 +492,8 @@ public final class Registrations
 				v.setValue(p.get(f), Path.parse("./" + f));
 			}
 			v.setValue(Boolean.valueOf(p.get("sensitive")), XwPaths.SENSITIVE);
+			v.setValue(Registrations.date(p.get("licenceRenewal")), XwPaths.RENEWAL);
+			v.setValue(simulated, XwPaths.SIMULATION);
 			v.setValue(p.get("initialValues"), Registrations.INITIAL_VALUES);
 			v.setValue(p.get("reason"), Registrations.REASON);
 			v.setValue("Submitted", Registrations.REG_STATUS);
@@ -418,6 +543,33 @@ public final class Registrations
 			? "A reference data steward other than you approves or rejects it: in the EBX inbox, or with refdata_decide_registration / POST /v1/registrations/" + id + "/decision"
 			: "Not registered: see outcome");
 		return out;
+	}
+
+	static Date date(final String pText)
+	{
+		if (pText == null)
+		{
+			return null;
+		}
+		try
+		{
+			final SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT);
+			f.setLenient(false);
+			return f.parse(pText);
+		}
+		catch (final java.text.ParseException ex)
+		{
+			return null;
+		}
+	}
+
+	/** Simulates the feed of a subscription without submitting anything: what the registration form's Simulate shows. */
+	public static Map<String, Object> simulate(final Session pSession, final String pFeed)
+	{
+		final Map<String, Object> dry = Subscriptions.run(pSession, pFeed, true);
+		dry.put("summary", Subscriptions.summary(dry));
+		dry.put("canSubmit", Boolean.valueOf(Subscriptions.errors(dry) == 0 && !"FAILED".equals(String.valueOf(dry.get("status")))));
+		return dry;
 	}
 
 	private static String newId(final Adaptation pDataset)
@@ -514,9 +666,15 @@ public final class Registrations
 		out.put("label", r.getString(XwPaths.LABEL));
 		out.put("scope", r.getString(XwPaths.SCOPE));
 		out.put("status", r.getString(Registrations.REG_STATUS));
-		for (final String f : new String[] { "category", "description", "standard", "publisher", "sourceUrl", "hubTable", "hubCodeField", "hubLabelField",
-			"hubAltFields", "languages", "owner", "reason", "requester", "channel", "decidedBy", "decisionNote", "processInstance", "outcome" })
+		final List<String> fields = new ArrayList<String>(java.util.Arrays.asList(Registrations.TEXT_FIELDS));
+		fields.remove("label");
+		fields.addAll(java.util.Arrays.asList("reason", "requester", "channel", "decidedBy", "decisionNote", "processInstance", "outcome", "simulation"));
+		for (final String f : fields)
 		{
+			if (r.getSchemaNode().getNode(Path.parse("./" + f)) == null)
+			{
+				continue;
+			}
 			final Object v = r.get(Path.parse("./" + f));
 			if (v != null)
 			{

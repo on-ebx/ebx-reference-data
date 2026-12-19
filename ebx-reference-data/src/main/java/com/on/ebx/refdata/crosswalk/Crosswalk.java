@@ -285,6 +285,12 @@ public final class Crosswalk
 		out.put("matchPolicy", pDomain.getString(XwPaths.POLICY));
 		out.put("autoApproveAt", pDomain.get(XwPaths.AUTO_APPROVE));
 		out.put("sensitive", Boolean.valueOf(Boolean.TRUE.equals(pDomain.get(XwPaths.SENSITIVE))));
+		if (pDomain.getSchemaNode().getNode(XwPaths.SOURCE) != null && "Reference".equals(pDomain.getString(XwPaths.KIND)))
+		{
+			out.put("scope", CrosswalkTrigger.effectiveScope(pDomain));
+			out.put("values", Subscriptions.describe(pDomain));
+			out.put("codePattern", pDomain.getString(XwPaths.CODE_PATTERN));
+		}
 		return out;
 	}
 
@@ -637,7 +643,7 @@ public final class Crosswalk
 		{
 			try
 			{
-				hubRecord = this.hub.record(this.hub.table(hubTable), hubKey);
+				hubRecord = this.hub.record(this.sourceTable(d, hubTable), hubKey);
 			}
 			catch (final HubData.Refused ex)
 			{
@@ -744,6 +750,42 @@ public final class Crosswalk
 		}
 	}
 
+	/**
+	 * The table a reference domain's values are indexed from: a hub table, or (Linked, Subscription) a table of another
+	 * dataset, opened with the caller's session so that a list the caller may not read stays unread.
+	 */
+	AdaptationTable sourceTable(final Adaptation pDomain, final String pTable)
+	{
+		final String dataset = Crosswalk.s(pDomain, XwPaths.SOURCE_DATASET);
+		if (dataset == null || dataset.equals(this.dataset.getAdaptationName().getStringName()))
+		{
+			return this.hub.table(pTable);
+		}
+		final String dataspace = Crosswalk.s(pDomain, XwPaths.SOURCE_DATASPACE);
+		if (!dataset.matches("[A-Za-z0-9_.\\-]{1,64}") || dataspace != null && !dataspace.matches("[A-Za-z0-9_.\\-]{1,64}")
+			|| !pTable.matches("[A-Za-z_][A-Za-z0-9_]*(/[A-Za-z_][A-Za-z0-9_]*){0,3}"))
+		{
+			throw new HubData.Refused(400, "Invalid source of " + pDomain.getString(XwPaths.ID));
+		}
+		final com.onwbp.adaptation.AdaptationHome home = dataspace == null ? this.dataset.getHome()
+			: this.dataset.getHome().getRepository().lookupHome(com.orchestranetworks.instance.HomeKey.forBranchName(dataspace));
+		final Adaptation other = home == null || !home.isOpen() ? null : home.findAdaptationOrNull(com.onwbp.adaptation.AdaptationName.forName(dataset));
+		if (other == null)
+		{
+			throw new HubData.Refused(404, pDomain.getString(XwPaths.ID) + ": no dataset " + dataset + (dataspace == null ? "" : " in dataspace " + dataspace));
+		}
+		final com.orchestranetworks.schema.SchemaNode node = other.getSchemaNode().getNode(Path.parse("/root/" + pTable));
+		if (node == null || !node.isTableNode())
+		{
+			throw new HubData.Refused(404, pDomain.getString(XwPaths.ID) + ": no table " + pTable + " in " + dataset);
+		}
+		if (this.session.getPermissions().getNodeAccessPermission(node, other).isHidden())
+		{
+			throw new HubData.Refused(403, "You may not read " + dataset + "/" + pTable);
+		}
+		return other.getTable(Path.parse("/root/" + pTable));
+	}
+
 	/** Synchronises a hub-backed reference domain from its hub table: new values created, labels and synonyms kept current, gone values retired. */
 	public Map<String, Object> syncHub(final String pReference)
 	{
@@ -751,7 +793,7 @@ public final class Crosswalk
 		final String hubTable = d.getString(XwPaths.HUB_TABLE);
 		if (!"Reference".equals(d.getString(XwPaths.KIND)) || hubTable == null)
 		{
-			throw new HubData.Refused(400, pReference + " is not a reference domain backed by a hub table");
+			throw new HubData.Refused(400, pReference + " is not a reference domain backed by a table (hub, subscription or linked)");
 		}
 		final String codeField = d.getString(XwPaths.HUB_CODE);
 		final String labelField = d.getString(XwPaths.HUB_LABEL);
@@ -773,7 +815,7 @@ public final class Crosswalk
 				throw new HubData.Refused(400, "Invalid hub field " + f);
 			}
 		}
-		final AdaptationTable source = this.hub.table(hubTable);
+		final AdaptationTable source = this.sourceTable(d, hubTable);
 		final Map<String, Object[]> wanted = new LinkedHashMap<String, Object[]>();
 		final Request request = source.createRequest();
 		request.setSession(this.session);
@@ -868,9 +910,25 @@ public final class Crosswalk
 				}
 			}
 		});
+		final String summary = counts[0] + " created, " + counts[1] + " updated, " + counts[2] + " retired, " + counts[3] + " unchanged";
+		try
+		{
+			this.write(pContext -> {
+				final ValueContextForUpdate c = pContext.getContext(d.getAdaptationName());
+				c.setValue(new Date(), XwPaths.LAST_SYNC);
+				c.setValue(summary, XwPaths.LAST_SYNC_RESULT);
+				pContext.doModifyContent(d, c);
+			});
+		}
+		catch (final HubData.Refused ex)
+		{
+			// the values are indexed; the date of the indexing is informative only
+		}
 		final Map<String, Object> out = new LinkedHashMap<String, Object>();
 		out.put("domain", pReference);
 		out.put("hubTable", hubTable);
+		out.put("source", Crosswalk.s(d, XwPaths.SOURCE));
+		out.put("sourceDataset", Crosswalk.s(d, XwPaths.SOURCE_DATASET));
 		out.put("created", counts[0]);
 		out.put("updated", counts[1]);
 		out.put("retired", counts[2]);
@@ -1498,6 +1556,11 @@ public final class Crosswalk
 		{
 			throw new HubData.Refused(400, "Name the target: connector and operation (a write operation of that connector)");
 		}
+		final String licence = Subscriptions.mayDistribute(this.domain(pReference), pConnector);
+		if (licence != null)
+		{
+			throw new HubData.Refused(403, licence);
+		}
 		final Map<String, Object> document = this.listing(pReference, pIncludeRetired);
 		final Map<String, Object> out = new LinkedHashMap<String, Object>();
 		out.put("domain", pReference);
@@ -1573,6 +1636,12 @@ public final class Crosswalk
 	public Map<String, Object> publish(final String pDomain, final boolean pDryRun)
 	{
 		final Adaptation d = this.applicationDomain(pDomain);
+		final Adaptation reference = d.getString(XwPaths.PARENT_DOMAIN) == null ? null : XwPaths.domain(this.dataset, d.getString(XwPaths.PARENT_DOMAIN));
+		final String licence = reference == null ? null : Subscriptions.mayDistribute(reference, d.getString(XwPaths.APPLICATION));
+		if (licence != null && !pDryRun)
+		{
+			throw new HubData.Refused(403, licence);
+		}
 		final Map<String, Object> document = this.export(pDomain);
 		final Map<String, Object> out = new LinkedHashMap<String, Object>();
 		out.put("domain", pDomain);
@@ -1644,6 +1713,330 @@ public final class Crosswalk
 		final Map<String, Object> out = new LinkedHashMap<String, Object>();
 		out.put("total", total);
 		out.put("items", items);
+		return out;
+	}
+
+	// ------------------------------------------------------------------ 1.7: new values with generated codes, hierarchies
+
+	static final Pattern LABEL_TEXT = Pattern.compile("[^<>\\p{Cntrl}]{1,200}");
+
+	/**
+	 * Adds one value to a Local or Hybrid reference domain (origin Local). Without a code, the domain's code pattern
+	 * gives the next one (SEG-0007). Stewards in the master; anybody in a change request dataspace (the trigger decides).
+	 */
+	public Map<String, Object> addValue(final String pDomain, final String pCode, final String pLabel, final String pParent, final String pSynonyms)
+	{
+		final Adaptation d = this.domain(pDomain);
+		if (!"Reference".equals(d.getString(XwPaths.KIND)))
+		{
+			throw new HubData.Refused(400, pDomain + " is an application domain: its codes come from the application");
+		}
+		final String scope = CrosswalkTrigger.effectiveScope(d);
+		if ("Global".equals(scope))
+		{
+			throw new HubData.Refused(409, pDomain + " is Global: its values come from " + (d.getString(XwPaths.PUBLISHER) == null ? "its publisher" : d.getString(XwPaths.PUBLISHER)));
+		}
+		if ("Linked".equals(d.getString(XwPaths.SOURCE)))
+		{
+			throw new HubData.Refused(409, pDomain + " is kept in " + d.getString(XwPaths.SOURCE_DATASET) + ": add the value there, then Sync the domain");
+		}
+		if (pLabel == null || !Crosswalk.LABEL_TEXT.matcher(pLabel.trim()).matches())
+		{
+			throw new HubData.Refused(400, "label: 1 to 200 characters, no < >");
+		}
+		if (pCode != null && !Registrations.VALUE_CODE.matcher(pCode.trim()).matches())
+		{
+			throw new HubData.Refused(400, "code: 1 to 128 characters, no quotes, | or < >");
+		}
+		final String pattern = d.getString(XwPaths.CODE_PATTERN);
+		if (pCode == null && pattern == null)
+		{
+			throw new HubData.Refused(400, pDomain + " has no code pattern: give the code, or set a pattern on the domain (e.g. SEG-{0000})");
+		}
+		if (pParent != null && XwPaths.value(this.dataset, pDomain, pParent.trim()) == null)
+		{
+			throw new HubData.Refused(400, "parentCode: " + pDomain + " has no value " + pParent);
+		}
+		final String language = d.getString(XwPaths.LANGUAGES) == null ? "en" : d.getString(XwPaths.LANGUAGES).replace(" ", "").split(",")[0];
+		final String[] created = new String[1];
+		this.write(pContext -> {
+			String code = pCode == null ? null : pCode.trim();
+			if (code == null)
+			{
+				final Object next = d.get(XwPaths.CODE_NEXT);
+				long n = next instanceof Number ? ((Number) next).longValue() : 1L;
+				for (int i = 0; i < 100000 && XwPaths.value(this.dataset, pDomain, CodePattern.format(pattern, n)) != null; i++)
+				{
+					n++;
+				}
+				code = CodePattern.format(pattern, n);
+				final ValueContextForUpdate dc = pContext.getContext(d.getAdaptationName());
+				dc.setValue(Integer.valueOf((int) Math.min(Integer.MAX_VALUE, n + 1)), XwPaths.CODE_NEXT);
+				pContext.doModifyContent(d, dc);
+			}
+			else if (XwPaths.value(this.dataset, pDomain, code) != null)
+			{
+				throw OperationException.createError(pDomain + " already has a value " + code);
+			}
+			final AdaptationTable values = this.table(XwPaths.REFERENCE_VALUE);
+			final ValueContextForUpdate c = pContext.getContextForNewOccurrence(values);
+			c.setValue(pDomain, XwPaths.DOMAIN_FIELD);
+			c.setValue(code, XwPaths.CODE);
+			c.setValue(pLabel.trim(), XwPaths.LABEL);
+			c.setValue(language, XwPaths.LANGUAGE);
+			c.setValue(pParent == null ? null : pParent.trim(), XwPaths.PARENT_CODE);
+			c.setValue(pSynonyms == null || pSynonyms.trim().isEmpty() ? null : pSynonyms.trim().replace(',', '|'), XwPaths.SYNONYMS);
+			c.setValue("Local", XwPaths.ORIGIN);
+			final com.onwbp.adaptation.Request siblings = values.createRequest();
+			siblings.setXPathFilter(XwPaths.DOMAIN_FIELD.format() + "=" + com.on.ebx.refdata.core.Checks.literal(pDomain));
+			final com.onwbp.adaptation.RequestResult all = siblings.execute();
+			try
+			{
+				c.setValue(Integer.valueOf(all.getSize() + 1), XwPaths.ORDER);
+			}
+			finally
+			{
+				all.close();
+			}
+			pContext.doCreateOccurrence(c, values);
+			created[0] = code;
+		});
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		out.put("domain", pDomain);
+		out.put("code", created[0]);
+		out.put("generated", Boolean.valueOf(pCode == null));
+		out.put("label", pLabel.trim());
+		out.put("parentCode", pParent);
+		return out;
+	}
+
+	/**
+	 * A hierarchy of a reference domain as a list of nodes {code, label, parent, order, status, grouping}: the default one
+	 * (each value's Parent) or an alternative one (Crosswalk: hierarchies). {@code pAt}: the name of a snapshot of the
+	 * hub's dataspace, to see the hierarchy as it was then.
+	 */
+	public Map<String, Object> hierarchy(final String pDomain, final String pHierarchy, final String pAt)
+	{
+		this.domain(pDomain);
+		Adaptation source = this.dataset;
+		if (pAt != null)
+		{
+			if (!pAt.matches("[A-Za-z0-9_.\\-]{1,128}"))
+			{
+				throw new HubData.Refused(400, "at: the name of a snapshot");
+			}
+			final com.onwbp.adaptation.AdaptationHome version = this.dataset.getHome().getRepository()
+				.lookupHome(com.orchestranetworks.instance.HomeKey.forVersionName(pAt));
+			source = version == null ? null : version.findAdaptationOrNull(this.dataset.getAdaptationName());
+			if (source == null || this.session.getPermissions().getHomeAccessPermission(version).isHidden())
+			{
+				throw new HubData.Refused(404, "No snapshot " + pAt + " of this hub");
+			}
+		}
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		out.put("domain", pDomain);
+		out.put("hierarchy", pHierarchy == null ? "default" : pHierarchy);
+		out.put("at", pAt);
+		final List<Map<String, Object>> nodes = new ArrayList<Map<String, Object>>();
+		final Map<String, String> labels = new HashMap<String, String>();
+		for (final Adaptation v : Crosswalk.read(source, XwPaths.REFERENCE_VALUE, "./domain='" + pDomain + "'", this.session))
+		{
+			labels.put(v.getString(XwPaths.CODE), v.getString(XwPaths.LABEL));
+			if (pHierarchy == null)
+			{
+				final Map<String, Object> n = new LinkedHashMap<String, Object>();
+				n.put("code", v.getString(XwPaths.CODE));
+				n.put("label", v.getString(XwPaths.LABEL));
+				n.put("parent", v.getString(XwPaths.PARENT_CODE));
+				n.put("order", v.get(XwPaths.ORDER));
+				n.put("status", Crosswalk.retired(v) ? "Retired" : "Active");
+				nodes.add(n);
+			}
+		}
+		if (pHierarchy != null)
+		{
+			if (source.getSchemaNode().getNode(XwPaths.table(XwPaths.HIERARCHY)) == null)
+			{
+				throw new HubData.Refused(404, "This hub's data model has no alternative hierarchies (release 1.7)");
+			}
+			final AdaptationTable ht = source.getTable(XwPaths.table(XwPaths.HIERARCHY));
+			final Adaptation h = ht.lookupAdaptationByPrimaryKey(ht.computePrimaryKey(new Object[] { pDomain, Crosswalk.id(pHierarchy, "hierarchy") }));
+			if (h == null)
+			{
+				throw new HubData.Refused(404, pDomain + " has no hierarchy " + pHierarchy);
+			}
+			out.put("label", h.getString(XwPaths.LABEL));
+			for (final Adaptation r : Crosswalk.read(source, XwPaths.HIERARCHY_NODE, "./domain='" + pDomain + "' and ./hierarchy='" + pHierarchy + "'", this.session))
+			{
+				final Map<String, Object> n = new LinkedHashMap<String, Object>();
+				final String code = r.getString(XwPaths.CODE);
+				final boolean grouping = !labels.containsKey(code);
+				n.put("code", code);
+				n.put("label", grouping ? r.getString(XwPaths.LABEL) : labels.get(code));
+				n.put("parent", r.getString(XwPaths.PARENT_CODE));
+				n.put("order", r.get(XwPaths.ORDER));
+				n.put("grouping", Boolean.valueOf(grouping));
+				nodes.add(n);
+			}
+		}
+		final List<Object> alternatives = new ArrayList<Object>();
+		if (source.getSchemaNode().getNode(XwPaths.table(XwPaths.HIERARCHY)) != null)
+		{
+			for (final Adaptation h : Crosswalk.read(source, XwPaths.HIERARCHY, "./domain='" + pDomain + "'", this.session))
+			{
+				final Map<String, Object> a = new LinkedHashMap<String, Object>();
+				a.put("id", h.getString(XwPaths.ID));
+				a.put("label", h.getString(XwPaths.LABEL));
+				alternatives.add(a);
+			}
+		}
+		out.put("hierarchies", alternatives);
+		out.put("nodes", nodes);
+		return out;
+	}
+
+	static List<Adaptation> read(final Adaptation pDataset, final String pTable, final String pXPath, final Session pSession)
+	{
+		final Request request = pDataset.getTable(XwPaths.table(pTable)).createRequest();
+		request.setSession(pSession);
+		request.setXPathFilter(pXPath);
+		final List<Adaptation> out = new ArrayList<Adaptation>();
+		final RequestResult result = request.execute();
+		try
+		{
+			for (Adaptation r = result.nextAdaptation(); r != null; r = result.nextAdaptation())
+			{
+				out.add(r);
+			}
+		}
+		finally
+		{
+			result.close();
+		}
+		return out;
+	}
+
+	/** Creates an alternative hierarchy of a reference domain (stewards in the master). */
+	public Map<String, Object> createHierarchy(final String pDomain, final String pId, final String pLabel, final String pDescription)
+	{
+		this.domain(pDomain);
+		final String id = Crosswalk.id(pId, "hierarchy id");
+		if (pLabel == null || !Crosswalk.LABEL_TEXT.matcher(pLabel.trim()).matches())
+		{
+			throw new HubData.Refused(400, "label: 1 to 200 characters, no < >");
+		}
+		final AdaptationTable ht = this.table(XwPaths.HIERARCHY);
+		if (ht.lookupAdaptationByPrimaryKey(ht.computePrimaryKey(new Object[] { pDomain, id })) != null)
+		{
+			throw new HubData.Refused(409, pDomain + " already has a hierarchy " + id);
+		}
+		this.write(pContext -> {
+			final ValueContextForUpdate c = pContext.getContextForNewOccurrence(ht);
+			c.setValue(pDomain, XwPaths.DOMAIN_FIELD);
+			c.setValue(id, XwPaths.ID);
+			c.setValue(pLabel.trim(), XwPaths.LABEL);
+			c.setValue(pDescription == null ? null : Registrations.cut4000(pDescription), XwPaths.DESCRIPTION);
+			pContext.doCreateOccurrence(c, ht);
+		});
+		return this.hierarchy(pDomain, id, null);
+	}
+
+	/**
+	 * Moves a node: in the default hierarchy, sets the value's Parent; in an alternative one, places the value or a
+	 * grouping node (a code that is not a value, with its label) under its new parent. Empty parent: top level.
+	 */
+	public Map<String, Object> move(final String pDomain, final String pHierarchy, final String pCode, final String pParent, final String pLabel,
+		final Integer pOrder)
+	{
+		this.domain(pDomain);
+		if (pCode == null || !Registrations.VALUE_CODE.matcher(pCode).matches() || pParent != null && !Registrations.VALUE_CODE.matcher(pParent).matches())
+		{
+			throw new HubData.Refused(400, "code and parent: 1 to 128 characters, no quotes, | or < >");
+		}
+		if (pHierarchy == null)
+		{
+			final Adaptation v = XwPaths.value(this.dataset, pDomain, pCode);
+			if (v == null)
+			{
+				throw new HubData.Refused(404, pDomain + " has no value " + pCode);
+			}
+			this.write(pContext -> {
+				final ValueContextForUpdate c = pContext.getContext(v.getAdaptationName());
+				c.setValue(pParent, XwPaths.PARENT_CODE);
+				if (pOrder != null)
+				{
+					c.setValue(pOrder, XwPaths.ORDER);
+				}
+				pContext.doModifyContent(v, c);
+			});
+		}
+		else
+		{
+			final String h = Crosswalk.id(pHierarchy, "hierarchy");
+			final AdaptationTable nt = this.table(XwPaths.HIERARCHY_NODE);
+			final Adaptation existing = nt.lookupAdaptationByPrimaryKey(nt.computePrimaryKey(new Object[] { pDomain, h, pCode }));
+			if (pLabel != null && !Crosswalk.LABEL_TEXT.matcher(pLabel.trim()).matches())
+			{
+				throw new HubData.Refused(400, "label: 1 to 200 characters, no < >");
+			}
+			this.write(pContext -> {
+				final ValueContextForUpdate c = existing == null ? pContext.getContextForNewOccurrence(nt) : pContext.getContext(existing.getAdaptationName());
+				if (existing == null)
+				{
+					c.setValue(pDomain, XwPaths.DOMAIN_FIELD);
+					c.setValue(h, XwPaths.HIERARCHY_FIELD);
+					c.setValue(pCode, XwPaths.CODE);
+				}
+				c.setValue(pParent, XwPaths.PARENT_CODE);
+				if (pLabel != null)
+				{
+					c.setValue(pLabel.trim(), XwPaths.LABEL);
+				}
+				if (pOrder != null)
+				{
+					c.setValue(pOrder, XwPaths.ORDER);
+				}
+				if (existing == null)
+				{
+					pContext.doCreateOccurrence(c, nt);
+				}
+				else
+				{
+					pContext.doModifyContent(existing, c);
+				}
+			});
+		}
+		final Map<String, Object> out = new LinkedHashMap<String, Object>();
+		out.put("domain", pDomain);
+		out.put("hierarchy", pHierarchy == null ? "default" : pHierarchy);
+		out.put("code", pCode);
+		out.put("parent", pParent);
+		return out;
+	}
+
+	static long time(final Object pDate)
+	{
+		return pDate instanceof Date ? ((Date) pDate).getTime() : 0L;
+	}
+
+	/** The snapshots of the hub's dataspace (point-in-time views of the hierarchies and lists), newest first. */
+	public List<Map<String, Object>> snapshots()
+	{
+		final List<Map<String, Object>> out = new ArrayList<Map<String, Object>>();
+		for (final Object o : this.dataset.getHome().getVersionChildren())
+		{
+			final com.onwbp.adaptation.AdaptationHome v = (com.onwbp.adaptation.AdaptationHome) o;
+			if (v.isTechnicalVersion() || !v.isOpen() || this.session.getPermissions().getHomeAccessPermission(v).isHidden())
+			{
+				continue;
+			}
+			final Map<String, Object> m = new LinkedHashMap<String, Object>();
+			m.put("name", v.getKey().getName());
+			m.put("label", v.getLabelOrName(this.locale));
+			m.put("created", v.getCreationDate());
+			out.add(m);
+		}
+		out.sort((a, b) -> Long.compare(Crosswalk.time(b.get("created")), Crosswalk.time(a.get("created"))));
 		return out;
 	}
 }

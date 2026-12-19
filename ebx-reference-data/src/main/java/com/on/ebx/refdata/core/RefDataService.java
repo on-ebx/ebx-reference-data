@@ -86,6 +86,8 @@ public final class RefDataService
 		out.put("user", this.session.getUserReference().getUserId());
 		out.put("administrator", Boolean.valueOf(this.session.isUserInRole(Profile.ADMINISTRATOR)));
 		out.put("lookupTypes", HubData.lookupTypes());
+		out.put("usage", Usage.state(this.repository));
+		out.put("insight", com.on.ebx.refdata.insight.Insight.status());
 		return out;
 	}
 
@@ -355,5 +357,62 @@ public final class RefDataService
 	{
 		this.crosswalk();
 		return com.on.ebx.refdata.crosswalk.CatalogLinks.sync(this.repository, this.session, this.hub(), pDryRun, pBaseUrl);
+	}
+
+	// ---------------------------------------------------------------- usage statistics
+
+	/** Calls to the hub over the last days, grouped by consumer, application, channel, operation, target or day. */
+	public Map<String, Object> usage(final int pDays, final String pBy, final int pTop)
+	{
+		return Usage.summary(this.repository, this.session, this.hub().dataset(), pDays, pBy, pTop);
+	}
+
+	/**
+	 * Installs the Insight dashboard "Reference Data Hub usage" (administrators), then computes its indicators once with
+	 * the caller's session.
+	 */
+	public Map<String, Object> insightInstall()
+	{
+		if (!this.session.isUserInRole(com.orchestranetworks.service.Profile.ADMINISTRATOR))
+		{
+			throw new HubData.Refused(403, "Installing the Insight usage dashboard is for administrators");
+		}
+		if (!com.on.ebx.refdata.insight.Insight.present())
+		{
+			throw new HubData.Refused(409, "The Insight add-on (ebx-addon-dpra) is not installed on this server");
+		}
+		final Map<String, Object> out;
+		try
+		{
+			out = com.on.ebx.refdata.insight.UsageDashboard.install(this.repository, this.session, com.on.ebx.refdata.RefDataPaths.USAGE_DATASPACE,
+				com.on.ebx.refdata.RefDataPaths.USAGE_DATASET, System.getProperty("ebx.refdata.stewardRole", "ReferenceDataSteward").trim());
+		}
+		catch (final IllegalStateException ex)
+		{
+			throw new HubData.Refused(409, ex.getMessage());
+		}
+		out.putAll(com.on.ebx.refdata.insight.Insight.run(this.session, com.on.ebx.refdata.insight.UsageDashboard.indicatorIds()));
+		return out;
+	}
+
+	/** Runs Insight indicators now (after Setup installs the usage dashboard); administrators and stewards. */
+	public Map<String, Object> insightRun(final java.util.List<String> pIndicatorIds)
+	{
+		if (!com.on.ebx.refdata.governance.Governance.isSteward(this.session))
+		{
+			throw new HubData.Refused(403, "Running Insight indicators is for reference data stewards and administrators");
+		}
+		if (pIndicatorIds == null || pIndicatorIds.isEmpty() || pIndicatorIds.size() > 20)
+		{
+			throw new HubData.Refused(400, "indicators: 1 to 20 indicator ids");
+		}
+		for (final String id : pIndicatorIds)
+		{
+			if (id == null || !id.matches("[A-Za-z0-9-]{1,64}"))
+			{
+				throw new HubData.Refused(400, "indicators: ids are letters, digits and hyphens");
+			}
+		}
+		return com.on.ebx.refdata.insight.Insight.run(this.session, pIndicatorIds);
 	}
 }

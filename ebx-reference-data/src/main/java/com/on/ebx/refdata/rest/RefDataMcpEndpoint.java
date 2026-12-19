@@ -149,7 +149,39 @@ public final class RefDataMcpEndpoint
 			new String[] { "owner", "string", "Team or person who answers for the list", "false" },
 			new String[] { "sensitive", "boolean", "The values describe people", "false" },
 			new String[] { "initialValues", "string", "Local/Hybrid: one value per line, code|label|synonyms (synonyms comma-separated), at most 2,000", "false" },
+			new String[] { "source", "string", "Where the values come from: Hub (a hub table), Subscription (a provider, loaded by a connector feed), Linked (a table of another dataset, e.g. your own module's list), Typed (default)", "false" },
+			new String[] { "sourceDataspace", "string", "Linked/Subscription: dataspace of the table (default: the hub's)", "false" },
+			new String[] { "sourceDataset", "string", "Linked/Subscription: dataset of the table, when it is not the hub", "false" },
+			new String[] { "feed", "string", "Subscription: label of the connector feed that loads the provider's list (RefHub:...); the provider's key stays in the connector. Run refdata_simulate_feed first", "false" },
+			new String[] { "cadence", "string", "Subscription: DAILY, WEEKLY, MONTHLY, QUARTERLY or ON_DEMAND", "false" },
+			new String[] { "licenceTerms", "string", "Subscription: the licence in words", "false" },
+			new String[] { "redistribution", "string", "Subscription: Allowed, Entitled (only entitledApplications) or Internal (never sent to applications)", "false" },
+			new String[] { "entitledApplications", "string", "Subscription with Entitled: connector ids, comma-separated", "false" },
+			new String[] { "licenceRenewal", "string", "Subscription: renewal date YYYY-MM-DD", "false" },
+			new String[] { "costOwner", "string", "Subscription: who pays", "false" },
+			new String[] { "codePattern", "string", "Local/Hybrid: pattern of generated codes, e.g. SEG-{0000}", "false" },
 			new String[] { "reason", "string", "Why the list is needed", "true" }),
+		new Tool("refdata_simulate_feed", true,
+			"Reads a subscription's connector feed without writing anything: records read, new, to update, errors. A registration with source Subscription is only submitted when this shows 0 errors.",
+			new String[] { "feed", "string", "Label of the connector feed, e.g. RefHub: Provider industry codes", "true" }),
+		new Tool("crosswalk_add_value", false,
+			"Adds a value to a Local or Hybrid reference domain (origin Local), with the caller's rights (stewards in the master). Without a code, the domain's code pattern generates the next one (e.g. SEG-0007).",
+			new String[] { "domain", "string", "Reference domain id", "true" }, new String[] { "label", "string", "Label of the new value", "true" },
+			new String[] { "code", "string", "Code (default: generated)", "false" }, new String[] { "parentCode", "string", "Parent value in the domain's hierarchy", "false" },
+			new String[] { "synonyms", "string", "Other names, comma-separated", "false" }),
+		new Tool("crosswalk_hierarchy", true,
+			"A hierarchy of a reference domain as nodes {code, label, parent}: the default one (each value's parent) or an alternative one (e.g. sales regions over countries). at: a snapshot name, to see it as it was then. Also lists the domain's alternative hierarchies.",
+			new String[] { "domain", "string", "Reference domain id", "true" }, new String[] { "hierarchy", "string", "Alternative hierarchy id (default: the values' own)", "false" },
+			new String[] { "at", "string", "Snapshot name (see the hub page's hierarchy view)", "false" }),
+		new Tool("crosswalk_move", false,
+			"Moves a node of a hierarchy under another parent (empty parent: top), with the caller's rights (stewards in the master). In an alternative hierarchy, a code that is not a value is a grouping node and needs a label.",
+			new String[] { "domain", "string", "Reference domain id", "true" }, new String[] { "code", "string", "The node to move", "true" },
+			new String[] { "parent", "string", "Its new parent (omit: top level)", "false" }, new String[] { "hierarchy", "string", "Alternative hierarchy id (default: the values' own)", "false" },
+			new String[] { "label", "string", "Grouping node's label", "false" }),
+		new Tool("refdata_usage", true,
+			"Who calls the Reference Data Hub, about which reference data, through which channel (REST, MCP, hub page), with how many refused or failed calls, over the last days; and the reference domains nobody called. Stewards and administrators.",
+			new String[] { "days", "integer", "1-366 (default 30)", "false" },
+			new String[] { "by", "string", "target (reference data), consumer, application, channel, operation or day (default target)", "false" }),
 		new Tool("refdata_list_registrations", true,
 			"Registrations of new reference data: who asked, the scope, the status (Submitted, Registered, Rejected, Blocked), who decided and why, and whether the caller may decide or withdraw each. With id: that one registration.",
 			new String[] { "id", "string", "A registration id (REG-…)", "false" }, new String[] { "status", "string", "Submitted, Registered, Rejected or Blocked", "false" },
@@ -332,26 +364,69 @@ public final class RefDataMcpEndpoint
 					return RefDataMcpEndpoint.rpcResult(id, RefDataMcpEndpoint.toolResult("Missing argument: " + param[0], true));
 				}
 			}
+			final long started = System.nanoTime();
+			int status = 200;
 			try
 			{
 				return RefDataMcpEndpoint.rpcResult(id, RefDataMcpEndpoint.toolResult(JsonOut.write(this.call(tool.name, args, pService)), false));
 			}
 			catch (final HubData.Refused ex)
 			{
+				status = ex.status;
 				return RefDataMcpEndpoint.rpcResult(id, RefDataMcpEndpoint.toolResult(ex.getMessage() + " (" + ex.status + ")", true));
 			}
 			catch (final jakarta.ws.rs.NotAuthorizedException ex)
 			{
+				status = 401;
 				return RefDataMcpEndpoint.rpcResult(id, RefDataMcpEndpoint.toolResult("Authentication required", true));
 			}
 			catch (final RuntimeException ex)
 			{
+				status = 500;
 				RefDataMcpEndpoint.log().error("[refdata] MCP tool " + tool.name + " failed", ex);
 				return RefDataMcpEndpoint.rpcResult(id, RefDataMcpEndpoint.toolResult("Internal error; see the EBX log", true));
+			}
+			finally
+			{
+				this.measure(tool.name, args, status, started);
 			}
 		}
 		default:
 			return RefDataMcpEndpoint.rpcError(id, -32601, "Method not found");
+		}
+	}
+
+	/** Counts the tool call in the usage statistics (who, which tool, about which reference data, result, time). */
+	private void measure(final String pTool, final Map<String, Object> pArgs, final int pStatus, final long pStarted)
+	{
+		try
+		{
+			String user = null;
+			try
+			{
+				final com.orchestranetworks.service.Session session = this.sessionContext.getSession();
+				user = session == null || session.getUserReference() == null ? null : session.getUserReference().getUserId();
+			}
+			catch (final RuntimeException ex)
+			{
+				// not authenticated: counted as anonymous
+			}
+			String target = null;
+			for (final String name : new String[] { "domain", "table", "type", "domainId" })
+			{
+				if (target == null)
+				{
+					target = MiniJson.text(pArgs, name);
+				}
+			}
+			final String application = this.request == null ? null : this.request.getHeader(UsageFilter.HEADER);
+			com.on.ebx.refdata.core.Usage.record(new com.on.ebx.refdata.core.Usage.Event(new java.util.Date(), user,
+				application == null ? "MCP client" : application, com.on.ebx.refdata.core.Usage.CHANNEL_MCP, pTool, target, pStatus,
+				(int) ((System.nanoTime() - pStarted) / 1000000L)));
+		}
+		catch (final RuntimeException ex)
+		{
+			// measuring never breaks the answer
 		}
 	}
 
@@ -456,6 +531,41 @@ public final class RefDataMcpEndpoint
 		}
 		case "crosswalk_request_review":
 			return pService.requestReview(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "reason"), null);
+		case "refdata_simulate_feed":
+			return com.on.ebx.refdata.crosswalk.Registrations.simulate(pService.session(), MiniJson.text(pArgs, "feed"));
+		case "crosswalk_add_value":
+			return pService.crosswalk().addValue(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "code"), MiniJson.text(pArgs, "label"),
+				MiniJson.text(pArgs, "parentCode"), MiniJson.text(pArgs, "synonyms"));
+		case "crosswalk_hierarchy":
+		{
+			final com.on.ebx.refdata.crosswalk.Crosswalk xw = pService.crosswalk();
+			if (xw.sensitive(MiniJson.text(pArgs, "domain")))
+			{
+				throw new HubData.Refused(403, MiniJson.text(pArgs, "domain") + " describes people: its values are shown in EBX only");
+			}
+			final String h = MiniJson.text(pArgs, "hierarchy");
+			return xw.hierarchy(MiniJson.text(pArgs, "domain"), h == null || "default".equals(h) ? null : h, MiniJson.text(pArgs, "at"));
+		}
+		case "crosswalk_move":
+		{
+			final String h = MiniJson.text(pArgs, "hierarchy");
+			return pService.crosswalk().move(MiniJson.text(pArgs, "domain"), h == null || "default".equals(h) ? null : h, MiniJson.text(pArgs, "code"),
+				MiniJson.text(pArgs, "parent"), MiniJson.text(pArgs, "label"), null);
+		}
+		case "refdata_usage":
+		{
+			final String days = MiniJson.text(pArgs, "days");
+			int d = 30;
+			try
+			{
+				d = days == null ? 30 : Integer.parseInt(days);
+			}
+			catch (final NumberFormatException ex)
+			{
+				d = 30;
+			}
+			return pService.usage(d, MiniJson.text(pArgs, "by"), 20);
+		}
 		default:
 			throw new HubData.Refused(400, "Unknown tool");
 		}

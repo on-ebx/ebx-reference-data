@@ -138,11 +138,36 @@ public final class ConnectorsBridge
 		final Future<String> future;
 		try
 		{
+			// a steward-approved load (Governance.asModule) stays approved on the worker thread that writes it
+			final boolean moduleWork = com.on.ebx.refdata.governance.Governance.isModuleWork();
 			future = ConnectorsBridge.pool().submit(() -> {
 			final MBeanServer server = ManagementFactory.getPlatformMBeanServer();
-			final Object answer = server.invoke(new ObjectName(ConnectorsBridge.OBJECT_NAME), "handle", new Object[] { pSession, pMessage },
-				ConnectorsBridge.SIGNATURE);
-			return answer == null ? "" : answer.toString();
+			final Object[] answer = new Object[1];
+			final Exception[] failure = new Exception[1];
+			final Runnable call = () -> {
+				try
+				{
+					answer[0] = server.invoke(new ObjectName(ConnectorsBridge.OBJECT_NAME), "handle", new Object[] { pSession, pMessage },
+						ConnectorsBridge.SIGNATURE);
+				}
+				catch (final Exception ex)
+				{
+					failure[0] = ex;
+				}
+			};
+			if (moduleWork)
+			{
+				com.on.ebx.refdata.governance.Governance.asModule(call);
+			}
+			else
+			{
+				call.run();
+			}
+			if (failure[0] != null)
+			{
+				throw failure[0];
+			}
+			return answer[0] == null ? "" : answer[0].toString();
 			});
 		}
 		catch (final java.util.concurrent.RejectedExecutionException ex)

@@ -248,13 +248,29 @@
   {
    "content": {
     "id": {
+     "content": "usage"
+    },
+    "label": {
+     "content": "Usage"
+    },
+    "order": {
+     "content": 80
+    },
+    "active": {
+     "content": true
+    }
+   }
+  },
+  {
+   "content": {
+    "id": {
      "content": "setup"
     },
     "label": {
      "content": "Setup"
     },
     "order": {
-     "content": 80
+     "content": 81
     },
     "active": {
      "content": true

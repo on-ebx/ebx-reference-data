@@ -142,6 +142,12 @@ public final class Governance implements SchemaExtensions
 			&& !Boolean.TRUE.equals(Governance.MERGING.get());
 	}
 
+	/** Whether the current thread does the module's work on a steward's decision (see {@link #asModule}). */
+	public static boolean isModuleWork()
+	{
+		return Boolean.TRUE.equals(Governance.MERGING.get());
+	}
+
 	/** Work the module does on a steward's decision (a registration's catalog link): never refused by the master lock. */
 	public static void asModule(final Runnable pWork)
 	{

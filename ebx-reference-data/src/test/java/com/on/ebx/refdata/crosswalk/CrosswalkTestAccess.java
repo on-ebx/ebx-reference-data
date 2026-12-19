@@ -23,6 +23,18 @@ public final class CrosswalkTestAccess
 	public static void run()
 	{
 		CrosswalkTestAccess.registrations();
+		OfflineTests.eq("code pattern padded", "SEG-0007", CodePattern.format("SEG-{0000}", 7));
+		OfflineTests.eq("code pattern plain", "12", CodePattern.format("{0}", 12));
+		OfflineTests.eq("code pattern overflow", "A-12345", CodePattern.format("A-{000}", 12345));
+		final java.util.List<String[]> gen = Registrations.values("Online\nX-9|Other\nRetail store", "CH-{000}");
+		OfflineTests.eq("initial values: label alone gets a generated code", "CH-001 Online", gen.get(0)[0] + " " + gen.get(0)[1]);
+		OfflineTests.eq("initial values: code|label keeps its code", "X-9 Other", gen.get(1)[0] + " " + gen.get(1)[1]);
+		OfflineTests.eq("initial values: numbering skips given codes", "CH-002", gen.get(2)[0]);
+		OfflineTests.eq("initial values without pattern: the line is the code", "Online", Registrations.values("Online", null).get(0)[0]);
+		OfflineTests.ok("code pattern valid", CodePattern.valid("PRI.{00}.X"));
+		OfflineTests.ok("code pattern needs a number", !CodePattern.valid("SEG-"));
+		OfflineTests.ok("code pattern one number", !CodePattern.valid("{0}-{0}"));
+		OfflineTests.ok("code pattern no markup", !CodePattern.valid("<b>{0}"));
 		OfflineTests.eq("norm accents", "cote divoire", Matcher.norm("Côte d'Ivoire"));
 		OfflineTests.eq("norm dots", "usa", Matcher.norm("U.S.A."));
 		OfflineTests.eq("norm ampersand", "bosnia and herzegovina", Matcher.norm("Bosnia & Herzegovina"));

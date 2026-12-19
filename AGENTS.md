@@ -13,7 +13,7 @@ matching, steward review, languages and lineage), a hub page inside EBX, a REST 
 - Dataspace `ReferenceData`, dataset `ReferenceDataHub` (model: `WEB-INF/ebx/schemas/ReferenceDataHub.xsd`, packaged in
   the module, not edited in the DMA), perspective `ReferenceDataHub`.
 - REST: `/ebx-reference-data/rest/v1/...` · OpenAPI: `/ebx-reference-data/rest/v1/openapi.json` ·
-  MCP (JSON-RPC, 28 tools): `/ebx-reference-data/rest/mcp` · Hub page: `/ebx-reference-data/www/refhub/index.html`.
+  MCP (JSON-RPC, 33 tools): `/ebx-reference-data/rest/mcp` · Hub page: `/ebx-reference-data/www/refhub/index.html`.
 - Every feed runs through the **connector accelerator** (`ebx-connectors` ≥ 1.1 in the same Tomcat). Last verified with
   ebx-connectors 1.5.0-77-g19b7dd7 and ebx-data-catalog 1.8.1 (11 Dec 2026). The Data Catalog is **not** required.
 
@@ -59,7 +59,7 @@ EBX_AUTH=admin:<password> bash tools/smoke.sh http://localhost:<port>
    one user, then approve it as another steward (the requester's own *Approve* is refused: four eyes); the domain then
    appears in the coverage list. Agents: `refdata_register_domain` / `refdata_decide_registration`.
 6. MCP check: `POST /ebx-reference-data/rest/mcp` with `{"jsonrpc":"2.0","id":1,"method":"tools/list"}` (same-origin
-   session or Basic auth, header `X-Requested-With` on POSTs) lists 28 tools.
+   session or Basic auth, header `X-Requested-With` on POSTs) lists 33 tools.
 
 ## Where things are generated (do not hand-edit the outputs)
 
@@ -67,6 +67,7 @@ EBX_AUTH=admin:<password> bash tools/smoke.sh http://localhost:<port>
 |---|---|---|
 | `ReferenceDataHub.xsd` config / crosswalk / financial-markets tables | `tools/config_xsd.py`, `tools/crosswalk_xsd.py`, `tools/markets_xsd.py` | idempotent; then run `tools/governance_xsd.py` |
 | Lifecycle group, delete guard, toolbars, key lengths | `tools/governance_xsd.py` | `KEY_LENGTHS`: every primary key needs a `maxLength` (`--check` refuses one without) |
+| `RefHubUsage.xsd` (usage statistics) | `tools/usage_xsd.py` | `--check` in the gate |
 | `openapi.json` | `tools/gen_openapi.py` | the gate fails when it drifts from the code |
 | `www/refhub/seed/crosswalk.json` (demo) | `tools/crosswalk_seed.py` | demo data only |
 | `www/refhub/icons/*.svg` | `tools/menu_icons.py` | every perspective item must have an icon (a test checks the files exist) |

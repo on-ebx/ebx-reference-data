@@ -58,6 +58,7 @@ public final class RefDataResource
 
 	private RefDataService service(final String pDataspace, final String pDataset)
 	{
+		UsageFilter.caller(this.request, this.sessionContext.getSession());
 		return new RefDataService(this.sessionContext.getRepository(), this.sessionContext.getSession(), this.sessionContext.getLocale(), pDataspace,
 			pDataset);
 	}
@@ -288,6 +289,52 @@ public final class RefDataResource
 	}
 
 	/** The OpenAPI 3 description of this API (authenticated like every route of the EBX REST Toolkit). */
+	@GET
+	@Path("/usage")
+	public Response usage(@QueryParam("days") @DefaultValue("30") final int pDays, @QueryParam("by") @DefaultValue("target") final String pBy,
+		@QueryParam("top") @DefaultValue("20") final int pTop, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> this.service(pDs, pDataset).usage(pDays, pBy, pTop));
+	}
+
+	@POST
+	@Path("/setup/insight/install")
+	public Response insightInstall(@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> this.service(pDs, pDataset).insightInstall());
+	}
+
+	@POST
+	@Path("/setup/insight/run")
+	@jakarta.ws.rs.Consumes({ MediaType.APPLICATION_JSON, MediaType.WILDCARD })
+	public Response insightRun(final java.io.InputStream pBody, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		final Map<String, Object> body;
+		try
+		{
+			final byte[] bytes = RefDataMcpEndpoint.readBounded(pBody, 16 * 1024);
+			if (bytes == null)
+			{
+				return RefDataResource.error(413, "Request larger than 16 KB");
+			}
+			body = MiniJson.object(MiniJson.parse(new String(bytes, "UTF-8")));
+		}
+		catch (final java.io.IOException | IllegalArgumentException ex)
+		{
+			return RefDataResource.error(400, "The body must be a JSON object");
+		}
+		final java.util.List<String> ids = new java.util.ArrayList<String>();
+		final Object list = body.get("indicators");
+		if (list instanceof java.util.List)
+		{
+			for (final Object o : (java.util.List<?>) list)
+			{
+				ids.add(o == null ? null : o.toString());
+			}
+		}
+		return RefDataResource.answer(() -> this.service(pDs, pDataset).insightRun(ids));
+	}
+
 	@GET
 	@Path("/openapi.json")
 	public Response openapi()

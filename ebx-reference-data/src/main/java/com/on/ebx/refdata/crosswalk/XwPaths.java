@@ -16,6 +16,8 @@ public final class XwPaths
 	public static final String ATTRIBUTE = "XwAttribute";
 	public static final String ATTRIBUTE_VALUE = "XwAttributeValue";
 	public static final String APPLICATION_VALUE = "XwApplicationValue";
+	public static final String HIERARCHY = "XwHierarchy";
+	public static final String HIERARCHY_NODE = "XwHierarchyNode";
 
 	static final Path ID = Path.parse("./id");
 	static final Path LABEL = Path.parse("./label");
@@ -46,6 +48,23 @@ public final class XwPaths
 	static final Path GLOSSARY_TERM = Path.parse("./glossaryTerm");
 	static final Path REGISTRATION_FIELD = Path.parse("./registration");
 	static final Path ORIGIN = Path.parse("./origin");
+	// 1.7: where the values come from, subscription licence, generated codes
+	static final Path SOURCE = Path.parse("./source");
+	static final Path SOURCE_DATASPACE = Path.parse("./sourceDataspace");
+	static final Path SOURCE_DATASET = Path.parse("./sourceDataset");
+	static final Path FEED = Path.parse("./feed");
+	static final Path CADENCE = Path.parse("./cadence");
+	static final Path LICENCE = Path.parse("./licenceTerms");
+	static final Path REDISTRIBUTION = Path.parse("./redistribution");
+	static final Path ENTITLED = Path.parse("./entitledApplications");
+	static final Path RENEWAL = Path.parse("./licenceRenewal");
+	static final Path COST_OWNER = Path.parse("./costOwner");
+	static final Path CODE_PATTERN = Path.parse("./codePattern");
+	static final Path CODE_NEXT = Path.parse("./codeNext");
+	static final Path LAST_SYNC = Path.parse("./lastSync");
+	static final Path LAST_SYNC_RESULT = Path.parse("./lastSyncResult");
+	static final Path SIMULATION = Path.parse("./simulation");
+	static final Path HIERARCHY_FIELD = Path.parse("./hierarchy");
 
 	static final Path DOMAIN_FIELD = Path.parse("./domain");
 	static final Path CODE = Path.parse("./code");

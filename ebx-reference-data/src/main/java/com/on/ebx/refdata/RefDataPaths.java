@@ -12,6 +12,10 @@ public final class RefDataPaths
 	/** Dataspace (child of Reference) and dataset that hold the hub. */
 	public static final String DATASPACE = "ReferenceData";
 	public static final String DATASET = "ReferenceDataHub";
+	/** Usage statistics: a dataspace and dataset of their own, apart from the governed master. */
+	public static final String USAGE_DATASPACE = "RefDataUsage";
+	public static final String USAGE_DATASET = "RefHubUsage";
+	public static final String USAGE_MODEL_PATH = "/WEB-INF/ebx/schemas/RefHubUsage.xsd";
 	/** The data model of a fresh installation, packaged in this module. */
 	public static final String MODEL_PATH = "/WEB-INF/ebx/schemas/ReferenceDataHub.xsd";
 	/** The table that marks a dataset as a Reference Data Hub (services are offered only there). */

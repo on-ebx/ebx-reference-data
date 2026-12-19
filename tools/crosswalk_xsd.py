@@ -6,7 +6,7 @@ import re, sys
 X = sys.argv[1]
 s = open(X, encoding="utf-8").read()
 I = " " * 16
-TABLES = ["XwCategory", "XwDomain", "XwReferenceValue", "XwValueLabel", "XwAttribute", "XwAttributeValue", "XwApplicationValue", "XwRegistration"]
+TABLES = ["XwCategory", "XwDomain", "XwReferenceValue", "XwValueLabel", "XwAttribute", "XwAttributeValue", "XwApplicationValue", "XwRegistration", "XwHierarchy", "XwHierarchyNode"]
 
 def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -33,6 +33,22 @@ def table(name, label, desc, pk, deflabel, fields, trigger=None):
     out += f'{I}    <xs:complexType>\n{I}        <xs:sequence>\n' + "".join(fields) + f'{I}        </xs:sequence>\n{I}    </xs:complexType>\n{I}</xs:element>\n'
     return out
 
+SOURCE_FIELDS = lambda reg: [
+    field("source", "Values from", "Where the values come from. Hub: a hub table. Subscription: a provider the organisation subscribes to, loaded by a connector feed. Linked: a table of another dataset (another module's list, read with the caller's permissions and indexed here: code, label and synonyms only). Typed: entered by stewards.", default="Typed", enum=["Hub", "Subscription", "Linked", "Typed"]),
+    field("sourceDataspace", "Source dataspace", "Subscription or Linked: dataspace of the table the values are indexed from. Empty: the hub's."),
+    field("sourceDataset", "Source dataset", "Subscription or Linked: dataset of that table. Empty: the hub."),
+    field("feed", "Feed", "Subscription: the connector accelerator feed (label RefHub:...) that loads the list from the provider into the source table. The provider's key or password is kept by the connector, never here."),
+    field("cadence", "Refresh", "Subscription: how often the feed runs.", enum=["DAILY", "WEEKLY", "MONTHLY", "QUARTERLY", "ON_DEMAND"]),
+    field("licenceTerms", "Licence", "Subscription: the licence or contract, in words (who may see the list, what may be done with it)."),
+    field("redistribution", "Sending to applications", "Subscription: Allowed: any application. Entitled: only the applications named. Internal: never sent to an application (read in EBX only).", enum=["Allowed", "Entitled", "Internal"]),
+    field("entitledApplications", "Entitled applications", "Subscription with Entitled: the connector ids of the applications the licence covers, separated by commas."),
+    field("licenceRenewal", "Renewal", "Subscription: when the licence ends or renews.", typ="xs:date"),
+    field("costOwner", "Cost owner", "Subscription: who pays for the licence."),
+    field("codePattern", "Code pattern", "Local and Hybrid domains: codes generated for new values when none is given, e.g. SEG-{0000} (digits padded) or {0} (plain number)."),
+] + ([field("simulation", "Simulation", "Subscription: the dry run of the feed made when the request was submitted (records read, errors).")] if reg else [
+    field("codeNext", "Next number", "The number the next generated code uses.", "xs:int"),
+    field("lastSync", "Last indexed", "When the values were last read from the source table.", typ="xs:dateTime"),
+    field("lastSyncResult", "Last indexing", "Created, updated and retired values of the last indexing, or why it failed.")])
 DOMAIN = lambda desc: field("domain", "Domain", desc, req=True, fk="/root/XwDomain")
 T = []
 T.append(table("XwCategory", "Crosswalk: categories", "Groups the crosswalk domains (Geography, Person, Finance…) for browsing and ownership.", "/id", "${./label}", [
@@ -64,7 +80,7 @@ T.append(table("XwDomain", "Crosswalk: domains", "A list of values. Reference: t
     field("sourceUrl", "Source", "Global and Hybrid domains: where the publisher's list is read from."),
     field("owner", "Owner", "Team or person who answers for the list."),
     field("glossaryTerm", "Glossary term", "The business glossary term of the Data Catalog that defines this domain (set on registration when the catalog is installed)."),
-    field("registration", "Registration", "The registration request the domain was created by.", fk="/root/XwRegistration"),
+    field("registration", "Registration", "The registration request the domain was created by.", fk="/root/XwRegistration")] + SOURCE_FIELDS(False) + [
     field("order", "Order", typ="xs:int")]))
 T.append(table("XwReferenceValue", "Crosswalk: reference values", "The golden values of a reference domain, with their language and their place in a hierarchy. Hub-backed domains are synchronised from the hub table.", "/domain /code", "${./code} ${./label}", [
     DOMAIN("A reference domain."), field("code", "Code", req=True), field("label", "Label", req=True),
@@ -123,7 +139,14 @@ T.append(table("XwRegistration", "Crosswalk: registrations", "Requests to regist
     field("submittedAt", "Submitted at", typ="xs:dateTime"),
     field("decidedBy", "Decided by"), field("decidedAt", "Decided at", typ="xs:dateTime"), field("decisionNote", "Decision note"),
     field("processInstance", "Workflow", "Id of the RefDataRegistration process instance."),
-    field("outcome", "Outcome", "What approval created, or why the request was blocked.")], trigger="com.on.ebx.refdata.crosswalk.RegistrationTrigger"))
+    field("outcome", "Outcome", "What approval created, or why the request was blocked.")] + SOURCE_FIELDS(True), trigger="com.on.ebx.refdata.crosswalk.RegistrationTrigger"))
+T.append(table("XwHierarchy", "Crosswalk: hierarchies", "Alternative hierarchies of a reference domain (the default one is the Parent of each value): sales regions over countries, reporting groups over cost categories. Edited by stewards in the hub page or through the API.", "/domain /id", "${./domain} ${./label}", [
+    DOMAIN("The reference domain the hierarchy arranges."), field("id", "Id", "Short code, e.g. SALES_REGIONS.", req=True), field("label", "Label", req=True),
+    field("description", "Description"), field("owner", "Owner"), field("order", "Order", typ="xs:int")]))
+T.append(table("XwHierarchyNode", "Crosswalk: hierarchy nodes", "The place of a value in an alternative hierarchy: its parent there and its order among its siblings. A node can be a value of the domain or a grouping that exists only in the hierarchy (e.g. EMEA).", "/domain /hierarchy /code", "${./hierarchy} ${./code}", [
+    DOMAIN("The reference domain."), field("hierarchy", "Hierarchy", "Id of the hierarchy.", req=True), field("code", "Code", "A code of the domain, or of a grouping node.", req=True),
+    field("label", "Label", "Grouping nodes: their label (values show their own)."), field("parentCode", "Parent", "Code of the parent node; empty at the top."),
+    field("order", "Order", typ="xs:int")]))
 block = "".join(T)
 for n in TABLES:
     s = re.sub(r'(?ms)^ {16}<xs:element name="%s" minOccurs="0" maxOccurs="unbounded">\n.*?^ {16}</xs:element>\n' % n, "", s)

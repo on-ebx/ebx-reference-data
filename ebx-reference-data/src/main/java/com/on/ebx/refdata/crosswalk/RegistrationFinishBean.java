@@ -43,6 +43,11 @@ public final class RegistrationFinishBean extends ScriptTaskBean
 			final String domain = reg == null ? null : reg.getString(Registrations.DOMAIN_ID);
 			if (domain != null)
 			{
+				final String activated = Subscriptions.activate(pContext.getRepository(), pContext.getSession(), hub, domain);
+				if (activated != null)
+				{
+					result = result + (result.isEmpty() ? "" : " · ") + activated;
+				}
 				final String link = CatalogLinks.linkDomain(pContext.getRepository(), pContext.getSession(), hub, domain);
 				if (link != null)
 				{

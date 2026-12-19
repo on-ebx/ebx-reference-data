@@ -125,6 +125,12 @@ public final class CatalogLinks
 		}
 	}
 
+	/** The reference domains of a hub that are not retired (usage statistics, catalog). */
+	public static List<Adaptation> referenceDomainsOf(final Adaptation pHub)
+	{
+		return CatalogLinks.referenceDomains(pHub);
+	}
+
 	static List<Adaptation> referenceDomains(final Adaptation pHub)
 	{
 		final List<Adaptation> out = new ArrayList<Adaptation>();
@@ -181,14 +187,15 @@ public final class CatalogLinks
 			}
 		}
 		final List<Adaptation> domains = CatalogLinks.referenceDomains(hub);
-		final int[] counts = new int[7]; // assets created, updated, terms created, updated, columns, rules created, rules kept
+		final Map<String, Long> popularity = CatalogLinks.popularity(pRepository, domains);
+		final int[] counts = new int[10]; // assets created, updated, terms created, updated, columns, rules created, rules kept, dictionaries created, updated, too long
 		if (!pDryRun)
 		{
 			CatalogLinks.write(pSession, catalog, pContext -> {
 				CatalogLinks.source(pContext, catalog, source, hub);
 				for (final SchemaNode t : tables)
 				{
-					counts[CatalogLinks.asset(pContext, catalog, source, hub, t, pBaseUrl) ? 0 : 1]++;
+					counts[CatalogLinks.asset(pContext, catalog, source, hub, t, pBaseUrl, popularity) ? 0 : 1]++;
 					final String key = CatalogLinks.assetKey(source, hub, t.getPathInSchema().getLastStep().format());
 					counts[4] += CatalogLinks.columns(pContext, catalog, key, t);
 					for (final String[] rule : CatalogLinks.rules(t))
@@ -199,6 +206,10 @@ public final class CatalogLinks
 				for (final Adaptation d : domains)
 				{
 					counts[CatalogLinks.term(pContext, catalog, d) ? 2 : 3]++;
+				}
+				for (final Adaptation d : domains)
+				{
+					counts[7 + CatalogLinks.dictionary(pContext, catalog, hub, d)]++;
 				}
 			});
 			CatalogLinks.linkBack(pSession, hub, domains);
@@ -217,11 +228,86 @@ public final class CatalogLinks
 			out.put("columns", Integer.valueOf(counts[4]));
 			out.put("qualityRulesCreated", Integer.valueOf(counts[5]));
 			out.put("qualityRulesKept", Integer.valueOf(counts[6]));
+			out.put("dictionariesCreated", Integer.valueOf(counts[7]));
+			out.put("dictionariesUpdated", Integer.valueOf(counts[8]));
+			out.put("dictionariesTooLong", Integer.valueOf(counts[9]));
 			out.put("next", "The catalog runs the quality rules on its schedule (or Run quality rules in the catalog); the gate of each asset ("
 				+ CatalogLinks.setting("gateMode", "WARN") + ", minimum score " + CatalogLinks.setting("gateMinScore", "95")
 				+ ") is then answered by GET /ebx-data-catalog/rest/v1/gate?asset=<asset key> and by GET /ebx-reference-data/rest/v1/catalog/gate/<table>");
 		}
 		return out;
+	}
+
+	/**
+	 * The reference domain as a data quality dictionary of the catalog: a rule template "&lt;domain&gt; codes are in the
+	 * reference list" (allowed values: the active codes), applied automatically to every column of every catalog asset that
+	 * carries the domain's glossary term, in EBX or in any other system the catalog scans. A template that exists keeps
+	 * the catalog's settings; only its list of codes follows the domain. 0: created, 1: updated, 2: list too long for a
+	 * template (2,000 characters): the domain's own quality rules and the crosswalk cover it.
+	 */
+	static int dictionary(final ProcedureContext pContext, final Adaptation pCatalog, final Adaptation pHub, final Adaptation pDomain) throws Exception
+	{
+		final AdaptationTable t = pCatalog.getTable(Path.parse("/root/DQRuleTemplate"));
+		if (t == null || pCatalog.getSchemaNode().getNode(Path.parse("/root/DQRuleTemplate/expression")) == null)
+		{
+			return 2;
+		}
+		final String id = pDomain.getString(XwPaths.ID);
+		final List<String> codes = new ArrayList<String>();
+		final Request r = pHub.getTable(XwPaths.table(XwPaths.REFERENCE_VALUE)).createRequest();
+		r.setXPathFilter("./domain='" + id + "' and (osd:is-null(./lifecycle/status) or ./lifecycle/status!='Retired')");
+		final RequestResult res = r.execute();
+		try
+		{
+			for (Adaptation a = res.nextAdaptation(); a != null; a = res.nextAdaptation())
+			{
+				final String code = a.getString(XwPaths.CODE);
+				if (code != null && !code.contains("|"))
+				{
+					codes.add(code);
+				}
+			}
+		}
+		finally
+		{
+			res.close();
+		}
+		final String expression = String.join("|", codes);
+		if (codes.isEmpty() || expression.length() > 2000)
+		{
+			return 2;
+		}
+		final String code = CatalogLinks.cut(CatalogLinks.termCode(id) + "_IN_LIST", 80);
+		final Adaptation existing = t.lookupAdaptationByPrimaryKey(t.computePrimaryKey(new Object[] { code }));
+		final ValueContextForUpdate v = existing == null ? pContext.getContextForNewOccurrence(t) : pContext.getContext(existing.getAdaptationName());
+		v.setValue(expression, Path.parse("./expression"));
+		if (existing != null)
+		{
+			pContext.doModifyContent(existing, v);
+			return 1;
+		}
+		v.setValue(code, Path.parse("./code"));
+		v.setValue(CatalogLinks.cut(pDomain.getString(XwPaths.LABEL) + ": the code is one of the reference list " + id, 200), Path.parse("./name"));
+		v.setValue(CatalogLinks.cut("Reference data dictionary from the Reference Data Hub: the active codes of crosswalk domain " + id
+			+ ", kept in step by Publish to the Data Catalog. Applied to every column carrying the glossary term " + CatalogLinks.termCode(id) + ".", 4000),
+			Path.parse("./description"));
+		final AdaptationTable dims = pCatalog.getTable(Path.parse("/root/DQDimension"));
+		v.setValue(dims.lookupAdaptationByPrimaryKey(dims.computePrimaryKey(new Object[] { "VALIDITY" })) != null ? "VALIDITY" : "CONFORMITY", Path.parse("./dimension"));
+		v.setValue("ENUM_WHITELIST", Path.parse("./ruleType"));
+		final AdaptationTable terms = pCatalog.getTable(Path.parse("/root/GlossaryTerm"));
+		if (terms.lookupAdaptationByPrimaryKey(terms.computePrimaryKey(new Object[] { CatalogLinks.termCode(id) })) != null)
+		{
+			v.setValue(java.util.Collections.singletonList(CatalogLinks.termCode(id)), Path.parse("./glossaryTerms"));
+			v.setValue(Boolean.TRUE, Path.parse("./automation"));
+		}
+		v.setValue("MEDIUM", Path.parse("./criticality"));
+		v.setValue(Integer.valueOf(100), Path.parse("./target"));
+		v.setValue(Integer.valueOf(95), Path.parse("./acceptable"));
+		v.setValue("DAILY", Path.parse("./frequency"));
+		v.setValue("EBX_EXACT", Path.parse("./method"));
+		v.setValue("APPROVED", Path.parse("./status"));
+		pContext.doCreateOccurrence(v, t);
+		return 0;
 	}
 
 	/** The glossary term of one new domain (the registration workflow, after a steward approved it). Null: no catalog. */
@@ -281,8 +367,30 @@ public final class CatalogLinks
 	}
 
 	/** True when created. */
+	/**
+	 * Calls of the last 30 days per hub table, from the usage statistics: a call about a hub table counts for it, a call
+	 * about a reference domain counts for the hub table behind the domain, or for the crosswalk values when none.
+	 */
+	static Map<String, Long> popularity(final Repository pRepository, final List<Adaptation> pDomains)
+	{
+		final Map<String, Long> out = new java.util.HashMap<String, Long>();
+		final Map<String, String> tableOf = new java.util.HashMap<String, String>();
+		for (final Adaptation d : pDomains)
+		{
+			final String table = d.getString(XwPaths.HUB_TABLE);
+			tableOf.put(d.getString(XwPaths.ID), table == null || table.isEmpty() ? XwPaths.REFERENCE_VALUE : table);
+		}
+		for (final Map.Entry<String, Long> e : com.on.ebx.refdata.core.Usage.callsByTarget30d(pRepository).entrySet())
+		{
+			final String table = tableOf.containsKey(e.getKey()) ? tableOf.get(e.getKey()) : e.getKey();
+			final Long previous = out.get(table);
+			out.put(table, Long.valueOf((previous == null ? 0L : previous.longValue()) + e.getValue().longValue()));
+		}
+		return out;
+	}
+
 	static boolean asset(final ProcedureContext pContext, final Adaptation pCatalog, final String pSource, final Adaptation pHub, final SchemaNode pTable,
-		final String pBaseUrl) throws Exception
+		final String pBaseUrl, final Map<String, Long> pPopularity) throws Exception
 	{
 		final String name = pTable.getPathInSchema().getLastStep().format();
 		final String key = CatalogLinks.assetKey(pSource, pHub, name);
@@ -339,6 +447,11 @@ public final class CatalogLinks
 			v.setValue(CatalogLinks.cut(description, 4000), Path.parse("./description"));
 		}
 		v.setValue(java.math.BigDecimal.valueOf(rows), Path.parse("./rowCount"));
+		if (pCatalog.getSchemaNode().getNode(Path.parse("/root/Asset/queryCount30d")) != null)
+		{
+			final Long calls = pPopularity == null ? null : pPopularity.get(name);
+			v.setValue(java.math.BigDecimal.valueOf(calls == null ? 0L : calls.longValue()), Path.parse("./queryCount30d"));
+		}
 		v.setValue("ACTIVE", Path.parse("./status"));
 		v.setValue((pBaseUrl == null ? "" : pBaseUrl) + "/ebx-dataservices/rest/data/v1/B" + pHub.getHome().getKey().getName() + "/"
 			+ pHub.getAdaptationName().getStringName() + "/root/" + name, Path.parse("./url"));

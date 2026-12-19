@@ -153,6 +153,10 @@
   .xwform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .xwform select,.xwform input{font:inherit;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
   .xwform textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:7px 9px;width:100%;min-height:64px;box-sizing:border-box}
+  .xhtree{max-height:360px;overflow:auto;margin-top:6px;font-size:12.5px}.xhtree ul{list-style:none;margin:0;padding-left:16px;border-left:1px dashed var(--line)}.xhtree>ul{padding-left:0;border:0}
+  .xhtree li>span{display:inline-block;padding:3px 8px;margin:2px 0;border-radius:8px;cursor:grab;border:1px solid transparent}.xhtree li>span:hover{background:#f3f2fb}
+  .xhtree li>span.drop{border-color:var(--violet);background:#f5f0ff}.xhtree li>span.grp{font-weight:700}.xhtree li>span.ret{color:var(--muted);text-decoration:line-through}
+  .xhtop{margin-top:6px;padding:4px 8px;border:1px dashed var(--line);border-radius:8px;font-size:11.5px;color:var(--muted)}.xhtop.drop{border-color:var(--violet);background:#f5f0ff}
   .rgscope{display:flex;gap:6px;margin:8px 0}.rgscope label{flex:1;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;font-size:12px}
   .rgscope label b{display:block;font-size:13px}.rgscope input{margin-right:6px}.rgscope label:has(input:checked){border-color:var(--violet,#7F17FF);background:#f5f0ff}
   .rglist{margin-top:10px;font-size:12.5px}.rglist .rg{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:7px 0;flex-wrap:wrap}
@@ -319,6 +323,7 @@
     <div class="tab" data-tab="cls">Classifications</div>
     <div class="tab" data-tab="ls">Substances &amp; products</div>
     <div class="tab" data-tab="xw">Crosswalk</div>
+    <div class="tab" data-tab="usage">Usage</div>
     <div class="tab" data-tab="setup">Setup</div>
   </div>
 </header>
@@ -424,6 +429,14 @@
           <div class="xwform"><select id="xwldom"></select><select id="xwlval"></select></div>
           <div id="xwlin" style="margin-top:8px"></div>
         </div>
+        <div class="xwcard" id="xhcard"><h3>Hierarchy <small>drag a value onto another to place it under it, or onto the top bar · stewards · snapshots show the hierarchy as it was</small></h3>
+          <div class="xwform"><select id="xhdom"></select><select id="xhname"></select><select id="xhat"><option value="">Now</option></select></div>
+          <div class="xhtop" id="xhtop">⤒ Drop here for the top level</div>
+          <div class="xhtree" id="xhtree"><div class="mut">Choose a reference domain.</div></div>
+          <div class="xwform xhadd"><input id="xhlabel" placeholder="New value: label" size="18"><input id="xhcode" placeholder="Code (empty: generated)" size="16"><select id="xhparent"><option value="">At the top</option></select><button class="btn small violet" id="xhgo">Add</button>
+            <button class="btn small line" id="xhnew" title="A new alternative hierarchy of this domain">New hierarchy…</button></div>
+          <div class="xwout" id="xhout"><span class="mut">Local and Hybrid domains take new values; a code pattern (e.g. SEG-{0000}) generates the code. Global and linked lists change at their source.</span></div>
+        </div>
         <div class="xwcard" id="rgcard"><h3>Register reference data <small>a new list, approved by a steward other than you · same workflow for people and AI agents (MCP refdata_register_domain)</small></h3>
           <div class="rgscope">
             <label><input type="radio" name="rgscope" value="Global"><b>Global</b>The publisher's list (ISO, GS1, a regulator), from a hub table; nobody types values in.</label>
@@ -434,13 +447,36 @@
             <select id="rgcat"><option value="">Category…</option></select><input id="rgstd" placeholder="Standard, e.g. Incoterms 2020" size="20">
             <input id="rglang" placeholder="Languages (en,fr)" size="12"><input id="rgowner" placeholder="Owner" size="14">
             <span class="rgglobal"><input id="rgpub" placeholder="Publisher, e.g. ISO" size="14"> <input id="rgurl" placeholder="https://… publisher's list" size="22"></span>
+            <select id="rgsrc" title="Where the values come from"></select>
             <span class="rghub"><select id="rghub"><option value="">Hub table…</option></select> <input id="rgcode" placeholder="Code field, e.g. alpha2" size="14"> <input id="rglbl" placeholder="Label field, e.g. name" size="14"></span>
+            <span class="rgsub"><input id="rgfeed" placeholder="Feed, e.g. RefHub: Provider industry codes" size="30"> <select id="rgcad"><option value="">Refresh…</option><option>DAILY</option><option>WEEKLY</option><option>MONTHLY</option><option>QUARTERLY</option><option>ON_DEMAND</option></select>
+              <select id="rgred"><option value="">Licence: sending to applications…</option><option value="Allowed">Allowed: any application</option><option value="Entitled">Entitled applications only</option><option value="Internal">Internal: EBX only</option></select>
+              <input id="rgent" placeholder="Entitled applications (connector ids)" size="22"> <input id="rglic" placeholder="Licence terms, in words" size="26"> <input id="rgren" type="date" title="Licence renewal"> <input id="rgcost" placeholder="Cost owner" size="12">
+              <button class="btn small line" id="rgsim" type="button">Simulate the feed</button></span>
+            <span class="rglink"><input id="rgsds" placeholder="Dataspace (default: the hub's)" size="18"> <input id="rgsdset" placeholder="Dataset, e.g. MyModuleLists" size="18"> <input id="rgstab" placeholder="Table, e.g. Segment" size="14"> <input id="rgscode" placeholder="Code field" size="10"> <input id="rgslbl" placeholder="Label field" size="10"></span>
+            <input id="rgpat" class="rgpat" placeholder="Code pattern for new values, e.g. SEG-{0000} (optional)" size="30">
             <textarea id="rgdesc" placeholder="What the list is for (becomes its definition in the business glossary)"></textarea>
             <textarea id="rgvals" class="rglocal" placeholder="Values, one per line: code|label|synonyms (e.g. EXW|Ex Works|ex-works)"></textarea>
             <input id="rgreason" placeholder="Why it is needed" style="flex:1"><button class="btn small violet" id="rggo">Submit for approval</button></div>
           <div class="xwout" id="rgout"><span class="mut">Nothing exists until a reference data steward approves. Approval creates the domain in the master and its glossary term in the Data Catalog.</span></div>
           <div class="rglist" id="rglist"></div>
         </div>
+      </div>
+    </div>
+  </section>
+  <section id="usagesec" class="hidden">
+    <div class="xwbar"><div class="chips" id="uswin"><span class="chip" data-d="7">7 days</span><span class="chip on" data-d="30">30 days</span><span class="chip" data-d="90">90 days</span></div>
+      <div class="chips" id="usby"><span class="chip on" data-b="target">Reference data</span><span class="chip" data-b="consumer">Consumers</span><span class="chip" data-b="application">Applications</span><span class="chip" data-b="channel">Channels</span><span class="chip" data-b="operation">Operations</span></div>
+      <span class="mut" id="usstate"></span></div>
+    <div class="xwk" id="uskpis"></div>
+    <div class="xwgrid">
+      <div>
+        <div class="xwcard"><h3>Calls per day <small>REST API, MCP server and this page; refused and failed calls in colour</small></h3><div id="usdays"></div></div>
+        <div class="xwcard"><h3 id="ustoph">Top reference data</h3><div class="bars" id="ustop"><div class="mut">Loading…</div></div></div>
+      </div>
+      <div>
+        <div class="xwcard"><h3>Reference domains nobody called <small>in the period: candidates for review or retirement</small></h3><div id="usunused"><div class="mut">Loading…</div></div></div>
+        <div class="xwcard"><h3>Insight <small>dashboards, history and alerts (add-on ebx-addon-dpra)</small></h3><div id="usinsight"><div class="mut">Loading…</div></div></div>
       </div>
     </div>
   </section>
@@ -475,6 +511,12 @@
           Each reference domain becomes an approved business glossary term. Stewards only; the catalog keeps its owners, tags, scores and certifications.</p>
         <div class="tb"><button class="btn line" id="catCheck">Check</button><button class="btn violet" id="catSync">Publish to the catalog</button></div>
         <pre class="log" id="catlog"></pre></div>
+      <div class="scard wide"><h3>6 · Usage dashboard in Insight <small class="mut">optional, needs the Insight add-on (ebx-addon-dpra)</small></h3>
+        <p class="mut">Every call to the hub (REST API, MCP server, this page) is counted in its own dataset (RefDataUsage / RefHubUsage), never in the master.
+          This step adds the Insight indicators on it (calls per reference data, consumer, application and channel, refused and failed calls, freshness),
+          computed every day with their history, and the dashboard "Reference Data Hub usage". Administrators only; run it again at any time, it changes only what it added.</p>
+        <div class="tb"><button class="btn line" id="insCheck">Check</button><button class="btn violet" id="insInstall">Install the usage dashboard</button></div>
+        <pre class="log" id="inslog"></pre></div>
       <div class="scard wide"><h3>Hub configuration</h3>
         <p class="mut">What this page shows is data in EBX, governed like the rest of the hub: domains and their colours, which tabs
           appear and in which order, the map's colour options, and the classification systems of the explorer with their levels.
@@ -544,11 +586,12 @@ function applyViews() {
   const bar = document.querySelector('.tab').parentNode;
   CFG.views.forEach(x => { const t = bar.querySelector(`.tab[data-tab="${x.id}"]`); if (!t) return;
     if (x.label) t.textContent = x.label; t.classList.toggle('hidden', !x.on); bar.appendChild(t); });
+  if (!CFG.views.find(x => x.id === 'usage')) { const u = bar.querySelector('.tab[data-tab="usage"]'), st = bar.querySelector('.tab[data-tab="setup"]'); if (u && st) bar.insertBefore(u, st); }
   if (CFG.views.find(x => x.id === 'sources' && !x.on)) { const first = bar.querySelector('.tab:not(.hidden)'); if (first) first.click(); }
 }
 const CADENCE_DAYS = { DAILY:1, WEEKLY:7, MONTHLY:31, QUARTERLY:92 };
 const CONT = { AF:'Africa', AN:'Antarctica', AS:'Asia', EU:'Europe', NA:'North America', OC:'Oceania', SA:'South America' };
-const H = { Accept:'application/json', 'X-Requested-With':'XMLHttpRequest' };
+const H = { Accept:'application/json', 'X-Requested-With':'XMLHttpRequest', 'X-RefHub-Consumer':'Hub page' };
 const $ = s => document.querySelector(s);
 const fmt = n => n == null ? '–' : Number(n).toLocaleString('en-US');
 const esc = s => String(s ?? '').replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
@@ -775,8 +818,8 @@ try { const td = topDoc(); (td || document).addEventListener('fullscreenchange',
 $('#reload').onclick = async () => { await loadStats(); renderTiles(); renderKpis(); toast('Figures reloaded'); };
 
 /* ---------- tabs ---------- */
-const SECTIONS = { sources: '#sources', map: '#mapsec', cur: '#cursec', fx: '#fxsec', lang: '#langsec', cls: '#clssec', ls: '#lssec', xw: '#xwsec', setup: '#setupsec' };
-const DRAW = { map: () => drawMap(), cur: () => drawCurrencies(), fx: () => drawFx(), lang: () => drawLanguages(), cls: () => drawClasses(), ls: () => drawLs(), xw: () => drawCrosswalk(), setup: () => drawSetup() };
+const SECTIONS = { sources: '#sources', map: '#mapsec', cur: '#cursec', fx: '#fxsec', lang: '#langsec', cls: '#clssec', ls: '#lssec', xw: '#xwsec', usage: '#usagesec', setup: '#setupsec' };
+const DRAW = { map: () => drawMap(), cur: () => drawCurrencies(), fx: () => drawFx(), lang: () => drawLanguages(), cls: () => drawClasses(), ls: () => drawLs(), xw: () => drawCrosswalk(), usage: () => drawUsage(), setup: () => drawSetup() };
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
   for (const [k, sel] of Object.entries(SECTIONS)) $(sel).classList.toggle('hidden', t.dataset.tab !== k);
@@ -1652,6 +1695,7 @@ async function drawCrosswalk() {
   $('#xwdoms').innerHTML = all.map(d => `<option value="${esc(d.id)}">${esc(d.label)}</option>`).join('');
   const keepL = $('#xwldom').value; $('#xwldom').innerHTML = doms.map(opt).join(''); if (doms.some(d => d.id === keepL)) $('#xwldom').value = keepL;
   if (!$('#xwrdom').value && doms.length) $('#xwrdom').value = doms[0].id;
+  const keepH = $('#xhdom').value; $('#xhdom').innerHTML = '<option value="">Reference domain…</option>' + doms.map(opt).join(''); if (doms.some(d => d.id === keepH)) $('#xhdom').value = keepH;
   if (!xwData.wired) {
     xwData.wired = true; $('#xwq').onchange = () => { xwText = $('#xwq').value.trim(); xwOffset = 0; drawCrosswalk(); };
     $('#xwprev').onclick = () => { xwOffset = Math.max(0, xwOffset - XW_PAGE); drawCrosswalk(); };
@@ -1659,6 +1703,8 @@ async function drawCrosswalk() {
     $('#xwlang').onchange = () => { xwLang = $('#xwlang').value; xwRefValues = {}; drawCrosswalk(); if ($('#xwrcode').value) xwResolve(); };
     $('#xwqdom').onchange = drawQueue; $('#xwrgo').onclick = xwResolve; $('#xwrcode').onkeydown = e => { if (e.key === 'Enter') xwResolve(); };
     $('#xwldom').onchange = xwLineageValues; $('#xwlval').onchange = xwLineage;
+    $('#xhdom').onchange = () => { $('#xhname').value = ''; drawHier(); }; $('#xhname').onchange = () => { if ($('#xhname').value === '+') return newHier(); drawHier(); }; $('#xhat').onchange = drawHier;
+    $('#xhgo').onclick = addHierValue; $('#xhnew').onclick = newHier; xhSnapshots();
     $('#xwreview').onclick = async () => { const dom = $('#xwqdom').value; if (!dom) { toast('Choose an application first'); return; }
       try { const r = await xwApi(`/domains/${dom}/review`, { method: 'POST', body: JSON.stringify({ reason: 'Review of the crosswalk proposals of ' + dom }) });
         toast(`Change request started: ${r.title}. Open it from your work items.`, 6000); if (r.url) openRecord(r.url, r.title); }
@@ -1677,16 +1723,34 @@ async function rgApi(path, opt, extra) {
   return j;
 }
 function rgScope() { const c = document.querySelector('input[name=rgscope]:checked'); return c ? c.value : 'Local'; }
+const RG_SOURCES = { Global: [['Hub', 'From a hub table (the hub loads the publisher)'], ['Subscription', 'From a provider you subscribe to (connector feed)']],
+  Hybrid: [['Hub', 'Global part from a hub table'], ['Subscription', 'Global part from a subscription (connector feed)']],
+  Local: [['Typed', 'Typed by stewards'], ['Linked', 'Kept in another dataset (your own module): indexed here']] };
 function rgShow() {
-  const sc = rgScope();
+  const sc = rgScope(), was = $('#rgsrc').value;
+  $('#rgsrc').innerHTML = RG_SOURCES[sc].map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
+  if (RG_SOURCES[sc].some(x => x[0] === was)) $('#rgsrc').value = was;
+  const src = $('#rgsrc').value;
   document.querySelectorAll('.rgglobal').forEach(e => e.style.display = sc === 'Local' ? 'none' : '');
-  document.querySelectorAll('.rghub').forEach(e => e.style.display = sc === 'Local' ? 'none' : '');
-  document.querySelectorAll('.rglocal').forEach(e => e.style.display = sc === 'Global' ? 'none' : '');
+  document.querySelectorAll('.rghub').forEach(e => e.style.display = src === 'Hub' ? '' : 'none');
+  document.querySelectorAll('.rgsub').forEach(e => e.style.display = src === 'Subscription' ? '' : 'none');
+  document.querySelectorAll('.rglink').forEach(e => e.style.display = src === 'Linked' || src === 'Subscription' ? '' : 'none');
+  document.querySelectorAll('.rgpat').forEach(e => e.style.display = sc === 'Global' || src === 'Linked' ? 'none' : '');
+  document.querySelectorAll('.rglocal').forEach(e => e.style.display = sc === 'Global' || src === 'Linked' ? 'none' : '');
+  $('#rgstab').placeholder = src === 'Subscription' ? 'Table the feed fills (empty: the crosswalk values)' : 'Table, e.g. Segment';
   $('#rgvals').placeholder = sc === 'Hybrid' ? 'Your own values added to the global list, one per line: code|label|synonyms' : 'Values, one per line: code|label|synonyms (e.g. EXW|Ex Works|ex-works)';
+}
+async function rgSimulate() {
+  const feed = $('#rgfeed').value.trim(); if (!feed) { $('#rgout').innerHTML = '<span style="color:var(--late)">Name the feed first.</span>'; return; }
+  $('#rgsim').disabled = true; $('#rgout').innerHTML = '<span class="mut">Reading the provider through the feed (nothing is written)…</span>';
+  try { const r = await rgApi('/simulate', { method: 'POST', body: JSON.stringify({ feed }) });
+    $('#rgout').innerHTML = `${r.canSubmit ? '✓' : '✗'} ${esc(r.summary)}<br><span class="mut">${r.canSubmit ? 'You can submit: the steward sees this dry run with the request.' : 'Fix the feed in the connector accelerator: a request is submitted only with 0 errors.'}</span>`; }
+  catch (e) { $('#rgout').innerHTML = `<span style="color:var(--late)">${esc(e.message)}</span>`; }
+  finally { $('#rgsim').disabled = false; }
 }
 async function rgWire() {
   if ($('#rgcard').dataset.wired) return; $('#rgcard').dataset.wired = '1';
-  document.querySelectorAll('input[name=rgscope]').forEach(r => r.onchange = rgShow); rgShow();
+  document.querySelectorAll('input[name=rgscope]').forEach(r => r.onchange = rgShow); $('#rgsrc').onchange = rgShow; $('#rgsim').onclick = rgSimulate; rgShow();
   try { const t = await fetch('/ebx-reference-data/rest/v1/tables' + XWQ(), { credentials: 'include', headers: H }).then(r => r.json());
     const list = Array.isArray(t) ? t : (t.tables || []);
     $('#rghub').innerHTML = '<option value="">Hub table…</option>' + list.filter(x => !/^Xw/.test(x.name || x.table || '')).map(x => { const n = x.name || x.table; return `<option value="${esc(n)}">${esc(x.label || n)}</option>`; }).join('');
@@ -1697,9 +1761,13 @@ async function rgWire() {
 }
 async function rgSubmit() {
   const sc = rgScope(), v = id => $(id).value.trim() || undefined;
-  const body = { channel: 'Hub page', scope: sc, domainId: v('#rgid'), label: v('#rglabel'), category: v('#rgcat'), standard: v('#rgstd'), languages: v('#rglang'), owner: v('#rgowner'),
-    description: v('#rgdesc'), reason: v('#rgreason'), ...(sc !== 'Local' ? { publisher: v('#rgpub'), sourceUrl: v('#rgurl'), hubTable: v('#rghub'), hubCodeField: v('#rgcode'), hubLabelField: v('#rglbl') } : {}),
-    ...(sc !== 'Global' ? { initialValues: v('#rgvals') } : {}) };
+  const src = $('#rgsrc').value;
+  const body = { channel: 'Hub page', scope: sc, source: src, domainId: v('#rgid'), label: v('#rglabel'), category: v('#rgcat'), standard: v('#rgstd'), languages: v('#rglang'), owner: v('#rgowner'),
+    description: v('#rgdesc'), reason: v('#rgreason'), ...(sc !== 'Local' ? { publisher: v('#rgpub'), sourceUrl: v('#rgurl') } : {}),
+    ...(src === 'Hub' ? { hubTable: v('#rghub'), hubCodeField: v('#rgcode'), hubLabelField: v('#rglbl') } : {}),
+    ...(src === 'Linked' || src === 'Subscription' ? { sourceDataspace: v('#rgsds'), sourceDataset: v('#rgsdset'), hubTable: v('#rgstab'), hubCodeField: v('#rgscode'), hubLabelField: v('#rgslbl') } : {}),
+    ...(src === 'Subscription' ? { feed: v('#rgfeed'), cadence: v('#rgcad'), redistribution: v('#rgred'), entitledApplications: v('#rgent'), licenceTerms: v('#rglic'), licenceRenewal: v('#rgren'), costOwner: v('#rgcost') } : {}),
+    ...(sc !== 'Global' && src !== 'Linked' ? { initialValues: v('#rgvals'), codePattern: v('#rgpat') } : {}) };
   $('#rggo').disabled = true;
   try { const r = await rgApi('', { method: 'POST', body: JSON.stringify(body) });
     $('#rgout').innerHTML = `<b>${esc(r.id)}</b> · ${esc(r.scope)} ${esc(r.domainId)} · <b>${esc(r.status)}</b>${r.outcome ? ' · ' + esc(r.outcome) : ''}<br><span class="mut">${esc(r.next || '')}</span>`;
@@ -1852,6 +1920,7 @@ async function drawSetup() {
   }
   $('#prereq').innerHTML = out.join('');
   $('#installCfg').onclick = () => installConfig(false); $('#installDry').onclick = () => installConfig(true); $('#catCheck').onclick = () => catalogStep(false); $('#catSync').onclick = () => catalogStep(true);
+  $('#insCheck').onclick = () => insightStep(false); $('#insInstall').onclick = () => insightStep(true);
   drawCfgState();
   // static tables
   let man = {}; try { man = await seedJson('manifest.json'); } catch (e) { }
@@ -2030,6 +2099,148 @@ async function deriveGtins() {
   } catch (e) { log('Failed: ' + e.message); }
 }
 
+
+/* ---------- hierarchies: default (each value's parent) and alternative ones, drag and drop to move, snapshots to look back ---------- */
+let xhData = null;
+async function xhSnapshots() {
+  try { const l = await xwApi('/snapshots'); $('#xhat').innerHTML = '<option value="">Now</option>' + l.map(x => `<option value="${esc(x.name)}">${esc(x.label || x.name)} · ${esc(String(x.created || '').slice(0, 10))}</option>`).join(''); }
+  catch (e) { /* no snapshot list: only now */ }
+}
+async function drawHier() {
+  const dom = $('#xhdom').value; if (!dom) { $('#xhtree').innerHTML = '<div class="mut">Choose a reference domain.</div>'; return; }
+  const h = $('#xhname').value && $('#xhname').value !== '+' ? $('#xhname').value : '', at = $('#xhat').value;
+  try { xhData = await xwApi(`/domains/${encodeURIComponent(dom)}/hierarchy`, null, { ...(h ? { hierarchy: h } : {}), ...(at ? { at } : {}) }); }
+  catch (e) { $('#xhtree').innerHTML = `<div class="mut">${esc(e.message)}</div>`; return; }
+  const keep = h; $('#xhname').innerHTML = '<option value="">Default (each value\'s parent)</option>' + (xhData.hierarchies || []).map(x => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join('') + '<option value="+">+ New hierarchy…</option>';
+  $('#xhname').value = keep;
+  const nodes = xhData.nodes || [], kids = {}, codes = new Set(nodes.map(n => n.code));
+  nodes.forEach(n => { const p = n.parent && codes.has(n.parent) ? n.parent : ''; (kids[p] = kids[p] || []).push(n); });
+  Object.values(kids).forEach(l => l.sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || String(a.label).localeCompare(String(b.label))));
+  const ro = !!at, tree = p => (kids[p] || []).map(n => `<li><span draggable="${!ro}" data-code="${esc(n.code)}" class="${n.grouping ? 'grp' : ''} ${n.status === 'Retired' ? 'ret' : ''}">${esc(n.code)} · ${esc(n.label || '')}</span>${kids[n.code] ? '<ul>' + tree(n.code) + '</ul>' : ''}</li>`).join('');
+  $('#xhtree').innerHTML = nodes.length ? '<ul>' + tree('') + '</ul>' : `<div class="mut">${h ? 'This hierarchy is empty: drag nothing yet, add its first nodes below (values of the domain, or groupings with a label).' : 'No values in this domain yet.'}</div>`;
+  $('#xhparent').innerHTML = '<option value="">At the top</option>' + nodes.map(n => `<option value="${esc(n.code)}">${esc(n.code)} · ${esc(n.label || '')}</option>`).join('');
+  $('#xhtop').style.display = ro ? 'none' : ''; document.querySelector('.xhadd').style.display = ro ? 'none' : '';
+  if (ro) return;
+  const drop = async (code, parent) => { if (!code || code === parent) return;
+    try { await xwApi(`/domains/${encodeURIComponent(dom)}/hierarchy/move`, { method: 'POST', body: JSON.stringify({ code, parent: parent || null, ...(h ? { hierarchy: h } : {}) }) });
+      $('#xhout').innerHTML = `✓ ${esc(code)} moved ${parent ? 'under ' + esc(parent) : 'to the top'}`; drawHier(); }
+    catch (e) { $('#xhout').innerHTML = `<span style="color:var(--late)">${esc(e.message)}</span>`; } };
+  $('#xhtree').querySelectorAll('span[data-code]').forEach(el => {
+    el.ondragstart = ev => ev.dataTransfer.setData('text/plain', el.dataset.code);
+    el.ondragover = ev => { ev.preventDefault(); el.classList.add('drop'); }; el.ondragleave = () => el.classList.remove('drop');
+    el.ondrop = ev => { ev.preventDefault(); el.classList.remove('drop'); drop(ev.dataTransfer.getData('text/plain'), el.dataset.code); }; });
+  const top = $('#xhtop'); top.ondragover = ev => { ev.preventDefault(); top.classList.add('drop'); }; top.ondragleave = () => top.classList.remove('drop');
+  top.ondrop = ev => { ev.preventDefault(); top.classList.remove('drop'); drop(ev.dataTransfer.getData('text/plain'), ''); };
+}
+async function addHierValue() {
+  const dom = $('#xhdom').value, h = $('#xhname').value && $('#xhname').value !== '+' ? $('#xhname').value : '';
+  const label = $('#xhlabel').value.trim(), code = $('#xhcode').value.trim(), parent = $('#xhparent').value;
+  if (!dom || !label && !code) { $('#xhout').innerHTML = '<span style="color:var(--late)">Choose a domain and give a label.</span>'; return; }
+  try {
+    if (h) { // an alternative hierarchy: place an existing value, or create a grouping node (a code that is not a value, with its label)
+      if (!code) throw new Error('Give the code: a value of the domain, or a new grouping code (e.g. EMEA) with its label');
+      await xwApi(`/domains/${encodeURIComponent(dom)}/hierarchy/move`, { method: 'POST', body: JSON.stringify({ hierarchy: h, code, parent: parent || null, ...(label ? { label } : {}) }) });
+      $('#xhout').innerHTML = `✓ ${esc(code)} placed in ${esc(h)}`;
+    } else {
+      const r = await xwApi(`/domains/${encodeURIComponent(dom)}/values`, { method: 'POST', body: JSON.stringify({ label, ...(code ? { code } : {}), ...(parent ? { parentCode: parent } : {}) }) });
+      $('#xhout').innerHTML = `✓ ${esc(r.code)} · ${esc(r.label)} added${r.generated ? ' (code generated)' : ''}`;
+    }
+    $('#xhlabel').value = ''; $('#xhcode').value = ''; drawHier();
+  } catch (e) { $('#xhout').innerHTML = `<span style="color:var(--late)">${esc(e.message)}</span>`; }
+}
+async function newHier() {
+  const dom = $('#xhdom').value; if (!dom) { toast('Choose a reference domain first'); $('#xhname').value = ''; return; }
+  const label = $('#xhlabel').value.trim();
+  if (!label) { $('#xhname').value = ''; $('#xhout').innerHTML = '<span class="mut">Type the name of the new hierarchy (e.g. Sales regions) in the label box, then New hierarchy.</span>'; $('#xhlabel').focus(); return; }
+  $('#xhlabel').value = '';
+  const id = label.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'HIERARCHY';
+  try { await xwApi(`/domains/${encodeURIComponent(dom)}/hierarchies`, { method: 'POST', body: JSON.stringify({ id, label }) });
+    await drawHier(); $('#xhname').value = id; drawHier(); $('#xhout').innerHTML = `✓ Hierarchy ${esc(label)} created: add its grouping nodes (code + label) and place the values.`; }
+  catch (e) { $('#xhout').innerHTML = `<span style="color:var(--late)">${esc(e.message)}</span>`; $('#xhname').value = ''; }
+}
+/* ---------- usage statistics (REST /v1/usage) and the Insight usage dashboard ---------- */
+const US = { days: 30, by: 'target' };
+const US_BY = { target: 'Top reference data', consumer: 'Top consumers (EBX logins)', application: 'Top applications', channel: 'Channels', operation: 'Top operations' };
+let usageReady = false;
+async function drawUsage() {
+  if (!usageReady) {
+    usageReady = true;
+    $('#uswin').querySelectorAll('.chip').forEach(c => c.onclick = () => { $('#uswin').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c)); US.days = +c.dataset.d; drawUsage(); });
+    $('#usby').querySelectorAll('.chip').forEach(c => c.onclick = () => { $('#usby').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c)); US.by = c.dataset.b; drawUsage(); });
+  }
+  $('#ustoph').textContent = US_BY[US.by];
+  let j;
+  try {
+    const r = await fetch('/ebx-reference-data/rest/v1/usage' + XWQ({ days: US.days, by: US.by, top: 15 }), { headers: H, credentials: 'include' });
+    j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  } catch (e) { $('#ustop').innerHTML = `<div class="mut">${esc(e.message)}</div>`; $('#uskpis').innerHTML = ''; $('#usdays').innerHTML = ''; $('#usunused').innerHTML = ''; drawInsightBox(); return; }
+  const rec = j.recorder || {};
+  $('#usstate').textContent = rec.enabled === false ? 'Recording is off (ebx.refdata.usage=false)' : `recorded in ${rec.dataspace} / ${rec.dataset} · calls kept ${rec.retentionDays} days, daily totals kept` + (rec.dropped ? ` · ${fmt(rec.dropped)} not recorded` : '');
+  if (j.message) { $('#ustop').innerHTML = `<div class="mut">${esc(j.message)}</div>`; return; }
+  const t = j.totals || {};
+  $('#uskpis').innerHTML = [[fmt(t.calls), 'calls'], [fmt(t.consumers), 'consumers'], [fmt(t.referenceData), 'reference data called'], [fmt(t.refused), 'refused (4xx)'], [fmt(t.errors), 'failed (5xx)'], [t.averageMs == null ? '–' : fmt(t.averageMs) + ' ms', 'average time']]
+    .map(([b, l]) => `<div><b>${b}</b><span>${esc(l)}</span></div>`).join('');
+  // calls per day: one column per day, refused and failed stacked on top in colour
+  const days = j.perDay || [], max = Math.max(1, ...days.map(d => d.calls));
+  $('#usdays').innerHTML = days.length ? `<div style="display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:8px">` + days.map(d => {
+    const ok = d.calls - d.refused - d.errors, h = x => Math.max(0, Math.round(110 * x / max));
+    return `<div title="${esc(d.day)}: ${fmt(d.calls)} calls · ${fmt(d.refused)} refused · ${fmt(d.errors)} failed" style="flex:1;display:flex;flex-direction:column-reverse;min-width:3px">
+      <i style="height:${h(ok)}px;background:var(--violet);border-radius:2px 2px 0 0"></i><i style="height:${h(d.refused)}px;background:var(--due)"></i><i style="height:${h(d.errors)}px;background:var(--late)"></i></div>`; }).join('') + '</div>'
+    + `<div class="mut" style="display:flex;justify-content:space-between;font-size:11px"><span>${esc(days[0].day)}</span><span>${esc(days[days.length - 1].day)}</span></div>` : '<div class="mut">No call in this period yet.</div>';
+  const top = j.top || [], tmax = Math.max(1, ...top.map(x => x.calls));
+  $('#ustop').innerHTML = top.length ? top.map(x => `<div class="bar" title="${fmt(x.calls)} calls · ${fmt(x.refused)} refused · ${fmt(x.errors)} failed · ${x.averageMs == null ? '–' : fmt(x.averageMs) + ' ms'} on average">
+      <span class="bl">${esc(x[US.by])}</span><span class="bv">${fmt(x.calls)}${x.errors ? ` <small style="color:var(--late)">${fmt(x.errors)} failed</small>` : ''}</span>
+      <i style="width:${Math.round(100 * x.calls / tmax)}%;background:var(--violet)"></i></div>`).join('') : '<div class="mut">No call in this period yet.</div>';
+  const un = j.unusedDomains || [];
+  $('#usunused').innerHTML = un.length ? `<div class="chips">${un.map(d => `<span class="chip">${esc(d)}</span>`).join(' ')}</div><p class="mut" style="margin-top:8px">${fmt(un.length)} reference domain(s) without a single call in ${US.days} days. A list nobody uses can be retired through a change request; Crosswalk › lineage shows which applications still map to it.</p>`
+    : '<div class="mut">Every reference domain was called in this period.</div>';
+  drawInsightBox();
+}
+async function drawInsightBox() {
+  let st = {};
+  try { st = (await (await fetch('/ebx-reference-data/rest/v1/status', { headers: H, credentials: 'include' })).json()).insight || {}; } catch (e) { /* shown below */ }
+  $('#usinsight').innerHTML = !st.addon ? '<div class="mut">The Insight add-on is not installed on this server: the figures above come from the hub itself.</div>'
+    : `<div class="${st.functionRegistered ? 'ok' : 'ko'}">${st.functionRegistered ? '✓' : '·'} function ${esc(st.function)}: ${esc(st.state)}</div>`
+      + `<p class="mut">Setup › 6 installs the indicators and the dashboard "Reference Data Hub usage"; Insight computes them every day and keeps their history. Open it from the perspective (Hub › Usage dashboard) or from Insight's dashboards.</p>`;
+}
+/* Insight configuration is data (dataset ebx-addon-dpra-configuration): written with the administrator's own session. Fixed ids: running the step again updates what it added and nothing else. */
+const INS = { base: DSR('ebx-addon-dpra-configuration', 'ebx-addon-dpra-configuration', ''), fn: '[RefHub] Calls',
+  TABLE: 'f89e668f-f415-4747-bbe0-6b839021060c', ON_DEMAND: '5f45a8e1-c972-4068-9ea1-7f6690388319', SCHEDULE: 'df55c4a6-a610-4dea-9c9c-dbe3b92d63d0', DAILY: '9d70ee0a-d645-42bb-9c20-2b015dc92abe',
+  NO_PERIOD: '184b4b84-d4fd-4496-b37b-ea20abbeaac9', BAR: 'e80e1d72-622c-4210-ae5a-b721b505aae6', COLUMN: '59c0ddef-d3f1-4852-a52b-4648cc76abd8', DONUT: '3297d6d7-84c7-4d81-a79f-6bec53359a9d', CARD: '1e76f993-9799-4643-98db-459d17130245',
+  LARGE: '2d06cbda-0a42-11ec-9a03-0242ac130003', SMALL: '2eac57fe-0a40-11ec-9a03-0242ac130003',
+  assets: { daily: '7ef10000-0e1d-4c0a-9a01-00000000a001', event: '7ef10000-0e1d-4c0a-9a01-00000000a002' },
+  dashboard: '7ef10000-0e1d-4c0a-9a01-00000000d001', sections: { calls: '7ef10000-0e1d-4c0a-9a01-00000000e001', quality: '7ef10000-0e1d-4c0a-9a01-00000000e002' },
+  indicators: [
+    ['7ef10000-0e1d-4c0a-9a01-00000000b001', 'Calls per reference data', 'Calls of the last 30 days per reference domain or hub table', 'target', 'calls', 'calls', 0],
+    ['7ef10000-0e1d-4c0a-9a01-00000000b002', 'Calls per consumer', 'Calls of the last 30 days per EBX login', 'consumer', 'calls', 'calls', 1],
+    ['7ef10000-0e1d-4c0a-9a01-00000000b003', 'Calls per application', 'Calls of the last 30 days per calling application (X-RefHub-Consumer)', 'application', 'calls', 'calls', 2],
+    ['7ef10000-0e1d-4c0a-9a01-00000000b004', 'Calls per channel', 'REST API, MCP server or hub page, last 30 days', 'channel', 'calls', 'calls', 3],
+    ['7ef10000-0e1d-4c0a-9a01-00000000b005', 'Refused calls per reference data', 'Calls answered 4xx (refused, not found, not allowed), last 30 days', 'target', 'refused', 'quality', 0],
+    ['7ef10000-0e1d-4c0a-9a01-00000000b006', 'Failed calls per operation', 'Calls answered 5xx, last 30 days', 'operation', 'errors', 'quality', 1],
+    ['7ef10000-0e1d-4c0a-9a01-00000000b007', 'Average time per operation (ms)', 'Average answer time of each endpoint or MCP tool, last 30 days', 'operation', 'averageMs', 'quality', 2] ] };
+async function insightStep(write) {
+  const log = logTo($('#inslog')); $('#inslog').textContent = '';
+  try {
+    const st = (await (await fetch('/ebx-reference-data/rest/v1/status', { headers: H, credentials: 'include' })).json());
+    if (!st.insight || !st.insight.addon) { log('The Insight add-on (ebx-addon-dpra) is not installed on this server: the Usage tab works without it.'); return; }
+    if (!st.usage || !st.usage.installed) { log('The usage dataset RefDataUsage / RefHubUsage does not exist yet: restart EBX with this module (1.7+).'); return; }
+    const fns = await restAll(INS.base + 'Function');
+    const fn = fns.find(r => v(r, 'code') === INS.fn);
+    if (!fn) { log(`The function ${INS.fn} is not registered yet (${st.insight.state}). It registers itself a minute after EBX starts; try again shortly.`); return; }
+    const fnId = v(fn, 'id');
+    log(`Insight ready: function ${INS.fn} (${fnId.slice(0, 8)}…), usage dataset ${st.usage.dataspace} / ${st.usage.dataset}, ${fmt(st.usage.written)} calls recorded since the start.`);
+    if (!write) { log('Check only: nothing written.'); return; }
+    const run = await fetch('/ebx-reference-data/rest/v1/setup/insight/install', { method: 'POST', headers: JH, credentials: 'include', body: '{}' });
+    const rj = await run.json().catch(() => ({}));
+    if (!run.ok) throw new Error(rj.error || ('HTTP ' + run.status));
+    log(`  Written in Insight: ${rj.assets} assets (usage tables), ${(rj.indicators || []).length} indicators, the dashboard, ${rj.sections} sections, ${rj.tiles} tiles.`);
+    (rj.executions || []).forEach(x => log(`  ${INS.indicators.find(i => i[0] === x.indicator)[1]}: ${x.error ? 'not computed: ' + x.error : fmt(x.results) + ' result(s)'}`));
+    log('Done: Insight › dashboards › "Reference Data Hub usage". The indicators run every day at 06:00 and on demand.');
+    toast('Usage dashboard installed in Insight');
+  } catch (e) { log('Failed: ' + e.message); }
+}
+
 /* ---------- boot ---------- */
 (async () => {
   try {
@@ -2045,7 +2256,7 @@ async function deriveGtins() {
     countries.forEach(c => { byA2[c.alpha2] = c; if (c.numericCode) byNum[+c.numericCode] = c; });
     renderTiles(); renderKpis();
     await loadStats(); renderTiles(); renderKpis();
-    const HASH = { '#map': 'map', '#currencies': 'cur', '#fx': 'fx', '#languages': 'lang', '#classifications': 'cls', '#substances': 'ls', '#products': 'ls', '#crosswalk': 'xw', '#setup': 'setup' };
+    const HASH = { '#map': 'map', '#currencies': 'cur', '#fx': 'fx', '#languages': 'lang', '#classifications': 'cls', '#substances': 'ls', '#products': 'ls', '#crosswalk': 'xw', '#usage': 'usage', '#setup': 'setup' };
     if (!sources.length && location.hash !== '#setup') { toast('This hub is empty: start with Setup', 6000); location.hash = '#setup'; }
     if (HASH[location.hash]) { document.querySelector('.kpis').classList.add('hidden'); document.querySelector('header p').classList.add('hidden'); document.querySelector(`[data-tab=${HASH[location.hash]}]`).click(); }
   } catch (e) { $('#tiles').innerHTML = `<p style="color:#b42318">Could not load the hub: ${esc(e.message)}. Are you signed in to EBX?</p>`; }

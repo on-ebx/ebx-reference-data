@@ -88,6 +88,20 @@ MCP tools on `/ebx-reference-data/rest/mcp`: `crosswalk_coverage`, `crosswalk_re
 `crosswalk_lineage` (refused on sensitive domains), `crosswalk_review_queue` (read-only) and `crosswalk_request_review`
 (starts a change request; agents never map a code themselves).
 
+## Hierarchies and new values (1.7)
+
+- **Default hierarchy**: each reference value's *Parent*. **Alternative hierarchies** (*Crosswalk: hierarchies*,
+  *Crosswalk: hierarchy nodes*): other arrangements of the same values, e.g. sales regions over countries, with grouping
+  nodes that exist only in the hierarchy (EMEA). The trigger refuses a parent outside the hierarchy and any cycle.
+- Hub page › Crosswalk › *Hierarchy*: pick a domain and a hierarchy, drag a value onto another to place it under it (or
+  onto the top bar), add values and groupings, create a new hierarchy. Pick a snapshot to see it as it was (read only).
+- API: `GET /v1/crosswalk/domains/{domain}/hierarchy?hierarchy=&at=`, `POST …/hierarchies`, `POST …/hierarchy/move`,
+  `GET /v1/crosswalk/snapshots`; MCP `crosswalk_hierarchy`, `crosswalk_move`.
+- **New values**: `POST /v1/crosswalk/domains/{domain}/values` (MCP `crosswalk_add_value`) adds a value to a Local or
+  Hybrid domain (origin Local). Without a code, the domain's *Code pattern* gives the next one (`SEG-{0000}` → SEG-0001,
+  SEG-0002...; *Next number* keeps the count). Global and Linked lists change at their source.
+- Moves and new values in the master are for stewards (the master lock); others go through a change request.
+
 ## Registering a new list
 
 New reference domains (Global, Hybrid or Local) are registered through the governed workflow `RefDataRegistration`,

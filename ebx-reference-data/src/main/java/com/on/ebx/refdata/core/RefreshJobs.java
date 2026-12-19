@@ -309,7 +309,23 @@ public final class RefreshJobs
 		RefreshJobs.JOBS.put(job.id, job);
 		try
 		{
-			RefreshJobs.executor().execute(() -> RefreshJobs.run(job, feed, base, keys));
+			final Runnable after = pDryRun || !pSourceId.startsWith(com.on.ebx.refdata.crosswalk.Subscriptions.SOURCE_PREFIX) ? null
+				: com.on.ebx.refdata.crosswalk.Subscriptions.reindexAfter(pHub, pSourceId);
+			RefreshJobs.executor().execute(() -> {
+				RefreshJobs.run(job, feed, base, keys);
+				if (after != null && !"FAILED".equals(job.status))
+				{
+					try
+					{
+						after.run();
+						job.progress = "Done, values indexed in the crosswalk";
+					}
+					catch (final RuntimeException ex)
+					{
+						job.errors.add("Indexing in the crosswalk: " + RefreshJobs.safe(ex.getMessage()));
+					}
+				}
+			});
 		}
 		catch (final java.util.concurrent.RejectedExecutionException ex)
 		{

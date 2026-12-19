@@ -31,14 +31,17 @@ import com.orchestranetworks.rest.inject.SessionContext;
 public final class CrosswalkResource
 {
 	private final SessionContext sessionContext;
+	private final jakarta.servlet.http.HttpServletRequest request;
 
-	public CrosswalkResource(@Context final SessionContext pSessionContext)
+	public CrosswalkResource(@Context final SessionContext pSessionContext, @Context final jakarta.servlet.http.HttpServletRequest pRequest)
 	{
 		this.sessionContext = pSessionContext;
+		this.request = pRequest;
 	}
 
 	private RefDataService service(final String pDs, final String pDataset)
 	{
+		UsageFilter.caller(this.request, this.sessionContext.getSession());
 		return new RefDataService(this.sessionContext.getRepository(), this.sessionContext.getSession(), this.sessionContext.getLocale(), pDs, pDataset);
 	}
 
@@ -218,5 +221,66 @@ public final class CrosswalkResource
 		@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
 	{
 		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).publish(pDomain, pDryRun));
+	}
+
+	/** Adds a value to a Local or Hybrid domain; without a code, the domain's code pattern gives one. Body: {"label", "code"?, "parentCode"?, "synonyms"?}. */
+	@POST
+	@Path("/domains/{domain}/values")
+	@Consumes({ MediaType.APPLICATION_JSON, MediaType.WILDCARD })
+	public Response addValue(@PathParam("domain") final String pDomain, final java.io.InputStream pBody, @QueryParam("ds") final String pDs,
+		@QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> {
+			final Map<String, Object> body = CrosswalkResource.body(pBody, 16 * 1024);
+			return this.crosswalk(pDs, pDataset).addValue(pDomain, MiniJson.text(body, "code"), MiniJson.text(body, "label"), MiniJson.text(body, "parentCode"),
+				MiniJson.text(body, "synonyms"));
+		});
+	}
+
+	/** A hierarchy of the domain: the default one (each value's parent) or an alternative one; at: a snapshot, to see it as it was. */
+	@GET
+	@Path("/domains/{domain}/hierarchy")
+	public Response hierarchy(@PathParam("domain") final String pDomain, @QueryParam("hierarchy") final String pHierarchy, @QueryParam("at") final String pAt,
+		@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).hierarchy(pDomain, pHierarchy == null || pHierarchy.isEmpty() || "default".equals(pHierarchy) ? null : pHierarchy,
+			pAt == null || pAt.isEmpty() ? null : pAt));
+	}
+
+	/** Creates an alternative hierarchy. Body: {"id", "label", "description"?}. */
+	@POST
+	@Path("/domains/{domain}/hierarchies")
+	@Consumes({ MediaType.APPLICATION_JSON, MediaType.WILDCARD })
+	public Response createHierarchy(@PathParam("domain") final String pDomain, final java.io.InputStream pBody, @QueryParam("ds") final String pDs,
+		@QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> {
+			final Map<String, Object> body = CrosswalkResource.body(pBody, 16 * 1024);
+			return this.crosswalk(pDs, pDataset).createHierarchy(pDomain, MiniJson.text(body, "id"), MiniJson.text(body, "label"), MiniJson.text(body, "description"));
+		});
+	}
+
+	/** Moves a node. Body: {"code", "parent" (null: top), "hierarchy"? (default: the values' own), "label"? (a grouping node), "order"?}. */
+	@POST
+	@Path("/domains/{domain}/hierarchy/move")
+	@Consumes({ MediaType.APPLICATION_JSON, MediaType.WILDCARD })
+	public Response move(@PathParam("domain") final String pDomain, final java.io.InputStream pBody, @QueryParam("ds") final String pDs,
+		@QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> {
+			final Map<String, Object> body = CrosswalkResource.body(pBody, 16 * 1024);
+			final String h = MiniJson.text(body, "hierarchy");
+			final Object order = body.get("order");
+			return this.crosswalk(pDs, pDataset).move(pDomain, h == null || h.isEmpty() || "default".equals(h) ? null : h, MiniJson.text(body, "code"),
+				MiniJson.text(body, "parent"), MiniJson.text(body, "label"), order instanceof Number ? Integer.valueOf(((Number) order).intValue()) : null);
+		});
+	}
+
+	/** The snapshots of the hub's dataspace, for point-in-time views. */
+	@GET
+	@Path("/snapshots")
+	public Response snapshots(@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> this.crosswalk(pDs, pDataset).snapshots());
 	}
 }

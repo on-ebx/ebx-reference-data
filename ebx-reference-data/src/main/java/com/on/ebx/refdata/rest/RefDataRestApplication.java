@@ -20,6 +20,7 @@ public final class RefDataRestApplication extends RESTApplicationAbstract
 			pConfigurator.register(RefDataMcpEndpoint.class);
 			pConfigurator.register(CsrfGuard.class);
 			pConfigurator.register(SecurityHeaders.class);
+			pConfigurator.register(UsageFilter.class);
 		});
 	}
 }

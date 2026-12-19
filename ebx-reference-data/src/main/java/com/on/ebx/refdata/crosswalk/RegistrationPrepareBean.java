@@ -75,7 +75,7 @@ public final class RegistrationPrepareBean extends ScriptTaskBean
 		pContext.registerDataSpaceToCloseOnProcessInstanceTermination(BranchKey.forBranchName(name));
 		this.childDataspace = name;
 		final Adaptation ds = child.findAdaptationOrNull(AdaptationName.forName(this.dataset));
-		final List<String[]> values = Registrations.values(p.get("initialValues"));
+		final List<String[]> values = Registrations.values(p.get("initialValues"), p.get("codePattern"));
 		final String language = p.get("languages") == null ? "en" : p.get("languages").replace(" ", "").split(",")[0];
 		final ProcedureResult done = ProgrammaticService.createForSession(pContext.getSession(), child).execute(pProcedure -> {
 			pProcedure.setAllPrivileges(true);
@@ -92,7 +92,27 @@ public final class RegistrationPrepareBean extends ScriptTaskBean
 				}
 			}
 			d.setValue(Boolean.valueOf(p.get("sensitive")), XwPaths.SENSITIVE);
+			d.setValue(Registrations.date(p.get("licenceRenewal")), XwPaths.RENEWAL);
+			if (p.get("source") == null)
+			{
+				d.setValue(p.get("hubTable") == null ? "Typed" : "Hub", XwPaths.SOURCE);
+			}
 			d.setValue(this.registrationId, XwPaths.REGISTRATION_FIELD);
+			if (p.get("codePattern") != null && CodePattern.valid(p.get("codePattern")))
+			{
+				int generated = 0;
+				for (final String[] v : values)
+				{
+					for (long n = 1; n <= values.size(); n++)
+					{
+						if (CodePattern.format(p.get("codePattern"), n).equals(v[0]))
+						{
+							generated = (int) Math.max(generated, n);
+						}
+					}
+				}
+				d.setValue(Integer.valueOf(generated + 1), XwPaths.CODE_NEXT);
+			}
 			d.setValue("Registered by " + this.registrationId + (p.get("reason") == null ? "" : ": " + Registrations.cut4000(p.get("reason"))),
 				Path.parse("./lifecycle/changeNote"));
 			pProcedure.doCreateOccurrence(d, domains);
@@ -117,13 +137,13 @@ public final class RegistrationPrepareBean extends ScriptTaskBean
 			return;
 		}
 		String global = "";
-		if (p.get("hubTable") != null)
+		if (p.get("hubTable") != null && !"Subscription".equals(p.get("source")))
 		{
 			try
 			{
 				final Map<String, Object> sync = new Crosswalk(HubData.open(repository, pContext.getSession(), name, this.dataset, Locale.ENGLISH), Locale.ENGLISH)
 					.privileged().syncHub(p.get("domainId"));
-				global = sync.get("created") + " global values from " + p.get("hubTable") + ", ";
+				global = sync.get("created") + ("Local".equals(p.get("scope")) ? " values linked from " + (p.get("sourceDataset") == null ? "" : p.get("sourceDataset") + " ") : " global values from ") + p.get("hubTable") + ", ";
 			}
 			catch (final RuntimeException ex)
 			{
@@ -145,6 +165,8 @@ public final class RegistrationPrepareBean extends ScriptTaskBean
 			p.put(f, Registrations.trim(pRegistration.getString(Path.parse("./" + f))));
 		}
 		p.put("sensitive", String.valueOf(Boolean.TRUE.equals(pRegistration.get(XwPaths.SENSITIVE))));
+		final Object renewal = pRegistration.get(XwPaths.RENEWAL);
+		p.put("licenceRenewal", renewal instanceof java.util.Date ? new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format((java.util.Date) renewal) : null);
 		p.put("initialValues", pRegistration.getString(Registrations.INITIAL_VALUES));
 		p.put("reason", pRegistration.getString(Registrations.REASON));
 		return p;

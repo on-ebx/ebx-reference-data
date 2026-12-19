@@ -33,6 +33,7 @@ cmp -s "$openapi" "${TMPDIR:-/tmp}/refdata-openapi.before" || { cp "${TMPDIR:-/t
 
 step "data model governed (lifecycle, triggers, toolbars, master lock)"
 python3 -I "$tools_dir/governance_xsd.py" --check || bad "the data model lacks its governance layer: run python3 tools/governance_xsd.py"
+python3 -I "$tools_dir/usage_xsd.py" --check || bad "RefHubUsage.xsd differs from tools/usage_xsd.py: run it"
 
 step "governance workflows: every \${variable} they use is declared, every node is linked"
 python3 -I - "$webapp/www/refhub/seed/workflow-RefDataChangeRequest.json" "$webapp/www/refhub/seed/workflow-RefDataRegistration.json" <<'PY' || fail=1

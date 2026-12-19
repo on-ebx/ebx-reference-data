@@ -25,6 +25,9 @@ import com.orchestranetworks.service.ServiceGroupKey;
 @WebListener
 public final class RefDataModuleRegistration extends ModuleRegistrationListener
 {
+	private static volatile com.orchestranetworks.instance.Repository repository;
+	private static volatile com.orchestranetworks.service.Session usageSession;
+
 	public static final ServiceGroupKey SERVICE_GROUP = ServiceGroupKey.forServiceGroupInModule(RefDataPaths.MODULE, "ReferenceData");
 
 	/** The REST API ({@code /rest/v1}) and the MCP server ({@code /rest/mcp}), on the EBX REST Toolkit. */
@@ -39,6 +42,7 @@ public final class RefDataModuleRegistration extends ModuleRegistrationListener
 	public void handleRepositoryShutdown()
 	{
 		com.on.ebx.refdata.core.RefreshJobs.shutdown();
+		com.on.ebx.refdata.core.Usage.stop(RefDataModuleRegistration.repository, RefDataModuleRegistration.usageSession);
 		super.handleRepositoryShutdown();
 	}
 
@@ -66,5 +70,10 @@ public final class RefDataModuleRegistration extends ModuleRegistrationListener
 			pContext.getLoggingCategory());
 		PerspectiveInstaller.install(pContext.getRepository(), pContext.createSystemUserSession("reference-data-perspective"),
 			pContext.getLoggingCategory());
+		// usage statistics: the module's own bookkeeping, written with the module's session
+		RefDataModuleRegistration.repository = pContext.getRepository();
+		RefDataModuleRegistration.usageSession = pContext.createSystemUserSession("reference-data-usage");
+		com.on.ebx.refdata.core.Usage.start(pContext.getRepository(), RefDataModuleRegistration.usageSession, pContext.getLoggingCategory());
+		com.on.ebx.refdata.insight.Insight.registerLater(pContext.getLoggingCategory());
 	}
 }

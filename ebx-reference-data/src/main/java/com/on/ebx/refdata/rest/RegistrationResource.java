@@ -39,6 +39,7 @@ public final class RegistrationResource
 
 	private RefDataService service(final String pDs, final String pDataset)
 	{
+		UsageFilter.caller(this.request, this.sessionContext.getSession());
 		return new RefDataService(this.sessionContext.getRepository(), this.sessionContext.getSession(), this.sessionContext.getLocale(), pDs, pDataset);
 	}
 
@@ -112,5 +113,18 @@ public final class RegistrationResource
 	{
 		final String base = this.request.getScheme() + "://" + this.request.getServerName() + ":" + this.request.getServerPort();
 		return RefDataResource.answer(() -> this.service(pDs, pDataset).catalogSync(pDryRun, base));
+	}
+
+	/** Reads a subscription's feed without writing anything: what Submit will check (0 errors). Body: {"feed": "RefHub: ..."}. */
+	@POST
+	@Path("/registrations/simulate")
+	@jakarta.ws.rs.Consumes({ MediaType.APPLICATION_JSON, MediaType.WILDCARD })
+	public Response simulate(final java.io.InputStream pBody, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> {
+			this.service(pDs, pDataset);
+			final Map<String, Object> body = CrosswalkResource.body(pBody, 16 * 1024);
+			return com.on.ebx.refdata.crosswalk.Registrations.simulate(this.sessionContext.getSession(), com.on.ebx.refdata.core.MiniJson.text(body, "feed"));
+		});
 	}
 }

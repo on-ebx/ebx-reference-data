@@ -40,6 +40,8 @@ lost). The full list of what the installation and Setup create: USER-GUIDE.md â€
 | `ebx.refdata.stewardRole` | `ReferenceDataSteward` | role that approves change requests |
 | `ebx.refdata.deleteGuard` | `true` | `false`: a delete no longer checks the records that refer to it (bulk clean-ups) |
 | `ebx.refdata.fourEyes` | `true` | `false`: a requester may approve their own change request |
+| `ebx.refdata.usage` | `true` | `false`: calls are not recorded (no usage dataset is created) |
+| `ebx.refdata.usage.retentionDays` | `30` | days the individual calls are kept; the daily totals stay |
 
 ## Monitoring
 
@@ -47,6 +49,17 @@ lost). The full list of what the installation and Setup create: USER-GUIDE.md â€
 - `GET /ebx-reference-data/rest/v1/sources`: per source, record count, last refresh, cadence; a source whose last refresh is
   older than its cadence is what to alert on.
 - `GET /ebx-reference-data/rest/v1/jobs`: refresh jobs of the last 24 hours (the caller's; all of them for an administrator).
+- **Usage** (1.7): every call to the REST API, the MCP server and the hub page is counted in the dataset
+  `RefDataUsage / RefHubUsage` (kept apart from the governed master: no history, no change request): *Usage: calls*
+  (one row per call: who, application from the `X-RefHub-Consumer` header, channel, operation, reference data, status,
+  time; purged after the retention) and *Usage: daily totals*. Nothing of the request body or the answer is kept.
+  Hub page â€º *Usage*, `GET /v1/usage` and MCP `refdata_usage` (stewards) show calls per reference data, consumer,
+  application, channel and operation, refused and failed calls, and the reference domains nobody called.
+  With the Insight add-on (`ebx-addon-dpra`), Setup â€º 6 installs indicators and the dashboard *Reference Data Hub usage*
+  (computed every day at 06:00, with history), on the function *[RefHub] Calls* the module registers a minute after start.
+  The install (`POST /v1/setup/insight/install`, administrators) writes only the module's own Insight records; the
+  dashboard's owner is the administrator profile and the steward role views it.
+  Publish to the catalog writes each hub table's calls of the last 30 days into the asset's *Queries (30 days)*.
 - Log lines start with `[refdata]` in the EBX kernel log and in `ebx-reference-data.log`. An error answer of the API never
   carries a stack trace; the log has it.
 

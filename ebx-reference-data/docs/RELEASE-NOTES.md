@@ -1,5 +1,54 @@
 # Release notes
 
+## 1.7.0 — 2026-12-18
+
+### Onboarding reference data you subscribe to
+- A registration names where the values come from: a hub table, a **subscription** (a provider's list loaded by a
+  connector accelerator feed, with its licence: Allowed, Entitled applications, Internal; renewal date, cost owner,
+  refresh cadence), a **linked** table of another dataset (your own module's list, indexed here), or typed values.
+- A subscription is submitted only when a dry run of its feed shows 0 errors (`POST /v1/registrations/simulate`, MCP
+  `refdata_simulate_feed`); after approval the feed becomes a hub source `SUB_<domain>`, runs once and the values are
+  indexed; every refresh indexes them again and retires what the provider dropped. The provider's key stays in the
+  connector.
+- The licence is enforced: distribute and publish refuse an application the licence does not cover.
+
+### Linked Local lists and wide lists without a developer
+- A Local list kept in its own module's dataset is registered as Linked: the hub indexes code, label and synonyms (read
+  with the caller's permissions) for matching, resolve, translate and lineage; the record stays where it is.
+- Wide lists live in a table of their own (built in the Data Model Assistant) and answer `resolve` with their attributes.
+
+### Hierarchies
+- Alternative hierarchies per reference domain (*Crosswalk: hierarchies*, *Crosswalk: hierarchy nodes*), grouping
+  nodes, cycle checks; a drag-and-drop editor in the hub page; any snapshot shows a hierarchy as it was. REST and MCP
+  (`crosswalk_hierarchy`, `crosswalk_move`).
+
+### Generated codes and data quality dictionaries
+- A code pattern on a domain (e.g. `SEG-{0000}`) generates the code of a new value (`POST …/values`, MCP
+  `crosswalk_add_value`).
+- Publish to the catalog makes each reference domain a data quality rule template of the catalog (allowed values: its
+  active codes), applied automatically to every column that carries the domain's glossary term.
+
+### Usage statistics, with Insight
+- Every REST, MCP and hub page call is counted in its own dataset (`RefDataUsage / RefHubUsage`): who, application,
+  channel, operation, reference data, status, time. Hub page › *Usage*, `GET /v1/usage`, MCP `refdata_usage`.
+- With the Insight add-on: the function *[RefHub] Calls*, and Setup › 6 installs the indicators and the dashboard
+  *Reference Data Hub usage* (`POST /v1/setup/insight/install`, administrators). Insight accepts its configuration only
+  from server code, so the module writes it in one XML import with all privileges, only for its own fixed ids
+  (`7ef10000-0e1d-4c0a-9a01-…`), never deleting anything, then computes the indicators once with the caller's session. The catalog's popularity (*Queries (30 days)*) of each hub table comes from the same counts.
+
+### Fixed during verification on a running EBX
+- A subscription's first load after approval was refused by the master lock: it now runs as the module's work on the
+  steward's decision (the flag follows the connector bridge's worker thread).
+- With a code pattern, initial values given as a label alone get generated codes (`CH-001`…); `code|label` lines keep
+  their code.
+- Snapshots list snapshots only (no technical versions); a value added by API gets the next order; a linked table may be
+  written with or without `/root/`; registrations echo their source and licence fields.
+
+### API and tests
+- REST: usage, Insight install and run, registration simulate, values, hierarchies, snapshots (OpenAPI 54 paths). MCP:
+  33 tools.
+- Offline tests: code patterns, generated initial values, usage operation and target naming (249 tests).
+
 ## 1.6.0 — 2026-12-17
 
 ### Registering new reference data: Global, Hybrid, Local

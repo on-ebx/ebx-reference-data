@@ -39,23 +39,37 @@ public final class RefDataInstaller
 			pLog.info("[refdata] installation disabled (ebx.refdata.install=false)");
 			return;
 		}
+		RefDataInstaller.ensure(pRepository, pSession, pModuleName, pLog, RefDataPaths.DATASPACE, "Reference data", RefDataPaths.DATASET,
+			"Reference Data Hub", RefDataPaths.MODEL_PATH, "; open the hub and run Setup to load the reference data");
+		if (com.on.ebx.refdata.core.Usage.enabled())
+		{
+			RefDataInstaller.ensure(pRepository, pSession, pModuleName, pLog, RefDataPaths.USAGE_DATASPACE, "Reference data usage",
+				RefDataPaths.USAGE_DATASET, "Reference Data Hub usage", RefDataPaths.USAGE_MODEL_PATH, "; calls to the hub are recorded there");
+		}
+	}
+
+	/** Creates a dataspace (child of Reference) and a dataset on a packaged model, when absent; never changes existing ones. */
+	static void ensure(final Repository pRepository, final Session pSession, final String pModuleName, final LoggingCategory pLog,
+		final String pDataspace, final String pDataspaceLabel, final String pDataset, final String pDatasetLabel, final String pModelPath,
+		final String pNext)
+	{
 		try
 		{
-			AdaptationHome home = pRepository.lookupHome(HomeKey.forBranchName(RefDataPaths.DATASPACE));
+			AdaptationHome home = pRepository.lookupHome(HomeKey.forBranchName(pDataspace));
 			if (home == null)
 			{
 				final HomeCreationSpec spec = new HomeCreationSpec();
-				spec.setKey(HomeKey.forBranchName(RefDataPaths.DATASPACE));
+				spec.setKey(HomeKey.forBranchName(pDataspace));
 				spec.setParent(pRepository.getReferenceBranch());
 				spec.setOwner(Profile.ADMINISTRATOR);
-				spec.setLabel(UserMessage.createInfo("Reference data"));
+				spec.setLabel(UserMessage.createInfo(pDataspaceLabel));
 				home = pRepository.createHome(spec, pSession);
-				pLog.info("[refdata] dataspace " + RefDataPaths.DATASPACE + " created");
+				pLog.info("[refdata] dataspace " + pDataspace + " created");
 			}
-			final Adaptation existing = home.findAdaptationOrNull(AdaptationName.forName(RefDataPaths.DATASET));
+			final Adaptation existing = home.findAdaptationOrNull(AdaptationName.forName(pDataset));
 			if (existing != null)
 			{
-				pLog.info("[refdata] dataset " + RefDataPaths.DATASET + " already present, left unchanged");
+				pLog.info("[refdata] dataset " + pDataset + " already present, left unchanged");
 				return;
 			}
 			final ProcedureResult result = ProgrammaticService.createForSession(pSession, home).execute(new Procedure()
@@ -64,22 +78,21 @@ public final class RefDataInstaller
 				public void execute(final ProcedureContext pContext) throws Exception
 				{
 					pContext.setAllPrivileges(true);
-					final Adaptation created = pContext.doCreateRoot(SchemaLocation.forPathInModule(RefDataPaths.MODEL_PATH, pModuleName),
-						AdaptationReference.forPersistentName(RefDataPaths.DATASET), Profile.ADMINISTRATOR);
-					pContext.setInstanceLabel(created, UserMessage.createInfo("Reference Data Hub"));
+					final Adaptation created = pContext.doCreateRoot(SchemaLocation.forPathInModule(pModelPath, pModuleName),
+						AdaptationReference.forPersistentName(pDataset), Profile.ADMINISTRATOR);
+					pContext.setInstanceLabel(created, UserMessage.createInfo(pDatasetLabel));
 				}
 			});
 			if (result.hasFailed())
 			{
-				pLog.error("[refdata] dataset " + RefDataPaths.DATASET + " not created: " + result.getExceptionFullMessage(Locale.ENGLISH));
+				pLog.error("[refdata] dataset " + pDataset + " not created: " + result.getExceptionFullMessage(Locale.ENGLISH));
 				return;
 			}
-			pLog.info("[refdata] dataset " + RefDataPaths.DATASET + " created on " + RefDataPaths.MODEL_PATH
-				+ "; open the hub and run Setup to load the reference data");
+			pLog.info("[refdata] dataset " + pDataset + " created on " + pModelPath + pNext);
 		}
 		catch (final Exception ex)
 		{
-			pLog.error("[refdata] installation failed: " + ex);
+			pLog.error("[refdata] installation of " + pDataset + " failed: " + ex);
 		}
 	}
 }

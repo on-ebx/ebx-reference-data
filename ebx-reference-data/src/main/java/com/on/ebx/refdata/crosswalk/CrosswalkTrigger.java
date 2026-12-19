@@ -100,11 +100,17 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 	 */
 	static void scope(final String pId, final String pScope, final String pHub, final String pPublisher) throws OperationException
 	{
+		CrosswalkTrigger.scope(pId, pScope, pHub, pPublisher, false);
+	}
+
+	/** As above; a Local domain may be indexed from a table of another dataset (Linked: another module's own list). */
+	static void scope(final String pId, final String pScope, final String pHub, final String pPublisher, final boolean pLinked) throws OperationException
+	{
 		if (pScope == null)
 		{
 			return; // created before scopes: read as Hybrid when hub-backed, else Local
 		}
-		if ("Local".equals(pScope) && pHub != null)
+		if ("Local".equals(pScope) && pHub != null && !pLinked)
 		{
 			throw CrosswalkTrigger.refuse("Reference domain " + pId + " is Local, your own list: it cannot be synchronised from hub table " + pHub
 				+ ". Make it Hybrid to add your values to a global list, or Global to follow the publisher only.");
@@ -119,12 +125,12 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 		}
 	}
 
-	/** A value from a hub record is of origin Global; a Global domain holds only Global values. */
+	/** A value from a hub record is of origin Global (Local for a Linked Local domain); a Global domain holds only Global values. */
 	static void origin(final Adaptation pDomain, final ValueContextForUpdate pValues) throws OperationException
 	{
 		if (CrosswalkTrigger.text(pValues, XwPaths.HUB_KEY) != null)
 		{
-			pValues.setValue("Global", XwPaths.ORIGIN);
+			pValues.setValue("Local".equals(CrosswalkTrigger.effectiveScope(pDomain)) ? "Local" : "Global", XwPaths.ORIGIN);
 		}
 		final String origin = CrosswalkTrigger.text(pValues, XwPaths.ORIGIN);
 		if ("Global".equals(CrosswalkTrigger.effectiveScope(pDomain)) && !"Global".equals(origin))
@@ -185,15 +191,34 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 					throw CrosswalkTrigger.refuse("Reference domain " + id + " is the top of its crosswalk: it has no reference domain above it.");
 				}
 				final String hub = CrosswalkTrigger.text(pValues, XwPaths.HUB_TABLE);
-				if (hub != null && (!hub.matches("[A-Za-z_][A-Za-z0-9_]*") || dataset.getSchemaNode().getNode(Path.parse("/root/" + hub)) == null))
+				final String linkedDataset = CrosswalkTrigger.text(pValues, XwPaths.SOURCE_DATASET);
+				final boolean linked = linkedDataset != null && !linkedDataset.equals(dataset.getAdaptationName().getStringName());
+				if (hub != null && !linked && (!hub.matches("[A-Za-z_][A-Za-z0-9_]*") || dataset.getSchemaNode().getNode(Path.parse("/root/" + hub)) == null))
 				{
 					throw CrosswalkTrigger.refuse("Reference domain " + id + ": the hub has no table " + hub + ".");
+				}
+				if (hub != null && linked && !hub.matches("[A-Za-z_][A-Za-z0-9_]*(/[A-Za-z_][A-Za-z0-9_]*){0,3}"))
+				{
+					throw CrosswalkTrigger.refuse("Reference domain " + id + ": " + hub + " is not a table path (e.g. Segment or Groups/Segment).");
+				}
+				if ("Subscription".equals(CrosswalkTrigger.text(pValues, XwPaths.SOURCE)) && CrosswalkTrigger.text(pValues, XwPaths.FEED) == null)
+				{
+					throw CrosswalkTrigger.refuse("Reference domain " + id + " comes from a subscription: name the connector feed (RefHub:...) that loads it.");
+				}
+				if ("Entitled".equals(CrosswalkTrigger.text(pValues, XwPaths.REDISTRIBUTION)) && CrosswalkTrigger.text(pValues, XwPaths.ENTITLED) == null)
+				{
+					throw CrosswalkTrigger.refuse("Reference domain " + id + ": name the applications the licence covers (Entitled applications).");
+				}
+				final String pattern = CrosswalkTrigger.text(pValues, XwPaths.CODE_PATTERN);
+				if (pattern != null && !CodePattern.valid(pattern))
+				{
+					throw CrosswalkTrigger.refuse("Code pattern " + pattern + ": letters, digits, - _ . and one {0}, {00}, {000}... for the number, e.g. SEG-{0000}.");
 				}
 				if (hub != null && CrosswalkTrigger.text(pValues, XwPaths.HUB_CODE) == null)
 				{
 					throw CrosswalkTrigger.refuse("Reference domain " + id + ": name the field of " + hub + " that holds the code.");
 				}
-				CrosswalkTrigger.scope(id, CrosswalkTrigger.text(pValues, XwPaths.SCOPE), hub, CrosswalkTrigger.text(pValues, XwPaths.PUBLISHER));
+				CrosswalkTrigger.scope(id, CrosswalkTrigger.text(pValues, XwPaths.SCOPE), hub, CrosswalkTrigger.text(pValues, XwPaths.PUBLISHER), linked);
 			}
 			final String languages = CrosswalkTrigger.text(pValues, XwPaths.LANGUAGES);
 			if (languages != null && !languages.replace(" ", "").matches(CrosswalkTrigger.LANGUAGE + "(," + CrosswalkTrigger.LANGUAGE + ")*"))
@@ -260,6 +285,46 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 				if (value != null && !Crosswalk.typed(type, value))
 				{
 					throw CrosswalkTrigger.refuse(name + " is a " + type + ": " + value + " is not one.");
+				}
+			}
+			return;
+		}
+		case XwPaths.HIERARCHY:
+		case XwPaths.HIERARCHY_NODE:
+		{
+			final String id = CrosswalkTrigger.text(pValues, XwPaths.DOMAIN_FIELD);
+			final Adaptation d = XwPaths.domain(dataset, id);
+			if (d == null || !"Reference".equals(d.getString(XwPaths.KIND)))
+			{
+				throw CrosswalkTrigger.refuse(id + " is not a reference domain: hierarchies arrange the values of a reference domain.");
+			}
+			if (XwPaths.HIERARCHY_NODE.equals(table))
+			{
+				final String hierarchy = CrosswalkTrigger.text(pValues, XwPaths.HIERARCHY_FIELD);
+				final AdaptationTable ht = dataset.getTable(XwPaths.table(XwPaths.HIERARCHY));
+				if (ht.lookupAdaptationByPrimaryKey(ht.computePrimaryKey(new Object[] { id, hierarchy })) == null)
+				{
+					throw CrosswalkTrigger.refuse(id + " has no hierarchy " + hierarchy + ".");
+				}
+				final String code = CrosswalkTrigger.text(pValues, XwPaths.CODE);
+				if (XwPaths.value(dataset, id, code) == null && CrosswalkTrigger.text(pValues, XwPaths.LABEL) == null)
+				{
+					throw CrosswalkTrigger.refuse(code + " is not a value of " + id + ": a grouping node needs a label.");
+				}
+				final AdaptationTable nt = dataset.getTable(XwPaths.table(XwPaths.HIERARCHY_NODE));
+				String parent = CrosswalkTrigger.text(pValues, XwPaths.PARENT_CODE);
+				for (int depth = 0; parent != null; depth++)
+				{
+					if (parent.equals(code) || depth > 64)
+					{
+						throw CrosswalkTrigger.refuse("Parent " + CrosswalkTrigger.text(pValues, XwPaths.PARENT_CODE) + ": " + code + " would be its own ancestor.");
+					}
+					final Adaptation node = nt.lookupAdaptationByPrimaryKey(nt.computePrimaryKey(new Object[] { id, hierarchy, parent }));
+					if (node == null)
+					{
+						throw CrosswalkTrigger.refuse("Parent " + parent + " is not a node of hierarchy " + hierarchy + ".");
+					}
+					parent = node.getString(XwPaths.PARENT_CODE);
 				}
 			}
 			return;

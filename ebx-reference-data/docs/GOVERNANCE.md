@@ -73,8 +73,8 @@ and for an AI agent (REST, MCP), with the same rules.
 | **Hybrid** | A global list plus your organisation's own values (ISO countries plus internal territories) | `hubTable` + `hubCodeField` | global values synchronised from the hub table, plus your additions (origin Local) |
 | **Local** | Your organisation's own list (customer segments, internal cost categories) | nothing more | entered with the request (`initialValues`) and kept by stewards |
 
-The crosswalk trigger keeps the scopes true whatever the channel: a Local domain cannot name a hub table, a Hybrid one
-must, a Global one accepts only values of origin Global (a value synchronised from a hub record always is). Domains
+The crosswalk trigger keeps the scopes true whatever the channel: a Local domain cannot name a hub table (only a table of
+another dataset, when Linked), a Hybrid one must, a Global one accepts only values of origin Global (a value synchronised from a hub record always is). Domains
 created before 1.6 have no scope: read as Hybrid when a hub table backs them (their hand-added values stay valid),
 Local otherwise.
 
@@ -97,6 +97,25 @@ Give the role `ReferenceDataSteward` read-write on the hub dataset when the serv
 (on our 8100 server the role had none: stewards got "You may not read this dataset"). A synchronous launch makes EBX
 start the approval step for the requester when the requester may take it (a steward); the module gives it back to the
 steward queue right after the submission, and a steward who decides takes it over.
+
+### Where the values come from (1.7)
+
+Next to its scope, a registration says where the values come from (`source`):
+
+| Source | Scopes | What you give | What happens |
+|---|---|---|---|
+| **Hub** | Global, Hybrid | `hubTable`, `hubCodeField` | the values are synchronised from a table the hub loads (ISO, GLEIF, GS1...) |
+| **Subscription** | Global, Hybrid | `feed` (a connector accelerator feed, `RefHub:...`), `publisher` (the provider), `redistribution`, optionally `cadence`, `licenceTerms`, `entitledApplications`, `licenceRenewal`, `costOwner`, and a table of its own (`sourceDataset`, `hubTable`, `hubCodeField`) for wide records | the request is submitted only when a dry run of the feed shows 0 errors (`POST /v1/registrations/simulate`, MCP `refdata_simulate_feed`; the result is recorded with the request). After approval the feed becomes a hub source `SUB_<domain>` (Sources tab: freshness, Simulate, Refresh now), runs once, and the values are indexed; every refresh indexes them again and retires what the provider dropped |
+| **Linked** | Local | `sourceDataset` (and `sourceDataspace` when not the hub's), `hubTable`, `hubCodeField` | the list stays in its own module's dataset; the hub keeps an index (code, label, synonyms) for matching, resolve, translate and lineage, read with the caller's permissions; Sync refreshes it |
+| **Typed** | Local, Hybrid | `initialValues`, optionally `codePattern` | stewards keep the values; a code pattern (e.g. `SEG-{0000}`) gives the code of a value added without one |
+
+The provider's key or password is entered in the connector accelerator by an administrator; the hub only names the feed.
+The licence decides where the list may go: **Allowed** (any application), **Entitled** (only `entitledApplications`),
+**Internal** (never sent to an application). Distribute and publish refuse the others with the licence's reason.
+
+A wide list (many attributes per value) lives in a table of its own: build it with the Data Model Assistant (no code; or
+ask an AI agent with EBX's data-model MCP tools), load it with a feed or by hand, and register it as Linked (your own
+list) or Subscription (a provider's). Its attributes answer `resolve` through response attributes (`hubField`).
 
 `XwRegistration` is the audit trail: only the module writes it (forms, imports and scripts are refused, stewards
 included); an administrator may delete a registration that is no longer waiting.

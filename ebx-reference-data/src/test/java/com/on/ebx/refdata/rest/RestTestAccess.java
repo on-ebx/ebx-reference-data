@@ -44,7 +44,20 @@ public final class RestTestAccess
 		OfflineTests.eq("mcp protocol", RefDataMcpEndpoint.PROTOCOL_VERSION, MiniJson.text(MiniJson.object(init.get("result")), "protocolVersion"));
 		final Map<String, Object> list = RestTestAccess.call(mcp, "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}");
 		final List<Object> tools = MiniJson.array(MiniJson.object(list.get("result")).get("tools"));
-		OfflineTests.eq("mcp tool count", 28, tools.size());
+		OfflineTests.eq("mcp tool count", 33, tools.size());
+		// usage statistics: the endpoint with its parameters named, the reference data it is about
+		final java.util.Map<String, java.util.List<String>> params = new java.util.LinkedHashMap<String, java.util.List<String>>();
+		params.put("domain", java.util.Collections.singletonList("CNTRY"));
+		params.put("code", java.util.Collections.singletonList("FRAN"));
+		OfflineTests.eq("usage operation", "crosswalk/resolve/{domain}/{code}", UsageFilter.operation("GET", "crosswalk/resolve/CNTRY/FRAN", params));
+		OfflineTests.eq("usage operation post", "POST crosswalk/domains/{domain}/values", UsageFilter.operation("POST", "crosswalk/domains/CNTRY/values",
+			java.util.Collections.singletonMap("domain", java.util.Collections.singletonList("CNTRY"))));
+		OfflineTests.eq("usage target", "CNTRY", UsageFilter.target("crosswalk/resolve/CNTRY/FRAN", params));
+		OfflineTests.eq("usage target source", "source:ICD10CM", UsageFilter.target("sources/ICD10CM",
+			java.util.Collections.singletonMap("id", java.util.Collections.singletonList("ICD10CM"))));
+		OfflineTests.eq("usage outcome ok", "OK", com.on.ebx.refdata.core.Usage.outcome(200));
+		OfflineTests.eq("usage outcome refused", "REFUSED", com.on.ebx.refdata.core.Usage.outcome(403));
+		OfflineTests.eq("usage outcome error", "ERROR", com.on.ebx.refdata.core.Usage.outcome(500));
 		for (final Object t : tools)
 		{
 			final Map<String, Object> tool = MiniJson.object(t);
