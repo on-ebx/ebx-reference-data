@@ -44,7 +44,7 @@ public final class RestTestAccess
 		OfflineTests.eq("mcp protocol", RefDataMcpEndpoint.PROTOCOL_VERSION, MiniJson.text(MiniJson.object(init.get("result")), "protocolVersion"));
 		final Map<String, Object> list = RestTestAccess.call(mcp, "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}");
 		final List<Object> tools = MiniJson.array(MiniJson.object(list.get("result")).get("tools"));
-		OfflineTests.eq("mcp tool count", 33, tools.size());
+		OfflineTests.eq("mcp tool count", 31, tools.size());
 		// usage statistics: the endpoint with its parameters named, the reference data it is about
 		final java.util.Map<String, java.util.List<String>> params = new java.util.LinkedHashMap<String, java.util.List<String>>();
 		params.put("domain", java.util.Collections.singletonList("CNTRY"));

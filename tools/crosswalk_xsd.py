@@ -6,7 +6,9 @@ import re, sys
 X = sys.argv[1]
 s = open(X, encoding="utf-8").read()
 I = " " * 16
-TABLES = ["XwCategory", "XwDomain", "XwReferenceValue", "XwValueLabel", "XwAttribute", "XwAttributeValue", "XwApplicationValue", "XwRegistration", "XwHierarchy", "XwHierarchyNode"]
+TABLES = ["XwCategory", "XwDomain", "XwReferenceValue", "XwValueLabel", "XwAttribute", "XwAttributeValue", "XwApplicationValue", "XwRegistration"]
+# tables of earlier drafts, removed from the model when present (alternative hierarchies became inherited views)
+REMOVED = ["XwHierarchy", "XwHierarchyNode"]
 
 def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -140,15 +142,8 @@ T.append(table("XwRegistration", "Crosswalk: registrations", "Requests to regist
     field("decidedBy", "Decided by"), field("decidedAt", "Decided at", typ="xs:dateTime"), field("decisionNote", "Decision note"),
     field("processInstance", "Workflow", "Id of the RefDataRegistration process instance."),
     field("outcome", "Outcome", "What approval created, or why the request was blocked.")] + SOURCE_FIELDS(True), trigger="com.on.ebx.refdata.crosswalk.RegistrationTrigger"))
-T.append(table("XwHierarchy", "Crosswalk: hierarchies", "Alternative hierarchies of a reference domain (the default one is the Parent of each value): sales regions over countries, reporting groups over cost categories. Edited by stewards in the hub page or through the API.", "/domain /id", "${./domain} ${./label}", [
-    DOMAIN("The reference domain the hierarchy arranges."), field("id", "Id", "Short code, e.g. SALES_REGIONS.", req=True), field("label", "Label", req=True),
-    field("description", "Description"), field("owner", "Owner"), field("order", "Order", typ="xs:int")]))
-T.append(table("XwHierarchyNode", "Crosswalk: hierarchy nodes", "The place of a value in an alternative hierarchy: its parent there and its order among its siblings. A node can be a value of the domain or a grouping that exists only in the hierarchy (e.g. EMEA).", "/domain /hierarchy /code", "${./hierarchy} ${./code}", [
-    DOMAIN("The reference domain."), field("hierarchy", "Hierarchy", "Id of the hierarchy.", req=True), field("code", "Code", "A code of the domain, or of a grouping node.", req=True),
-    field("label", "Label", "Grouping nodes: their label (values show their own)."), field("parentCode", "Parent", "Code of the parent node; empty at the top."),
-    field("order", "Order", typ="xs:int")]))
 block = "".join(T)
-for n in TABLES:
+for n in TABLES + REMOVED:
     s = re.sub(r'(?ms)^ {16}<xs:element name="%s" minOccurs="0" maxOccurs="unbounded">\n.*?^ {16}</xs:element>\n' % n, "", s)
 m = re.search(r'(?ms)^ {16}<xs:element name="ClassificationLevel" minOccurs="0" maxOccurs="unbounded">\n.*?^ {16}</xs:element>\n', s)
 s = s[:m.end()] + block + s[m.end():]

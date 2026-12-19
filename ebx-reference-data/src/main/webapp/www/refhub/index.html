@@ -153,10 +153,6 @@
   .xwform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .xwform select,.xwform input{font:inherit;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
   .xwform textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:7px 9px;width:100%;min-height:64px;box-sizing:border-box}
-  .xhtree{max-height:360px;overflow:auto;margin-top:6px;font-size:12.5px}.xhtree ul{list-style:none;margin:0;padding-left:16px;border-left:1px dashed var(--line)}.xhtree>ul{padding-left:0;border:0}
-  .xhtree li>span{display:inline-block;padding:3px 8px;margin:2px 0;border-radius:8px;cursor:grab;border:1px solid transparent}.xhtree li>span:hover{background:#f3f2fb}
-  .xhtree li>span.drop{border-color:var(--violet);background:#f5f0ff}.xhtree li>span.grp{font-weight:700}.xhtree li>span.ret{color:var(--muted);text-decoration:line-through}
-  .xhtop{margin-top:6px;padding:4px 8px;border:1px dashed var(--line);border-radius:8px;font-size:11.5px;color:var(--muted)}.xhtop.drop{border-color:var(--violet);background:#f5f0ff}
   .rgscope{display:flex;gap:6px;margin:8px 0}.rgscope label{flex:1;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;font-size:12px}
   .rgscope label b{display:block;font-size:13px}.rgscope input{margin-right:6px}.rgscope label:has(input:checked){border-color:var(--violet,#7F17FF);background:#f5f0ff}
   .rglist{margin-top:10px;font-size:12.5px}.rglist .rg{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:7px 0;flex-wrap:wrap}
@@ -429,13 +425,9 @@
           <div class="xwform"><select id="xwldom"></select><select id="xwlval"></select></div>
           <div id="xwlin" style="margin-top:8px"></div>
         </div>
-        <div class="xwcard" id="xhcard"><h3>Hierarchy <small>drag a value onto another to place it under it, or onto the top bar · stewards · snapshots show the hierarchy as it was</small></h3>
-          <div class="xwform"><select id="xhdom"></select><select id="xhname"></select><select id="xhat"><option value="">Now</option></select></div>
-          <div class="xhtop" id="xhtop">⤒ Drop here for the top level</div>
-          <div class="xhtree" id="xhtree"><div class="mut">Choose a reference domain.</div></div>
-          <div class="xwform xhadd"><input id="xhlabel" placeholder="New value: label" size="18"><input id="xhcode" placeholder="Code (empty: generated)" size="16"><select id="xhparent"><option value="">At the top</option></select><button class="btn small violet" id="xhgo">Add</button>
-            <button class="btn small line" id="xhnew" title="A new alternative hierarchy of this domain">New hierarchy…</button></div>
-          <div class="xwout" id="xhout"><span class="mut">Local and Hybrid domains take new values; a code pattern (e.g. SEG-{0000}) generates the code. Global and linked lists change at their source.</span></div>
+        <div class="xwcard" id="xhcard"><h3>Add a value <small>Local and Hybrid domains · stewards · a code pattern (e.g. SEG-{0000}) generates the code</small></h3>
+          <div class="xwform"><select id="xhdom"></select><input id="xhlabel" placeholder="Label" size="18"><input id="xhcode" placeholder="Code (empty: generated)" size="16"><input id="xhparent" placeholder="Parent code (optional)" size="14"><button class="btn small violet" id="xhgo">Add</button></div>
+          <div class="xwout" id="xhout"><span class="mut">Global and linked lists change at their source. Alternative hierarchies come as inherited hierarchy views (release 1.8).</span></div>
         </div>
         <div class="xwcard" id="rgcard"><h3>Register reference data <small>a new list, approved by a steward other than you · same workflow for people and AI agents (MCP refdata_register_domain)</small></h3>
           <div class="rgscope">
@@ -1703,8 +1695,7 @@ async function drawCrosswalk() {
     $('#xwlang').onchange = () => { xwLang = $('#xwlang').value; xwRefValues = {}; drawCrosswalk(); if ($('#xwrcode').value) xwResolve(); };
     $('#xwqdom').onchange = drawQueue; $('#xwrgo').onclick = xwResolve; $('#xwrcode').onkeydown = e => { if (e.key === 'Enter') xwResolve(); };
     $('#xwldom').onchange = xwLineageValues; $('#xwlval').onchange = xwLineage;
-    $('#xhdom').onchange = () => { $('#xhname').value = ''; drawHier(); }; $('#xhname').onchange = () => { if ($('#xhname').value === '+') return newHier(); drawHier(); }; $('#xhat').onchange = drawHier;
-    $('#xhgo').onclick = addHierValue; $('#xhnew').onclick = newHier; xhSnapshots();
+    $('#xhgo').onclick = addValue;
     $('#xwreview').onclick = async () => { const dom = $('#xwqdom').value; if (!dom) { toast('Choose an application first'); return; }
       try { const r = await xwApi(`/domains/${dom}/review`, { method: 'POST', body: JSON.stringify({ reason: 'Review of the crosswalk proposals of ' + dom }) });
         toast(`Change request started: ${r.title}. Open it from your work items.`, 6000); if (r.url) openRecord(r.url, r.title); }
@@ -2100,63 +2091,15 @@ async function deriveGtins() {
 }
 
 
-/* ---------- hierarchies: default (each value's parent) and alternative ones, drag and drop to move, snapshots to look back ---------- */
-let xhData = null;
-async function xhSnapshots() {
-  try { const l = await xwApi('/snapshots'); $('#xhat').innerHTML = '<option value="">Now</option>' + l.map(x => `<option value="${esc(x.name)}">${esc(x.label || x.name)} · ${esc(String(x.created || '').slice(0, 10))}</option>`).join(''); }
-  catch (e) { /* no snapshot list: only now */ }
-}
-async function drawHier() {
-  const dom = $('#xhdom').value; if (!dom) { $('#xhtree').innerHTML = '<div class="mut">Choose a reference domain.</div>'; return; }
-  const h = $('#xhname').value && $('#xhname').value !== '+' ? $('#xhname').value : '', at = $('#xhat').value;
-  try { xhData = await xwApi(`/domains/${encodeURIComponent(dom)}/hierarchy`, null, { ...(h ? { hierarchy: h } : {}), ...(at ? { at } : {}) }); }
-  catch (e) { $('#xhtree').innerHTML = `<div class="mut">${esc(e.message)}</div>`; return; }
-  const keep = h; $('#xhname').innerHTML = '<option value="">Default (each value\'s parent)</option>' + (xhData.hierarchies || []).map(x => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join('') + '<option value="+">+ New hierarchy…</option>';
-  $('#xhname').value = keep;
-  const nodes = xhData.nodes || [], kids = {}, codes = new Set(nodes.map(n => n.code));
-  nodes.forEach(n => { const p = n.parent && codes.has(n.parent) ? n.parent : ''; (kids[p] = kids[p] || []).push(n); });
-  Object.values(kids).forEach(l => l.sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || String(a.label).localeCompare(String(b.label))));
-  const ro = !!at, tree = p => (kids[p] || []).map(n => `<li><span draggable="${!ro}" data-code="${esc(n.code)}" class="${n.grouping ? 'grp' : ''} ${n.status === 'Retired' ? 'ret' : ''}">${esc(n.code)} · ${esc(n.label || '')}</span>${kids[n.code] ? '<ul>' + tree(n.code) + '</ul>' : ''}</li>`).join('');
-  $('#xhtree').innerHTML = nodes.length ? '<ul>' + tree('') + '</ul>' : `<div class="mut">${h ? 'This hierarchy is empty: drag nothing yet, add its first nodes below (values of the domain, or groupings with a label).' : 'No values in this domain yet.'}</div>`;
-  $('#xhparent').innerHTML = '<option value="">At the top</option>' + nodes.map(n => `<option value="${esc(n.code)}">${esc(n.code)} · ${esc(n.label || '')}</option>`).join('');
-  $('#xhtop').style.display = ro ? 'none' : ''; document.querySelector('.xhadd').style.display = ro ? 'none' : '';
-  if (ro) return;
-  const drop = async (code, parent) => { if (!code || code === parent) return;
-    try { await xwApi(`/domains/${encodeURIComponent(dom)}/hierarchy/move`, { method: 'POST', body: JSON.stringify({ code, parent: parent || null, ...(h ? { hierarchy: h } : {}) }) });
-      $('#xhout').innerHTML = `✓ ${esc(code)} moved ${parent ? 'under ' + esc(parent) : 'to the top'}`; drawHier(); }
-    catch (e) { $('#xhout').innerHTML = `<span style="color:var(--late)">${esc(e.message)}</span>`; } };
-  $('#xhtree').querySelectorAll('span[data-code]').forEach(el => {
-    el.ondragstart = ev => ev.dataTransfer.setData('text/plain', el.dataset.code);
-    el.ondragover = ev => { ev.preventDefault(); el.classList.add('drop'); }; el.ondragleave = () => el.classList.remove('drop');
-    el.ondrop = ev => { ev.preventDefault(); el.classList.remove('drop'); drop(ev.dataTransfer.getData('text/plain'), el.dataset.code); }; });
-  const top = $('#xhtop'); top.ondragover = ev => { ev.preventDefault(); top.classList.add('drop'); }; top.ondragleave = () => top.classList.remove('drop');
-  top.ondrop = ev => { ev.preventDefault(); top.classList.remove('drop'); drop(ev.dataTransfer.getData('text/plain'), ''); };
-}
-async function addHierValue() {
-  const dom = $('#xhdom').value, h = $('#xhname').value && $('#xhname').value !== '+' ? $('#xhname').value : '';
-  const label = $('#xhlabel').value.trim(), code = $('#xhcode').value.trim(), parent = $('#xhparent').value;
-  if (!dom || !label && !code) { $('#xhout').innerHTML = '<span style="color:var(--late)">Choose a domain and give a label.</span>'; return; }
+/* ---------- a new value of a Local or Hybrid domain (POST /crosswalk/domains/{d}/values; the domain's code pattern generates the code) ---------- */
+async function addValue() {
+  const dom = $('#xhdom').value, label = $('#xhlabel').value.trim(), code = $('#xhcode').value.trim(), parent = $('#xhparent').value.trim();
+  if (!dom || !label) { $('#xhout').innerHTML = '<span style="color:var(--late)">Choose a domain and give a label.</span>'; return; }
   try {
-    if (h) { // an alternative hierarchy: place an existing value, or create a grouping node (a code that is not a value, with its label)
-      if (!code) throw new Error('Give the code: a value of the domain, or a new grouping code (e.g. EMEA) with its label');
-      await xwApi(`/domains/${encodeURIComponent(dom)}/hierarchy/move`, { method: 'POST', body: JSON.stringify({ hierarchy: h, code, parent: parent || null, ...(label ? { label } : {}) }) });
-      $('#xhout').innerHTML = `✓ ${esc(code)} placed in ${esc(h)}`;
-    } else {
-      const r = await xwApi(`/domains/${encodeURIComponent(dom)}/values`, { method: 'POST', body: JSON.stringify({ label, ...(code ? { code } : {}), ...(parent ? { parentCode: parent } : {}) }) });
-      $('#xhout').innerHTML = `✓ ${esc(r.code)} · ${esc(r.label)} added${r.generated ? ' (code generated)' : ''}`;
-    }
-    $('#xhlabel').value = ''; $('#xhcode').value = ''; drawHier();
+    const r = await xwApi(`/domains/${encodeURIComponent(dom)}/values`, { method: 'POST', body: JSON.stringify({ label, ...(code ? { code } : {}), ...(parent ? { parentCode: parent } : {}) }) });
+    $('#xhout').innerHTML = `✓ ${esc(r.code)} · ${esc(r.label)} added${r.generated ? ' (code generated)' : ''}`;
+    $('#xhlabel').value = ''; $('#xhcode').value = '';
   } catch (e) { $('#xhout').innerHTML = `<span style="color:var(--late)">${esc(e.message)}</span>`; }
-}
-async function newHier() {
-  const dom = $('#xhdom').value; if (!dom) { toast('Choose a reference domain first'); $('#xhname').value = ''; return; }
-  const label = $('#xhlabel').value.trim();
-  if (!label) { $('#xhname').value = ''; $('#xhout').innerHTML = '<span class="mut">Type the name of the new hierarchy (e.g. Sales regions) in the label box, then New hierarchy.</span>'; $('#xhlabel').focus(); return; }
-  $('#xhlabel').value = '';
-  const id = label.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'HIERARCHY';
-  try { await xwApi(`/domains/${encodeURIComponent(dom)}/hierarchies`, { method: 'POST', body: JSON.stringify({ id, label }) });
-    await drawHier(); $('#xhname').value = id; drawHier(); $('#xhout').innerHTML = `✓ Hierarchy ${esc(label)} created: add its grouping nodes (code + label) and place the values.`; }
-  catch (e) { $('#xhout').innerHTML = `<span style="color:var(--late)">${esc(e.message)}</span>`; $('#xhname').value = ''; }
 }
 /* ---------- usage statistics (REST /v1/usage) and the Insight usage dashboard ---------- */
 const US = { days: 30, by: 'target' };

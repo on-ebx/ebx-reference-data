@@ -17,10 +17,10 @@
   with the caller's permissions) for matching, resolve, translate and lineage; the record stays where it is.
 - Wide lists live in a table of their own (built in the Data Model Assistant) and answer `resolve` with their attributes.
 
-### Hierarchies
-- Alternative hierarchies per reference domain (*Crosswalk: hierarchies*, *Crosswalk: hierarchy nodes*), grouping
-  nodes, cycle checks; a drag-and-drop editor in the hub page; any snapshot shows a hierarchy as it was. REST and MCP
-  (`crosswalk_hierarchy`, `crosswalk_move`).
+### Alternative hierarchies: planned for 1.8
+- Alternative hierarchies come in 1.8 as **inherited hierarchy views**: an inherited dataset of the hub where stewards
+  change parents only, created by a workflow, published as a perspective sub-menu, read by consumers through a `view`
+  parameter. The provider's hierarchy is never changed. Each value's *Parent* stays the hierarchy of 1.7.
 
 ### Generated codes and data quality dictionaries
 - A code pattern on a domain (e.g. `SEG-{0000}`) generates the code of a new value (`POST …/values`, MCP
@@ -41,13 +41,11 @@
   steward's decision (the flag follows the connector bridge's worker thread).
 - With a code pattern, initial values given as a label alone get generated codes (`CH-001`…); `code|label` lines keep
   their code.
-- Snapshots list snapshots only (no technical versions); a value added by API gets the next order; a linked table may be
-  written with or without `/root/`; registrations echo their source and licence fields.
+- A value added by API gets the next order; a linked table may be written with or without `/root/`; registrations echo their source and licence fields.
 
 ### API and tests
-- REST: usage, Insight install and run, registration simulate, values, hierarchies, snapshots (OpenAPI 54 paths). MCP:
-  33 tools.
-- Offline tests: code patterns, generated initial values, usage operation and target naming (249 tests).
+- REST: usage, Insight install and run, registration simulate, values (OpenAPI 50 paths). MCP: 31 tools.
+- Offline tests: code patterns, generated initial values, usage operation and target naming (245 tests).
 
 ## 1.6.0 — 2026-12-17
 

@@ -169,15 +169,6 @@ public final class RefDataMcpEndpoint
 			new String[] { "domain", "string", "Reference domain id", "true" }, new String[] { "label", "string", "Label of the new value", "true" },
 			new String[] { "code", "string", "Code (default: generated)", "false" }, new String[] { "parentCode", "string", "Parent value in the domain's hierarchy", "false" },
 			new String[] { "synonyms", "string", "Other names, comma-separated", "false" }),
-		new Tool("crosswalk_hierarchy", true,
-			"A hierarchy of a reference domain as nodes {code, label, parent}: the default one (each value's parent) or an alternative one (e.g. sales regions over countries). at: a snapshot name, to see it as it was then. Also lists the domain's alternative hierarchies.",
-			new String[] { "domain", "string", "Reference domain id", "true" }, new String[] { "hierarchy", "string", "Alternative hierarchy id (default: the values' own)", "false" },
-			new String[] { "at", "string", "Snapshot name (see the hub page's hierarchy view)", "false" }),
-		new Tool("crosswalk_move", false,
-			"Moves a node of a hierarchy under another parent (empty parent: top), with the caller's rights (stewards in the master). In an alternative hierarchy, a code that is not a value is a grouping node and needs a label.",
-			new String[] { "domain", "string", "Reference domain id", "true" }, new String[] { "code", "string", "The node to move", "true" },
-			new String[] { "parent", "string", "Its new parent (omit: top level)", "false" }, new String[] { "hierarchy", "string", "Alternative hierarchy id (default: the values' own)", "false" },
-			new String[] { "label", "string", "Grouping node's label", "false" }),
 		new Tool("refdata_usage", true,
 			"Who calls the Reference Data Hub, about which reference data, through which channel (REST, MCP, hub page), with how many refused or failed calls, over the last days; and the reference domains nobody called. Stewards and administrators.",
 			new String[] { "days", "integer", "1-366 (default 30)", "false" },
@@ -536,22 +527,6 @@ public final class RefDataMcpEndpoint
 		case "crosswalk_add_value":
 			return pService.crosswalk().addValue(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "code"), MiniJson.text(pArgs, "label"),
 				MiniJson.text(pArgs, "parentCode"), MiniJson.text(pArgs, "synonyms"));
-		case "crosswalk_hierarchy":
-		{
-			final com.on.ebx.refdata.crosswalk.Crosswalk xw = pService.crosswalk();
-			if (xw.sensitive(MiniJson.text(pArgs, "domain")))
-			{
-				throw new HubData.Refused(403, MiniJson.text(pArgs, "domain") + " describes people: its values are shown in EBX only");
-			}
-			final String h = MiniJson.text(pArgs, "hierarchy");
-			return xw.hierarchy(MiniJson.text(pArgs, "domain"), h == null || "default".equals(h) ? null : h, MiniJson.text(pArgs, "at"));
-		}
-		case "crosswalk_move":
-		{
-			final String h = MiniJson.text(pArgs, "hierarchy");
-			return pService.crosswalk().move(MiniJson.text(pArgs, "domain"), h == null || "default".equals(h) ? null : h, MiniJson.text(pArgs, "code"),
-				MiniJson.text(pArgs, "parent"), MiniJson.text(pArgs, "label"), null);
-		}
 		case "refdata_usage":
 		{
 			final String days = MiniJson.text(pArgs, "days");

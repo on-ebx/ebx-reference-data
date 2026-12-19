@@ -88,19 +88,12 @@ MCP tools on `/ebx-reference-data/rest/mcp`: `crosswalk_coverage`, `crosswalk_re
 `crosswalk_lineage` (refused on sensitive domains), `crosswalk_review_queue` (read-only) and `crosswalk_request_review`
 (starts a change request; agents never map a code themselves).
 
-## Hierarchies and new values (1.7)
+## New values (1.7)
 
-- **Default hierarchy**: each reference value's *Parent*. **Alternative hierarchies** (*Crosswalk: hierarchies*,
-  *Crosswalk: hierarchy nodes*): other arrangements of the same values, e.g. sales regions over countries, with grouping
-  nodes that exist only in the hierarchy (EMEA). The trigger refuses a parent outside the hierarchy and any cycle.
-- Hub page › Crosswalk › *Hierarchy*: pick a domain and a hierarchy, drag a value onto another to place it under it (or
-  onto the top bar), add values and groupings, create a new hierarchy. Pick a snapshot to see it as it was (read only).
-- API: `GET /v1/crosswalk/domains/{domain}/hierarchy?hierarchy=&at=`, `POST …/hierarchies`, `POST …/hierarchy/move`,
-  `GET /v1/crosswalk/snapshots`; MCP `crosswalk_hierarchy`, `crosswalk_move`.
 - **New values**: `POST /v1/crosswalk/domains/{domain}/values` (MCP `crosswalk_add_value`) adds a value to a Local or
   Hybrid domain (origin Local). Without a code, the domain's *Code pattern* gives the next one (`SEG-{0000}` → SEG-0001,
   SEG-0002...; *Next number* keeps the count). Global and Linked lists change at their source.
-- Moves and new values in the master are for stewards (the master lock); others go through a change request.
+- New values in the master are for stewards (the master lock); others go through a change request.
 
 ## Registering a new list
 
@@ -148,3 +141,12 @@ Setup › 4 · Reference Data Crosswalk demo installs four categories, five refe
 synchronised from the hub, gender, marital status, identity documents), four fictional applications (Northwind CRM,
 Tailspin ERP, Contoso Billing, Fabrikam HR) as sample-file connectors with their inbound mappings, and runs the first
 load and matching. Demo data only. `tools/crosswalk_seed.py` writes it.
+
+## Alternative hierarchies: inherited hierarchy views (planned, 1.8)
+
+An alternative hierarchy will be an **inherited dataset** of `ReferenceDataHub`: it inherits every list and value, and a
+steward changes only parents there (and adds grouping nodes that exist only in the view). The provider's hierarchy in
+the master is never changed, and every refresh of the master flows into the view. A workflow creates the view in a
+change-request dataspace and a second steward approves it; it is published as a sub-menu of the perspective, a catalog
+asset and a glossary term, and the REST and MCP calls take a `view` to read it.
+

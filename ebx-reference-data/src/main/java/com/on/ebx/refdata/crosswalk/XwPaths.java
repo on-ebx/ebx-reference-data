@@ -16,8 +16,6 @@ public final class XwPaths
 	public static final String ATTRIBUTE = "XwAttribute";
 	public static final String ATTRIBUTE_VALUE = "XwAttributeValue";
 	public static final String APPLICATION_VALUE = "XwApplicationValue";
-	public static final String HIERARCHY = "XwHierarchy";
-	public static final String HIERARCHY_NODE = "XwHierarchyNode";
 
 	static final Path ID = Path.parse("./id");
 	static final Path LABEL = Path.parse("./label");
@@ -64,7 +62,6 @@ public final class XwPaths
 	static final Path LAST_SYNC = Path.parse("./lastSync");
 	static final Path LAST_SYNC_RESULT = Path.parse("./lastSyncResult");
 	static final Path SIMULATION = Path.parse("./simulation");
-	static final Path HIERARCHY_FIELD = Path.parse("./hierarchy");
 
 	static final Path DOMAIN_FIELD = Path.parse("./domain");
 	static final Path CODE = Path.parse("./code");
