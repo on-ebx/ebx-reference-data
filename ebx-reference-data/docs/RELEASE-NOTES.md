@@ -1,6 +1,6 @@
 # Release notes
 
-## 1.7.1 — in progress
+## 1.7.1 — 2026-12-21
 
 ### Licensed-list demo (fictional)
 - Setup › 7 installs "Lakeshore Industry Codes" from "Lakeshore Business Data", an invented provider: 152 codes (8 sectors,

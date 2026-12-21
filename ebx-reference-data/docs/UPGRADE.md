@@ -1,5 +1,15 @@
 # Upgrade
 
+## From 1.7.0 to 1.7.1
+
+1. Install the new war (or workspace folder) and **restart Tomcat**: the crosswalk trigger changed (a Hybrid domain may
+   now take its values from a subscription feed), and a hot redeploy keeps the old trigger. The data model is unchanged;
+   nothing to republish.
+2. MCP now lists 32 tools (`refdata_taxonomy_sync`). Clients that check the count must expect 32.
+3. Optional: Setup › 7 installs the fictional licensed-list demo; Setup › 8 publishes the reference lists as taxonomies
+   when the Ontology module (`ebx-ontologies`) is installed. Set `ebx.refdata.taxonomy.dataspace` if its dataset is not
+   in `AccelOntologies`.
+
 ## From 1.6.x to 1.7.0
 
 1. Deploy the war and **restart Tomcat**. At start the module creates the usage dataspace `RefDataUsage` and dataset
