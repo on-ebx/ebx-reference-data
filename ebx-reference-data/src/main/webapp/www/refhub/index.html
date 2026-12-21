@@ -1314,7 +1314,7 @@ function buildSystems(rows, levelRows) {
       if (b === 'NAICS_CHANGES') { const eds = S.levels.filter(y => NAICS_EDS.includes(y)); const pair = eds.length === 2 ? eds : ['2007', '2012'];
         return { ...S, diff: true, eds: pair, levels: [], probe: DSR(ds, pair.join() === '2007,2012' ? 'NAICS_Crosswalk' : 'NAICS_Crosswalk_2002_2022', pair.join() === '2007,2012' ? 'crosswalk' : 'Crosswalk') }; }
       if (b === 'NUCC') return { ...S, load: () => loadNucc(ds, dset), probe: DSR(ds, dset, 'nucc') };
-      if (b === 'ICD10CM') return { ...S, load: () => loadIcd(ds, dset), probe: DSR(ds, dset, 'Icd10Cm') };
+      if (b === 'ICD10CM') return { ...S, lazy: { ds, dset, table: 'Icd10Cm' }, load: () => loadIcd(ds, dset), probe: DSR(ds, dset, 'Icd10Cm') };
       return null;
     }
     if (shape === 'ParentChild') {
@@ -1357,6 +1357,22 @@ async function loadIcd(ds, dset) {
   rows.forEach(r => { const n = m[v(r, 'code')], pc = v(r, 'parent'), p = pc && pc !== n.code ? m[pc] : null; (p || (v(r, 'level') === 'Chapter' ? root : (m['CH' + v(r, 'chapter')] || root))).children.push(n); });
   return root;
 }
+/* large classifications (ICD-10-CM, ~77,000 codes): the server keeps the tree (GET /v1/tree/{table}); the page loads one
+   node with its two rings and asks for the next ones when a ring is opened, instead of drawing every code */
+async function treeApi(lz, params) {
+  const q = new URLSearchParams({ ...(lz.ds !== 'ReferenceData' ? { ds: lz.ds } : {}), ...(lz.dset !== 'ReferenceDataHub' ? { dataset: lz.dset } : {}), ...params });
+  const r = await fetch(`/ebx-reference-data/rest/v1/tree/${lz.table}?${q}`, { headers: H, credentials: 'include' });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status)); return j;
+}
+const lazyNode = (n, lz) => ({ code: n.code, name: n.name, desc: n.desc, level: n.level, leaves: n.leaves, below: n.below,
+  rec: n.code === '*' ? null : { ds: lz.ds, dset: lz.dset, table: '/root/' + lz.table, pred: `./code="${n.code}"` }, children: (n.children || []).map(c => lazyNode(c, lz)) });
+async function openLazy(code) {
+  const lz = clsSys.lazy, sys = clsSys; $('#clsside').innerHTML = '<div class="empty"><span class="spin"></span><br>Loading…</div>';
+  try { const j = await treeApi(lz, { depth: 2, ...(code ? { root: code } : {}) }); if (clsSys !== sys) return; const data = lazyNode(j.node, lz);
+    if (!code) data.name = clsSys.label;
+    drawSun(data, { lazy: { ancestors: j.ancestors || [], top: !code, perLevel: j.perLevel || [], open: openLazy } }); }
+  catch (e) { $('#clsside').innerHTML = `<p class="err">Could not load: ${esc(e.message)}</p>`; }
+}
 let SYS = []; // the available classification systems, from CFG.systems
 let clsReady = false, clsSys = null; const clsCache = {}, CLS = {};
 async function drawClasses() {
@@ -1372,7 +1388,7 @@ async function drawClasses() {
   $('#clssys').innerHTML = SYS.map(s => `<span class="chip ${s.diff ? 'diffchip' : ''}" data-s="${esc(s.id)}">${esc(s.label)}</span>`).join('');
   $('#clssys').querySelectorAll('.chip').forEach(c => c.onclick = () => openSystem(c.dataset.s));
   $('#clsq').oninput = suggest; $('#clsq').onkeydown = e => { if (e.key === 'Escape') { $('#clsq').value = ''; suggest(); } };
-  $('#clsup').onclick = () => CLS.cur && CLS.zoom(CLS.cur.parent || CLS.root);
+  $('#clsup').onclick = () => { const L = CLS.lazy; if (L && CLS.cur === CLS.root) { if (!L.top) L.open(L.ancestors.length ? L.ancestors[L.ancestors.length - 1].code : ''); return; } CLS.cur && CLS.zoom(CLS.cur.parent || CLS.root); };
   await openSystem((SYS.find(x => !x.diff) || SYS[0]).id);
 }
 async function openSystem(id) {
@@ -1382,11 +1398,15 @@ async function openSystem(id) {
   $('.clsbar').classList.toggle('hidden', !!clsSys.diff); $('#crumbs').classList.toggle('hidden', !!clsSys.diff);
   $('#clsside').innerHTML = '<div class="empty"><span class="spin"></span><br>Loading…</div>';
   try { if (clsSys.diff) return await drawDiff();
-    const data = clsCache[id] = clsCache[id] || await clsSys.load(); drawSun(data); } catch (e) { $('#clsside').innerHTML = `<p class="err">Could not load: ${esc(e.message)}</p>`; }
+    if (clsSys.lazy) return await openLazy('');
+    const data = clsCache[id] = clsCache[id] || await clsSys.load();
+    if (clsSys.id !== id) return; // another system was chosen while this one loaded: only the last choice draws
+    drawSun(data); } catch (e) { $('#clsside').innerHTML = `<p class="err">Could not load: ${esc(e.message)}</p>`; }
 }
-function drawSun(data) {
+function drawSun(data, opts) {
+  const L = opts && opts.lazy, lvl = d => d.data.level || clsSys.levels[d.depth - 1] || '';
   const sz = 640, R = sz / 6;
-  const hier = d3.hierarchy(data).sum(d => d.children && d.children.length ? 0 : 1).sort((a, b) => b.value - a.value);
+  const hier = d3.hierarchy(data).sum(d => d.children && d.children.length ? 0 : (d.leaves || 1)).sort((a, b) => b.value - a.value);
   const root = d3.partition().size([2 * Math.PI, hier.height + 1])(hier); root.each(d => d.current = d);
   const top = root.children || [];
   const col = d3.scaleOrdinal(top.map(d => d.data.code), d3.quantize(d3.interpolateRgbBasis(['#7F17FF', '#3931EC', '#0ea5e9', '#14b8a6', '#22c55e', '#eab308', '#f97316', '#ef4444', '#ec4899', '#a855f7']), Math.max(top.length, 2)));
@@ -1400,19 +1420,19 @@ function drawSun(data) {
   const ps = gS.selectAll('path').data(nodes).join('path').attr('fill', colOf)
     .attr('fill-opacity', d => vis(d.current) ? 1 : 0).attr('pointer-events', d => vis(d.current) ? 'auto' : 'none').attr('d', d => arc(d.current)).style('cursor', 'pointer')
     .attr('stroke', '#fff').attr('stroke-width', d => sw(d))
-    .on('click', (ev, d) => { selectNode(d); if (d.children) zoomNode(d); })
-    .on('mousemove', (ev, d) => showTip(ev, `<b>${esc(d.data.code)}</b> ${esc(d.data.name)}<br><span style="opacity:.78">${esc(clsSys.levels[d.depth - 1] || '')}${d.children ? ' · ' + fmt(d.children.length) + ' below · ' + fmt(d.value) + ' leaf codes' : ''}</span>`))
+    .on('click', (ev, d) => { if (L && d.data.below) return L.open(d.data.code); selectNode(d); if (d.children) zoomNode(d); })
+    .on('mousemove', (ev, d) => showTip(ev, `<b>${esc(d.data.code)}</b> ${esc(d.data.name)}<br><span style="opacity:.78">${esc(lvl(d))}${d.data.below || d.children ? ' · ' + fmt(d.data.below || d.children.length) + ' below · ' + fmt(d.value) + ' leaf codes' : ''}</span>`))
     .on('mouseleave', hideTip);
   const short = (d) => { const n = d.data.name || '', max = Math.round((d.y1 - d.y0) * R / 6.2); return n.length > max ? n.slice(0, Math.max(3, max - 1)) + '…' : n; };
   const lab = gS.append('g').attr('pointer-events', 'none').attr('text-anchor', 'middle').style('user-select', 'none').selectAll('text').data(nodes).join('text')
     .attr('dy', '0.35em').attr('fill', '#fff').style('font', '600 10px Inter,system-ui,sans-serif').attr('fill-opacity', d => +lvis(d.current)).attr('transform', d => lt(d.current)).text(short);
-  const centre = svgS.append('circle').datum(root).attr('r', R).attr('fill', '#fff').attr('stroke', '#eee').attr('pointer-events', 'all').style('cursor', 'pointer').on('click', (ev, p) => zoomNode(p.parent || root));
+  const centre = svgS.append('circle').datum(root).attr('r', R).attr('fill', '#fff').attr('stroke', '#eee').attr('pointer-events', 'all').style('cursor', 'pointer').on('click', (ev, p) => { if (L && CLS.cur === root) { if (!L.top) L.open(L.ancestors.length ? L.ancestors[L.ancestors.length - 1].code : ''); return; } zoomNode(p.parent || root); });
   const ct = svgS.append('g').attr('pointer-events', 'none').attr('text-anchor', 'middle');
   const ct1 = ct.append('text').attr('y', -14).style('font', '700 13px Inter,system-ui,sans-serif').attr('fill', '#0b0a3a');
   const ct2 = ct.append('text').attr('y', 6).style('font', '11px Inter,system-ui,sans-serif').attr('fill', '#6b6b85');
   const ct3 = ct.append('text').attr('y', 24).style('font', '11px Inter,system-ui,sans-serif').attr('fill', '#7F17FF');
-  function centreText(p) { const n = p.data.name || ''; ct1.text(p === root ? clsSys.label.replace(' · MSCI', '') : (n.length > 26 ? n.slice(0, 25) + '…' : n)); ct2.text(p === root ? fmt(root.value) + ' leaf codes' : esc(p.data.code));
-    ct3.text(p === root ? (root.children.length + ' ' + plural(clsSys.levels[0]).toLowerCase()) : '↑ click to go up'); }
+  function centreText(p) { const n = p.data.name || ''; ct1.text(p === root && !(L && !L.top) ? clsSys.label.replace(' · MSCI', '') : (n.length > 26 ? n.slice(0, 25) + '…' : n)); ct2.text(p === root ? fmt(root.value) + ' leaf codes' : esc(p.data.code));
+    ct3.text(p === root ? (L && !L.top ? '↑ click to go up' : root.children.length + ' ' + plural(clsSys.levels[0]).toLowerCase()) : '↑ click to go up'); }
   function zoomNode(p) {
     CLS.cur = p; centre.datum(p.parent || root);
     root.each(d => d.target = { x0: Math.max(0, Math.min(1, (d.x0 - p.x0) / (p.x1 - p.x0))) * 2 * Math.PI, x1: Math.max(0, Math.min(1, (d.x1 - p.x0) / (p.x1 - p.x0))) * 2 * Math.PI, y0: Math.max(0, d.y0 - p.depth), y1: Math.max(0, d.y1 - p.depth) });
@@ -1424,31 +1444,44 @@ function drawSun(data) {
     centreText(p); crumbs(p);
   }
   function crumbs(p) { const a = p.ancestors().reverse();
+    if (L) { const trail = [{ code: '', name: '⌂ ' + clsSys.label }, ...L.ancestors.map(x => ({ code: x.code, name: x.code + ' ' + x.name })), ...(L.top ? [] : [{ code: root.data.code, name: root.data.code + ' ' + root.data.name }])];
+      $('#crumbs').innerHTML = trail.map((x, i) => `<span data-c="${esc(x.code)}">${esc(x.name)}</span>`).join('<b>›</b>');
+      $('#crumbs').querySelectorAll('span').forEach(s => s.onclick = () => L.open(s.dataset.c)); return; }
     $('#crumbs').innerHTML = a.map((d, i) => `<span data-i="${i}">${i === 0 ? '⌂ ' + esc(clsSys.label) : esc(d.data.code) + ' ' + esc(d.data.name)}</span>`).join('<b>›</b>');
     $('#crumbs').querySelectorAll('span').forEach(s => s.onclick = () => { const d = a[+s.dataset.i]; zoomNode(d); if (d !== root) selectNode(d); }); }
   function selectNode(d) {
     CLS.sel = d; ps.attr('stroke', x => x === d ? '#0b0a3a' : '#fff').attr('stroke-width', x => x === d ? 2.2 : sw(x));
     const kids = (d.children || []).slice().sort((a, b) => String(a.data.code).localeCompare(String(b.data.code)));
-    $('#clsside').innerHTML = `<p class="lvl">${esc(clsSys.levels[d.depth - 1] || '')}</p><h2>${esc(d.data.name)}</h2><p class="native mono">${esc(d.data.code)}</p>
+    $('#clsside').innerHTML = `<p class="lvl">${esc(lvl(d))}</p><h2>${esc(d.data.name)}</h2><p class="native mono">${esc(d.data.code)}</p>
       ${d.data.desc ? `<p class="descr">${esc(d.data.desc)}</p>` : ''}
-      <div class="counts"><a><b>${fmt((d.children || []).length)}</b><span>${esc(clsSys.levels[d.depth] ? plural(clsSys.levels[d.depth]) : 'items')} below</span></a><a><b>${fmt(d.value)}</b><span>leaf codes</span></a><a><b>${d.depth}/${clsSys.levels.length}</b><span>level</span></a></div>
-      <div class="tb" style="margin:6px 0 12px">${d.data.rec ? '<button class="btn small violet" id="cOpen">Open in EBX ↗</button>' : ''}${d.parent && d.parent !== root ? '<button class="btn small line" id="cUp">↑ ' + esc(clsSys.levels[d.depth - 2] || 'Up') + '</button>' : ''}</div>
+      <div class="counts"><a><b>${fmt(d.data.below ?? (d.children || []).length)}</b><span>${esc(L ? (d.children && d.children[0] && d.children[0].data.level ? plural(d.children[0].data.level) : 'codes') : clsSys.levels[d.depth] ? plural(clsSys.levels[d.depth]) : 'items')} below</span></a><a><b>${fmt(d.value)}</b><span>leaf codes</span></a>${L ? '' : `<a><b>${d.depth}/${clsSys.levels.length}</b><span>level</span></a>`}</div>
+      <div class="tb" style="margin:6px 0 12px">${d.data.rec ? '<button class="btn small violet" id="cOpen">Open in EBX ↗</button>' : ''}${d.parent && d.parent !== root ? '<button class="btn small line" id="cUp">↑ ' + esc(clsSys.levels[d.depth - 2] || 'Up') + '</button>' : ''}${L && d.data.below ? '<button class="btn small line" id="cIn">Open ' + fmt(d.data.below) + ' below ›</button>' : ''}</div>
       ${kids.length ? `<div class="list" style="max-height:360px">${kids.map((k, i) => `<div data-k="${i}" style="cursor:pointer"><span>${esc(k.data.code)}</span><span>${esc(k.data.name)}</span></div>`).join('')}</div>` : ''}`;
     if ($('#cOpen')) $('#cOpen').onclick = () => { const r = d.data.rec; openRecord(uiNode(r.ds, r.dset, r.table, r.pred), `${d.data.code} · ${d.data.name}`); };
     if ($('#cUp')) $('#cUp').onclick = () => { selectNode(d.parent); zoomNode(d.parent.parent || root); };
-    $('#clsside').querySelectorAll('[data-k]').forEach(x => x.onclick = () => { const k = kids[+x.dataset.k]; selectNode(k); if (k.children) zoomNode(k); else if (d !== CLS.cur) zoomNode(d); });
+    if ($('#cIn')) $('#cIn').onclick = () => L.open(d.data.code);
+    $('#clsside').querySelectorAll('[data-k]').forEach(x => x.onclick = () => { const k = kids[+x.dataset.k]; if (L && k.data.below && !k.children) return L.open(k.data.code); selectNode(k); if (k.children) zoomNode(k); else if (d !== CLS.cur) zoomNode(d); });
   }
-  CLS.root = root; CLS.zoom = zoomNode; CLS.select = selectNode; CLS.all = nodes;
+  CLS.root = root; CLS.zoom = zoomNode; CLS.select = selectNode; CLS.all = nodes; CLS.lazy = L || null;
   zoomNode(root);
+  if (L && !L.top) { selectNode(root); return; }
   $('#clsside').innerHTML = `<p class="lvl">Classification</p><h2>${esc(clsSys.label)}</h2><p class="native">${esc(clsSys.src)}</p>
-    <div class="counts">${clsSys.levels.map((l, i) => `<a><b>${fmt(nodes.filter(n => n.depth === i + 1).length)}</b><span>${esc(plural(l))}</span></a>`).join('')}</div>
+    <div class="counts">${clsSys.levels.map((l, i) => `<a><b>${fmt(L ? (L.perLevel[i] || 0) : nodes.filter(n => n.depth === i + 1).length)}</b><span>${esc(plural(l))}</span></a>`).join('')}</div>
     <p class="mut">Click a ring to go down one level, the centre to go back up. Search finds any code or name.</p>
     <div class="list" style="max-height:330px">${top.slice().sort((a, b) => String(a.data.code).localeCompare(String(b.data.code))).map((d, i) => `<div data-t="${esc(d.data.code)}" style="cursor:pointer"><span>${esc(d.data.code)}</span><span><i class="dot" style="background:${col(d.data.code)}"></i>${esc(d.data.name)} <em class="mut">${fmt(d.value)}</em></span></div>`).join('')}</div>`;
   $('#clsside').querySelectorAll('[data-t]').forEach(x => x.onclick = () => { const d = top.find(t => t.data.code === x.dataset.t); selectNode(d); zoomNode(d); });
 }
+let suggT = null;
 function suggest() {
   const s = $('#clsq').value.trim().toLowerCase(), box = $('#clssugg');
   if (s.length < 2 || !CLS.all || clsSys.diff) { box.classList.add('hidden'); return; }
+  if (CLS.lazy) { clearTimeout(suggT); suggT = setTimeout(async () => { // the server searches all codes
+      let hits = []; try { hits = (await treeApi(clsSys.lazy, { q: s })).hits || []; } catch (e) { hits = []; }
+      box.innerHTML = hits.map((d, i) => `<div data-i="${i}"><span class="mono">${esc(d.code)}</span> ${esc(d.name)} <em class="mut">${esc(d.level || '')}</em></div>`).join('') || '<div class="mut">No match</div>';
+      box.classList.remove('hidden');
+      box.querySelectorAll('[data-i]').forEach(x => x.onclick = () => { const d = hits[+x.dataset.i]; box.classList.add('hidden');
+        CLS.lazy.open(d.path.length ? d.path[d.path.length - 1] : '').then(() => { const n = CLS.all.find(z => z.data.code === d.code); if (n) CLS.select(n); }); }); }, 250);
+    return; }
   const hits = CLS.all.filter(d => String(d.data.code).toLowerCase().startsWith(s) || (d.data.name || '').toLowerCase().includes(s)).slice(0, 10);
   box.innerHTML = hits.map((d, i) => `<div data-i="${i}"><span class="mono">${esc(d.data.code)}</span> ${esc(d.data.name)} <em class="mut">${esc(clsSys.levels[d.depth - 1] || '')}</em></div>`).join('') || '<div class="mut">No match</div>';
   box.classList.remove('hidden');

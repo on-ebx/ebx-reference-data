@@ -635,6 +635,77 @@
     }
    }
   },
+  "/v1/tree/{table}": {
+   "get": {
+    "summary": "A large classification (e.g. Icd10Cm) as a compact tree: a node with two levels below it and leaf counts, or the hits of a search with the path to each",
+    "tags": [
+     "Lookups"
+    ],
+    "parameters": [
+     {
+      "name": "table",
+      "in": "path",
+      "required": true,
+      "description": "Table with code and parent fields, e.g. Icd10Cm",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "root",
+      "in": "query",
+      "required": false,
+      "description": "Code of the node (empty: the top)",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "depth",
+      "in": "query",
+      "required": false,
+      "description": "Levels below the node (1 or 2)",
+      "schema": {
+       "type": "integer",
+       "default": 2
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "description": "Code prefix or words of the name",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/v1/fx/convert": {
    "get": {
     "summary": "Convert an amount with ECB reference rates",

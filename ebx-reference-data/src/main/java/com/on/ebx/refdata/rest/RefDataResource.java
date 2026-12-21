@@ -274,6 +274,14 @@ public final class RefDataResource
 	}
 
 	@GET
+	@Path("/tree/{table}")
+	public Response tree(@PathParam("table") final String pTable, @QueryParam("root") final String pRoot, @QueryParam("depth") final Integer pDepth,
+		@QueryParam("q") final String pQuery, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> this.service(pDs, pDataset).tree(pTable, pRoot, pDepth, pQuery));
+	}
+
+	@GET
 	@Path("/fx/convert")
 	public Response convert(@QueryParam("from") final String pFrom, @QueryParam("to") final String pTo, @QueryParam("amount") final String pAmount,
 		@QueryParam("date") final String pDate, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)

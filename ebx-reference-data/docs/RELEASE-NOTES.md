@@ -37,6 +37,10 @@
   (`7ef10000-0e1d-4c0a-9a01-…`), never deleting anything, then computes the indicators once with the caller's session. The catalog's popularity (*Queries (30 days)*) of each hub table comes from the same counts.
 
 ### Fixed during verification on a running EBX
+- ICD-10-CM in Classifications (about 77,000 codes) no longer loads every record into the page: the server keeps the
+  tree (`GET /v1/tree/{table}`, cached five minutes per user) and the sunburst loads one node with its two rings, the
+  next ones when a ring is opened; search runs on the server. Opening the view takes about 0.4 s on our 8100 instance
+  (a 41,000-code chapter about 0.7 s). Switching classification systems while one is loading no longer draws the wrong one.
 - A subscription's first load after approval was refused by the master lock: it now runs as the module's work on the
   steward's decision (the flag follows the connector bridge's worker thread).
 - With a code pattern, initial values given as a label alone get generated codes (`CH-001`…); `code|label` lines keep
@@ -44,7 +48,7 @@
 - A value added by API gets the next order; a linked table may be written with or without `/root/`; registrations echo their source and licence fields.
 
 ### API and tests
-- REST: usage, Insight install and run, registration simulate, values (OpenAPI 50 paths). MCP: 31 tools.
+- REST: usage, Insight install and run, registration simulate, values, classification tree (OpenAPI 51 paths). MCP: 31 tools.
 - Offline tests: code patterns, generated initial values, usage operation and target naming (245 tests).
 
 ## 1.6.0 — 2026-12-17

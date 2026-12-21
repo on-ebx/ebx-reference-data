@@ -239,6 +239,20 @@ public final class RefDataService
 		return this.hub().hierarchy(pTable == null ? "Icd10Cm" : pTable, pKey, Checks.limit(pChildren, 100));
 	}
 
+	/** A large classification as a compact tree, two levels at a time, or the hits of a search with their path. */
+	public Map<String, Object> tree(final String pTable, final String pRoot, final Integer pDepth, final String pQuery)
+	{
+		if (pRoot != null && !pRoot.isEmpty() && !Checks.matches(Checks.CODE, pRoot))
+		{
+			throw new HubData.Refused(400, "Invalid code");
+		}
+		if (pQuery != null && !pQuery.isEmpty() && !Checks.matches(Checks.SEARCH, pQuery))
+		{
+			throw new HubData.Refused(400, "Invalid search text");
+		}
+		return TreeIndex.answer(this.hub(), pTable, pRoot, pDepth, pQuery, this.locale);
+	}
+
 	public Map<String, Object> convert(final String pFrom, final String pTo, final String pAmount, final String pDate)
 	{
 		BigDecimal amount = BigDecimal.ONE;
