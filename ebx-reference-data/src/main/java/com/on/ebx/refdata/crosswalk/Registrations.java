@@ -313,9 +313,9 @@ public final class Registrations
 		{
 			out.add("A Local list is your own: it has no hub table (choose Hybrid to extend a hub table with your own values, or Linked to index a table of your own module)");
 		}
-		if ("Hybrid".equals(scope) && hub == null)
+		if ("Hybrid".equals(scope) && hub == null && !"Subscription".equals(source))
 		{
-			out.add("A Hybrid list extends a global list: name the hub table its global values come from (hubTable, hubCodeField)");
+			out.add("A Hybrid list extends a global list: name the hub table its global values come from (hubTable, hubCodeField), or subscribe to it (source Subscription)");
 		}
 		if ("Global".equals(scope) && hub == null && p.get("publisher") == null)
 		{
@@ -758,7 +758,7 @@ public final class Registrations
 	{
 		final Map<String, Object> out = new LinkedHashMap<String, Object>();
 		out.put("Global", "The list as an external authority publishes it (ISO, GS1, a regulator). Values come only from the publisher, through a hub table; nobody types them in. Needs publisher, and hubTable + hubCodeField when the hub loads it.");
-		out.put("Hybrid", "A global list plus your organisation's own values (origin Local), e.g. ISO 3166 plus internal territories. Needs hubTable + hubCodeField; initialValues are your additions.");
+		out.put("Hybrid", "A global list plus your organisation's own values (origin Local), e.g. ISO 3166 plus internal territories. Needs hubTable + hubCodeField, or a Subscription feed that loads the provider\u2019s values; initialValues are your additions.");
 		out.put("Local", "Your organisation's own list, maintained by its stewards (e.g. customer segments, internal cost categories). No hub table; initialValues are the list.");
 		return out;
 	}

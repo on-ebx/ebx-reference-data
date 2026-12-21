@@ -288,7 +288,7 @@ public final class Crosswalk
 		if (pDomain.getSchemaNode().getNode(XwPaths.SOURCE) != null && "Reference".equals(pDomain.getString(XwPaths.KIND)))
 		{
 			out.put("scope", CrosswalkTrigger.effectiveScope(pDomain));
-			out.put("values", Subscriptions.describe(pDomain));
+			out.put("sourcing", Subscriptions.describe(pDomain)); // where the values come from, with the licence ("values" is the count or the list)
 			out.put("codePattern", pDomain.getString(XwPaths.CODE_PATTERN));
 		}
 		return out;

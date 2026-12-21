@@ -106,6 +106,13 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 	/** As above; a Local domain may be indexed from a table of another dataset (Linked: another module's own list). */
 	static void scope(final String pId, final String pScope, final String pHub, final String pPublisher, final boolean pLinked) throws OperationException
 	{
+		CrosswalkTrigger.scope(pId, pScope, pHub, pPublisher, pLinked, false);
+	}
+
+	/** As above; a Hybrid domain may take its global values from a subscription feed instead of a hub table. */
+	static void scope(final String pId, final String pScope, final String pHub, final String pPublisher, final boolean pLinked, final boolean pSubscribed)
+		throws OperationException
+	{
 		if (pScope == null)
 		{
 			return; // created before scopes: read as Hybrid when hub-backed, else Local
@@ -115,9 +122,9 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 			throw CrosswalkTrigger.refuse("Reference domain " + pId + " is Local, your own list: it cannot be synchronised from hub table " + pHub
 				+ ". Make it Hybrid to add your values to a global list, or Global to follow the publisher only.");
 		}
-		if ("Hybrid".equals(pScope) && pHub == null)
+		if ("Hybrid".equals(pScope) && pHub == null && !pSubscribed)
 		{
-			throw CrosswalkTrigger.refuse("Reference domain " + pId + " is Hybrid: name the hub table its global values come from (your own values are added as origin Local).");
+			throw CrosswalkTrigger.refuse("Reference domain " + pId + " is Hybrid: name the hub table its global values come from, or subscribe to the list (your own values are added as origin Local).");
 		}
 		if ("Global".equals(pScope) && pHub == null && pPublisher == null)
 		{
@@ -218,7 +225,8 @@ public class CrosswalkTrigger extends ReferenceGuardTrigger
 				{
 					throw CrosswalkTrigger.refuse("Reference domain " + id + ": name the field of " + hub + " that holds the code.");
 				}
-				CrosswalkTrigger.scope(id, CrosswalkTrigger.text(pValues, XwPaths.SCOPE), hub, CrosswalkTrigger.text(pValues, XwPaths.PUBLISHER), linked);
+				CrosswalkTrigger.scope(id, CrosswalkTrigger.text(pValues, XwPaths.SCOPE), hub, CrosswalkTrigger.text(pValues, XwPaths.PUBLISHER), linked,
+					"Subscription".equals(CrosswalkTrigger.text(pValues, XwPaths.SOURCE)));
 			}
 			final String languages = CrosswalkTrigger.text(pValues, XwPaths.LANGUAGES);
 			if (languages != null && !languages.replace(" ", "").matches(CrosswalkTrigger.LANGUAGE + "(," + CrosswalkTrigger.LANGUAGE + ")*"))

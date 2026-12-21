@@ -268,10 +268,43 @@ public final class Subscriptions
 		out.put("redistribution", pDomain.getString(XwPaths.REDISTRIBUTION));
 		out.put("entitledApplications", pDomain.getString(XwPaths.ENTITLED));
 		out.put("renewal", pDomain.get(XwPaths.RENEWAL));
+		final String warning = Subscriptions.renewalWarning(pDomain.get(XwPaths.RENEWAL), pDomain.getString(XwPaths.COST_OWNER), new Date());
+		if (warning != null)
+		{
+			out.put("renewalWarning", warning);
+		}
 		out.put("costOwner", pDomain.getString(XwPaths.COST_OWNER));
 		out.put("lastIndexed", pDomain.get(XwPaths.LAST_SYNC));
 		out.put("lastIndexing", pDomain.getString(XwPaths.LAST_SYNC_RESULT));
 		return out;
+	}
+
+	/** Days before a licence renewal date when the hub starts to warn. */
+	static final int RENEWAL_NOTICE_DAYS = 60;
+
+	/**
+	 * A warning when the licence renews within {@value #RENEWAL_NOTICE_DAYS} days or has lapsed (null otherwise): the cost
+	 * owner has to renew it, or the list stops being refreshed lawfully.
+	 */
+	static String renewalWarning(final Object pRenewal, final String pCostOwner, final Date pToday)
+	{
+		if (!(pRenewal instanceof Date))
+		{
+			return null;
+		}
+		final double day = 24d * 60d * 60d * 1000d;
+		final long diff = ((Date) pRenewal).getTime() - pToday.getTime();
+		final long days = (long) Math.ceil(diff / day);
+		final String who = pCostOwner == null ? "the cost owner" : pCostOwner;
+		if (diff < 0)
+		{
+			return "Licence lapsed " + Math.max(1L, (long) Math.floor(-diff / day)) + " day(s) ago: " + who + " must renew it before the list is refreshed or sent again";
+		}
+		if (days <= Subscriptions.RENEWAL_NOTICE_DAYS)
+		{
+			return "Licence renews in " + days + " day(s): " + who + " to renew";
+		}
+		return null;
 	}
 
 	static void set(final ValueContextForUpdate pValues, final AdaptationTable pTable, final String pField, final Object pValue)

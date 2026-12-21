@@ -509,6 +509,14 @@
           computed every day with their history, and the dashboard "Reference Data Hub usage". Administrators only; run it again at any time, it changes only what it added.</p>
         <div class="tb"><button class="btn line" id="insCheck">Check</button><button class="btn violet" id="insInstall">Install the usage dashboard</button></div>
         <pre class="log" id="inslog"></pre></div>
+      <div class="scard wide"><h3>7 · Licensed-list demo <small class="mut">fictional provider, connector accelerator</small></h3>
+        <p class="mut">"Lakeshore Industry Codes" from "Lakeshore Business Data" are invented: 152 codes (sectors, groups, activities) stored on a
+          sample-file connector, standing in for a commercial list a customer subscribes to. The first button installs the feed and submits the
+          registration of the Hybrid domain DEMO_LAKESHORE (licence: Northwind only, renewal in 30 days, cost owner Data office); a second
+          reference data steward approves it in the inbox, which loads the list. The second button then adds two of the organisation's own
+          sub-codes. Sending the list to Northwind is allowed; to any other application it is refused, with the licence as the reason.</p>
+        <div class="tb"><button class="btn violet" id="licInstall">Install the feed and submit the registration</button><button class="btn line" id="licLocal">Add the local sub-codes</button></div>
+        <pre class="log" id="liclog"></pre></div>
       <div class="scard wide"><h3>Hub configuration</h3>
         <p class="mut">What this page shows is data in EBX, governed like the rest of the hub: domains and their colours, which tabs
           appear and in which order, the map's colour options, and the classification systems of the explorer with their levels.
@@ -1654,6 +1662,14 @@ async function mcpCall(server, tool, args) {
 /* ---------- Reference Data Crosswalk: coverage, review queue, resolve and translate, lineage (REST /v1/crosswalk) ---------- */
 const XW = '/ebx-reference-data/rest/v1/crosswalk';
 const XWQ = (extra) => '?' + new URLSearchParams({ ...(DS !== 'ReferenceData' ? { ds: DS } : {}), ...(D !== 'ReferenceDataHub' ? { dataset: D } : {}), ...(xwLang ? { lang: xwLang } : {}), ...(extra || {}) });
+/* a domain's source and licence as tags: subscription or linked table, who may receive it, a renewal that is due */
+function xwSourcing(s) {
+  if (!s || !s.source || (s.source !== 'Subscription' && s.source !== 'Linked')) return '';
+  const who = s.redistribution === 'Entitled' ? 'licensed to ' + (s.entitledApplications || '—') : s.redistribution === 'Internal' ? 'internal use only' : 'redistribution allowed';
+  return (s.source === 'Subscription' ? `<span class="tag" title="${esc(s.licence || '')}">subscription · ${esc(s.provider || s.feed || '')} · ${esc(who)}</span>`
+    : `<span class="tag">linked · ${esc((s.dataset ? s.dataset + '/' : '') + (s.table || ''))}</span>`)
+    + (s.renewalWarning ? `<span class="sens" title="Cost owner: ${esc(s.costOwner || '—')}">${esc(s.renewalWarning)}</span>` : '');
+}
 async function xwApi(path, opt, extra) {
   const r = await fetch(XW + path + XWQ(extra), { credentials: 'include', headers: opt && opt.body ? JH : H, ...(opt || {}) });
   const j = await r.json().catch(() => ({}));
@@ -1686,6 +1702,7 @@ async function drawCrosswalk() {
   if (!xwData.domains.length) { $('#xwdomains').innerHTML = '<div class="mut">No domain yet: run Setup › 4 · Reference Data Crosswalk demo, or create domains in EBX.</div>'; }
   else $('#xwdomains').innerHTML = xwData.domains.map(d => `<div class="xwdom"><div class="hd"><b>${esc(d.label)}</b><code class="mut">${esc(d.id)}</code>
       ${d.standard ? `<span class="tag grey">${esc(d.standard)}</span>` : ''}${d.hubTable ? `<span class="tag">hub table ${esc(d.hubTable)}</span>` : ''}${d.sensitive ? '<span class="sens">sensitive</span>' : ''}
+      ${d.scope ? `<span class="tag grey">${esc(d.scope)}</span>` : ''}${xwSourcing(d.sourcing)}
       ${(d.languages || []).length ? `<span class="tag grey">${esc(d.languages.join(' · ').toUpperCase())}</span>` : ''}
       ${Object.entries(d.missingTranslations || {}).map(([l, n]) => n ? `<span class="tr-miss" data-tr="${esc(d.id)}" data-lang="${esc(l)}" title="Values without a ${esc(l)} label">${esc(l.toUpperCase())}: ${fmt(n)} missing</span>` : `<span class="tr-ok">${esc(l.toUpperCase())} ✓</span>`).join('')}
       <span class="mut" style="margin-left:auto">${fmt(d.values)} values</span>
@@ -1957,6 +1974,7 @@ async function drawSetup() {
   $('#selAll').onclick = () => $('#seedlist').querySelectorAll('input').forEach(c => c.checked = true);
   $('#selNone').onclick = () => $('#seedlist').querySelectorAll('input').forEach(c => c.checked = false);
   $('#xwInstall').onclick = installCrosswalk;
+  $('#licInstall').onclick = () => licensedDemo(false); $('#licLocal').onclick = () => licensedDemo(true);
   $('#seedSim').onclick = () => seedRun(true); $('#seedRun').onclick = () => seedRun(false); $('#gtin').onclick = deriveGtins;
 }
 function renderSeedList() {
@@ -2195,6 +2213,30 @@ const INS = { base: DSR('ebx-addon-dpra-configuration', 'ebx-addon-dpra-configur
     ['7ef10000-0e1d-4c0a-9a01-00000000b005', 'Refused calls per reference data', 'Calls answered 4xx (refused, not found, not allowed), last 30 days', 'target', 'refused', 'quality', 0],
     ['7ef10000-0e1d-4c0a-9a01-00000000b006', 'Failed calls per operation', 'Calls answered 5xx, last 30 days', 'operation', 'errors', 'quality', 1],
     ['7ef10000-0e1d-4c0a-9a01-00000000b007', 'Average time per operation (ms)', 'Average answer time of each endpoint or MCP tool, last 30 days', 'operation', 'averageMs', 'quality', 2] ] };
+/* the licensed-list demo (seed/demo-licensed.json, tools/licensed_demo_seed.py): a fictional provider's list behind a licence */
+async function licensedDemo(local) {
+  const log = logTo($('#liclog')); $('#liclog').textContent = '';
+  try {
+    const seed = await seedJson('demo-licensed.json');
+    if (local) {
+      for (const v of seed.localSubCodes) {
+        const r = await xwApi(`/domains/${encodeURIComponent(seed.domain)}/values`, { method: 'POST', body: JSON.stringify(v) });
+        log(`  ✓ ${r.code} ${r.label} (origin Local) under ${v.parentCode}`);
+      }
+      log('Done: the provider\u2019s codes and your own sub-codes now sit in one domain, each with its origin.'); return;
+    }
+    const r = await fetch('/ebx-connectors/rest/v1/config', { method: 'POST', headers: JH, credentials: 'include', body: JSON.stringify(seed.config) });
+    const rep = await r.json().catch(() => ({})); if (!r.ok) throw new Error(rep.error || rep.message || ('HTTP ' + r.status));
+    await upsert(DSR('Connectors', 'Connectors', 'Connector'), [{ content: { id: { content: seed.config.connectors[0].id }, sampleData: { content: seed.sampleData } } }], log,
+      `Feed "${seed.feed}" with the provider's file (${seed.rows} codes)`);
+    const renewal = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+    const s = await fetch(RG, { method: 'POST', headers: JH, credentials: 'include', body: JSON.stringify({ ...seed.registration, licenceRenewal: renewal }) });
+    const sj = await s.json().catch(() => ({}));
+    if (!s.ok) { log(`Registration not submitted: ${sj.error || ('HTTP ' + s.status)}`); return; }
+    log(`✓ Registration ${sj.id} submitted (dry run of the feed: 0 errors). Licence renewal ${renewal}.`);
+    log('Next: another reference data steward approves it (EBX inbox, or Crosswalk tab › Registrations); approval loads the list.');
+  } catch (e) { log('Failed: ' + e.message); }
+}
 async function insightStep(write) {
   const log = logTo($('#inslog')); $('#inslog').textContent = '';
   try {

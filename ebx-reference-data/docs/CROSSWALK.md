@@ -142,6 +142,13 @@ synchronised from the hub, gender, marital status, identity documents), four fic
 Tailspin ERP, Contoso Billing, Fabrikam HR) as sample-file connectors with their inbound mappings, and runs the first
 load and matching. Demo data only. `tools/crosswalk_seed.py` writes it.
 
+Setup › 7 · Licensed-list demo shows a **subscribed, licensed** list with fictional data: "Lakeshore Industry Codes"
+(152 codes) from the invented provider "Lakeshore Business Data", registered as the Hybrid domain `DEMO_LAKESHORE`
+(licence: Northwind only; renewal in 30 days, which raises the renewal warning). A second steward approves it, the
+feed loads the provider's codes (origin Global), and the second button adds two of your own sub-codes (`LAK-001`,
+`LAK-002`, origin Local). `crosswalk_distribute` to Northwind passes; to any other application it answers 403 with the
+licence. `tools/licensed_demo_seed.py` writes `seed/demo-licensed.json`.
+
 ## Alternative hierarchies: inherited hierarchy views (planned, 1.8)
 
 An alternative hierarchy will be an **inherited dataset** of `ReferenceDataHub`: it inherits every list and value, and a

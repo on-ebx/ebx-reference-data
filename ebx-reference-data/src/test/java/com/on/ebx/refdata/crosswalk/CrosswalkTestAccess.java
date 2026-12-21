@@ -31,6 +31,13 @@ public final class CrosswalkTestAccess
 		OfflineTests.eq("initial values: code|label keeps its code", "X-9 Other", gen.get(1)[0] + " " + gen.get(1)[1]);
 		OfflineTests.eq("initial values: numbering skips given codes", "CH-002", gen.get(2)[0]);
 		OfflineTests.eq("initial values without pattern: the line is the code", "Online", Registrations.values("Online", null).get(0)[0]);
+		final java.util.Date today = new java.util.Date(1_800_000_000_000L);
+		final long day = 24L * 60L * 60L * 1000L;
+		OfflineTests.eq("renewal in 20 days warns", "Licence renews in 20 day(s): Data office to renew",
+			Subscriptions.renewalWarning(new java.util.Date(today.getTime() + 20 * day), "Data office", today));
+		OfflineTests.eq("renewal in 200 days: no warning", null, Subscriptions.renewalWarning(new java.util.Date(today.getTime() + 200 * day), "Data office", today));
+		OfflineTests.eq("lapsed licence warns", true,
+			Subscriptions.renewalWarning(new java.util.Date(today.getTime() - 3 * day), null, today).startsWith("Licence lapsed 3 day(s) ago"));
 		OfflineTests.ok("code pattern valid", CodePattern.valid("PRI.{00}.X"));
 		OfflineTests.ok("code pattern needs a number", !CodePattern.valid("SEG-"));
 		OfflineTests.ok("code pattern one number", !CodePattern.valid("{0}-{0}"));
