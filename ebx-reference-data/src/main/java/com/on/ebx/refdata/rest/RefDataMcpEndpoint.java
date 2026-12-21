@@ -173,6 +173,11 @@ public final class RefDataMcpEndpoint
 			"Who calls the Reference Data Hub, about which reference data, through which channel (REST, MCP, hub page), with how many refused or failed calls, over the last days; and the reference domains nobody called. Stewards and administrators.",
 			new String[] { "days", "integer", "1-366 (default 30)", "false" },
 			new String[] { "by", "string", "target (reference data), consumer, application, channel, operation or day (default target)", "false" }),
+		new Tool("refdata_taxonomy_sync", false,
+			"Publishes reference lists of the hub as taxonomies in the Ontology module: one concept scheme per list (rh_<domain>), one concept per value with its code, labels, synonyms and parent. Dry run by default (counts only); writing needs dryRun false and confirm true. Stewards; needs write access to the ontology dataset.",
+			new String[] { "domains", "string", "Reference domain ids separated by commas (default: all)", "false" },
+			new String[] { "ontologyDataspace", "string", "Dataspace of the ontology dataset (default from ebx.refdata.taxonomy.dataspace)", "false" },
+			new String[] { "dryRun", "boolean", "Count only (default true)", "false" }, new String[] { "confirm", "boolean", "Must be true to write", "false" }),
 		new Tool("refdata_list_registrations", true,
 			"Registrations of new reference data: who asked, the scope, the status (Submitted, Registered, Rejected, Blocked), who decided and why, and whether the caller may decide or withdraw each. With id: that one registration.",
 			new String[] { "id", "string", "A registration id (REG-…)", "false" }, new String[] { "status", "string", "Submitted, Registered, Rejected or Blocked", "false" },
@@ -527,6 +532,23 @@ public final class RefDataMcpEndpoint
 		case "crosswalk_add_value":
 			return pService.crosswalk().addValue(MiniJson.text(pArgs, "domain"), MiniJson.text(pArgs, "code"), MiniJson.text(pArgs, "label"),
 				MiniJson.text(pArgs, "parentCode"), MiniJson.text(pArgs, "synonyms"));
+		case "refdata_taxonomy_sync":
+		{
+			final String list = MiniJson.text(pArgs, "domains");
+			final java.util.List<String> domains = new java.util.ArrayList<String>();
+			if (list != null)
+			{
+				for (final String d : list.split(","))
+				{
+					if (!d.trim().isEmpty())
+					{
+						domains.add(d.trim());
+					}
+				}
+			}
+			final boolean write = !MiniJson.bool(pArgs, "dryRun", true) && MiniJson.bool(pArgs, "confirm", false);
+			return pService.taxonomySync(domains, MiniJson.text(pArgs, "ontologyDataspace"), null, !write);
+		}
 		case "refdata_usage":
 		{
 			final String days = MiniJson.text(pArgs, "days");

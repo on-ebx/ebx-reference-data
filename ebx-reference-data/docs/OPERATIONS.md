@@ -97,3 +97,17 @@ EBX if you want them gone.
 | 400 "Cursor no longer valid" | the record that ended the previous page was deleted: restart from the first page |
 | hub page shows "Are you signed in to EBX?" | the EBX session expired: sign in again (navigating away from the EBX interface ends the session) |
 | structure and barcode fields offer no upload | the digital-asset components installed by Setup are bound to the data model they were exported from: in *Administration › Digital Asset Management › Digital asset components*, set the data model of the `RefHub*` components to this module's model. The hub page does not need them (it draws structures from PubChem and barcodes from the GS1 identifiers). |
+
+## Taxonomies in the Ontology module (1.7.1)
+
+| Property | Default | Meaning |
+|---|---|---|
+| `ebx.refdata.taxonomy.dataspace` | `AccelOntologies` | Dataspace of the Ontology module's dataset that receives the taxonomies |
+| `ebx.refdata.taxonomy.dataset` | `ReferenceOntologies` | That dataset |
+| `ebx.refdata.taxonomy.namespace` | `https://example.org/onebx/refhub/` | Base of each scheme's namespace (`<base><list>#`) |
+
+Setup › 8 or `POST /v1/taxonomy/sync` (`{"dryRun": false, "ontologyDataspace": "...", "domains": [...]}`) publishes the
+lists; run it after large refreshes, or schedule it. The caller needs write access to the ontology's ConceptScheme,
+Concept and Label tables. Without the Ontology module, `GET /v1/taxonomy` answers `available: false` and nothing else
+changes.
+

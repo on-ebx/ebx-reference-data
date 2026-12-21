@@ -517,6 +517,14 @@
           sub-codes. Sending the list to Northwind is allowed; to any other application it is refused, with the licence as the reason.</p>
         <div class="tb"><button class="btn violet" id="licInstall">Install the feed and submit the registration</button><button class="btn line" id="licLocal">Add the local sub-codes</button></div>
         <pre class="log" id="liclog"></pre></div>
+      <div class="scard wide"><h3>8 · Taxonomies in the Ontology module <small class="mut">optional, needs ebx-ontologies</small></h3>
+        <p class="mut">Each reference list becomes a taxonomy of the Ontology module: a concept scheme rh_&lt;list&gt; with a top concept and one concept per
+          value (code as notation, English and French labels, synonyms and other languages as alternative labels, parent as broader concept; retired
+          codes marked). The hub keeps the codes; the ontology adds definitions, relations, the knowledge graph and RDF export. One-way, idempotent:
+          only what changed is written, nothing is deleted. Stewards, with write access to the ontology dataset.</p>
+        <div class="tb"><input id="taxds" placeholder="Ontology dataspace" size="26"><input id="taxdom" placeholder="Lists (empty: all), e.g. CNTRY,CUR" size="28">
+          <button class="btn line" id="taxCheck">Check (dry run)</button><button class="btn violet" id="taxSync">Publish the taxonomies</button></div>
+        <pre class="log" id="taxlog"></pre></div>
       <div class="scard wide"><h3>Hub configuration</h3>
         <p class="mut">What this page shows is data in EBX, governed like the rest of the hub: domains and their colours, which tabs
           appear and in which order, the map's colour options, and the classification systems of the explorer with their levels.
@@ -1974,6 +1982,7 @@ async function drawSetup() {
   $('#selAll').onclick = () => $('#seedlist').querySelectorAll('input').forEach(c => c.checked = true);
   $('#selNone').onclick = () => $('#seedlist').querySelectorAll('input').forEach(c => c.checked = false);
   $('#xwInstall').onclick = installCrosswalk;
+  $('#taxCheck').onclick = () => taxonomyStep(true); $('#taxSync').onclick = () => taxonomyStep(false); taxonomyInit();
   $('#licInstall').onclick = () => licensedDemo(false); $('#licLocal').onclick = () => licensedDemo(true);
   $('#seedSim').onclick = () => seedRun(true); $('#seedRun').onclick = () => seedRun(false); $('#gtin').onclick = deriveGtins;
 }
@@ -2213,6 +2222,27 @@ const INS = { base: DSR('ebx-addon-dpra-configuration', 'ebx-addon-dpra-configur
     ['7ef10000-0e1d-4c0a-9a01-00000000b005', 'Refused calls per reference data', 'Calls answered 4xx (refused, not found, not allowed), last 30 days', 'target', 'refused', 'quality', 0],
     ['7ef10000-0e1d-4c0a-9a01-00000000b006', 'Failed calls per operation', 'Calls answered 5xx, last 30 days', 'operation', 'errors', 'quality', 1],
     ['7ef10000-0e1d-4c0a-9a01-00000000b007', 'Average time per operation (ms)', 'Average answer time of each endpoint or MCP tool, last 30 days', 'operation', 'averageMs', 'quality', 2] ] };
+/* taxonomies in the Ontology module (POST /v1/taxonomy/sync): each reference list becomes a concept scheme */
+async function taxonomyInit() {
+  try { const r = await fetch('/ebx-reference-data/rest/v1/taxonomy', { headers: H, credentials: 'include' }); const j = await r.json();
+    if (j.dataspace && !$('#taxds').value) $('#taxds').value = j.dataspace;
+    const done = (j.lists || []).filter(l => l.concepts > 0).length;
+    $('#taxlog').textContent = j.available ? `Ontology dataset ${j.dataspace}/${j.dataset}: ${done} of ${(j.lists || []).length} lists published.` : `Not available: ${j.reason || ''}`;
+  } catch (e) { /* the hub works without the Ontology module */ }
+}
+async function taxonomyStep(dry) {
+  const log = logTo($('#taxlog')); $('#taxlog').textContent = dry ? 'Checking (nothing is written)…\n' : 'Publishing…\n';
+  const domains = $('#taxdom').value.split(',').map(x => x.trim()).filter(Boolean);
+  try {
+    const r = await fetch('/ebx-reference-data/rest/v1/taxonomy/sync', { method: 'POST', headers: JH, credentials: 'include',
+      body: JSON.stringify({ dryRun: dry, ontologyDataspace: $('#taxds').value.trim(), ...(domains.length ? { domains } : {}) }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    j.lists.filter(l => l.conceptsCreated || l.conceptsChanged || l.conceptsMarkedRemoved || l.labelsAdded || l.labelsRemoved)
+      .forEach(l => log(`  ${l.scheme}: ${l.concepts} concepts · ${l.conceptsCreated} new, ${l.conceptsChanged} changed, ${l.conceptsMarkedRemoved} marked removed · labels +${l.labelsAdded} −${l.labelsRemoved}${l.notationsLeftOut ? ' · ' + l.notationsLeftOut : ''}`));
+    const t = j.totals;
+    log(`${dry ? 'Would write' : 'Written'} in ${j.dataspace}/${j.dataset}: ${t.lists} lists, ${t.concepts} concepts (${t.conceptsCreated} new, ${t.conceptsChanged} changed, ${t.conceptsMarkedRemoved} marked removed), labels +${t.labelsAdded} −${t.labelsRemoved}.`);
+  } catch (e) { log('Failed: ' + e.message); }
+}
 /* the licensed-list demo (seed/demo-licensed.json, tools/licensed_demo_seed.py): a fictional provider's list behind a licence */
 async function licensedDemo(local) {
   const log = logTo($('#liclog')); $('#liclog').textContent = '';

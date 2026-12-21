@@ -13,7 +13,7 @@ matching, steward review, languages and lineage), a hub page inside EBX, a REST 
 - Dataspace `ReferenceData`, dataset `ReferenceDataHub` (model: `WEB-INF/ebx/schemas/ReferenceDataHub.xsd`, packaged in
   the module, not edited in the DMA), perspective `ReferenceDataHub`.
 - REST: `/ebx-reference-data/rest/v1/...` · OpenAPI: `/ebx-reference-data/rest/v1/openapi.json` ·
-  MCP (JSON-RPC, 31 tools): `/ebx-reference-data/rest/mcp` · Hub page: `/ebx-reference-data/www/refhub/index.html`.
+  MCP (JSON-RPC, 32 tools): `/ebx-reference-data/rest/mcp` · Hub page: `/ebx-reference-data/www/refhub/index.html`.
 - Every feed runs through the **connector accelerator** (`ebx-connectors` ≥ 1.1 in the same Tomcat). Last verified with
   ebx-connectors 1.5.0-77-g19b7dd7 and ebx-data-catalog 1.8.1 (11 Dec 2026). The Data Catalog is **not** required.
 
@@ -59,7 +59,7 @@ EBX_AUTH=admin:<password> bash tools/smoke.sh http://localhost:<port>
    one user, then approve it as another steward (the requester's own *Approve* is refused: four eyes); the domain then
    appears in the coverage list. Agents: `refdata_register_domain` / `refdata_decide_registration`.
 6. MCP check: `POST /ebx-reference-data/rest/mcp` with `{"jsonrpc":"2.0","id":1,"method":"tools/list"}` (same-origin
-   session or Basic auth, header `X-Requested-With` on POSTs) lists 31 tools.
+   session or Basic auth, header `X-Requested-With` on POSTs) lists 32 tools.
 
 ## Where things are generated (do not hand-edit the outputs)
 

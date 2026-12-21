@@ -31,6 +31,21 @@ public final class CrosswalkTestAccess
 		OfflineTests.eq("initial values: code|label keeps its code", "X-9 Other", gen.get(1)[0] + " " + gen.get(1)[1]);
 		OfflineTests.eq("initial values: numbering skips given codes", "CH-002", gen.get(2)[0]);
 		OfflineTests.eq("initial values without pattern: the line is the code", "Online", Registrations.values("Online", null).get(0)[0]);
+		OfflineTests.eq("taxonomy concept id", "rh.CNTRY.DE", TaxonomySync.conceptId("CNTRY", "DE"));
+		OfflineTests.eq("taxonomy concept id of a code with a space gets a hash", true, TaxonomySync.conceptId("DEMO", "Retail store").startsWith("rh.DEMO.Retail_store~"));
+		OfflineTests.eq("taxonomy concept ids differ for codes that sanitise alike", false,
+			TaxonomySync.conceptId("DEMO", "a b").equals(TaxonomySync.conceptId("DEMO", "a/b")));
+		OfflineTests.eq("taxonomy concept id fits 120", true, TaxonomySync.conceptId("DEMO", new String(new char[200]).replace('\0', 'x')).length() <= 120);
+		OfflineTests.eq("taxonomy scheme id", "rh_CNTRY", TaxonomySync.schemeId("CNTRY"));
+		final TaxonomySync.Plan plan = new TaxonomySync.Plan();
+		for (final String[] c : new String[][] { { "rh.D.c", "rh.D.b" }, { "rh.D.b", "rh.D.a" }, { "rh.D.a", "rh.D" }, { "rh.D", null } })
+		{
+			final java.util.Map<com.orchestranetworks.schema.Path, Object> m = new java.util.HashMap<com.orchestranetworks.schema.Path, Object>();
+			m.put(TaxonomySync.BROADER, c[1]);
+			plan.concepts.put(c[0], m);
+		}
+		OfflineTests.eq("taxonomy writes parents first", "[rh.D, rh.D.a, rh.D.b, rh.D.c]",
+			TaxonomySync.parentsFirst(java.util.Arrays.asList("rh.D.c", "rh.D.b", "rh.D.a", "rh.D"), plan).toString());
 		final java.util.Date today = new java.util.Date(1_800_000_000_000L);
 		final long day = 24L * 60L * 60L * 1000L;
 		OfflineTests.eq("renewal in 20 days warns", "Licence renews in 20 day(s): Data office to renew",

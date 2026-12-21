@@ -149,6 +149,18 @@ feed loads the provider's codes (origin Global), and the second button adds two 
 `LAK-002`, origin Local). `crosswalk_distribute` to Northwind passes; to any other application it answers 403 with the
 licence. `tools/licensed_demo_seed.py` writes `seed/demo-licensed.json`.
 
+## Taxonomies in the Ontology module (1.7.1)
+
+The hub keeps the **codes**; the Ontology module keeps the **meaning**. Setup › 8 (or `POST /v1/taxonomy/sync`,
+`refdata_taxonomy_sync`) publishes each reference list as a concept scheme `rh_<list>`: the list is the top concept,
+each value a concept `rh.<list>.<code>` with its code as notation, its English and French labels, its synonyms and
+other-language labels as alternative labels, and its parent as broader concept. In the ontology, stewards add
+definitions and relations, the knowledge graph links the concepts to master data, and the exports (Turtle, JSON-LD)
+carry them. The sync is one-way and idempotent; edit the codes in the hub, the meaning in the ontology.
+
+An inherited hierarchy view (below) and a taxonomy answer different questions: a view arranges the same codes in
+another tree for systems that consume codes; a taxonomy gives concepts meaning for people, the catalog and agents.
+
 ## Alternative hierarchies: inherited hierarchy views (planned, 1.8)
 
 An alternative hierarchy will be an **inherited dataset** of `ReferenceDataHub`: it inherits every list and value, and a

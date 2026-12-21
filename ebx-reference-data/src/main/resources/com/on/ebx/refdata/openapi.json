@@ -635,6 +635,89 @@
     }
    }
   },
+  "/v1/taxonomy": {
+   "get": {
+    "summary": "Where the hub's taxonomies go in the Ontology module (dataspace, dataset, available) and how many concepts each reference list has there",
+    "tags": [
+     "Taxonomy"
+    ],
+    "parameters": [
+     {
+      "name": "ontologyDataspace",
+      "in": "query",
+      "required": false,
+      "description": "Dataspace of the ontology dataset (default ebx.refdata.taxonomy.dataspace)",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ontologyDataset",
+      "in": "query",
+      "required": false,
+      "description": "Ontology dataset (default ReferenceOntologies)",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/v1/taxonomy/sync": {
+   "post": {
+    "summary": "Publishes reference lists as taxonomies in the Ontology module: a concept scheme rh_<domain> per list, a concept per value (code, labels, synonyms, parent). Body {domains?, ontologyDataspace?, ontologyDataset?, dryRun (default true)}. Stewards",
+    "tags": [
+     "Taxonomy"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Per list: concepts created, changed, marked removed; labels added and removed"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/v1/tree/{table}": {
    "get": {
     "summary": "A large classification (e.g. Icd10Cm) as a compact tree: a node with two levels below it and leaf counts, or the hits of a search with the path to each",

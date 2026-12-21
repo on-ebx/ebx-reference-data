@@ -239,6 +239,36 @@ public final class RefDataService
 		return this.hub().hierarchy(pTable == null ? "Icd10Cm" : pTable, pKey, Checks.limit(pChildren, 100));
 	}
 
+	/** Where the hub's taxonomies go in the Ontology module, and which lists already have one. */
+	public Map<String, Object> taxonomy(final String pDataspace, final String pDataset)
+	{
+		return com.on.ebx.refdata.crosswalk.TaxonomySync.status(this.repository, this.session, this.hub(), pDataspace, pDataset);
+	}
+
+	/** Publishes reference lists as taxonomies in the Ontology module (stewards; dry run by default). */
+	public Map<String, Object> taxonomySync(final List<String> pDomains, final String pDataspace, final String pDataset, final boolean pDryRun)
+	{
+		if (!com.on.ebx.refdata.governance.Governance.isSteward(this.session))
+		{
+			throw new HubData.Refused(403, "Publishing taxonomies is for reference data stewards");
+		}
+		if (pDomains != null && pDomains.size() > 200)
+		{
+			throw new HubData.Refused(400, "At most 200 lists per call");
+		}
+		if (pDomains != null)
+		{
+			for (final String d : pDomains)
+			{
+				if (d == null || !d.matches("[A-Za-z0-9_\\-]{1,64}"))
+				{
+					throw new HubData.Refused(400, "Invalid domain id");
+				}
+			}
+		}
+		return com.on.ebx.refdata.crosswalk.TaxonomySync.sync(this.repository, this.session, this.hub(), this.locale, pDomains, pDataspace, pDataset, pDryRun);
+	}
+
 	/** A large classification as a compact tree, two levels at a time, or the hits of a search with their path. */
 	public Map<String, Object> tree(final String pTable, final String pRoot, final Integer pDepth, final String pQuery)
 	{

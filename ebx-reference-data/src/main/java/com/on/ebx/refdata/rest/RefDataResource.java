@@ -274,6 +274,46 @@ public final class RefDataResource
 	}
 
 	@GET
+	@Path("/taxonomy")
+	public Response taxonomy(@QueryParam("ontologyDataspace") final String pOds, @QueryParam("ontologyDataset") final String pOdset,
+		@QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		return RefDataResource.answer(() -> this.service(pDs, pDataset).taxonomy(pOds, pOdset));
+	}
+
+	@POST
+	@Path("/taxonomy/sync")
+	@jakarta.ws.rs.Consumes({ MediaType.APPLICATION_JSON, MediaType.WILDCARD })
+	public Response taxonomySync(final java.io.InputStream pBody, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
+	{
+		final Map<String, Object> body;
+		try
+		{
+			final byte[] bytes = RefDataMcpEndpoint.readBounded(pBody, 16 * 1024);
+			if (bytes == null)
+			{
+				return RefDataResource.error(413, "Request larger than 16 KB");
+			}
+			body = bytes.length == 0 ? new java.util.HashMap<String, Object>() : MiniJson.object(MiniJson.parse(new String(bytes, "UTF-8")));
+		}
+		catch (final java.io.IOException | IllegalArgumentException ex)
+		{
+			return RefDataResource.error(400, "The body must be a JSON object");
+		}
+		final java.util.List<String> domains = new java.util.ArrayList<String>();
+		if (body.get("domains") instanceof java.util.List)
+		{
+			for (final Object o : (java.util.List<?>) body.get("domains"))
+			{
+				domains.add(o == null ? null : o.toString());
+			}
+		}
+		final boolean dryRun = !Boolean.FALSE.equals(body.get("dryRun"));
+		return RefDataResource.answer(() -> this.service(pDs, pDataset).taxonomySync(domains, MiniJson.text(body, "ontologyDataspace"),
+			MiniJson.text(body, "ontologyDataset"), dryRun));
+	}
+
+	@GET
 	@Path("/tree/{table}")
 	public Response tree(@PathParam("table") final String pTable, @QueryParam("root") final String pRoot, @QueryParam("depth") final Integer pDepth,
 		@QueryParam("q") final String pQuery, @QueryParam("ds") final String pDs, @QueryParam("dataset") final String pDataset)
