@@ -159,7 +159,10 @@ else
 	[[ -n "$lib" ]] || { bad "no EBX lib folder: set EBX_LIB_DIR"; exit 1; }
 	cp_="$classes/main:$lib/*"
 	mkdir -p "$classes/test"
-	javac --release 8 -encoding UTF-8 -nowarn -Xlint:none -cp "$cp_" -d "$classes/test" $(find "$module_dir/src/test/java" -name '*.java') 2>&1 | grep -v '^warning: \[options\]\|^Note:\|^[0-9] warning' || true
+	# the sources as an array: a checkout under a folder with spaces (e.g. "FT 6.3 GP") must not split their paths
+	test_sources=()
+	while IFS= read -r -d '' f; do test_sources+=("$f"); done < <(find "$module_dir/src/test/java" -name '*.java' -print0)
+	javac --release 8 -encoding UTF-8 -nowarn -Xlint:none -cp "$cp_" -d "$classes/test" "${test_sources[@]}" 2>&1 | grep -v '^warning: \[options\]\|^Note:\|^[0-9] warning' || true
 	java -cp "$classes/test:$cp_" com.on.ebx.refdata.OfflineTests || bad "offline tests"
 	# the war must carry no jar: EBX gives the module everything it needs (no Jackson, no JAX-RS of its own)
 	if [[ -d "$webapp/WEB-INF/lib" ]] && ls "$webapp/WEB-INF/lib"/*.jar >/dev/null 2>&1; then bad "WEB-INF/lib holds jars: the module must ship none"; fi
